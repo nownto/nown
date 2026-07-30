@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nown · Portable trust, judged by no one who can be bought</title>
+<link rel="canonical" href="https://nown.to/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nown.to/">
+<meta property="og:title" content="Nown · known by your record, not your name">
+<meta property="og:description" content="An ownerless peer-to-peer protocol for portable reputation and dispute resolution by a quorum selected at random. No company, no token, no owner.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27f%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23c79b50%27%20stop-opacity%3D%27.32%27%2F%3E%3Cstop%20offset%3D%27.8%27%20stop-color%3D%27%23c79b50%27%20stop-opacity%3D%270%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2713%27%20fill%3D%27%231b1a16%27%2F%3E%3Cpath%20d%3D%27M22%2017%20V45%20M22%2029%20C22%2019.5%2042%2019.5%2042%2029%20V45%27%20stroke%3D%27%23c79b50%27%20stroke-width%3D%278.5%27%20fill%3D%27none%27%2F%3E%3Cpath%20d%3D%27M22%2073%20V49.5%20M22%2061%20C22%2070%2042%2070%2042%2061%20V49.5%27%20stroke%3D%27url%28%23f%29%27%20stroke-width%3D%278.5%27%20fill%3D%27none%27%20transform%3D%27translate%280%2C-1.5%29%27%2F%3E%3C%2Fsvg%3E">
+<meta name="description" content="Nown is an ownerless peer-to-peer protocol for portable reputation and the resolution of disputes by a quorum selected at random. A reputation you carry, judged by proven peers. No company, no token, no owner. Public domain (the Unlicense).">
+<style>
+:root{
+  --paper:#ece7dd; --paper-2:#f3efe6; --paper-3:#e3ddd0;
+  --ink:#1b1a16; --ink-2:#46423a; --ink-3:#726c60;
+  --rule:#d6cfc1; --rule-2:#c4bcac;
+  --bronze:#825f27; --bronze-2:#9c7635; --bronze-tint:rgba(130,95,39,.10);
+  --sel:rgba(130,95,39,.16);
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L","Sitka Text",Charter,Cambria,Georgia,serif;
+  --mono:"SFMono-Regular","SF Mono","JetBrains Mono","IBM Plex Mono",Menlo,"Roboto Mono",Consolas,"Liberation Mono",monospace;
+  --wrap:72rem;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14130e; --paper-2:#1c1a13; --paper-3:#100f0b;
+    --ink:#e7e1d1; --ink-2:#b4ad9b; --ink-3:#867f6d;
+    --rule:#2b2820; --rule-2:#3a3427;
+    --bronze:#c79b50; --bronze-2:#dcb96f; --bronze-tint:rgba(199,155,80,.13); --sel:rgba(199,155,80,.20);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#ece7dd; --paper-2:#f3efe6; --paper-3:#e3ddd0;
+  --ink:#1b1a16; --ink-2:#46423a; --ink-3:#726c60;
+  --rule:#d6cfc1; --rule-2:#c4bcac;
+  --bronze:#825f27; --bronze-2:#9c7635; --bronze-tint:rgba(130,95,39,.10); --sel:rgba(130,95,39,.16);
+}
+:root[data-theme="dark"]{
+  --paper:#14130e; --paper-2:#1c1a13; --paper-3:#100f0b;
+  --ink:#e7e1d1; --ink-2:#b4ad9b; --ink-3:#867f6d;
+  --rule:#2b2820; --rule-2:#3a3427;
+  --bronze:#c79b50; --bronze-2:#dcb96f; --bronze-tint:rgba(199,155,80,.13); --sel:rgba(199,155,80,.20);
+}
+
+*{box-sizing:border-box}
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto } }
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:1.15rem; line-height:1.6;
+  font-feature-settings:"kern" 1,"liga" 1,"onum" 1; text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+::selection{ background:var(--sel) }
+a{ color:var(--bronze) }
+a:hover{ color:var(--bronze-2) }
+:focus-visible{ outline:2px solid var(--bronze); outline-offset:3px; border-radius:3px }
+.eyebrow{ font-family:var(--mono); font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color:var(--bronze); margin:0 0 1.4rem }
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed; top:0; left:0; right:0; height:56px; z-index:50;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:0 clamp(16px,4vw,42px);
+  background:color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter:saturate(1.1) blur(10px); -webkit-backdrop-filter:saturate(1.1) blur(10px);
+  border-bottom:1px solid transparent; transition:border-color .3s ease, background .3s ease;
+}
+.nav.scrolled{ border-bottom-color:var(--rule) }
+.nav .word{ font-family:var(--serif); font-weight:600; font-size:1.28rem; letter-spacing:-.01em; color:var(--ink); text-decoration:none }
+.nav .word:hover{ color:var(--ink) }
+.nleft{ display:flex; align-items:center; gap:clamp(12px,2.6vw,26px) }
+.nav .links{ display:flex; align-items:center; gap:clamp(10px,2vw,26px) }
+.nav .links a{ font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2); text-decoration:none }
+.nav .links a:hover{ color:var(--ink) }
+.nav .links a.cta{ color:var(--bronze) }
+.icon-btn{ background:transparent; border:0; color:var(--ink-2); cursor:pointer; padding:6px; display:inline-flex; line-height:0; border-radius:6px }
+.icon-btn:hover{ color:var(--ink) }
+.icon-btn svg{ width:17px; height:17px }
+@media (max-width:640px) and (orientation:portrait){ .nav .links a.hide-sm{ display:none } }
+
+/* ---------- buttons ---------- */
+.btns{ display:flex; flex-wrap:wrap; gap:.9rem; align-items:center }
+.b{ font-family:var(--mono); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none;
+  padding:.85rem 1.5rem; border-radius:999px; line-height:1; display:inline-flex; align-items:center; gap:.6rem;
+  transition:transform .15s ease, background .2s ease, border-color .2s ease, color .2s ease; }
+.b:hover{ transform:translateY(-1px) }
+.b-primary{ background:var(--bronze); color:var(--paper); border:1px solid var(--bronze) }
+.b-primary:hover{ background:var(--bronze-2); border-color:var(--bronze-2); color:var(--paper) }
+.b-ghost{ background:transparent; color:var(--ink); border:1px solid var(--rule-2) }
+.b-ghost:hover{ border-color:var(--bronze); color:var(--bronze) }
+@media (prefers-reduced-motion: reduce){ .b:hover{ transform:none } }
+
+/* ---------- layout ---------- */
+.section{ padding:clamp(4.5rem,11vh,9rem) clamp(20px,5vw,42px) }
+.inner{ max-width:var(--wrap); margin:0 auto }
+.narrow{ max-width:46rem }
+.rule-top{ border-top:1px solid var(--rule) }
+
+/* ---------- hero ---------- */
+.hero{ position:relative; min-height:100vh; display:flex; align-items:center; overflow:hidden;
+  padding:6rem clamp(20px,5vw,42px) 4rem }
+#sortition{ position:absolute; inset:0; width:100%; height:100%; z-index:0; opacity:.9 }
+.hero-veil{ position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(120% 90% at 15% 40%, color-mix(in srgb,var(--paper) 72%, transparent) 0%, color-mix(in srgb,var(--paper) 40%, transparent) 45%, transparent 100%) }
+.hero-in{ position:relative; z-index:2; max-width:var(--wrap); margin:0 auto; width:100% }
+.hero h1{ font-family:var(--serif); font-weight:600; font-size:clamp(2.7rem,7.4vw,5.6rem); line-height:1.02;
+  letter-spacing:-.02em; margin:0; max-width:16ch; text-wrap:balance; color:var(--ink) }
+.hero h1 .b2{ color:var(--bronze) }
+.hero .sub{ font-size:clamp(1.1rem,2.3vw,1.42rem); line-height:1.5; color:var(--ink-2); margin:1.7rem 0 0; max-width:38rem; text-wrap:pretty }
+.hero .btns{ margin-top:2.4rem }
+.hero .fine{ font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin:1.8rem 0 0 }
+.scrollcue{ position:absolute; left:50%; bottom:1.7rem; transform:translateX(-50%); z-index:2; color:var(--ink-3);
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.25em; text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:.5rem }
+.scrollcue span{ width:1px; height:26px; background:linear-gradient(var(--rule-2),transparent); animation:cue 2.4s ease-in-out infinite }
+@keyframes cue{ 0%,100%{ opacity:.3; transform:scaleY(.6) } 50%{ opacity:1; transform:scaleY(1) } }
+@media (prefers-reduced-motion: reduce){ .scrollcue span{ animation:none } }
+@media (max-width:640px) and (orientation:portrait){
+  .hero{ align-items:flex-start; min-height:auto; padding-top:5.5rem; padding-bottom:4.5rem }
+  .scrollcue{ display:none }
+  .nav .word{ font-size:1.16rem }
+  footer .inner{ flex-direction:column }
+}
+
+/* ---------- significance ---------- */
+.statement{ font-family:var(--serif); font-weight:600; font-size:clamp(1.9rem,4.4vw,3.1rem); line-height:1.14;
+  letter-spacing:-.015em; margin:0 0 1.8rem; text-wrap:balance; max-width:20ch }
+.statement .q{ color:var(--bronze) }
+.lead{ font-size:clamp(1.12rem,2vw,1.3rem); line-height:1.6; color:var(--ink-2); max-width:42rem }
+.lead + .lead{ margin-top:1.1rem }
+.pull{ font-family:var(--serif); font-style:italic; font-size:clamp(1.3rem,2.6vw,1.7rem); line-height:1.35;
+  color:var(--ink); border-left:3px solid var(--bronze); padding-left:1.4rem; margin:2.6rem 0 0; max-width:34rem; text-wrap:balance }
+
+/* ---------- pillars ---------- */
+.pillars{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:3rem }
+@media (max-width:820px) and (orientation:portrait){ .pillars{ grid-template-columns:1fr } }
+.pillar{ border:1px solid var(--rule); border-radius:14px; padding:2rem 1.7rem; background:var(--paper-2);
+  transition:border-color .25s ease, transform .25s ease }
+.pillar:hover{ border-color:var(--bronze); transform:translateY(-3px) }
+@media (prefers-reduced-motion: reduce){ .pillar:hover{ transform:none } }
+.pillar .k{ font-family:var(--mono); font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--bronze) }
+.pillar h3{ font-family:var(--serif); font-weight:600; font-size:1.55rem; letter-spacing:-.01em; margin:.7rem 0 .7rem }
+.pillar p{ margin:0; color:var(--ink-2); font-size:1.02rem; line-height:1.55 }
+.pillar .gl{ margin-bottom:1.2rem; color:var(--bronze) }
+
+/* ---------- how ---------- */
+.steps{ display:grid; gap:0; margin-top:2.6rem; counter-reset:step }
+.step{ display:grid; grid-template-columns:auto 1fr; gap:1.4rem; padding:1.7rem 0; border-top:1px solid var(--rule); align-items:start }
+.step:last-child{ border-bottom:1px solid var(--rule) }
+.step .no{ font-family:var(--mono); font-size:.8rem; color:var(--bronze); padding-top:.35rem; font-variant-numeric:tabular-nums }
+.step h4{ font-family:var(--serif); font-weight:600; font-size:1.24rem; margin:0 0 .35rem }
+.step p{ margin:0; color:var(--ink-2); font-size:1.02rem; line-height:1.55; max-width:40rem }
+.fig-frame{ border:1px solid var(--rule); border-radius:12px; padding:1.6rem 1.4rem 1.1rem; background:var(--paper-2); overflow-x:auto; margin-top:2.6rem }
+.fig-frame svg{ display:block; width:100%; height:auto }
+.figcap{ font-family:var(--mono); font-size:.66rem; letter-spacing:.04em; color:var(--ink-3); text-align:center; margin-top:.9rem }
+
+/* ---------- honest ---------- */
+.hgrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem; margin-top:2.8rem }
+@media (max-width:720px) and (orientation:portrait){ .hgrid{ grid-template-columns:1fr } }
+.hcard{ border-top:2px solid var(--bronze); padding:1.2rem 0 0 }
+.hcard h4{ font-family:var(--serif); font-weight:600; font-size:1.18rem; margin:0 0 .5rem }
+.hcard p{ margin:0; color:var(--ink-2); font-size:1rem; line-height:1.55 }
+
+/* ---------- contribute ---------- */
+.contribute{ background:var(--paper-2); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule) }
+.contribute .statement{ max-width:24ch }
+.ways{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.1rem 2.2rem; margin:2.4rem 0 0; max-width:46rem }
+@media (max-width:640px) and (orientation:portrait){ .ways{ grid-template-columns:1fr } }
+.way{ display:grid; grid-template-columns:auto 1fr; gap:.9rem; align-items:baseline }
+.way .d{ color:var(--bronze); font-family:var(--mono); font-size:.9rem }
+.way b{ font-weight:600 }
+.way span{ color:var(--ink-2); font-size:.98rem; line-height:1.5 }
+.disc{ font-family:var(--mono); font-size:.72rem; letter-spacing:.04em; color:var(--ink-3); margin-top:2.4rem; line-height:1.7 }
+
+/* ---------- footer ---------- */
+footer{ padding:3rem clamp(20px,5vw,42px) 4rem }
+footer .inner{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:1.6rem; align-items:flex-start }
+footer .word{ font-family:var(--serif); font-weight:600; font-size:1.5rem; color:var(--ink) }
+footer .col p{ font-family:var(--mono); font-size:.72rem; letter-spacing:.04em; color:var(--ink-3); line-height:1.9; margin:.3rem 0 0 }
+footer .col a{ color:var(--ink-2); text-decoration:none }
+footer .col a:hover{ color:var(--bronze) }
+footer .sig{ font-family:var(--mono); font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3); margin-top:2rem; width:100% }
+
+/* ---------- reveal (never hides: content is always fully opaque; only a subtle rise animates) ---------- */
+.js .rv{ transform:translateY(16px); transition:transform .7s cubic-bezier(.2,.7,.2,1) }
+.js .rv.in{ transform:none }
+@media (prefers-reduced-motion: reduce){ .js .rv{ transform:none; transition:none } }
+@font-face{font-family:'Nownmark';font-style:normal;font-weight:800;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAFL0ABAAAAAA4agAAFKRAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoEOG4ZEHIGacgZgP1NUQVRMAIUiEQgKgdwAgaszC4YWAAE2AiQDjBoEIAWFNgejDAwHGynFF8Rdu4sC3QGiovesqxqJsGGsFshIhLBxAEg8+ZL//09IToYooQ6SqGvrfi6IGSKZmaWe1VJValZq9VZXJ/sKt2Jf6fWw9+POJA8qQ+rciSTLjlIaDhITBEkiG8LsUChBwXdX2I1KBeGZ4Y39S/ba7O+YFW++9Km6UriZ8MLR2/R7ZY8xWUHjMp4nyEiP2+xfi/1YQzBrj1/CxDlzV4fTdHKbmnvkwWbbV19Mhd+ITVcB7vxikjLOn+d188+9L2QJYQW2GAMETAKEuBARAkJcgDEiIsXADiAEthFRKcKOTI1jxbXQD+4iIi7c1FLaRqopLlyI8yNCAt//r/Xvrjrn3qGG6f5AHOSZrAjHbBP7wT0VsOSiY0SEjiKQyETVqmXNhscIwiM8FotwWCThT6LU+zkk+n8clsDu0wng/3+oMwt6mU4nCwycEsNGDjkM29Jlrt+/zrcZybBnrmRcIK4DAA/8rQ+CADpAjtTIrdzaHwPsLJd7tiKqk2yDf/96P3Irhwj2uTy+iK7gehKxoioy/dzvqJAKoeKlU/NM/Ku8za/WdK9yN3HPF8AyuvL4/78UWRhSOlhimkFOu2xrxhL/CJL3w+GbseRefDH7CL6IyGG2Geu6zNgiZomIb5cEMWPbZZdddpuxzGgrwS4JEuwSETuWXeJP+83LaIlk7oO/++KKbB7nbY2F1kbgNtrlfdYkCA6RbjWeaAjSQglGEghJKMluElJICKRWWtKlJCQ0gSBFCQgqSLtjLYisBRsnHIJ29Lp3/d9rDe1vaW/Dax3GYAxX5BpaAAFT81JaLKx9fs848v9sWqX11dJOy0uWvURehlzL3kMKons5VXdVq6G6rBbY07LGa1lekAZuZRo8UKutu5asIc8sAcuwwPYBc0QAL78gSIGD5IIsvfiys0dTP1vgLeA/S3w4yZkOsUrl1YnOuc1F97CLZdDufj0R+BIv64JTri9QvCSJDpTuMp2irindui3s96nNkFeQSygLiUdbgGb2FrQrJEIbkp3LlObPOOzpXDR256q1Id2MS0GXOkiRJ0hxeHOWmZFT2tXFGCEGI4RiFqfUfzqoyxBLkF+ymHBD50I1X5+iazbEr740lx9iMEIII4ww3vAwZwexio5Igcj5a9N+Wn9ozLaUm0kRRBQElKoSRbP33lcmuTIYEADGXP69w1hBUEHQcYfg4kLwBUEEC4GYLxQiXDiERBREtGiIGEkQadIhMuRA5MmDKKCE+OILxIgRSMkoGQjJUSoQWoUUQEiJioDQevQrBAgAOi6E8D3i0AhgvByfrwAGJADgpUq+k3GgNkQYiSDZvyn8yk6AXYoxaa3dXbILADeY3NwOPE7QX9RO6mvt4iVqiKBpUANlL2pk+axaVP0coY9NXvaGewH0kXrwF7+UlGeY7gLoQw00dQAx/IH0fkl6BN0rvd0SF9WqkwB6nxsVEJIPtfcBKRVg+WeImJOgsoVajCASpjR5ARCY3oQIsDHHm5alSkgAILQwkSp4695KY8weKAwe4AJVcBPchQAhUBAL8wSJsESIFmKEBCFRkPdNxQBAVhAF0hmynSJCAYhBBL4zxLKdRmJkZgsrPz8BYPk4BD5+FoaSn0TSsDNQ5pIUWoOK7A2oZCmyflwuBsT3xYfvDoxggdPy90UsMHtK+fLMEBgpAgnCj9ULQJOTn4rPyAfRSmJmNvhUxf/CYh8gXJ0mZgCfcdKzdAirQGFjJWUWAGraf3kxggYDc5as2LDjwAmbCzdcfJ6EpptlNn9BQsy3SBiJpZZZLppMnAQp0qySKVueAkrF1itRqkylGir1Gm221Q677HXAYUcdd9Jprc676LIrrrnhljvue6jHH/po/euZ/zz3yqD3hnzy1f+NGg+gkKeqmRp1GugsNlcghlGpXKXRG81Wu9Pd0zc8kUylM9lcvlAslSvVWr1XDU0Ok9h4x9hn7DZGGY3aqttw0TBLbt8UMH9A36sv1lfqY3W/6KQ6mvZr7UVttdasuaXp1dzSRGr0LHxL/UJ9Vy1W85mW6oaqVTWpwiv/UrYpKxU/KO4o+vbCZYq1ilr5b/KHkmb97fKQPEG+VDYSMCTrRKIxQjo8Ff8SKV+aIXlZsleyRXxP/K04ILb5jHyudl461ZNcdN+n5/rJ8vVsZI7F4xrSrJ9/JPm07po9UOj6N+7M1rShvFKrf32/KtfWxb+8WJ4v6JL/pEw7PGumX9N7l5mkU2tifVCMP8an4/Gxc7ANiwN7yBB09obHyT5FYDv3f6fvVF2CF5z9qa1ru9skT6Ynmalt5D+lhuCBVf/rQ3Vp9bl6oY0qbpWL6SktpTFeDX6ZO+V9sVcoi94ibgopy5vvydW5LI9zb+t/zzSZIiNyRtKqtDey7AXbSb4RK2bwQvQV3aU1lEsP2SPLRz0h4WE3tuEGLMg6GDjw05MzOSOpQZqvrDHZHw/HqlgSU1mMVFN0MUIjJKI7PQ7vhuyQOfF8FSYOBpZAGrS2n329//6n5Ev9I4+T3i9vMOxyD7E97rJrYK+59vzpfY7JudjItHPf2L5rnyvMsnWyaUFT+Uohmo2t9X5LYyksotWIWWq2m8Dm7x4njQFDxJ8U3ac/1Vt1vubQVjVUg83PqDOWQmWas8zOKFpLoSAKzfTGPtzi94R3etRHzCfhq1nkL+xe17R9xF/wdTWUfwQt/EyqM/iNi78YHREuCw5c9xueK0VJZJzHdliJueOiw0y6X/3DaFmf/LherCnkUKNRI13JNpIaAenbXEiM7NDlaLihYsKH4BKOWPdG/RrBh7FGB0GiFsF2G2AYkKlWutapMdII/LSOov4ThiKXFn8UyA+EcUGHAMGE8KxbAL0CiDmZYM+ZwAgvsy233mjXNBkjiUr0i8AMYbzMPoBKtVFlKleFKlWVIuAILukucM5feOHUzwAWAwE9Dxj8sQcAqtQoKS65mSWi4nTUOymJ5W8CE2ejHJSL8lA+KkCFme6IRK4oXAyIeO6Zq+VZwKBuX2AHLOAZRvqYJkAAzctGhUAZZ6gfDBPfD6F2KUzGvqXnJ0KQc2YBgbMXD6zTI30t1WbXNvuTbxNEiLVPAHRPDaG1u/FUXnGduvbamj/F5VIAr0mbDpS8J3I54+orQFzKGGKwlxsg0rsduZjMCJlQPlyYXSyxOk947YlHL3xPBFdfDfuPl6pu45VuS9n9GBC5v7AIiNVn3BEJ4JalLtLDWeCTwPBSXR/8uQ5U37nAytPd4USPYaXwdxibx7Ciy+2jbdSN+tzb37a7zr+d/ux1tqkud017+4gU9tcc7x+R2iPXbGujrs7nX1PVzj4dpVFFuhvo9BDuUfvrR+xDSijXv7JRx46Lru/ro3kxGej7Rgg2DXu/E4UH7633S5u9Tmf1BQ1NBuGDoSheFF5l+swOrIZ5ukmfLxIPa5+N0Ayhwe3tdcLqoz1VJoGgl933Nu26XF+0exVWe/ZuFHAouIiU3COhicBffSNiASvzn5KQmZ4fod1Nbf8t7gO/xbEbKQD/uWeDNlCrhC1to87ji1jzAe2Ts/e205RiW+HpSrveeCX3z7ShUZl7av7/Koo3n3U7GEBTHTVADrhfPNVjHJAXQnU0KpNen0+1aFY6a310BIrkyK7CUi94UmMtpROibKO+x2ekLjiPVn4N28EgAGkaEi4vrDXaanzQIR7O9zGXIfv+Mtb4+UhAwBD3PM3XNtiXYejnvtzp4u8RtgIeOlystDjg6zhdRgMcFxzVqAw7fD6eL6saYStgj4MEUsDSPEiMAigS8Ldp16fHWZ5hg0fcCuAPj8Pe+0kCcwbHfresIUmYXQbbF2IkHIePjmc5lUSlI67f9yW+dANfTtxHGMU14AYi/cQrxQ/B5ieuSuk/2zTsOHF+/yosd4RRXAx3xdF3PBf9BZjvuAhyvrdp1wXHRed+2LARR3Gah+dcz6AXnhycx10P0UuedIPtYzAvnKqjs6nzEZVOsS/DJ9q5VbiO8A2Hx3XX6IHHuu9mzAPHlnTHjcrH3Ti/k8r+N8I3HFZ3DNGFR7k/Ws2FwyCH0KZdPxNnccMuHPEbjrrhEcWy0oH7G+y/XLtIh9x3Dba/iDlwQEe7tdXS1Gnj/J+9L7fy6BsP/1n1S4Bgt0XRhnuNX31mA7BkdTcqg5nTuqfnR1zwaCn2q3KBAQcgRrh7Ci24PP4OmgWCS+6hjcqCzRuXVyUn1DWr2kDQu9ZbTErp2zd2UnJprW3UdXujXVUJilHqFOKamGJQkK/9dlBkqT026mLi/No+KNuwhYFnBvxzJr1O1OE0gl919Ulq5ZzbYHsJpgU/wSePGUm8EoUveMHJdLRvcUB4/0Mz4Xgu1TjTPM80NZreIU9N/VplGpuCjeSm1Bs8TumzfH7aXxr/dzLkihPOl6OM7/fXjN70aetWbTH76kb+vOzgdbnAx8yG7C9XMsXPLZ8hPo/xnWsCQDt2FarF01q88OduV51qa68PjLAJG2tYyyrgWnY2pW6NKz2Uye432N6GybABR3VxuU5UWt/7Mtcwt7WQdR5Rj9UwnOjcXGLY5eWUVNQUbNpuwHIMw9p5NP4qZ6SRrlN1X210lRCnW6yPKWHuHI76lUwEmxejxq0RRGR7FY5ffhhSzvSFaHmTqDRD5nz2ysVa+I94ANObYWlbRopEHUK57paBIpkKDNgjJsGkPyqnltJEpUnrf8OlakH0ev8ReA1BCQxjMjW0FoVYnXniOUCRrFaD7ZmYEINwPlGISgPHCzwRWGKQ3/0Y+A3FUxkdqVV4qimPjxwo/Clfjh/vGg/F2Hw8o6hUKLzA4wjLFHS6HPSLKSKJzVh2rF7fCoOccnl1NwcgnYG+nwYeGY3NymxiRmp21KwcQR1hwJz7fP6Imw5dWVRrwwgfMOwMufaMRQgLD5zQZVRCsjA32J6AQRhOHnHw30AzGi1V0i/lkihDgrh7QmXyN8Gox3qUYYAAmZhXPfQYA9DB+c5RFUCmWzhdS6D/MYc9ijqAOq3ayGjFk+KA1Y/e4CCCNMywhyCjoVe9GQRHxjZ6yf049Udiog/hAgch+iRk6mjAzkhGeWqRguk2sjjH1PQuk67B9lLMO9ghSd0PG0ms1Auc2lzqRBnsTmnfIxoIGNmlOrphgn2qNjdQ3yvSga7JtGfWeoyl7Ts1aQ1P98ibKa+KZut/V3cDdIJJKUn0hvEyqMKlOJJlHNuA/Wpk0BpWmIOmQstF4Q1m+Vo6y6MxNbgD8vsLUaeoYFdvFcKUaLC9ESOA2PmknjOSyA7KJ+updE7uGjMB0Q7rSqKlzxj0qIsdkdEnGTQNtm/FflKVUic+bINmK7bUESzJ2aYRvFDZhBCsVXCKUhKgAIoP07hwPPYYDtXUHNsUlSqVFxibWaZgruWxE6ESsC0+A3MwMOtTqvwMsHQAeulPNtjuEFdBjwrkE3aETY02FIUzpTBF40X5lbOJBRPaui/avSVn5YbFUkXw57jUikhpakp+/Mfdny8se5w+l84lK62EsQXuPhtuP1IDSh69K35O7QR7922A99WLv58FWWIi0cWSqSZ5ESXKyWSCnMkfYSkqp5Skp9IAfqA7ghI3qKwDGJGu1GDvXgR4HwLVRSkcD3+RVI35VlxY4uG4hDWKSDUJLk+lAXxH6wJGBhV/AN+kfdpgOxYevmnqlPSwDZqoiVM8S3KZax3vDUCBUkqoNIAvaDGU2KAIHsBnadFykH+MeRRyu5S5D3+RlO944TLNh3Mpahlw790pt1BwBjCMxnO1jbsKH9ECb2yBsxw0H3W8dv7n1hqqB3+wQ4M8awAf0AwhT4xpFBgieUSjMoO9mfmu7S0awKSb4LgMTw29Q0PKHIMAvZUGJ8dzkHkDLoatiCTQo336f4fdA+/ya8gVDegaZMgAXqPWIKPFNAqw580Z2SkGUCdZTKMyrPdGBhz/TyHFhmSrKMZPCR0UKF4q4kvgCS802QgmmuhGeMS2JwF/3L2RJAyIZgADqC6DyGIahdgrpL1ROXb6IlI3Q0XfCM2IDY59JB2qfM/2jQ6xStgjm3adJDaYSRCI+9A7Vw8PMdu5GnqKcs+7MvMUMTR02xlWZZowrWvTuAv2hssf3pdEHvjtq0b7cFeOdhSgfpRCH901TxCd4/BEDiItSw3/pmAALK4rBBjDU0P/oPDmACVAf0vxymD7XMxfCFL4qoikAESZiSDjHAWhgIDZSJbXut93w9D3j6CvZ/9pBOhPFJj3V00v/Gscnpq7kT/Hw5v8TVkh0LfGnKVwHwA8bqMCfQaa35GFcnImoP10iMLb8U+QOjk8DXvPWZpm/XmtpAlDesaRNHqEXOpJgnmEdEgIrpPGqv1N+Ic7ravzBnbF36KnwKtNFc154uKBwnsPsw9U1Js9gWMF84uHNCqz9z7fg0/tHnkVrtO+LygjO8csDeAeMhXY3ABTB3BXst4NtiPg4a4S87HXMUCLoQhJ3rNUp9TSdOIjqKGzdrLsC4tuHapIzm2g25J+Jtieh7kN+pWPza4vib5ChbhUlii54DWgRQlqcHYn3USq8HaduQmqEptH06qTeNPODa2Z/TUfyekGLWaTjRddR0oCpTnkpS5JcRts/wrTBYrnkySLEWAOyA8mo3Yl4pTy+ejiNNg/rYHzPOul76Mgeg5PQiKoE0wKMsIkVCq6Kgwz3MI9ofzQHbcRjB/B350CvK9ezUxJxwNEaMq2LFQwGzZQF5/YIda4My0wxvhSdFLUDmqHIXeRhH4TurXB9hjmNxhCPolQI8ngoPCFUf7jmOPe11BHMwYY+Dc4ixZrAJdAeXAuHlrUfIEpsyHH58dcgm55lyOzgK1JN/ky7LSb769eulvXWb1GoA85B6YLIGbvJJkL0IVDJ8aqrso09wDYUaFjedP+uLi2gOCm40OPYnhq6BwImrVfBOiskFyD7Z2YNmhWvioiSVtGmTlun7rp6Psjov99KN55v8+8DOr/FWk0+DvZAoIbu561KAeoBVjgVZ85BdXNOfAdgrrH4YkcqDssjdyp5Wc+PCzUCRdW0gkkDh+yzQmovRLS27TpMG+EFDlRd8sPFN3ph4pjSur1UntMxYmO2KgLjA0dloOSNe53EMqu88ztka+K6D2jOQLlsni6RmVlytkbyUpP1h7/9fEnxsuUNfTzC489VFCPTYcQa6HkOg+mgxLLGmxPxhyEFyEK8WEjyf3lhZVgl7jPdcDZAv+DAhXkSyDhx3GeIuGa+Tq3C7QfMSG7N3QfAOwr8XJgP96dMRq4Kg7Pd1QzkGrxrlixVulnKYyPaYq2AhRmltmCCWeGlF0oArQHUbd348xuuADnYLilypHzERye2PbAcbA0JMePxP78iAo1FP1M+60L+S6z9VccPSDlDbQT4Y/vKFYgjf/s+3LAynIn7VW3KNeeqNK3q6aszGWlotYCoy4dRCNmqPTpGj7RXtdx0jW4kwQncKianUDajpAP9Yaz39M2CVkNtt/DbINtFlX1sJFkG73AqtjlmabRJ8HjElARsYdai7YgsJS2qBCRWoL7CdhyswUqbm4jikqK1wvbNB4O/362Hf5IXtACty+OrNx3gJoRFHtFb5qgaDk8Tcs9BSsuvOL3z6ERPRSuQ0pqgG/zqNc0QKEKajI2LJGgBX8dC3Q4byLkDvQ8RhioM4QPqtc6skPDlw/dbl9OdfA5cOuc306bxKc32F6I2QSfLS7jYSeTWHlhl+LxW8lJ9ndlRtD3bQY7zttxqi09k7K6m5ZqxdM32F6GqS2Rb3HxpiAqIbc5nzZ2iyk58pr8PRfIKKa7tagKHiObzx2gavEgg+1XMVVAYjENfOfLW0Bju1OaDLPyApsqloqVUKPLYm8+LcZCIDKbrCJFFXDPAEU4s7Atz2dq96wM4H2ynFY+MEmlYD3liImf46d3j3fjWotuurC0znhEG+GSvHHfbITVKYb+mTTdbdh8+UsAtTrUh4byy6yw8/xi9PGLhbfej2Hl4q3boYv0KxylR2PmV7zxBSkaa8DE8lv+yaszLdJZFtOdmmxLtVjHmOLyDdDA6fTa9h9dt2rZQN5yopY2wLZ7UW42QD4jYmejsqzx+WKDrtFH9jH5H3K500lqXVyu13W8zDrI8FD7YXRVmYZe65JdNGFqa1OpC/bvalt6EUjycMu5hvSc4amhtUCuLK0SoCJBTw22N2DWQJrgqyKSJCUKM8sFtm6FWVOSJTQC7eoSGuvztVuYlrqgzXAN1FdJSlTPaxZRAM4BXp1B9HMORZfUew5Pzd1I3Gdp/ehKnrUv1oVMdeI5yod1H6LmYWnW3EM4FGX1TnydGhgzTnoT61QdaJ/+OnayXTf/MoWl/kMbT9DqOmhZ6/yqhDTEJtWLcmHFQBI5wU05Yvo22P45JgcSwidCl02ploby9bCTX3XTggw4vxu2/+t/RoKcmiu3uLTWgbsuxOdDQSBEXFOsAC3w1VCWmOgG26dhFBAn5gJIVBKVXmAhlFUUFz6HA7KEyHV6KGXACAI+9eNXk4Gpu4wDaWZRuWBqO75v5inVm2PXbBE5K6RxGCduCcsBNzYU6TrVrjfp5bJjmEEFkJctPn+MeSD6nKolxrJIRvetRXJs0ueRGQFKlU1vDbYHjBxLfxne853PZwA0f1erplZr7wUeull1b6J5T1LwQIS+fz7UUIsSsUmGIZ+PqaFk2TQ/4dbKXAUlzTcJI0Q/H5OIviwPQqJSn+3biMGJVc8zTwz4GbMRoPe8r7JJGlE8xlZUhksVxcu4R45PpYlH9/movMqkRKVO58tw6U1pISsdUY9OM2z60qKIVS5oulzoi9ipmRwfb22sSjpqdkRfGmmpkn5pUxU3+Pc2PhBVQLH5eGpoJYbDuWMQoBgZmuT4dtT8gvYVWxFJbS8KM0sM28ss+18UlFJFmc8HB/NFnSbuBWCFyoHT172ij/pni2LAfmdCK5DpjFnGiltDVa+NcZ2VKWpDFavt+enY+b4WuFV81ABakiOYIrGs8QhN5Eaje0LKTU9MdFpdUxsxggFNkzOpiFC2Xp9thFK8STrpOhkXqWcG7aKdbQ6sPsFonN6tTyIsCAtagl6DPlw81slfLHBfk3tBfuUaJWUGfX7IcYl+yW74y7cg9cb4cjTDalv9faIbwYdZXrQ6Yq053wnAolicTS0KRw/ZMQ7QYuney/Geb8KxEM09TU2N1tMLbDZLJUoeW7/LqGxTtUOor06DFIquyKuvD/1nD+wB6wZBINOdrz3bKPSZ6cFnogdqILQZWxZT0xroi//B90vBKmyzI3a53lCK/tI8GqonzUaudWDxYM5lE3ISLUTbgrm1E50WSLtjOZ7vZgFmQyFmA6pJs340PtGjv8x5r6bSBo3ciJnq3ahQooTEaBkge0i6dBJLM9J7ARERNTRv3gzA8fgbMWbT7sWTu5r6LcvfJ7DHpBlCceD0xi2kuLGWqq/I4GEGU/soGE00UuCmXTRXGrHB9i2YuUgqn1B3GEnxHYU3qFX6G6KfmQUQtxieGgrEoj9HKwESyaJbjo89JgBRw1Y0tEoUZpZ5tgzGky0kMGMfy+HrAM3BQurD3fghrDnfoRwFMk2ekjfGgb/Hqm2wv/nTKrfYDHc4gskX8z6P0PhueMfazq6Jia40vwhU/8aj56hdDE8N+WCekWsLAZop8yiD7XdgZqBW8FURSTUfhZkl/rRGQ33ygqHAP3SuPg7QNMxe+MoxU1GZHJ6m5TUSS1/+tPTxOdmiG9HhUVpZnhryxiw3lz0ESCAzmcH2NRgvlEK+KiKpJKEwszzs4uCa/+wOKHxXgDwwHfI5ZDxQqJL9z1jIEcn7jdIgB322z05W+/evY9Z3c+quORzyKtV3brW95LdbT0EmHClzWVPwdKhVGl6Zvnsp09er/kK7zCRHD5lmTkVtqmmBJnUCcnz1RrIG+qcugtorVrM/h2oGyzi7I8VSci8nGu1f+NMUmagasFzjXoZy11pR80hxYEpyxS3nY+IdQsAm9FDEwcRxFiRdFrnKhLocr8PGFf7KCmoi1oBK4AEmqyRN7pHCF0mxVIrXa21/WIY3OwnJGbXUi2Wc4ew3ioEYQA/HXUWfLWGDIW1jH/j5ymz2llKLJqMyWrsWsaSMLsdr1EyCXrEVkaReFGYeRt3bJw4nd5xkSZ1q81nqQCl1oaaJZSmzZcYRyuWbzLLRQzEcnqbKXijHDuGa44PkhbFccgiuCxeyR8E+LJ5of4V8JiC4peHiymffG0t1w7mDbJFq75PWVmnEO9qob/BZNe2Kzp19gf+Hyn5NiqWQ7JZQr2MXWSPZnhpjDZ05RNllu13tOCThL+w3XXYl1G7Viisz7OiJqOswab4nOkOHsh2rOwjRnUqIiYjyUhjmBq8mI9PnVbIOI2ggpiOYLOD3HqGxAMOBjqWETpMDvgzNf0R0KdxYPVfbfdMZdcMy2aIF8yyxfoeKSkVr+vJ2X6k+em+12WQmDm7gSjSZzu2ph8uYGm7kqTFcsaf9SZa/f+Lek71VGQs3bSiDr3pXQybQUSiSYWrIuF6utyOJooImzFX8hePFNXSIyUYiSYAiKpbvCVu8sGAJgoch2ociKmScuawAUfYZyTsRh2XIoImtiCRK0Pi0kp8kuemn92c+kT6UsvefOG3bdFurVx8J7VPm8ymRFAsJlVhYnxYhpt1X0yc50dpaZIdbsyOb+jQgOYpggRGANz4S5qLbjyH0KAgjAsAADQAAKAFyAOkAqADAwkUA6GTyn4EY9L2A+AfxWYDe+2wBwEexFgAWI9B4aQDmLXJZ4jV5aj4CgF/4MASZAoK5gtthmQEwvEtNCNZE38mXitFGvIgQCZFcp4v2R5oRACZ4mWU9A2rIGy3F7b5lrfsDESSCRjizmCx7lhOLzeKwprJ8WcG1k5PZkxsnN7Mt2FZ6g2GACSwCvjQuM6QtQARB3caSZctyfHxC1qw/Pl8DWAQADKhYgH6rU+1oe/IpFeiXfpoIAHRr0j3TrRZsYR+eFVbwN09foC+AAPAHEG0AAKC3ATDUfwnR69rM9f/ZftSo1TbfQkZ0aLPbHluN2uQAle3q1AdAzwBvhQYIOhMwwRQmK9ZsOJrIySQsbFx8Hjx5EZhuhpl8+Npnh/0hwZHkwGxzBRObL0y4xSSWWyHaL2LIpEiVJl2GTLny5CugtDeWoAmGYU2++L+vRsJExigbmcAaLSHgYBioEJkhBBUqk4uM0ATYktVQrshpNarV2owMhgQVIyjQMMaSGXMWHNiyY4/BZBzOXLhzNcbNNN6EppqFZ5UAfuYI5E8kSIhQCyy0SCSppSLMs1KCWHGSxBuXKIdClmyF5FabIjnJKBNOOuWo4044BoH+N+gBALQBABCbAfAcwKkHcL8AMNoLQLwNAAAB/v8kyU8EWqsG08GhqRdFLnEbiHP14N5FGgq1k/AKintMn9NSXjQEhF/DyF80nHpQ4lWNhURFq9nUjipKQ1W1VgrdFIcEwutYlvlL78+kyI3SmDm2kjKdsgpV06hNUzSJU/bq2IYDlcQsxHGIlg3tgeJMLKoRDkNU9QGjmt1VVZwPBLWzimdJolgs0RyPqkq4o9uR3lmrA7k+DCLiJN0P+fYjDdkF5ablEmVZNVUDm4AN9kkAyWgmJRKJNWQWWiFy64Ip2amQ25lzC6wAc5UHeJzFti4wsJHxs34l49y7RmQcCv1Ll5RkBWPZkjTEeuAkNTjhg5Wka10nSkmGBIFA6kUCOnqdOvAseChg3KNSZ8+aJlmD+kg9bnIOjmPWzpI2+UNLkxjDT5ApZnRqkMJ6yHhNzfo5FSOOLIrUc5vgxU9gD+m0fWQujXfl5FreEGfIXCw/4Z40zatn+BEZcfpWYMzNKYsJ2gi+fw3POg555EqZSiIdyzwGQEfGxk86J+znpDExlZxyOxIWnInMyV0xTZ0WkqJUTVA81/RlgSvHeayiQosi5Zx5uW4BPmQPGAs6eUmE8xy5Ypr3ETO5lACDgIeS7ECTnZS61a1nt4Wx6tDMay9m/e1hv0/ODEMjaQ4qb2KWcw4YaX6B1R4WL2npzNjGVr9g/s3u4uhzySAgCeEU97jQcqVnMgwnuDj+IP39e6UZtnBggx6FAQH0XDQq5j/mDpb/duz0+XO/4g7OHyQ6+kSLkbnwFS0+vz+dAh4bNIDw7v4FN2q42cUH7FMHK6Kc9Oik5mt2hJvLwj5xG9+Bi5K44oDhFkmFTuNZhrzjIqOTpZy4IEBnSrpOejBKzS0MfZ2XF0Sv3S3hBaPl7dRY16fLgF185oYQ0habXQKnTLQdKXu48j0NFtXT1ardGfqWDAFVfo9FcuF8VQfbrc+idSCG7qI5A2BxW5fy5nBxXOtJCqc3bIEUW16keaeAUIYTN+uuoCpd1qwMdU9aaELBuCNWbhjKiCrfqqDfKtOe6r2fcJ2kpOdcGaV8E9juCuO4s5hamvSVhQeYhiw55pOwIk6rwdavv9jT0l0WUsYil9A6CLrQS7S8wHJrn7HMMqOMKE3B7X7I9CS4l44DPuqxT4d80oVwnQTu1KxMEzkHWFg+y/VtssAyqZIhY2MLZND/smqFBfe5Vh6hXH+7ZZ/FuNB1zVpG1oPNySxiGuimqM00d5potZCUQQqrBjwT5Pb3MyKiQkVrzZbckBxmTh540Y9q50qkA7S57G0w7KGjylq+4JSs3DXx1O4Ot7VGsTVYbUlZy7ANbAVPI2dq4WIn5uxfwKM+YpcctVqbN7abOLYXMaiOkSqkWHf+gdy0YYWoRNmwldjK7qGCNNVh8T2lf0qeMiQQaSU9kxo/IdQlOmCzNYHoZfH2YNjYZ/F0ptCllilKZFIXro4OE5uVyi4u6ySOWTIEaI8VOE6Y6zsRkYr3Xi0d6cnEm06sKZBmI4tBZfuZmx0Ql3qX+QbWGdK/jyzW4A8rJ4fK5qJ8i5+sAh3KAjpCRS1E7jaePFYSzgjzbAvpSySxWQZBP+Zb+E27cEIDuXIBdHDzIDF5WJBvZcpOHONrkao4T+wIk5S2s5QSBs+xTeNRlsEKFpIkNztuq+IZTODGxGConE2ymA2Jq+pXtpufES1NT+i2RdFsmRUNaytWNLGr2KIEAtufFwOcoIW55o42lU+jKjGR/kTDSt2u2CHGc7LHR3GIwEifY+N6Tda8i0iSwCdP4X2RzZ4eP6AkQOeZb3ipvdzsN1k6KXQL5NPle4Wd7BjOucPFTdi+tE52m27+KxVhlG1W99YsOoNnHzqYo/iEhZ0uF97WeuSgYM2J66voXGNApQIdLZyNbIym5QGRbJ5O4pjfbZq6V8G0183baCEl0HkGjzRpF1sQ6FBPZYBMTbEYQ+ktTh7FYhQ70jjSCQcM6KAP0EEkGxU9CyMS93RbK0DnaLUI3j9Hs3kYFQ1zAMlVOhD7p8Giy6CO8hea3ShqDjBFs+i4NeYmjqEOtSpUtS0yxiyGntSwWooRS26HVP2vgjCffQPeM54tjn/pO+z2+4/X8HPLwR9jTD0bts9MKvayU2+7N97g0xn9E/VpmGzLkEVvIxNW+LQm1Jokolg9wOfVGfpRiqtRwMwL+uPnxxVMvw2a/+akE6tWIz+pztobtCtN9+auDHNnmVDGzXR9e0QeTj612J02XaaTqKgEhYQ0kRNfhd0AXfVJStuCsrBfCchHeZfrpNN8FKDjQbWjYGBiLJT2trtMrIFWHsUxm88dNQwCkvqDI9mnBhc9NYBXdA5THbELqJpyNo8o2q1x3UWlKNTgpmE+m1rcls7FYH9YqfNNfhpLzNAiFkpp/aoZoNdpdIPLB7LFnO1xnXKbhuX5+Q2JyTC5LLKTkx9TqYvbKiph1ScvupXKiNJ4qkTd5+WTgVBEwDBMzi/W/Sq/5GSiZjxI0mOOqD8oqnSHSJke3dXlOh26qWjtdZLOPbmgnvLJo2xNnbKaw5Bs2kOqTjUINVRzz4YnK+5TzEvZl6A7NraHPH5j9YZWqw21MoMjTiapOq+JitpgUcWNemCEq4PErRrpjAqGaeEh19cPpfRnVh5/fsnUwwptSzM+0GM2EOTwtSZfEbXFpenVKykXDo7owaBVXhuYU1V6tSvPGamax8qFJ03VoCQRRNVadctk4c5KvawxZVk+a3cebqkcYCAsyy6JMEjdyVJ1Sv1B7a+i/bVLkoqzY25Sb1D2zdBPOSMieS2Ee1GnKeRkclLnj+nxdOnmlJt6Dcbuc72KSp1OcZuionazkMn0mXt79i19TFfGLgtsIHJj9eREww+r1RIPOafpeFhus4FzhEW2Arl/2MMzpyPqMD8bx6QZtP7vddLpnV3OJPfHFfaZ6w8avjeW7Jqi/bQwTqXuGfQCElB8h+JOeALO0SA4O9uq0eyXG3d80T493YR8/VPq05GJwAjTEitSr531xqy5kUbKMFVKhT4nIkKzwoYV60yMnzGF9yJpHIcjMNjraGaDJZ51ajGZQzIGLTzss5Yl+IwwoIQ99p0gwNp5JV2efZMKnzN7GdJRXcsVXIyiYMliK9mR/nE0Nn6NqTxgVRl9K04iMl8bioxpKEUx6690GfPM2v+qURIW/izF0QvIW/JS3q5Ych3shAFr+8ZOPoLziUDB0GV8xwORsu49o/j8+9mShhEtYpfN/Tw9dU8gGx6ZYcnNiFo+cZdDHJVJTxZiqwCWLmSAlY5gugU/WPGsb8l8IE+bdP8yi+79dFbbmb7lgTueXB1OFohKvIN3pU95hO74fDmhLhDdWMjzjtJskrYbxR2FQjyDbQu+y8q60OM7JEjdsyM8EP/5IrekmGXBWOKTEHFTGeiCkW6w9bbNhhbVVVQCF840LXVopnWapyd9k86H9cqqph/uOeiJO5dDOy0f+Lu7CTTCfSGteFAnTz16JI6wMXiwT1aFU6eak5ZBkaESM54WLVLx78JxFRXFftmjWKVWRujKAPUJGtW7z9HZoCLVAZFTpGyNfkIEpO+FLeJM/f8/XtRs6zSs5haa7ftTFc4IV/NBMk7zeGTj/uiGmW6PUrQTR060Dk0rkhGTxJISQa/GqZjSSapHOFK6OMud5zb1gU6AykR4QmtTRcQ5045h49AIuqnB9e2NbXD7JFvcjPpjr5k1tmFjZYl4n9Xi2qKYFprRXl1Dwz0prITnxFV8c04Rj1wBn6azfCbI35dETLiCslKx9ViZg+5luIbAUNtav44PtIxYrtQIkhrnjWFZp2lTRik7euexs6UlIfgIL1Mj6B0aBfT/1pLGdp6OyQ1ftW4qP1+ssSsz8YpwmpQj+uN5qWFVcdq5nkef5wuoGLeEoXuYG9ylyKMYhc5RX+Uh765Q819zea/h0+r+VDa/qTWkUf4gXGMvsdS155OnM27PPR0xTmWsfpdCN332JD0+s+b26TQ5uCOcHp/2GsWrtjFtbq3LZ5SuWx9RYGY+hpm5Jtu4ISUym2jUQG1oObwPg7hhY5zj+UlbKIMiFesRZ6ilvUzqITDUtNat5wMNiBfrfMk/pcvrx/8hI8dZOC/OSsRcGW1l5QAaijVLWri6QjreH6kBSaxWLpth+qHWaxSPjsfEfEHD4aK9fPxsarnkJevgkiyOpiDr4MEc+NVrDtaVtHWtszqJ/ilohTouOG2K+azjqL2S22g6vXIYd9kC/mQfjn2RnvxTbv/Mp6Pakg1dHg/jq//UEYlUsmgjI+wDAyvnVC+V4skD7e8llK0msxd3a+jzALfsjYFWKQI1uqfeA2mwwa4EcM8bGR49/5EA2ifv3nY2Yp8iNu/Ju8xeRx5r6IkAeix6HzPQcxaKLqTFqJMzQPLdPo1usUbkVDtPRDDRFhtd32kNPLjyMngVpnzC91URF7dfVtWSCZebMtBZbVJlAkHGECFZDPuwxDuoUzB1ELP/wlv7GdFOald6w/myf6ETBnatlzrOXtrOnjxOmcwnrqOcqIo28vmRhjUAhv75bd3kzPCm4bnJ9WlTnYRJRlRdIQcEaR9lbQw4smGdMRNeDCSuHFOuXFzexLNUhso4rSxWG6dsrQtOyaITYRcQ0IyNAnGlUqAS+xoFRkODQOxToXAU0yMKngFFMz2iIbVSXNkgALdviCWEC5FJd4UUmyHjppx5ITXdLJAtmTdQeQQNxj9EA7RPQrNF0lrdEq20bnWe2THsZLVCSxh5LCegiRXLK26piX5YS7TvlXhNRpYYn/faCMTaeVXQi1lIBrkVcwMaNjz3lhyFQVrU9vByNLFmHH4YKCkdmW8sfRV8MgOTUetA1yqU5WCxbKy2KSQfpJd3gkAt6qBrX3ForHS8a2odX5cDYrVoeCYCuNqZoLuHDkXQp5oVd2e01d0zw0KYdmytwGrY4DSosdXha5esE50HftoT7XwaxhvmpcB9l09f5rOXOMPcVDng0Qz1grxKpUBp8Xm4wbgqRaum1cP8HBLA51isc7AA+hy8Jqrwa2l1XyJVC7KiURREfbJHgxbCQ8SiuKUeGcUlZzFpj4cslxRRuicOD60fem1iPcWxJK76sWlX8jzVQ51PXnGP6qHcB0Ha3y0tImmNViOrbRZZ/BEjidl9MNyX7QdiLVoZ0ldzBRXqQGdLfWiKUsErh+AyXgWob2t65TFpm9H8ekG+XyFQ5fuMoU/tSqUg/AtVKer87791dwwSwNdg6AksgM6BQO2j8JwcqV+tUzcdfh46tCZem4A6uD4m2891AB7N0syTlMnR9Bc4bEM6uVtoiC1NrF7rkOeV1/OMq3uD5SgVw+LN08jmJAvOm+hvcculvtU54L+CS0i46lIB4NGaNrbXhqGEpw5iPPNcjJLkG0Pg4Zl/diZ9qmMYRKJlBr3vk52tlyB87qV1Lvej4jj4RG1JVM7rlqn3ScrqxCV4i6i0113zL+0V3IkV5OOX5s+IzbkDmNdD571TpgNTt22SvhkLOzDxsvf90CHn3NjPIvp36VTAf2Fffbf7lytfMg0CbZzhHdeTvdy/BSSwSLXsWhhyGom8thwBL7BWr9tibXE1tNDJH2ZQ/2dqDJeu9wbqOqudLSOe5b1Slx7XCG/JyG+ioGTKPDhBm7OoRMWVecxGqIhQn5i0LaVVX+hUZmC2TwpnlyZlKAqL1Qe/VNgN4/HrCK2qwhJFRlIvO5zdKozyJtYTglDScRKXMH7mh7KiFZ14/DABJNHUlgIdhVo3clmtDqtwpugsBWqrv60S8ftbh3oYn0O90OcM+nWoF7oOPGmGRoN29qrye3ndxp7GxeUoBUP3+Jtf8wXxjwd9KVW9WNbTCDpDxDK4wGCyz7Qf/lY/Uulvs8pnhQ3Y9OXGNJCM6pHHpO/elYAf3pYnr9MpuZUrBWJqR9/IUiLxAl+9R1i3kqx2T2MP+Nb5qXy1pJCHKCyy1a3iwi7uG9y0iRVpMZ5nAz7N0DB8oBc1MENvem8GilP4CVzqdGAUp1vvXKol8O5yOBie6SeLwPXypsHtJkttqX2id2/CUIL2o8E7MmhoC40zPkpPXFSrRLkV4YHJa9Hlns6aVRgr/TrkaQHyyOOQdlaPw6f/Wl6FRd6mMj9qUz5l6FlvQTYgrnoraWqQs//gEFjchhykv5nVeAHJ/Ke6fU0tCNGiZcaWL6a3Re60nW29YPgbVPg6s7OdedtmB+VJycBBMwi4nLVFy5lsVxbENkiIxM3sXJgrMSome/Yk5cbH5ybtqbm6WBDEGamTQw1N++sN9B4BX4d6h/JCvdBTsKm1vvW1ugfiKw1mFzJ6GYXs82940EYLLCxRRasLixXpmBe9PLhnP8YyjjWj3VaLbvGc9eFEYJt3qJ67gAL2FvNzfSfugHylA/7MizOBx6423stqr9/HN7SVW/85nYlYFpmM52h0vOd5ZMNn8J85KQepyzjhLnYXrgw0BpgHqcxFdN67TBtg0tRVjFwTD11+lALTjyUTPG2/VkeWGcxFjc5VGVXtTiOaUEvOSF9OSLqfoA6viQxYLLZWdzPwI6nyAnVCnbkpW+rI5zMNzgxZzI0yD75VJJWUB3kmfjc7u4TJ9LPZQSYjhu5hY7NsrDCQGlFRYXs0Ujkyjo5/VvngnQcTHRwRUdcnfxFayDrJoL/DKkSL6rrXgkdzruMr+etiFDxVtGKVJ2f3qXQQvTg9lAnJl1pXMCJKFEyoFoIUEVZGcrhNRofWFKWjWTn5WAtdhLXk03OA/RXiyfAjcxu7/icSLTTMbZw+Ed7uOF3Y0/1UJLreLekBu9qMn39GPyRdeMHCrNPRPbxQuLCX+AeIS2Mmk3svhHeyQy+IuyVcjDDqmfHdK4rWqFicXHU2/f0pEj8rK3OBX8wtjk3DxbTGESH8MuaEI8+Ad01iUPM5AoNCIoF7FHD4BrVYQ7iSxEm6TCBcni/RFcCnGW+USJ8uZAhcUsL/ra1gnkitIZOrUsl2MtkJJKWvfnGpeny2fcq1vReIN91/VumuyoIX6EwaG9WLa5tEZl0tP69MrtP0mLWbOlIHgRvN1MDNL5ejWZFMzz+niOmRzMie7T3R66Z7vmuf09zbXCmR55U3csHqCvlXuN5Z9tH0M3vRScClNW6oX7QSjf2WDj/O0tEvM5ODx0fC6k8PUhadm/Sbp5YvcVeu8uoCG1oAj2ZukcqaTdz0tbcOTTjy74rECnUaJLIL2JVKnayuOc/cxXmDw32Tw3mTy3kDVFDDPq1T//w78q8FPJo5yBV7xGpzmYbUwX/CJdMe0enLaJNKnnRMN6dpymVl/Q3N3UxfRkrH34Pi1zUuiVDkWsUzGGp5IpdQrnLMDIn/VqZk+sBO3qjlPizNUtlqM4fW/sOhZVY1IjCOOK8KaNhs71+01lVZaQjZqu1g22bfsbZkF57EJb0KKlSOAoOBpqDMYJtCjapPreBQY/BYVBWp/pVLZaeRKSkpygLdWWu4u6mKKrXoxGpXARAXXSrG9waYsWJLYR4mJj45Hr8zwcM1yyT5eiGbep+wH7tPGBUwUXeYWt50uQ5/nrAwp/UPjylsR91RXJpx97thVDwV6J70D5yONZk8n/2PsPLe4a3wfL3UJGJ7YrfjE/vj4voTUpRfjgY+kvotCfx7TI5BvH1rzUIejZXCYle9fqJ2NssBavcWCs70CABvLdOXRfcymV56lg/uhyRBQ7l8dLIbJRPNhPOJwCCWOJUkJvGIKT8q9yD2f3Ah8OUrvgDdj251tb9TBlLJ/ZQUSj8ZF6KC/jkNXr16sw+WlYgtZPIOCulnJ3WAAs7qSPOBKb+xqRj6IWTc0sQXVyhlvLIyvqzIfJeNveCYqWY8aZlMyltZzpUWdVfe6qfJaT9xR9mqZ3yFvJdio1F8emXAjeI0w2MMiZMcj/8hELuLDXVwd7VmRKsCFrpHkrBXSIpWSdq40el5u7iw/CaTY28lxSdnMH/5ULfgr19PsGxL1dIDGBA7zhQGvORz/kAbcaaOONO9u8BtZlQ3t0g38M5MHD06TjNBde7Vf9G+hzF7vvFcRcH4aLA6Ge0uUjB80rNihrdI0Q1yV++C/gXxis9KGb5CxWa0Jnl7sGC84uzI7Hm4oBDYmFcBlwixIFpD7ka647UpWJZCRVZIaEeExORULFttSiNGV2ohlsqKJ0RA7yHCZPIKLN3sagNG00oBlkXLuA2xNisEFwmwLBzwdiPdUb8XCza4xMoUzoMGHMs8ykHGd4wjoDhzV4dzFNQSKhECFnrUtWfSXxQCZh9EbpgCr2EDwAacHqv15uzVBOv767nLE24vLhz8uPPIkyOfduZy4KnF4YXb2A2NbklyMN3t+AIupj7+9PQwGLodjPH0jiDxVFStZsfByNr4yw74iOwLfALZi+wiCzCK2VeQCgD7dwzyKgLKsk9d4VzNOLnnC+dZnBsAEnUDCJVU8MS2YiOysRxVEd3H3q+cHfE5CC9OSwWX2YiQBTElxr/+RNuGDJK5QsKD/RgglD1945Tq2OEb/ZkAq9ymWdDEPmaL6rhxmFhFvPIg6oK1lMazSJTdpHeTk7cE/1akZHNNWZAGNoXEK64SnsXuf1YTyOytjaMbwG33OgxOqo+CnMyjBxDsZprqdNImMmJXhxwYVoc1/TjJ7txoD1Q/cYOBXe0XRazqAUFVfGjPeekSrDu98uc/eVQf4YsMGCvH98OOm5Y9A/w7u7gEyUB4Cpjph1jVTGY1C/LD6bvYjR9b7g5wIgdEyA5t4xVkumcYfdka5ABO4R4S6BgAy2YX9awM7Jb4LwSsd9sW2L5rncYuDewx9sWAjbHtgVHzrQe46YQX34q5gvT+QL5TzVz9h4wTbZpaZ+AaMVFCh7ggYkmIbl4xcdcmfPYY9l47Fg24hBpILKHJzeQZs8mOhQ3Fh3LfePfaZR9VrhosRpfGmkDocewOzJ5S3g/BI8lw6DVeSXr/OKKSUr7jHEq+wMqESzKxY5PWkgNIgLwmBTsyAx5Z9jziwvm/z2hisUTY88KTt32xyPdOEeBts+5pJjjZOrb+SnT1K72AOLafOOYsaP+dgg9W/ExJoSRWNP1MvRfGali6msaMDtIoA105dntnjtKnVvC8b4Q83dTV+v43K/O3OZLf3MQRnSfRGFhPc5TSL11m5K8cvJ/l3cs42WY+OPeA9Uowz4l84KEjP8qXX97ZGHonPhKWSs4epAGwW/4/i+E8OkVC38SfxcMWr+/iA8iryCu/R6eZ4uCs7bPzD4oK0uHXG5j23lOVL27u/dT7mk1lN4F6m2UilGd/3zf938/asrKH4Z0HVgzDw1d+DF+tDUhbmBvUm9k5WOvwgtol3j9ISmcmTRSz8fhhyvIT7L/qP+mpsuzQG599b9S/+MbjSjhdMXzrvL6jBMOqni0vv/zRAczRTalqMChFjgCHg0guAkxv/gppWs+9j4+0943LHaVmEtHc4HBoNDbb/C8ppLvfLYvUaJ3OBgsp/8+lNo3Gavvw24mk7+YjI5faUx4ddEo98cgp5c+rqSkn/wTVW5kf09bkQonC+yf2f1dW3x1sqsD0BW7yYZobnFrvT30zhw5vopWh1mrMJrKLnAxped8cE1Guvnx9YtZpCvCnmVYLpVWqiLzYvCLqG6GWBpqFJuGeJAE1ChWws8uhiNHY0SLQIp7EbLaFqkbepU1CsEjTEQcRssbq2kczcsWeIN+kq+NLyiVoNosBkcgE/6KIYDb0V3BaWAvynWOoJQRmE3U36p4diFbt679jltO5j88iG0Mv+oC2xOrq9i0CQqH2ELY3ChIJpAGZvx0QRidune4U/z1JECK4HVjmgoSYWy06BgRmTY3xn+LYeBNw0y+T20xaaNgw8wkz9gczU4hb32rSvfm+NzeBtS2DAuRTSzB76XT/9qn+Leav1qoJ2JcKC78CorbL6sWsbRDj4Lr79a9ta69hPsmzYhedvG8e/xIwnV+qNr3kJSlsBolCYjMorgrkVh5Pwadx+AreHXmAQydTZJHEkpaIUsNbhbArWZG8Cximil9kxP5bF3fXUX5h/Zz22r6SI5oIIh8fDrg01FZv5EREijVP81p84p8xENxa1q/R93isHk1Pj8ZjXSuRNmjmmlDy59AZrkTtKAgWqB0S7hx0mxqvjKJ5/ORZ7KpwW52lpU5tMEzKmoODGf8nkf6fEYTugLdYb229T2sxlamXhj2iOiE+x+KGxdKVbK5NNJgY/X1i4vcMz/ZVb8skw4VUfVq/YytXKba1E/pv/Xrhoy47LX0YfJx7uyy1zFx0ly0T3KLdQp+awGGHtoqWr/Gh1nCKE5NGWl6xqzTehvPaxPl6pWoJZl7BgeXMolBZQ0p1qCBcj8qmqSmMAyuSYjJTEl1x5R5JnkGtCsPcljszFdyi7rLWVR+eUKaQK36pH/PqUynRk8DLNLfky+r1qF5W35JvtjRDUPPdccRuFscuQkUcm5stFgNO5USzK2PKbRKDOjeYa1BLxFkde9IsHv96UhD/hk8dwdulYbO+5ZKGJfuK5fuG3E18sOW7y7tEmnwuRyMUwYPn+YlDCQlDiTDIzMmsUGAVgcyuWiexquB5Jul5aXKVvVYxHm9eomLw/q2T9GK8vuORktOYlzABeNdU0kKFglIqdXGKigfKKcM02jBlmwS1K4dSK4i4rjFq7at7t1jdNcaO7gRYHCzrt+m3eTK95QmiS13baCJoU575Mp8GG7kddcjf31/psYtvp9NwMyXOnqu/v9PHPWiR4XTSfxnK4D8v+iQJeC0Yw+apKBRWRFMW0YUflJTUZ/pT5YnI/NqxNE2LrguLK33k4oZpv4KDyBUVFEao0PJ+pN8N5pZQC9CbD1ZfyvLs6n1xE0QKpHtN+4StQ8bZm2ujBD9z27n36B1g3Gsudxg57FaneRXwzbZb+ah9h/cpXblN6jjUfi1P1jvCZIRukedvHlPNBIldrdMwrWQkSuIr7ClX9QfRvNqWIwLNBv/7z5XR3xJ4VnwDlEZwVDkKlZWv4mp77MXvALBGsHsQXu0mf/iaJhdKEvx6+vQUekfe8E2B/d/MsyK30qaJCY0jI0bR0wfRNb7ZsQl1E0+orWrPUamwlnP2gJw6/x8T6ScVIOAmptlIzR0NZph5PmjiQCwJlvIvfK16/Jd6P6rJ4hvWIt4lSB5SvfEPiIl+t6v1OxTpxz79saZ0HePH9JQI3gneO9IoPRvFIgqAkxwQo/nAsAYo2bPtcs2N5z9XUMY2+q0AkJXv6Hdo2UGgkj4DRiCkJ3ERKfs8vBe5QAKXH8czZG9oD7Lgfg+gXpcxkYK8PjDwOkIt1GV+lfpF/0TxkQPrkUviTDLSuWht3IhcDqUhXSu6sZl+tkdu/KX666gOQgRUTFXXgaBnVr7Ygi3Pz3RoNLiIZ1bNzLoh30ej8cc3+M5vYHADV2hXsk4Z/Rmup2XNJzG3sArMrRsAwmzyJaZv9Kn6jur6IXI1FYtHF+Ihn1RUfKKaVhSXWWE6W6J0GpIq5BnAR0fFDHZ9CVRRJwE2u6D+prpPJw/p3pPTNyqQa/MMhgLH0eIennN/uV7IPAXg3iGLa+IHyutBC8qDBzsf028gb1UHkdeRUnmMB7E9y/aH9SvpYbdmrJuR+/DDb4/uFhaZscPpOcca5J9/K1A+OGCHUT8cGm4/T1cipI5t0pWoauzFP0K3GMyR3kIGWBGhQlXWQh+jFnWJerkRs+3X8ppenGhk8NqBtXdbPs5ZFks7ugUFJybKv6JrjRc60U4wNLxRUYEjGh5IeGMn5r330nJ1+ERrYJIje9/qU/PjrcOhyFxAd//GNd4/BfjqNaOdVFvrJbDZiLziLdVhvtVN3zBFTA7pBEU3ER+kJu0bgooroW/0o4QDVGSQwIWyLDglwRbf+dH4j4aOdWiUgI7mhsxsaGK1DTN1fOUmwdFJ45iFfxRPqrA0xA1dsREsW+32hjW1o3hlgTDngPQ9uZCjA5svRt5llDy/Ehq/bs9062D3rYYsyCjkLrtezjyVGnQ56k4ZGIDWAOa9J/X3hu67r3+UZLMjr/PgRGdePBq/g/FCMQ9hgDC2uhvDVCb26SiziRTK42rW3T/tHEuLCfzT35Y/6xNje7+936t1p93/0e+MiXH6f7xPo/36vLUyFhcfTwtxJXaDnIahNrdvKelYUSQj/d01O7+G8r6OnWxajcPZcfuVFuiVjBpeaw3Gbb5s2hkXt29JoUFBr1EdGjyW8JTZfhv//5K2OGrzRpwQJPqk3SadOxSL27Q5iqBNXmx58r5Z7Nw5CTV/r7Tb11bmxSbwceQgM9esltVrH8WlZ0GVnDuUXKXRzVHEa11j24JAe4Y7Vvwk3sDO33w2nwLtq3rdVQZykeTGKDiTdIb7XMGrMPXW01oQdWUrUv5ZtyWZcHWFOGSCIY05i+PFvxWf++R3UwlRyLkyHQWsnBExy2urwmw1PUfDLLl/awUaHZ2bfoZ1oi8x6XwCNyRWugtMmd+y3u5LJH5EV8ElgmKtqowuXa9VscfYn0UZe+/XBd90S0kmZnzZYtpHqRiayG6QcEO0eGosrr319q94SjpJ1uX3+29mmy3+ST/1LLuF9l43q30QKGNfz8Dbj1p1eHYpOHSOdDtNhhPmMoNkHD8B5y+7dvvHjczF4uaehBFpeZmd1gyDJr+YMzT2sZxT/HPj74XKTQ+PqO6uutd4Igm/t7vhE/Bjj6pWN0scKk6fodFm0i+8hHwO8IrpWJPA0pN6gP6bPzxVOwzOlVltIi8AsrKBYWSrP6jTKDWAFykza0Qi4rLLOlJNcswKu+hkh2j/ksSAnCKyb6cvJmpRDH4ZlS9WcWAbR/8TlfxU8lVgdV2wNgg+l2H/W4ZzKLLXsfdnUjx0wBsUooYr/3fmHAH7REonZpm1MQSfNWFgZCc0+mdk9Syuh29iaSWdm+coLTI7zXtRnnLg/XXmlNvMs7LsIcqVa7JTbnq1Y3aX+CggAMgqcgJ721bFEL42XNlqzUCrdSCsF0xbFQlbrWWGKxvWfOc2ORSo0eE24TZeVpyX3R/ODmeHs8PZ4YJwQbggXOD1gTB7hVTntlWaUXhyK/lrb7rFVkGY3yrVqVUahCczeQ5hyQopTLRKFZpphUoNzJ4G+XczSnyx3phM4bJwWbgsICuCsMqb2R+eGZ4Znukt6IkWcI0TUNmowrnNlmkJQOd6cYUD52iTCKa5thLLOxeiTFA/03LAzb7xmk8KNs2ZJtU4sgmqI2KvIUbY0bkBQxBEixoApTKcDDZvWNTR+L9u0ON13kJdc10/LNRplBArjljNCjNDAjND+lrPOK46JZlWWcuwix/lfUd7BYZ8H14fJtSnG8cXpaHxsrt5sh6lCGvWXSl0Q/Nn79Zeqd7ReJQG2XyWjbSfccN2fPsAhVvrIaU4yzgXfDG/ECv23aT0ZqxPoq1qKvglFMsbliz/JpjEoOdMIbP/V4mXQmedmUP7elsM478bugxj2oY5uIQBJtOhXxBZSY7/Tzb+B9BZShf/vnG5akgGQS6kCmlCurBKyBCyBKWwRigS1grrhPVow5s6YDY8LJv193YqVx6M6wCQtlNVwNVfep3jDhIAJMD49TuIdBEwvHyBAIAdwLcT5zfVOrTAx1AnEn2UUzDOUn0q0Q6An72b6EQsrwwnKjpQPps3BfB90r05KVvCHNXstMAy7uBRzVyidrKVGODzFCqclpPJSypUL4GgsiMoZjmAKGOpOmonx9gX1/7ALHzbWBp1639bgjWAikXiPaEKCd1XQ6ziRr2tHqRHvwcFKo+XUbVB1a+qJu0Nf/3Vv7NA6BzkAitbInC8PmvsY9b+F6ayUbGJvtPlRFgwdpEgDD/vDB6psFy/n9WzBS0828pVH6cQ9dGf/ydb2DHKIpQaZLr0hnTT+LuZtDEJPP7N0GQO4T+uBU0Q9a6ingR/jqIWsrba+BIZzfrvJqJmi/r4oLbYRTwu92C53oEgrxw/JuNNV7y+YKP5ODEvrZ+vEHN/GpDQ1qHvhB2oW7kOhjmcP6ETYuHHPWnacnQxloGyrUW6cDhRfYHHoaMmaVqYSejY6DvRgbrjooNxnvNAJ8TCD1vTPnWt+PgqdqxYdAqmvWb7QQDg60hpm//X5+p+36gEMQgAPLk7vFwv+tbz+Yf/f1j+PjkAGQwAAAI+A9nC9zfEKCIgx95CV64xiK6DYwcAQQE/CAD6gUm4mKsliAEmBEIscGv1E24KcPIG+UMgeNXi3gt2nB7HTRdYdFC9qzmPWatfhNcbtYpLQAIhYAfcQJB7dqVUc2ZB6hXaI4kWcAD6AdmDOHAI/CAchDCNzyzcA3xaDY1Qx5Ue3FXAHG6Dinez4MEfAxRcwsEhcODMyLw3MNhKLwZ2Qh5fBDgO63wqRQcI+IEHd67hgbdytryygAINiPppwZ/9SCPqYxLjI61aknrMifq64I+n+irprkJXY2Py0ldKzwLCUGdw7KI+A9iPbIN6f54NqPae9+dlACkKEX82B8c74NtBaUfa+M/SJ2mRnvyZZDlz667oTwqNimNscfzF2gDdALBmwAEvoMN0MAUxzAQVhEWTnq5U6MPd+RQLGj5xuoAdsEEY7gGmXvWczP8QHL+GxsSfLUH9BL36C92wW68D3RTHKuKjJ2q6ziqHTgbHR3Vrx7+tUYVmjs6WFlDC3+hUTB9fUMQfgTnURGJjsi4MVVGjXV8wA/2Z0KGkfgMfHE3m/X3VznJtjzyoRVvl4eX1ieCvPPghxnTUO/R4zhIQD7WI2wdUABIKHoMazkMsaAJK3s3oHQEJoIbzEAsaUylYIijlNWK+nww8pJ4eexeUCH2O0AaNqJxFfvMYTIABYPxahOdJGgC0J7TdDiGI43YYhhjbEYg89JK47Yywd3Y7Mp4qtmMwg2Q7M46mbWvOAnsIAjDGGl6KBaYB+nveDOgASGXJFE9hgXzxMqRJtFyyNHKp8oVQypcrXpAsGZIslCxfkD52GoU8LGGyKEruSuXLVt6XF68znyhXWur50j0rlSYjPj9Zcsl5WUws1FU9H8kjA0SyXDeZs1mEIdUJvXk3qdkWalnOdgdpSq7ge8rj5Y46EstBnxtY3Wvkrp+cjwmWFEuEheQynFMSuaGn91iiRypQwclS10ymq7uvcloujUoVSEiWONORvIJq9fJIH3xKdNQNhuTHYTh/fgDRBgAu7gTDbQlOSdSigSuOJG7ecJes2133TMHFw3ffAw89eiDBK+4thVCP38n9odFpZ0z1wbRHFYzV60+p+szi6/v6eWeOYIRVL1k6hUwaIcSyzPPWfNl64TmPAVg01F/yFVqN8wqEhfSAg3fkEkpSa6xVrMg+6/zPUkMiLBOp2nJR1ivxqw2PQpjz3mUrH8UQtXzQAn1IwX8uHDjGCJERBdp99c135kyZyMkJJA5g2++6SiaQsRAQKqLBBIyRieNPxCx0aNUmyA03nXXOeRccc1yHq4ygvw9TaWMdKo3OYLIgNofL4wuEIrEERlBMKpMrlCq1RqvTG4wms8VqszucLncPTy/fcvlCsYR4K1VlzsF8yqHhMSx45kaWJtUon4MUDdS/xRnWkAHDXoDYFLkj1uCiXn8wHI0n09l8sVytN9vd/vD0/PL67v2H54ut8vrW/u0ZZS/B1+8/Tyr7Z4BCpdEZTBYAQjCCYmwOl8cXCEViiVQmVyhVao1WF1uobHLRNZdcdv0RvcFoMlusNrvD6XJ7vD4/kTWwuag2ldW//CTKE/38/sFYT/pXr0/b5fpXf9wLXE/eSJ63m7despxU7Xzx7Off060GH0+rF35/KXv7WQ/M8hzvSz7qdxsR3MDuEfunJqdslV80G6hJimwgQSN+1a1fK5ygZU9gVv3/NJatfn/VH7Wr7Ew2n0y8fhrwIESj4b8Pq9XbXqf4xGh6nXBuHggDGEv3bfnq4gdlmgjBmk7lOasS4IitBoJLq3ej1x2n91VBL4LO6oJ/BX0sLwgkH/rNRZLGisKGBhK0Yh2VSiGRbIWHzrwMl9W4jw45rv9qtWuNGuPyQCCJvGxkLEBK3ImWERTaqgLsfECPrpTykm1fNHxTPbX7cJkSyboHXe4Upl+O8tSzuXCLVP6tbGoX0rHeWT0oJ97Fwr7kQfsEBhSZh1/Y7Szeq347eGpvE+73ql2p7AVdoyz0LPD0yvSzk08Wa3qMStmKfaKLlg3lPlQWrUh0bIbTBVT/FqZqjTyXdampdiqLUWqxD713V4+8+H79/PWr16/JH+hYvz26fn1YxvWDtG8shPvtemaB+innE33i/ERfuv6PsrGifxs2xjPuqKF0ZY6O1eN2uZIWCjjm/w9uAVmAUgbEKJDm1dYOrgnCLlRVmnGhP+GXk4cAY4JJuoxgwwBDQudiO/gPBVDo1c+r35RnXI5hiHYCKya/QTVspqBIH+9y11+BhZpWQtSNAa/GWFxodVrlAtX9k6qMJhpI0HhMEcSyfCuxrBmEQ5BAoIhudifIY8ka2BlNrabfEImQdsDtJRRwqxrjnjw8IO2yJ3Tf8JzUS8xR7CZWs4XEUXA8hmPiWJCuENADOw9pYkzN0CCB1lr9Jh4HIqRbbSkwDKLOhyE1x8EhBUoRWB8sgxkGWbvA2pd1MJITWNahjFMDzPAPuxUKDafV+exQWoAyDBUlVAqOy6kqC1BKoBJ10c2AeVox+RZpfjEWZPLxYksG/BceSUXxWmf7x4vLG/1+2W/S+LuNTdWajptWYyiuch7fjruz7xYnwH4633rT6bDRnNa+h/Z09UdHiI/dcfsS99VSh5wY5pvzoAWesKusxfcORQF8MXdSqECSC8kY+Tdr96t/Ox4l0ZaLr2uZGCSuvfvOqNqhGut3y6BctEWgr94Zd+0sppN/Hf3x9cV/hv5ruQk=) format('woff2')}
+.wm{ font-family:'Nownmark',var(--mono); font-weight:800; line-height:.84; letter-spacing:.03em; display:inline-block; position:relative }
+.wm .top,.wm .bot{ display:block }
+.wm .bot{ transform:scaleY(-1); opacity:.15; margin-top:-.03em; -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), transparent 70%); mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), transparent 70%); pointer-events:none; -webkit-user-select:none; user-select:none }
+.hero-wm{ font-size:clamp(4.2rem,15vw,9.6rem); color:var(--ink); margin:0 0 1.05rem }
+.wm-def{ font-family:var(--mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-3); margin:0 0 1.9rem }
+.hero-tag{ font-family:var(--serif); font-size:clamp(1.4rem,3.6vw,2.1rem); line-height:1.24; color:var(--ink); margin:0; text-wrap:balance; max-width:24ch }
+.hero-tag .b2{ color:var(--bronze) }
+.nav .word{ font-family:'Nownmark',var(--mono); font-weight:800; letter-spacing:.05em; font-size:1.12rem }
+
+
+/* ===== v2 features ===== */
+/* -- karma -- */
+/* ---------- karma-time ---------- */
+#karma-time .kt-legend{ display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; margin:2.4rem 0 -1.4rem;
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3) }
+#karma-time .kt-legend span{ display:inline-flex; align-items:center; gap:.5rem }
+#karma-time .kt-legend svg{ display:inline-block; width:28px; height:8px; flex:none }
+#karma-time .fig-frame svg{ min-width:560px }
+#karma-time .kt-grid{ stroke:var(--rule); stroke-width:1 }
+#karma-time .kt-base{ stroke:var(--rule-2); stroke-width:1 }
+#karma-time .kt-tick{ font-family:var(--mono); font-size:11px; fill:var(--ink-3) }
+#karma-time .kt-axname{ font-family:var(--mono); font-size:10px; letter-spacing:2px; fill:var(--ink-3) }
+#karma-time .kt-lbl{ font-family:var(--mono); font-size:11px; letter-spacing:.5px }
+#karma-time .kt-l-conduct{ stroke:var(--bronze); stroke-width:2.25; fill:none; stroke-linecap:round; stroke-linejoin:round }
+#karma-time .kt-l-cap{ stroke:var(--ink); stroke-opacity:.72; stroke-width:2; fill:none; stroke-linejoin:round; stroke-dasharray:8 5 }
+#karma-time .kt-l-ceil{ stroke:var(--bronze); stroke-opacity:.5; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-dasharray:.5 6.5 }
+/* draw-in: mask strokes (and the solid conduct line) reveal via stroke-dashoffset.
+   Content is never gated: lines are visible by default; kt-armed is added only by JS,
+   only without reduced-motion, and a hard timeout always releases it.
+   #fff below is mask paint (luminance = reveal), not a theme color; do not swap for a var(). */
+#karma-time .kt-reveal{ stroke:#fff; stroke-width:7; fill:none; stroke-linecap:round;
+  stroke-dasharray:1 1; stroke-dashoffset:0 }
+#karma-time .kt-l-conduct.kt-reveal{ stroke:var(--bronze); stroke-width:2.25 }
+#karma-time.kt-armed .kt-reveal{ stroke-dashoffset:1 }
+#karma-time.kt-play .kt-reveal{ stroke-dashoffset:0 }
+#karma-time.kt-play .kt-r-ceil{ transition:stroke-dashoffset 1.4s cubic-bezier(.33,.45,.25,1) .15s }
+#karma-time.kt-play .kt-r-conduct{ transition:stroke-dashoffset 1.8s cubic-bezier(.33,.45,.25,1) .6s }
+#karma-time.kt-play .kt-r-cap{ transition:stroke-dashoffset 1s cubic-bezier(.55,.1,.3,1) 1.6s }
+@media (prefers-reduced-motion: reduce){
+  #karma-time .kt-reveal{ stroke-dashoffset:0 !important; transition:none !important }
+}
+/* second act */
+#karma-time .kt-sub{ font-family:var(--serif); font-weight:600; font-size:clamp(1.4rem,2.8vw,1.8rem);
+  letter-spacing:-.01em; line-height:1.2; margin:4.2rem 0 .6rem; text-wrap:balance }
+#karma-time .kt-note{ margin:0; color:var(--ink-2); font-size:1.02rem; line-height:1.55; max-width:40rem }
+#karma-time .kt-controls{ display:grid; grid-template-columns:1fr 1fr; gap:.9rem; margin:1.8rem 0 0 }
+@media (max-width:560px){ #karma-time .kt-controls{ grid-template-columns:1fr } }
+#karma-time .kt-card{ border:1px solid var(--rule); border-radius:12px; background:var(--paper-2); padding:.95rem 1.1rem 1.05rem }
+#karma-time .kt-card.kt-shared{ grid-column:1/-1; background:var(--bronze-tint); border-color:var(--rule-2) }
+#karma-time .kt-card .kt-head{ display:flex; align-items:center; gap:.55rem; margin-bottom:.7rem;
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--bronze) }
+#karma-time .kt-card .kt-head svg{ width:24px; height:8px; flex:none }
+#karma-time .kt-card .kt-val{ margin-left:auto; color:var(--ink); letter-spacing:.05em; font-variant-numeric:tabular-nums }
+#karma-time input[type=range]{ -webkit-appearance:none; appearance:none; display:block; width:100%;
+  height:22px; margin:0; background:transparent; cursor:pointer }
+#karma-time input[type=range]::-webkit-slider-runnable-track{ height:2px; border-radius:1px; background:var(--rule-2) }
+#karma-time input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none;
+  width:15px; height:15px; margin-top:-6.5px; border-radius:50%; background:var(--bronze); border:2px solid var(--paper-2) }
+#karma-time input[type=range]::-moz-range-track{ height:2px; border-radius:1px; background:var(--rule-2) }
+#karma-time input[type=range]::-moz-range-thumb{ width:11px; height:11px; border-radius:50%; background:var(--bronze); border:2px solid var(--paper-2) }
+#karma-time .kt-read{ font-family:var(--mono); font-size:.78rem; letter-spacing:.02em; line-height:1.8;
+  color:var(--ink-2); border-left:3px solid var(--bronze); padding:.2rem 0 .2rem 1.1rem; margin:1.6rem 0 0;
+  font-variant-numeric:tabular-nums }
+#karma-time .kt-read b{ color:var(--ink); font-weight:600 }
+#karma-time .fig-frame + .kt-read{ margin-top:1.4rem }
+
+/* -- case -- */
+/* ---------- #case · one dispute, start to finish ---------- */
+#case .case-stagecol{ max-width:56rem; margin:0 auto }
+#case .case-stage{ padding:1.2rem 1rem .9rem }
+#case .case-stage svg{ min-width:680px }
+#case svg text{ font-family:var(--mono) }
+#case svg .cs-serif{ font-family:var(--serif); font-style:italic }
+
+/* every morphing group: opacity/transform only */
+#case .cs{ opacity:0; transition:opacity .5s ease, transform .85s cubic-bezier(.25,.7,.2,1) }
+#case .cs-card-a,#case .cs-card-b,#case .cs-card-r{ transition:opacity .55s ease, transform .85s cubic-bezier(.25,.7,.2,1) }
+#case .cs-cardrect{ transition:fill .6s ease, stroke .6s ease }
+#case .cs-keyhole{ fill:var(--ink-3); transition:fill .5s ease }
+@media (prefers-reduced-motion: reduce){
+  #case .cs,#case .cs-card-a,#case .cs-card-b,#case .cs-card-r,#case .cs-cardrect,#case .cs-keyhole{ transition:none }
+}
+
+/* persistent cast */
+#case [data-step] .cs-cards{ opacity:.62 }
+#case [data-step="1"] .cs-cards,#case [data-step="6"] .cs-cards{ opacity:1 }
+#case [data-step] .cs-vault{ opacity:1 }
+#case [data-step="1"] .cs-vault{ opacity:.55 }
+#case [data-step] .cs-lens{ opacity:1 }
+#case [data-step="4"] .cs-lens,#case [data-step="5"] .cs-lens,#case [data-step="6"] .cs-lens{ opacity:.3 }
+
+/* step 1 · agreement */
+#case [data-step="1"] .cs-pact,#case [data-step="1"] .cs-note1{ opacity:1 }
+#case [data-step="1"] .cs-nothird,#case [data-step="2"] .cs-nothird{ opacity:1 }
+#case .cs-card-b{ transition-delay:.08s } #case .cs-card-r{ transition-delay:.16s }
+
+/* the lens travels Bob -> transit -> Alice */
+#case .cs-lens{ transform:translate(780px,252px) }
+#case [data-step="2"] .cs-lens{ transform:translate(480px,230px) }
+#case [data-step="3"] .cs-lens,#case [data-step="4"] .cs-lens,
+#case [data-step="5"] .cs-lens,#case [data-step="6"] .cs-lens{ transform:translate(184px,252px) }
+#case [data-step="3"] .cs-crack,#case [data-step="4"] .cs-crack,
+#case [data-step="5"] .cs-crack,#case [data-step="6"] .cs-crack{ opacity:1 }
+
+/* step 2 · funding: deposits slide into the two-key escrow */
+#case .cs-tok-a{ transform:translate(110px,420px) }
+#case .cs-tok-b{ transform:translate(850px,420px) }
+#case [data-step]:not([data-step="6"]) .cs-tok-a,
+#case [data-step]:not([data-step="6"]) .cs-tok-b{ opacity:1 }
+#case [data-step]:not([data-step="1"]) .cs-tok-a{ transform:translate(445px,322px) }
+#case [data-step]:not([data-step="1"]) .cs-tok-b{ transform:translate(515px,322px) }
+#case [data-step]:not([data-step="1"]) .cs-keyhole{ fill:var(--bronze) }
+#case [data-step="2"] .cs-timeout{ opacity:1 }
+
+/* step 3 · the break: timeout voids, deadline clock starts */
+#case [data-step="3"] .cs-timeout{ opacity:.3 }
+#case [data-step="3"] .cs-tx,#case [data-step="3"] .cs-stamp,#case [data-step="3"] .cs-dmg{ opacity:1 }
+#case [data-step="3"] .cs-clock,#case [data-step="4"] .cs-clock,#case [data-step="5"] .cs-clock{ opacity:1 }
+#case [data-step="3"] .cs-h1{ opacity:1 }
+#case [data-step="4"] .cs-h2{ opacity:1 }
+#case [data-step="5"] .cs-h3{ opacity:1 }
+
+/* step 4 · the draw */
+#case [data-step="4"] .cs-field{ opacity:1 }
+#case [data-step="5"] .cs-field{ opacity:.18 }
+#case [data-step="6"] .cs-field{ opacity:.12 }
+#case [data-step="4"] .cs-flab1,#case [data-step="4"] .cs-flab2{ opacity:1 }
+#case .cs-env-a{ transform:translate(140px,404px) }
+#case .cs-env-b{ transform:translate(820px,404px) }
+#case [data-step="4"] .cs-env-a{ transform:translate(372px,448px); opacity:1 }
+#case [data-step="4"] .cs-env-b{ transform:translate(548px,448px); opacity:1 }
+#case [data-step="4"] .cs-evnote{ opacity:1 }
+
+/* step 5 · sealed verdict */
+#case [data-step="5"] .cs-ballots{ opacity:1 }
+#case [data-step="6"] .cs-ballots{ opacity:.25 }
+#case [data-step="5"] .cs-blab,#case [data-step="5"] .cs-tally{ opacity:1 }
+
+/* step 6 · execution: one signature, one outcome */
+#case .cs-sig{ transform:translate(480px,232px);
+  transition:opacity .5s ease .1s, transform 1.15s cubic-bezier(.3,.6,.2,1) .1s }
+#case [data-step="6"] .cs-sig{ transform:translate(292px,74px); opacity:1 }
+#case [data-step="6"] .cs-burn,#case [data-step="6"] .cs-exec,#case [data-step="6"] .cs-signote,
+#case [data-step="6"] .cs-mw,#case [data-step="6"] .cs-pn,#case [data-step="6"] .cs-close{ opacity:1 }
+#case [data-step="6"] .cs-card-a .cs-cardrect{ fill:var(--bronze-tint); stroke:var(--bronze); stroke-width:1.6 }
+#case [data-step="6"] .cs-card-b,#case [data-step="6"] .cs-card-r{ opacity:.3; transform:translateY(6px) }
+#case .cs-out-a{ transform:translate(445px,322px) }
+#case .cs-out-q{ transform:translate(515px,322px) }
+#case [data-step="6"] .cs-out-a{ transform:translate(110px,420px); opacity:1 }
+#case [data-step="6"] .cs-out-q{ transform:translate(560px,198px); opacity:1 }
+
+/* captions: no-JS shows all six; live mode narrates one at a time */
+#case .case-caps{ font-family:var(--serif); font-style:italic; color:var(--ink-2);
+  font-size:1.04rem; line-height:1.5; margin:1.1rem auto 0; padding-left:1.6rem; max-width:44rem }
+#case .case-caps li{ margin:.25rem 0 }
+#case .case-caps li::marker{ font-family:var(--mono); font-style:normal; font-size:.72rem; color:var(--bronze) }
+#case[data-mode="live"] .case-caps{ list-style:none; padding:0; text-align:center; min-height:3.4em; text-wrap:balance }
+#case[data-mode="live"] .case-caps li{ display:none }
+#case[data-mode="live"] .case-caps li.on{ display:block }
+
+/* controls: hidden without JS, one thumb-reachable row in live mode */
+#case .case-controls{ display:none; margin-top:1.2rem; align-items:center; justify-content:center;
+  gap:.9rem 1.1rem; flex-wrap:wrap }
+html.js #case[data-mode="live"] .case-controls{ display:flex }
+#case .case-controls .b{ cursor:pointer; padding:.75rem 1.15rem }
+#case .case-controls .b[disabled]{ opacity:.35; pointer-events:none }
+#case .case-count{ font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:7.5em; text-align:center }
+#case .case-dots{ display:flex; gap:.1rem }
+#case .case-dot{ width:28px; height:28px; padding:0; background:transparent; border:0;
+  border-radius:50%; cursor:pointer; position:relative }
+#case .case-dot::after{ content:""; position:absolute; inset:9px; border-radius:50%;
+  border:1px solid var(--rule-2); transition:background .25s ease, border-color .25s ease }
+#case .case-dot:hover::after{ border-color:var(--bronze) }
+#case .case-dot[aria-current="step"]::after{ background:var(--bronze); border-color:var(--bronze) }
+
+/* reduced-motion storyboard: six static panels, fully legible */
+#case .case-board{ display:grid; gap:2.2rem; margin-top:2.2rem }
+#case[data-mode="board"] .case-live{ display:none }
+#case .case-panel-k{ font-family:var(--mono); font-size:.7rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--bronze); margin:0 }
+#case .case-panel .case-stage{ margin-top:.6rem }
+#case .case-panel-cap{ font-family:var(--serif); font-style:italic; color:var(--ink-2);
+  font-size:1rem; line-height:1.5; margin:.6rem 0 0 }
+
+#case .case-sr{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap }
+
+/* -- sims -- */
+/* ---------- simulations: try to break it ---------- */
+#simulations .stabs{ display:flex; gap:.2rem; border-bottom:1px solid var(--rule); margin-top:2.6rem; overflow-x:auto; scrollbar-width:none }
+#simulations .stabs::-webkit-scrollbar{ display:none }
+#simulations .stab{ font-family:var(--mono); font-size:.68rem; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3);
+  background:none; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; padding:.85rem 1rem .8rem; cursor:pointer; white-space:nowrap;
+  transition:color .2s ease, border-color .2s ease }
+#simulations .stab:hover{ color:var(--ink) }
+#simulations .stab[aria-selected="true"]{ color:var(--ink); border-bottom-color:var(--bronze) }
+#simulations .stab .tno{ color:var(--bronze); margin-right:.45em }
+#simulations .sim-grid{ display:grid; grid-template-columns:minmax(0,1fr) 16.5rem; gap:1.6rem; margin-top:1.9rem; align-items:start }
+@media (max-width:900px){ #simulations .sim-grid{ grid-template-columns:1fr } }
+#simulations .stage{ border:1px solid var(--rule); border-radius:12px; background:var(--paper-2); overflow:hidden; position:relative }
+#simulations .stage canvas{ display:block; width:100%; height:clamp(280px,42vw,380px) }
+#simulations .sim-status{ font-family:var(--mono); font-size:.7rem; letter-spacing:.03em; color:var(--ink-2); line-height:1.6;
+  border-top:1px solid var(--rule); padding:.75rem 1rem; min-height:3.1em; margin:0; font-variant-numeric:tabular-nums }
+#simulations .simcap{ font-family:var(--mono); font-size:.64rem; letter-spacing:.04em; color:var(--ink-3); line-height:1.7; margin:.8rem 0 0 }
+#simulations .sim-side .intro{ font-size:.98rem; line-height:1.55; color:var(--ink-2); margin:0 0 1.2rem }
+#simulations .sctl{ display:flex; width:100%; align-items:baseline; justify-content:space-between; gap:.8rem; text-align:left;
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink);
+  background:var(--paper-2); border:1px solid var(--rule-2); border-radius:9px; padding:.7rem .85rem; cursor:pointer; margin:0 0 .55rem;
+  transition:border-color .2s ease }
+#simulations .sctl:hover{ border-color:var(--bronze) }
+#simulations .sctl:disabled{ opacity:.45; cursor:default; border-color:var(--rule) }
+#simulations .sctl .pr{ color:var(--bronze); font-variant-numeric:tabular-nums; white-space:nowrap }
+#simulations .sctl-d{ font-family:var(--mono); font-size:.63rem; letter-spacing:.02em; text-transform:none; color:var(--ink-3); line-height:1.5; margin:-.15rem 0 .8rem .1rem }
+#simulations .sled{ border-top:2px solid var(--bronze); padding-top:.9rem; margin-top:1.4rem; font-family:var(--mono); font-variant-numeric:tabular-nums }
+#simulations .sled-h{ font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--bronze); margin:0 0 .7rem }
+#simulations .sled-row{ display:flex; justify-content:space-between; gap:1rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--ink-3); padding:.3rem 0; border-bottom:1px solid var(--rule) }
+#simulations .sled-row b{ font-weight:600; color:var(--ink); font-size:.82rem }
+#simulations .sled-sub{ font-size:.62rem; letter-spacing:.03em; color:var(--ink-3); margin:.55rem 0 0; line-height:1.6 }
+#simulations .sled-verdict{ font-family:var(--serif); font-style:italic; font-size:1.02rem; line-height:1.4; color:var(--ink);
+  border-left:3px solid var(--bronze); padding-left:.8rem; margin:1rem 0 0 }
+#simulations .sreset{ font-family:var(--mono); font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3);
+  background:none; border:0; border-bottom:1px solid var(--rule-2); padding:.15rem 0; margin-top:1.3rem; cursor:pointer }
+#simulations .sreset:hover{ color:var(--bronze); border-bottom-color:var(--bronze) }
+/* --- tab 3: the bench --- */
+#simulations .bench-wrap{ padding:2rem 1rem 1.4rem; min-height:clamp(230px,32vw,300px); display:flex; flex-direction:column; justify-content:center }
+#simulations .bench{ display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center }
+#simulations .stew{ width:52px; height:52px; border-radius:50%; border:1.4px solid var(--rule-2); background:var(--paper);
+  color:var(--ink-2); cursor:pointer; position:relative; font-family:var(--mono); display:inline-flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:.05rem; padding:0; transition:border-color .2s ease, opacity .3s ease, background .3s ease }
+#simulations .stew .sn{ font-size:.78rem; line-height:1 }
+#simulations .stew .sb{ font-size:.5rem; letter-spacing:.05em; color:var(--ink-3); line-height:1 }
+#simulations .stew:hover:not(:disabled){ border-color:var(--bronze) }
+#simulations .stew:disabled{ cursor:default }
+#simulations .stew.held{ border-style:dashed; border-color:var(--ink-3); color:var(--ink-3); background:var(--paper-3) }
+#simulations .stew.signed{ border-color:var(--bronze); background:var(--bronze-tint); color:var(--ink) }
+#simulations .stew.slashed{ opacity:.45 }
+#simulations .stew.slashed::after{ content:''; position:absolute; inset:-1px; border-radius:50%;
+  background:linear-gradient(135deg, transparent 46.5%, var(--bronze) 46.5%, var(--bronze) 53.5%, transparent 53.5%) }
+#simulations .s3meta{ display:flex; justify-content:center; gap:1.6rem; flex-wrap:wrap; font-family:var(--mono); font-size:.64rem;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin:1.3rem 0 0; font-variant-numeric:tabular-nums }
+#simulations .s3meta b{ color:var(--bronze); font-weight:600 }
+#simulations .s3clock{ display:flex; align-items:center; gap:.7rem; max-width:26rem; margin:1.1rem auto 0; width:100%;
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-variant-numeric:tabular-nums }
+#simulations .s3bar{ flex:1; height:4px; background:var(--rule); border-radius:2px; overflow:hidden }
+#simulations .s3bar i{ display:block; height:100%; width:0%; background:var(--bronze) }
+@media (max-width:640px){
+  #simulations .stew{ width:46px; height:46px }
+  #simulations .stage canvas{ height:300px }
+}
+
+/* -- compare -- */
+/* ---------- compare ---------- */
+#compare .cmp-scrollwrap{ position:relative; margin-top:2.8rem }
+#compare .cmp-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch }
+#compare .cmp-scroll:focus-visible{ outline:2px solid var(--bronze); outline-offset:3px; border-radius:3px }
+#compare table{ border-collapse:separate; border-spacing:0; width:100%; min-width:44rem }
+#compare .cmp-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+#compare thead th{
+  font-family:var(--mono); font-weight:400; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink-2); text-align:left; padding:.85rem .95rem; border-bottom:1px solid var(--rule-2); white-space:nowrap }
+#compare tbody th{
+  font-family:var(--mono); font-weight:400; font-size:.63rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); text-align:left; padding:1rem .95rem 1rem 0; border-bottom:1px solid var(--rule);
+  vertical-align:top; line-height:1.6 }
+#compare tbody td{
+  font-family:var(--serif); font-size:1rem; color:var(--ink-2); padding:.95rem .95rem;
+  border-bottom:1px solid var(--rule); vertical-align:top; line-height:1.45 }
+/* question column stays put while the rest slides */
+#compare thead th:first-child, #compare tbody th{
+  position:sticky; left:0; z-index:1; background:var(--paper); min-width:8.6rem; max-width:9.6rem; padding-left:0 }
+/* the Nown column: a whisper of bronze */
+#compare thead th:last-child{
+  color:var(--bronze); background:var(--bronze-tint);
+  border:1px solid var(--bronze); border-radius:10px 10px 0 0 }
+#compare tbody td:last-child{
+  background:var(--bronze-tint); color:var(--ink);
+  border-left:1px solid var(--bronze); border-right:1px solid var(--bronze) }
+#compare tbody tr:last-child td:last-child{ border-bottom:1px solid var(--bronze); border-radius:0 0 10px 10px }
+/* overflow affordance (JS toggles .cmp-over on the section) */
+#compare .cmp-fade{ position:absolute; top:0; right:0; bottom:0; width:3.2rem; pointer-events:none;
+  background:linear-gradient(to right, transparent, var(--paper)); opacity:0; transition:opacity .25s ease }
+#compare.cmp-over .cmp-fade{ opacity:1 }
+#compare .cmp-hint{ display:none; font-family:var(--mono); font-size:.62rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-3); text-align:right; margin:.7rem 0 0 }
+#compare.cmp-over .cmp-hint{ display:block }
+#compare .disc{ margin-top:1.6rem }
+@media (prefers-reduced-motion: reduce){ #compare .cmp-fade{ transition:none } }
+
+/* -- faq -- */
+/* ---------- faq ---------- */
+#faq .faq-list{ margin-top:2.6rem; border-top:1px solid var(--rule) }
+#faq details{ border-bottom:1px solid var(--rule) }
+#faq summary{
+  list-style:none; cursor:pointer;
+  display:grid; grid-template-columns:2.6rem 1fr auto; gap:0 .9rem; align-items:baseline;
+  padding:1.35rem 0; -webkit-tap-highlight-color:transparent;
+}
+#faq summary::-webkit-details-marker{ display:none }
+#faq summary::marker{ content:"" }
+#faq .faq-no{ font-family:var(--mono); font-size:.78rem; color:var(--bronze); font-variant-numeric:tabular-nums }
+#faq .faq-q{
+  font-family:var(--serif); font-weight:600; font-size:1.28rem; line-height:1.3;
+  letter-spacing:-.01em; color:var(--ink); text-wrap:balance;
+}
+#faq summary:hover .faq-q{ color:var(--bronze-2) }
+#faq .faq-mk{
+  font-family:var(--mono); font-size:1.05rem; line-height:1; color:var(--bronze);
+  align-self:center; transform:rotate(0deg); transition:transform .3s cubic-bezier(.2,.7,.2,1);
+  -webkit-user-select:none; user-select:none;
+}
+#faq details[open] .faq-mk{ transform:rotate(90deg) }
+@media (prefers-reduced-motion: reduce){ #faq .faq-mk{ transition:none } }
+#faq .faq-a{ padding:0 0 1.7rem 3.5rem }
+#faq .faq-a p{
+  margin:0; color:var(--ink-2); font-size:1.02rem; line-height:1.6; max-width:40rem; text-wrap:pretty;
+}
+#faq .faq-more{
+  font-family:var(--serif); font-style:italic; font-size:1.12rem; color:var(--ink-2);
+  margin:2.6rem 0 0;
+}
+#faq .faq-more a{ text-decoration:none; border-bottom:1px solid var(--bronze) }
+#faq .faq-more a:hover{ color:var(--bronze-2); border-bottom-color:var(--bronze-2) }
+@media (max-width:480px){
+  #faq summary{ grid-template-columns:2rem 1fr auto; gap:0 .7rem }
+  #faq .faq-q{ font-size:1.16rem }
+  #faq .faq-a{ padding-left:0 }
+}
+
+/* -- sim4: cash out and vanish -- */
+/* sim 4 : cash out and vanish (additions to #simulations) */
+#simulations .s4wrap{ padding:1.7rem 1.2rem 1.3rem; min-height:clamp(230px,32vw,300px); display:flex; flex-direction:column; justify-content:center; gap:.95rem }
+#simulations .s4row{ display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; font-family:var(--mono); font-size:.64rem;
+  letter-spacing:.05em; text-transform:uppercase; color:var(--ink-3); font-variant-numeric:tabular-nums }
+#simulations .s4row b{ color:var(--bronze); font-weight:600 }
+#simulations .s4row input[type=range]{ -webkit-appearance:none; appearance:none; flex:1; min-width:6.5rem; height:22px; margin:0; background:transparent; cursor:pointer }
+#simulations .s4row input[type=range]::-webkit-slider-runnable-track{ height:2px; border-radius:1px; background:var(--rule-2) }
+#simulations .s4row input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none;
+  width:15px; height:15px; margin-top:-6.5px; border-radius:50%; background:var(--bronze); border:2px solid var(--paper-2) }
+#simulations .s4row input[type=range]::-moz-range-track{ height:2px; border-radius:1px; background:var(--rule-2) }
+#simulations .s4row input[type=range]::-moz-range-thumb{ width:11px; height:11px; border-radius:50%; background:var(--bronze); border:2px solid var(--paper-2) }
+#simulations .s4row input[type=range]:disabled{ opacity:.45; cursor:default }
+#simulations .s4meta{ display:flex; justify-content:space-between; gap:.6rem 1.2rem; flex-wrap:wrap; font-family:var(--mono);
+  font-size:.64rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-3); font-variant-numeric:tabular-nums }
+#simulations .s4meta b{ color:var(--bronze); font-weight:600 }
+#simulations .s4meter{ height:4px; background:var(--rule); border-radius:2px; overflow:hidden }
+#simulations .s4meter i{ display:block; height:100%; width:0%; background:var(--bronze) }
+#simulations .s4meter i.seized{ background:var(--ink-3) }
+#simulations .s4chips{ display:flex; flex-wrap:wrap; gap:.45rem; min-height:2.1rem; align-content:flex-start }
+#simulations .s4chip{ font-family:var(--mono); font-size:.62rem; letter-spacing:.06em; font-variant-numeric:tabular-nums;
+  color:var(--ink-2); border:1px solid var(--rule-2); border-radius:6px; padding:.3rem .55rem; background:var(--paper) }
+#simulations .s4chip.dead{ border-style:dashed; color:var(--ink-3); text-decoration:line-through; opacity:.55 }
+#simulations .s4chip.refused{ border-style:dashed; border-color:var(--ink-3); color:var(--ink-3); background:var(--paper-3) }
+@media (prefers-reduced-motion: no-preference){
+  #simulations .s4meter i{ transition:width .35s ease }
+  #simulations .s4chip.refused{ animation:s4bounce .55s ease }
+  @keyframes s4bounce{ 0%,100%{ transform:translateX(0) } 25%{ transform:translateX(-5px) } 55%{ transform:translateX(4px) } 80%{ transform:translateX(-2px) } }
+}
+</style>
+</head>
+<body>
+<!-- GitHub repository URL is a placeholder; swap to the anonymous repo per ANONYMOUS-PUBLISHING.md before launch. -->
+
+<nav class="nav" id="nav">
+  <div class="nleft">
+    <a class="word" href="#top">NOWN</a>
+    <div class="links">
+      <a href="nown-whitepaper.html">Whitepaper</a>
+      <a href="#simulations" class="hide-sm">Simulations</a>
+      <a href="#faq" class="hide-sm">FAQ</a>
+      <a href="https://github.com/nownto/nown" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="links">
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle color theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <canvas id="sortition" aria-hidden="true"></canvas>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="wm hero-wm"><span class="top">NOWN</span><span class="bot" aria-hidden="true">NOWN</span></div>
+    <p class="wm-def">known by your record, not your name</p>
+    <p class="hero-tag">A reputation you own. A verdict <span class="b2">no one can buy.</span></p>
+    <p class="sub">Portable trust for sovereign individuals. An ownerless protocol with no company, no token, and no one to capture.</p>
+    <div class="btns">
+      <a class="b b-primary" href="nown-whitepaper.html">Read the whitepaper</a>
+      <a class="b b-ghost" href="#contribute">Help build it</a>
+    </div>
+    <p class="fine">Public domain &middot; the Unlicense &middot; a design and research draft</p>
+  </div>
+  <div class="scrollcue" aria-hidden="true">Scroll<span></span></div>
+</header>
+
+<!-- ============ SIGNIFICANCE ============ -->
+<section class="section" id="why">
+  <div class="inner narrow">
+    <p class="eyebrow rv">Why it matters</p>
+    <h2 class="statement rv">Money no longer needs a banker. Judgment still needs a <span class="q">judge</span>.</h2>
+    <p class="lead rv">Before passports, a village already knew who to trust. Not from papers, from memory. The baker delivered. The carpenter kept his word. The smith stood behind his work. Nown is that memory, rebuilt for strangers at the scale of the network.</p>
+    <p class="lead rv">The power to settle a dispute between strangers has belonged to a third party: a lord, a guild, a court, a platform. Each could be bribed, captured, subpoenaed, or switched off, and owned your reputation for as long as it lasted.</p>
+    <p class="lead rv">Nown removes the third party from both. Your standing you carry yourself. A dispute is settled by a quorum that no one can find, selected for the case and gone when it ends. No one to bribe, no office to raid, no company to capture. It does not ask who you are. It asks what you have done.</p>
+    <p class="pull rv">The internet solved information. Bitcoin solved money. Nown solves judgment.</p>
+  </div>
+</section>
+
+<!-- ============ PILLARS ============ -->
+<section class="section rule-top" id="pillars">
+  <div class="inner">
+    <p class="eyebrow rv">Three commitments</p>
+    <h2 class="statement rv">Karma. Quorum. Sovereignty.</h2>
+    <div class="pillars">
+      <div class="pillar rv">
+        <svg class="gl" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="15" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="8" stroke="currentColor" stroke-width="1.5" opacity=".55"/><circle cx="20" cy="20" r="2.4" fill="currentColor"/></svg>
+        <p class="k">Karma</p>
+        <h3>A reputation you own</h3>
+        <p>A single measure of how you have actually behaved, earned through costly action and carried between strangers. No profile, no platform, no company. Only a record of what you did. It belongs to you, and it goes with you.</p>
+      </div>
+      <div class="pillar rv">
+        <svg class="gl" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="8" cy="12" r="2.2" fill="currentColor" opacity=".4"/><circle cx="20" cy="8" r="2.2" fill="currentColor"/><circle cx="32" cy="13" r="2.2" fill="currentColor" opacity=".4"/><circle cx="12" cy="26" r="2.2" fill="currentColor"/><circle cx="28" cy="28" r="2.2" fill="currentColor" opacity=".4"/><circle cx="20" cy="20" r="2.8" fill="currentColor"/><path d="M20 8v12M12 26l8-6M20 20l8 8" stroke="currentColor" stroke-width="1.1" opacity=".5"/></svg>
+        <p class="k">Quorum</p>
+        <h3>A verdict no one can buy</h3>
+        <p>An anonymous quorum selected at random from proven peers, several steps removed from both sides, unknown to you and to each other. Those who earned the right decide, for this case only, and gone when it ends. Their verdict is final, because no authority sits above them.</p>
+      </div>
+      <div class="pillar rv">
+        <svg class="gl" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 5l12 5v8c0 8-5 13-12 17-7-4-12-9-12-17v-8l12-5z" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="20" cy="18" r="2.6" fill="currentColor"/></svg>
+        <p class="k">Sovereignty</p>
+        <h3>You answer for yourself</h3>
+        <p>The protocol rules on the trade, not on the person. Your politics, your beliefs, your life are your own. You are free to act, and you carry the consequences. Your record, kept by no one, speaks for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section rule-top" id="karma-time">
+  <div class="inner narrow">
+    <p class="eyebrow rv">Time over money</p>
+    <h2 class="statement rv">Money buys volume. It cannot buy <span class="q">time</span>.</h2>
+    <p class="lead rv">Karma accrues under a tenure ceiling. The ceiling rises only with time on the record. Capital lifts an operator toward the ceiling, never through it.</p>
+    <p class="lead rv">A wealthy attacker buys everything money can reach in a day. It is a low plateau. An honest trader passes it in year three and keeps climbing.</p>
+
+    <div class="kt-legend rv">
+      <span><svg viewBox="0 0 28 8" aria-hidden="true"><path d="M0 4h28" class="kt-l-conduct"/></svg>conduct</span>
+      <span><svg viewBox="0 0 28 8" aria-hidden="true"><path d="M0 4h28" class="kt-l-cap"/></svg>capital</span>
+      <span><svg viewBox="0 0 28 8" aria-hidden="true"><path d="M2 4h26" class="kt-l-ceil"/></svg>tenure ceiling</span>
+    </div>
+    <div class="fig-frame rv" id="kt-fig1">
+      <svg viewBox="0 0 720 340" role="img" aria-labelledby="kt-t1 kt-d1">
+        <title id="kt-t1">Karma over ten years: conduct, capital, and the tenure ceiling</title>
+        <desc id="kt-d1">An honest trader's karma compounds steadily toward the top. A wealthy attacker's karma rises almost vertically on day one, then flattens at a low plateau pinned under the tenure ceiling, which rises only with time.</desc>
+        <defs>
+          <mask id="kt-m-ceil" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="340">
+            <path class="kt-reveal kt-r-ceil" pathLength="1" d="M48 275.2L76.8 254.5L105.6 235.4L134.4 217.9L163.2 201.7L192 186.9L220.8 173.2L249.6 160.6L278.4 149.1L307.2 138.4L336 128.6L364.8 119.6L393.6 111.4L422.4 103.7L451.2 96.7L480 90.3L508.8 84.3L537.6 78.9L566.4 73.8L595.2 69.2L624 65"/>
+          </mask>
+          <mask id="kt-m-cap" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="340">
+            <path class="kt-reveal kt-r-cap" pathLength="1" d="M48 304L50.9 273L53.8 270.9L56.6 268.8L59.5 266.7L65.3 262.6L76.8 254.5L88.3 246.7L99.8 239.1L111.4 231.8L122.9 229.1L134.4 229.1L624 229.1"/>
+          </mask>
+        </defs>
+        <g class="kt-grid"><path d="M48 304H624M48 232H624M48 160H624M48 88H624M48 16H624"/></g>
+        <path class="kt-base" d="M48 304H624"/>
+        <g class="kt-tick" text-anchor="end"><text x="40" y="308">0</text><text x="40" y="236">25</text><text x="40" y="164">50</text><text x="40" y="92">75</text><text x="40" y="20">100</text></g>
+        <g class="kt-tick" text-anchor="middle"><text x="48" y="322">0</text><text x="163.2" y="322">2</text><text x="278.4" y="322">4</text><text x="393.6" y="322">6</text><text x="508.8" y="322">8</text><text x="624" y="322">10</text></g>
+        <text class="kt-axname" x="336" y="337" text-anchor="middle">YEARS ON THE RECORD</text>
+        <text class="kt-axname" x="10" y="13">KARMA</text>
+        <path class="kt-l-ceil" mask="url(#kt-m-ceil)" d="M48 275.2L76.8 254.5L105.6 235.4L134.4 217.9L163.2 201.7L192 186.9L220.8 173.2L249.6 160.6L278.4 149.1L307.2 138.4L336 128.6L364.8 119.6L393.6 111.4L422.4 103.7L451.2 96.7L480 90.3L508.8 84.3L537.6 78.9L566.4 73.8L595.2 69.2L624 65"/>
+        <path class="kt-l-cap" mask="url(#kt-m-cap)" d="M48 304L50.9 273L53.8 270.9L56.6 268.8L59.5 266.7L65.3 262.6L76.8 254.5L88.3 246.7L99.8 239.1L111.4 231.8L122.9 229.1L134.4 229.1L624 229.1"/>
+        <path class="kt-l-conduct kt-reveal kt-r-conduct" pathLength="1" d="M48 304L76.8 297.3L105.6 286.9L134.4 274.2L163.2 260.2L192 245.7L220.8 231.2L249.6 217.1L278.4 203.6L307.2 190.8L336 178.8L364.8 167.7L393.6 157.4L422.4 148L451.2 139.3L480 131.3L508.8 124.1L537.6 117.5L566.4 111.5L595.2 106.1L624 101.1"/>
+        <g class="kt-lbl">
+          <text x="630" y="69" fill="var(--bronze)" opacity=".6">ceiling</text>
+          <text x="630" y="105" fill="var(--bronze)">conduct</text>
+          <text x="630" y="233" fill="var(--ink-2)">capital</text>
+        </g>
+      </svg>
+    </div>
+    <p class="figcap rv">Money exhausts what money can buy. An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+
+    <h3 class="kt-sub rv">Test it: two operators, equal in everything but time</h3>
+    <p class="kt-note rv">Same conduct. Same capital. Only the start year differs. Move it.</p>
+
+    <div class="kt-controls rv">
+      <div class="kt-card">
+        <div class="kt-head"><svg viewBox="0 0 24 8" aria-hidden="true"><path d="M0 4h24" class="kt-l-conduct"/></svg><label for="kt-ja">Operator A · joined</label><span class="kt-val" id="kt-va">year 0</span></div>
+        <input type="range" id="kt-ja" min="0" max="8" step="1" value="0">
+      </div>
+      <div class="kt-card">
+        <div class="kt-head"><svg viewBox="0 0 24 8" aria-hidden="true"><path d="M0 4h24" class="kt-l-cap"/></svg><label for="kt-jb">Operator B · joined</label><span class="kt-val" id="kt-vb">year 3</span></div>
+        <input type="range" id="kt-jb" min="0" max="8" step="1" value="3">
+      </div>
+      <div class="kt-card kt-shared">
+        <div class="kt-head"><label for="kt-cap">Capital committed · applies to both</label><span class="kt-val" id="kt-vc">0&times; escrow</span></div>
+        <input type="range" id="kt-cap" min="0" max="25" step="1" value="0">
+      </div>
+    </div>
+
+    <div class="fig-frame rv" style="margin-top:1rem">
+      <svg viewBox="0 0 720 340" role="img" aria-labelledby="kt-t2 kt-d2">
+        <title id="kt-t2">Two equal operators, different start years</title>
+        <desc id="kt-d2">Operators A and B accrue karma under identical rules. The later joiner runs the same curve, shifted by the years missed. Capital lifts both curves by the same small amount; the gap between them does not move.</desc>
+        <g class="kt-grid"><path d="M48 304H624M48 232H624M48 160H624M48 88H624M48 16H624"/></g>
+        <path class="kt-base" d="M48 304H624"/>
+        <g class="kt-tick" text-anchor="end"><text x="40" y="308">0</text><text x="40" y="236">25</text><text x="40" y="164">50</text><text x="40" y="92">75</text><text x="40" y="20">100</text></g>
+        <g class="kt-tick" text-anchor="middle"><text x="48" y="322">0</text><text x="163.2" y="322">2</text><text x="278.4" y="322">4</text><text x="393.6" y="322">6</text><text x="508.8" y="322">8</text><text x="624" y="322">10</text></g>
+        <text class="kt-axname" x="336" y="337" text-anchor="middle">YEARS ON THE RECORD</text>
+        <text class="kt-axname" x="10" y="13">KARMA</text>
+        <path class="kt-l-ceil" id="kt-ca" d="M48 275.2L76.8 254.5L105.6 235.4L134.4 217.9L163.2 201.7L192 186.9L220.8 173.2L249.6 160.6L278.4 149.1L307.2 138.4L336 128.6L364.8 119.6L393.6 111.4L422.4 103.7L451.2 96.7L480 90.3L508.8 84.3L537.6 78.9L566.4 73.8L595.2 69.2L624 65"/>
+        <path class="kt-l-ceil" id="kt-cb" d="M220.8 275.2L249.6 254.5L278.4 235.4L307.2 217.9L336 201.7L364.8 186.9L393.6 173.2L422.4 160.6L451.2 149.1L480 138.4L508.8 128.6L537.6 119.6L566.4 111.4L595.2 103.7L624 96.7"/>
+        <path class="kt-l-conduct" id="kt-pa" d="M48 304L76.8 297.3L105.6 286.9L134.4 274.2L163.2 260.2L192 245.7L220.8 231.2L249.6 217.1L278.4 203.6L307.2 190.8L336 178.8L364.8 167.7L393.6 157.4L422.4 148L451.2 139.3L480 131.3L508.8 124.1L537.6 117.5L566.4 111.5L595.2 106.1L624 101.1"/>
+        <path class="kt-l-cap" id="kt-pb" d="M220.8 304L249.6 297.3L278.4 286.9L307.2 274.2L336 260.2L364.8 245.7L393.6 231.2L422.4 217.1L451.2 203.6L480 190.8L508.8 178.8L537.6 167.7L566.4 157.4L595.2 148L624 139.3"/>
+        <g class="kt-lbl">
+          <text x="630" y="105" fill="var(--bronze)" id="kt-la">A &middot; 70</text>
+          <text x="630" y="143" fill="var(--ink-2)" id="kt-lb">B &middot; 57</text>
+        </g>
+      </svg>
+    </div>
+    <p class="kt-read rv" id="kt-read" role="status" aria-live="polite">Same conduct, same capital. B joined 3&nbsp;years later and stands at <b>81% of A</b>: 57&nbsp;karma against&nbsp;70. Nothing but time closes the rest.</p>
+    <p class="figcap rv">An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+
+    <p class="pull rv">Standing earned broadly and slowly compounds. Volume bought quickly does not.</p>
+  </div>
+</section>
+
+<!-- ============ WHO DECIDES ============ -->
+<section class="section rule-top" id="who-decides">
+  <div class="inner narrow">
+    <p class="eyebrow rv">No rulers</p>
+    <h2 class="statement rv">Who decides? <span class="q">Nown.</span></h2>
+    <p class="lead rv">Not a platform moderator. Not a government office. Not a corporation. A quorum of proven peers, selected by merit, for one case and no longer.</p>
+    <p class="pull rv">Authority without permanence. Judgment without violence. Trust without identity.</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section rule-top" id="how">
+  <div class="inner narrow">
+    <p class="eyebrow rv">How a dispute resolves</p>
+    <h2 class="statement rv">Selected at random. Bound by stake.</h2>
+    <div class="steps">
+      <div class="step rv"><div class="no">01</div><div><h4>You earn karma by acting</h4><p>Every action on the protocol moves your standing, up or down. A settled trade, a verdict served soundly, a vouch that holds, each adds to it; a defection, a broken vouch, a careless verdict, each takes it away. Standing is priced in time and real risk, never in words.</p></div></div>
+      <div class="step rv"><div class="no">02</div><div><h4>A trade is escrowed between the two of you</h4><p>The price and both deposits sit in an account only the buyer and seller control. No custodian. If both agree, it closes and no quorum is called.</p></div></div>
+      <div class="step rv"><div class="no">03</div><div><h4>On a dispute, a quorum is selected at random</h4><p>An odd number of high-karma peers are selected at random by the protocol, several steps removed from both sides in the web of trust. They are unknown to the parties and to each other.</p></div></div>
+      <div class="step rv"><div class="no">04</div><div><h4>The stewards stake a bond and vote in secret</h4><p>To sit, each steward posts a bond of capital and their own karma. They read the evidence, weigh it, and vote sealed, without deliberation. The stake ties their own standing to the case: judging costs them, so their verdict is worth trusting.</p></div></div>
+      <div class="step rv"><div class="no">05</div><div><h4>The verdict signs the escrow, and the protocol takes nothing</h4><p>One signature completes the outcome the quorum reached. The loser's deposit, and the bonds of the stewards who voted against the outcome, pay the stewards who voted with it. The protocol charges no fee, because there is no one to charge it.</p></div></div>
+    </div>
+
+    <div class="fig-frame rv">
+      <svg viewBox="0 0 720 300" role="img" aria-labelledby="figt figd">
+        <title id="figt">The three outcomes of an escrow</title>
+        <desc id="figd">Funds held by the two traders resolve by cooperative close, timeout refund, or a dispute path where the quorum's verdict signature completes one pre-signed outcome. The quorum attests but never holds the funds.</desc>
+        <defs>
+          <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker>
+          <marker id="arwb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--bronze)"/></marker>
+        </defs>
+        <rect x="14" y="112" width="176" height="76" rx="9" fill="var(--paper-3)" stroke="var(--bronze)" stroke-width="1.4"/>
+        <text x="102" y="145" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)" letter-spacing="1">ESCROW</text>
+        <text x="102" y="164" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">the two traders alone</text>
+        <path d="M190 132 H250 V40 H300" stroke="var(--ink-3)" stroke-width="1.3" fill="none" marker-end="url(#arw)"/>
+        <path d="M190 150 H270 V150 H300" stroke="var(--ink-3)" stroke-width="1.3" fill="none" marker-end="url(#arw)"/>
+        <path d="M190 168 H250 V262 H300" stroke="var(--bronze)" stroke-width="1.5" fill="none" marker-end="url(#arwb)"/>
+        <rect x="300" y="18" width="196" height="46" rx="8" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
+        <text x="314" y="38" font-family="var(--mono)" font-size="11.5" fill="var(--ink)" letter-spacing=".5">COOPERATIVE CLOSE</text>
+        <text x="314" y="54" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">both agree &rarr; funds return</text>
+        <rect x="300" y="127" width="196" height="46" rx="8" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
+        <text x="314" y="147" font-family="var(--mono)" font-size="11.5" fill="var(--ink)" letter-spacing=".5">TIMEOUT REFUND</text>
+        <text x="314" y="163" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">no dispute &rarr; funds return</text>
+        <rect x="300" y="240" width="196" height="46" rx="8" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.2"/>
+        <text x="314" y="260" font-family="var(--mono)" font-size="11.5" fill="var(--ink)" letter-spacing=".5">DISPUTE</text>
+        <text x="314" y="276" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">quorum, at random</text>
+        <path d="M496 263 H528" stroke="var(--bronze)" stroke-width="1.5" fill="none" marker-end="url(#arwb)"/>
+        <rect x="530" y="240" width="176" height="46" rx="8" fill="none" stroke="var(--bronze)" stroke-width="1.2"/>
+        <text x="618" y="258" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">verdict signature</text>
+        <text x="618" y="273" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">completes one outcome</text>
+        <path d="M618 240 V206 H360 V190" stroke="var(--bronze)" stroke-width="1.1" fill="none" stroke-dasharray="3 3" marker-end="url(#arwb)"/>
+        <text x="618" y="122" text-anchor="middle" font-family="var(--serif)" font-size="13" font-style="italic" fill="var(--ink-2)">the quorum attests,</text>
+        <text x="618" y="140" text-anchor="middle" font-family="var(--serif)" font-size="13" font-style="italic" fill="var(--ink-2)">never holds</text>
+      </svg>
+    </div>
+    <p class="figcap rv">A verdict that executes itself. The quorum emits one signature; it completes the matching outcome and no other.</p>
+  </div>
+</section>
+
+<section class="section rule-top" id="case">
+  <div class="inner narrow">
+    <p class="eyebrow rv">One dispute &middot; start to finish</p>
+    <h2 class="statement rv">Every ending is signed <span class="q">before anything moves.</span></h2>
+    <p class="lead rv">Alice buys a camera lens from Bob, 0.5 units. It arrives broken. Follow the case. The quorum can do one thing only.</p>
+  </div>
+  <div class="inner case-stagecol">
+    <div class="case-live">
+      <div class="fig-frame rv case-stage" data-step="1" tabindex="0" role="group"
+           aria-roledescription="stepped diagram"
+           aria-label="One dispute, step by step. Use the left and right arrow keys to move between the six steps.">
+        <svg viewBox="0 0 960 540" role="img" aria-labelledby="caseT caseD">
+          <title id="caseT">One dispute, start to finish</title>
+          <desc id="caseD">Alice and Bob escrow a trade behind two keys. Every outcome is pre-signed before funding. On dispute, seven anonymous stewards vote sealed, and their single signature completes exactly one pre-signed outcome. The quorum never holds the funds.</desc>
+
+          <!-- three pre-signed outcome cards -->
+          <text class="cs cs-note1" x="480" y="15" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="var(--bronze)">THREE FUTURES &middot; ALL SIGNED BEFORE ANYTHING MOVES</text>
+          <g class="cs cs-cards">
+            <g class="cs-card-a">
+              <rect class="cs-cardrect" x="210" y="26" width="170" height="88" rx="8" fill="var(--paper-3)" stroke="var(--rule-2)" stroke-width="1.2"/>
+              <text x="295" y="54" text-anchor="middle" font-size="12.5" letter-spacing="1.5" fill="var(--ink)">ALICE IS PAID</text>
+              <text x="295" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">price + remedy to Alice</text>
+              <circle cx="263" cy="92" r="8" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.1"/>
+              <circle cx="263" cy="92" r="2.4" fill="var(--bronze)"/>
+              <text x="278" y="95.5" font-size="8.5" letter-spacing="1" fill="var(--ink-3)">PRE-SIGNED</text>
+            </g>
+            <g class="cs-card-b">
+              <rect class="cs-cardrect" x="395" y="26" width="170" height="88" rx="8" fill="var(--paper-3)" stroke="var(--rule-2)" stroke-width="1.2"/>
+              <text x="480" y="54" text-anchor="middle" font-size="12.5" letter-spacing="1.5" fill="var(--ink)">BOB IS PAID</text>
+              <text x="480" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">the price releases to Bob</text>
+              <circle cx="448" cy="92" r="8" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.1"/>
+              <circle cx="448" cy="92" r="2.4" fill="var(--bronze)"/>
+              <text x="463" y="95.5" font-size="8.5" letter-spacing="1" fill="var(--ink-3)">PRE-SIGNED</text>
+            </g>
+            <g class="cs-card-r">
+              <rect class="cs-cardrect" x="580" y="26" width="170" height="88" rx="8" fill="var(--paper-3)" stroke="var(--rule-2)" stroke-width="1.2"/>
+              <text x="665" y="54" text-anchor="middle" font-size="12.5" letter-spacing="1.5" fill="var(--ink)">FUNDS RETURN</text>
+              <text x="665" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">no verdict &rarr; both refunded</text>
+              <circle cx="633" cy="92" r="8" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.1"/>
+              <circle cx="633" cy="92" r="2.4" fill="var(--bronze)"/>
+              <text x="648" y="95.5" font-size="8.5" letter-spacing="1" fill="var(--ink-3)">PRE-SIGNED</text>
+            </g>
+          </g>
+          <g class="cs cs-burn">
+            <line x1="405" y1="34" x2="555" y2="106" stroke="var(--ink-3)" stroke-width="1.3"/>
+            <line x1="555" y1="34" x2="405" y2="106" stroke="var(--ink-3)" stroke-width="1.3"/>
+            <line x1="590" y1="34" x2="740" y2="106" stroke="var(--ink-3)" stroke-width="1.3"/>
+            <line x1="740" y1="34" x2="590" y2="106" stroke="var(--ink-3)" stroke-width="1.3"/>
+            <text x="480" y="131" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">expired unsigned</text>
+            <text x="665" y="131" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">expired unsigned</text>
+          </g>
+          <text class="cs cs-exec" x="295" y="131" text-anchor="middle" font-size="9.5" fill="var(--bronze)">only this card unlocks</text>
+
+          <!-- the traders -->
+          <g>
+            <circle cx="110" cy="318" r="26" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.4"/>
+            <text x="110" y="323" text-anchor="middle" font-size="13" fill="var(--ink)">A</text>
+            <text x="110" y="368" text-anchor="middle" font-size="12.5" letter-spacing="2" fill="var(--ink)">ALICE</text>
+            <text x="110" y="384" text-anchor="middle" font-size="10" fill="var(--ink-3)">buyer</text>
+            <circle cx="850" cy="318" r="26" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.4"/>
+            <text x="850" y="323" text-anchor="middle" font-size="13" fill="var(--ink)">B</text>
+            <text x="850" y="368" text-anchor="middle" font-size="12.5" letter-spacing="2" fill="var(--ink)">BOB</text>
+            <text x="850" y="384" text-anchor="middle" font-size="10" fill="var(--ink-3)">seller</text>
+          </g>
+
+          <!-- the agreement arc -->
+          <g class="cs cs-pact">
+            <path d="M150 292 C300 212, 660 212, 810 292" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="4 5" fill="none"/>
+            <text x="480" y="222" text-anchor="middle" font-size="11" fill="var(--ink-2)">camera lens &middot; 0.5 units</text>
+          </g>
+
+          <!-- two-key escrow vault -->
+          <g class="cs cs-vault">
+            <rect x="395" y="268" width="170" height="110" rx="10" fill="var(--paper-3)" stroke="var(--bronze)" stroke-width="1.4"/>
+            <text x="480" y="292" text-anchor="middle" font-size="12.5" letter-spacing="2" fill="var(--ink)">ESCROW</text>
+            <circle class="cs-keyhole" cx="445" cy="352" r="5.5"/>
+            <rect class="cs-keyhole" x="443" y="356" width="4" height="12"/>
+            <text x="433" y="358" text-anchor="end" font-size="9.5" fill="var(--ink-3)">A</text>
+            <circle class="cs-keyhole" cx="515" cy="352" r="5.5"/>
+            <rect class="cs-keyhole" x="513" y="356" width="4" height="12"/>
+            <text x="527" y="358" text-anchor="start" font-size="9.5" fill="var(--ink-3)">B</text>
+          </g>
+          <g class="cs cs-nothird">
+            <circle cx="480" cy="352" r="5.5" fill="none" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="2 2"/>
+            <line x1="473" y1="345" x2="487" y2="359" stroke="var(--bronze)" stroke-width="1.4"/>
+            <line x1="487" y1="345" x2="473" y2="359" stroke="var(--bronze)" stroke-width="1.4"/>
+            <text x="480" y="396" text-anchor="middle" font-size="10" fill="var(--ink-3)">two keys &middot; no third exists</text>
+          </g>
+
+          <!-- deposits in, payouts out -->
+          <g class="cs cs-tok-a">
+            <circle r="16" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.2"/>
+            <text y="-1" text-anchor="middle" font-size="9" fill="var(--ink)">0.5</text>
+            <text y="9" text-anchor="middle" font-size="7.5" fill="var(--ink-3)">+dep</text>
+          </g>
+          <g class="cs cs-tok-b">
+            <circle r="16" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.2"/>
+            <text y="3" text-anchor="middle" font-size="8.5" fill="var(--ink)">dep</text>
+          </g>
+          <g class="cs cs-out-a">
+            <circle r="16" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.2"/>
+            <text y="-1" text-anchor="middle" font-size="9" fill="var(--ink)">0.5</text>
+            <text y="9" text-anchor="middle" font-size="7.5" fill="var(--ink-3)">+rem</text>
+          </g>
+          <g class="cs cs-out-q">
+            <circle r="16" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.2"/>
+            <text y="3" text-anchor="middle" font-size="8.5" fill="var(--ink)">pay</text>
+          </g>
+          <text class="cs cs-mw" x="130" y="452" text-anchor="middle" font-size="10" fill="var(--bronze)">made whole from Bob&rsquo;s deposit</text>
+          <g class="cs cs-pn">
+            <text x="592" y="194" font-size="10" fill="var(--ink-2)">coherent stewards paid</text>
+            <text x="592" y="208" font-size="9.5" fill="var(--ink-3)">from the loser&rsquo;s deposit</text>
+          </g>
+
+          <!-- the lens -->
+          <g class="cs cs-lens">
+            <rect x="-17" y="-17" width="34" height="34" rx="7" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.3"/>
+            <circle r="9" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/>
+            <circle r="3.5" fill="var(--ink-3)"/>
+            <path class="cs cs-crack" d="M-5 -13 L1 -4 L-6 3 L3 13" stroke="var(--bronze)" stroke-width="1.6" fill="none"/>
+            <text y="30" text-anchor="middle" font-size="9" fill="var(--ink-3)">lens</text>
+          </g>
+          <text class="cs cs-dmg" x="196" y="224" text-anchor="middle" font-size="10.5" fill="var(--bronze)">arrived damaged</text>
+          <g class="cs cs-stamp">
+            <rect x="38" y="244" width="144" height="26" rx="4" fill="none" stroke="var(--bronze)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <text x="110" y="261" text-anchor="middle" font-size="11" letter-spacing="2" fill="var(--bronze)">ALICE DISPUTES</text>
+          </g>
+
+          <!-- timeout path, voided on dispute -->
+          <g class="cs cs-timeout">
+            <path d="M562 296 C700 262, 692 192, 667 126" stroke="var(--ink-3)" stroke-width="1.3" stroke-dasharray="5 4" fill="none"/>
+            <polygon points="661,130 672,131 665,118" fill="var(--ink-3)"/>
+            <text x="706" y="200" font-size="10" fill="var(--ink-3)">timeout path</text>
+            <text x="706" y="215" font-size="10" fill="var(--ink-3)">&rarr; funds return</text>
+          </g>
+          <g class="cs cs-tx">
+            <line x1="664" y1="196" x2="700" y2="232" stroke="var(--bronze)" stroke-width="1.6"/>
+            <line x1="700" y1="196" x2="664" y2="232" stroke="var(--bronze)" stroke-width="1.6"/>
+            <text x="682" y="252" text-anchor="middle" font-size="10" letter-spacing="2" fill="var(--bronze)">VOIDED</text>
+          </g>
+
+          <!-- verdict deadline clock -->
+          <g class="cs cs-clock" transform="translate(870 180)">
+            <circle r="30" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.3"/>
+            <line y1="-30" y2="-24" stroke="var(--ink-3)" stroke-width="1.2"/>
+            <line x1="24" x2="30" stroke="var(--ink-3)" stroke-width="1.2"/>
+            <line y1="24" y2="30" stroke="var(--ink-3)" stroke-width="1.2"/>
+            <line x1="-30" x2="-24" stroke="var(--ink-3)" stroke-width="1.2"/>
+            <line class="cs cs-h1" x2="12.9" y2="-15.3" stroke="var(--bronze)" stroke-width="2" stroke-linecap="round"/>
+            <line class="cs cs-h2" x2="10" y2="17.3" stroke="var(--bronze)" stroke-width="2" stroke-linecap="round"/>
+            <line class="cs cs-h3" x2="-19.7" y2="3.5" stroke="var(--bronze)" stroke-width="2" stroke-linecap="round"/>
+            <circle r="2" fill="var(--ink-2)"/>
+            <text y="52" text-anchor="middle" font-size="9.5" letter-spacing="1" fill="var(--ink-3)">VERDICT DEADLINE</text>
+            <text y="66" text-anchor="middle" font-size="9" fill="var(--ink-3)">in time, or funds return</text>
+          </g>
+
+          <!-- the draw: a field of the proven, seven lit -->
+          <g class="cs cs-field">
+            <g class="cs-fieldg"></g>
+            <text class="cs cs-flab1" x="480" y="140" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="var(--bronze)">SEVEN DRAWN FROM THE PROVEN</text>
+            <text class="cs cs-flab2" x="480" y="261" text-anchor="middle" font-size="10" fill="var(--ink-3)">anonymous to the traders &middot; and to each other</text>
+          </g>
+
+          <!-- sealed evidence -->
+          <g class="cs cs-env-a">
+            <rect x="-22" y="-15" width="44" height="30" rx="3" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.2"/>
+            <path d="M-22 -15 L0 2 L22 -15" stroke="var(--ink-2)" stroke-width="1.1" fill="none"/>
+            <circle cy="4" r="4.5" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.1"/>
+          </g>
+          <g class="cs cs-env-b">
+            <rect x="-22" y="-15" width="44" height="30" rx="3" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.2"/>
+            <path d="M-22 -15 L0 2 L22 -15" stroke="var(--ink-2)" stroke-width="1.1" fill="none"/>
+            <circle cy="4" r="4.5" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.1"/>
+          </g>
+          <text class="cs cs-evnote" x="480" y="478" text-anchor="middle" font-size="10" fill="var(--ink-3)">evidence enters sealed; it unveils to everyone at once</text>
+
+          <!-- seven sealed ballots, totals only -->
+          <g class="cs cs-ballots">
+            <text class="cs cs-blab" x="480" y="142" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="var(--bronze)">SEVEN SEALED BALLOTS</text>
+            <rect x="348" y="156" width="24" height="34" rx="3" fill="var(--paper-3)" stroke="var(--ink-2)" stroke-width="1.1"/><circle cx="360" cy="173" r="4" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1"/>
+            <rect x="388" y="156" width="24" height="34" rx="3" fill="var(--paper-3)" stroke="var(--ink-2)" stroke-width="1.1"/><circle cx="400" cy="173" r="4" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1"/>
+            <rect x="428" y="156" width="24" height="34" rx="3" fill="var(--paper-3)" stroke="var(--ink-2)" stroke-width="1.1"/><circle cx="440" cy="173" r="4" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1"/>
+            <rect x="468" y="156" width="24" height="34" rx="3" fill="var(--paper-3)" stroke="var(--ink-2)" stroke-width="1.1"/><circle cx="480" cy="173" r="4" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1"/>
+            <rect x="508" y="156" width="24" height="34" rx="3" fill="var(--paper-3)" stroke="var(--ink-2)" stroke-width="1.1"/><circle cx="520" cy="173" r="4" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1"/>
+            <rect x="548" y="156" width="24" height="34" rx="3" fill="var(--paper-3)" stroke="var(--ink-2)" stroke-width="1.1"/><circle cx="560" cy="173" r="4" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1"/>
+            <rect x="588" y="156" width="24" height="34" rx="3" fill="var(--paper-3)" stroke="var(--ink-2)" stroke-width="1.1"/><circle cx="600" cy="173" r="4" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1"/>
+          </g>
+          <g class="cs cs-tally">
+            <text x="480" y="240" text-anchor="middle" font-size="20" letter-spacing="4" font-weight="600" fill="var(--ink)">5 &ndash; 2</text>
+            <text x="480" y="258" text-anchor="middle" font-size="10"><tspan fill="var(--bronze)" letter-spacing="1.5">FOR ALICE</tspan><tspan fill="var(--ink-3)"> &middot; totals only; no single ballot ever opens</tspan></text>
+          </g>
+
+          <!-- the one signature -->
+          <g class="cs cs-sig">
+            <path d="M-26 4 C-16 -10, -8 12, 0 0 S14 -10, 20 2 S30 8, 34 2" stroke="var(--bronze)" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </g>
+          <text class="cs cs-signote" x="480" y="246" text-anchor="middle" font-size="10" fill="var(--bronze)">the quorum&rsquo;s one signature leaves for its matching card</text>
+
+          <!-- closing line -->
+          <text class="cs cs-close cs-serif" x="480" y="516" text-anchor="middle" font-size="17" fill="var(--ink)">The stewards never saw a name. The funds never left the traders&rsquo; keys.</text>
+        </svg>
+      </div>
+
+      <ol class="case-caps rv">
+        <li>Before anything moves, every possible ending is drafted and signed.</li>
+        <li>The price and both deposits lock in an escrow only the two traders control.</li>
+        <li>The lens arrives damaged. Alice disputes, and a deadline clock starts.</li>
+        <li>Seven proven strangers are drawn, unknown to the traders and to each other.</li>
+        <li>Seven sealed ballots. Only the total opens: five to two, for Alice.</li>
+        <li>One signature completes one outcome. The other two expire unsigned.</li>
+      </ol>
+
+      <div class="case-controls">
+        <button type="button" class="b b-ghost case-prev">&lsaquo; Prev</button>
+        <div class="case-dots" role="group" aria-label="Go to step">
+          <button type="button" class="case-dot" data-step="1" aria-label="Step 1: Agreement"></button>
+          <button type="button" class="case-dot" data-step="2" aria-label="Step 2: Funding"></button>
+          <button type="button" class="case-dot" data-step="3" aria-label="Step 3: The break"></button>
+          <button type="button" class="case-dot" data-step="4" aria-label="Step 4: The draw"></button>
+          <button type="button" class="case-dot" data-step="5" aria-label="Step 5: Sealed verdict"></button>
+          <button type="button" class="case-dot" data-step="6" aria-label="Step 6: Execution"></button>
+        </div>
+        <span class="case-count">step 1 of 6</span>
+        <button type="button" class="b b-ghost case-next">Next &rsaquo;</button>
+      </div>
+    </div>
+
+    <div class="case-board" hidden></div>
+    <p class="figcap">An illustration of the protocol&rsquo;s dispute path. Amounts are examples, not measurements.</p>
+    <p class="case-sr" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="section rule-top" id="simulations">
+  <div class="inner">
+    <p class="eyebrow rv">Try to break it</p>
+    <h2 class="statement rv">The attack costs more than the <span class="q">prize</span>.</h2>
+    <p class="lead rv">Commonly raised attacks, made playable. Set the attack, run it, read the ledger.</p>
+
+    <div class="stabs rv" role="tablist" aria-label="Attack simulations">
+      <button class="stab" id="simtab1" role="tab" aria-selected="true" aria-controls="simpanel1"><span class="tno">01</span>Capture the quorum</button>
+      <button class="stab" id="simtab2" role="tab" aria-selected="false" aria-controls="simpanel2" tabindex="-1"><span class="tno">02</span>Poison the vouch graph</button>
+      <button class="stab" id="simtab3" role="tab" aria-selected="false" aria-controls="simpanel3" tabindex="-1"><span class="tno">03</span>Stall the verdict</button>
+      <button class="stab" id="simtab4" role="tab" aria-selected="false" aria-controls="simpanel4" tabindex="-1"><span class="tno">04</span>Cash out and vanish</button>
+    </div>
+
+    <!-- tab 1 -->
+    <div class="sim-grid rv" id="simpanel1" role="tabpanel" aria-labelledby="simtab1">
+      <div>
+        <div class="stage">
+          <canvas id="sim1cv" role="img" aria-label="A field of three hundred accounts, karma shown as dot size. Seven stewards are drawn at random from inside the karma threshold ring for each case."></canvas>
+          <p class="sim-status" id="sim1st" aria-live="polite">Watch the draw run. Then attack it.</p>
+        </div>
+        <p class="simcap">Stewards are shown here only so you can watch. In the protocol they are anonymous, even to each other.<br>An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+      </div>
+      <div class="sim-side">
+        <p class="intro">Seven stewards are drawn at random from the high-karma field, case by case. Money can reach accounts. It cannot reach the draw.</p>
+        <button class="sctl" id="s1bribe">Bribe last panel <span class="pr">&minus;210</span></button>
+        <p class="sctl-d">Pays the seven who just served. The next case draws seven fresh.</p>
+        <button class="sctl" id="s1mint">Mint 50 accounts <span class="pr">&minus;400</span></button>
+        <p class="sctl-d">Each pays the creation sacrifice. None clears the threshold.</p>
+        <button class="sctl" id="s1buy">Buy karma <span class="pr">&minus;150</span></button>
+        <p class="sctl-d">Bought volume decays. The time ceiling holds.</p>
+        <div class="sled">
+          <p class="sled-h">The ledger &middot; prize at stake 100</p>
+          <div class="sled-row"><span>attack cost</span><b data-r="cost">0</b></div>
+          <div class="sled-row"><span>expected gain</span><b data-r="gain">0</b></div>
+          <p class="sled-sub" data-r="sub">&mdash;</p>
+          <p class="sled-verdict" data-r="verdict" aria-live="polite">No attack yet. The draw runs regardless.</p>
+        </div>
+        <button class="sreset" id="s1reset">Reset the run</button>
+      </div>
+    </div>
+
+    <!-- tab 2 -->
+    <div class="sim-grid rv" id="simpanel2" role="tabpanel" aria-labelledby="simtab2" hidden>
+      <div>
+        <div class="stage">
+          <canvas id="sim2cv" role="img" aria-label="A web of trust on the left, a ring of sybil accounts on the right. Trust flows inside the web and never reaches the ring. When one ring account defects, the chargeback cascades along every vouch in the ring."></canvas>
+          <p class="sim-status" id="sim2st" aria-live="polite">Three sybils seeded for you. Their sacrifice is already on the ledger.</p>
+        </div>
+        <p class="simcap">Karma flows along vouches from accounts that earned it. A ring that only vouches for itself has nothing to pass around.<br>An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+      </div>
+      <div class="sim-side">
+        <p class="intro">Build a ring of sybils that vouch for each other, then have one defect against a real account. Every vouch is a stake, and stakes bleed.</p>
+        <button class="sctl" id="s2add">Add a sybil <span class="pr">&minus;8</span></button>
+        <p class="sctl-d">Pays the creation sacrifice. Joins the ring. Up to twelve.</p>
+        <button class="sctl" id="s2run">Run the fraud <span class="pr">+100</span></button>
+        <p class="sctl-d">One ring account defects in a trade with a real one.</p>
+        <div class="sled">
+          <p class="sled-h">The ledger &middot; takings if it works 100</p>
+          <div class="sled-row"><span>attack cost</span><b data-r="cost">24</b></div>
+          <div class="sled-row"><span>expected gain</span><b data-r="gain">0</b></div>
+          <p class="sled-sub" data-r="sub">sacrifices 24</p>
+          <p class="sled-verdict" data-r="verdict" aria-live="polite">Ring karma &asymp; 0. Nothing flows in.</p>
+        </div>
+        <button class="sreset" id="s2reset">Reset the run</button>
+      </div>
+    </div>
+
+    <!-- tab 3 -->
+    <div class="sim-grid rv" id="simpanel3" role="tabpanel" aria-labelledby="simtab3" hidden>
+      <div>
+        <div class="stage">
+          <div class="bench-wrap">
+            <div class="bench" id="s3bench"></div>
+            <div class="s3meta"><span>signature threshold &middot; <b>4 of 7</b></span><span>next bribe &middot; <b id="s3price">40</b></span></div>
+            <div class="s3clock"><span>deadline</span><div class="s3bar"><i id="s3bar"></i></div><span id="s3t">&mdash;</span></div>
+          </div>
+          <p class="sim-status" id="sim3st" aria-live="polite">Seven drawn. Signature needs 4 of 7. Corrupt a steward to begin.</p>
+        </div>
+        <p class="simcap">A stall never captures the money. It only burns the attacker.<br>An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+      </div>
+      <div class="sim-side">
+        <p class="intro">Click stewards to bribe them into withholding their signature. Each bribe costs more than the last. The escrow waits for the deadline.</p>
+        <div class="sled">
+          <p class="sled-h">The ledger &middot; prize at stake 100</p>
+          <div class="sled-row"><span>attack cost</span><b data-r="cost">0</b></div>
+          <div class="sled-row"><span>expected gain</span><b data-r="gain">0</b></div>
+          <p class="sled-sub" data-r="sub">&mdash;</p>
+          <p class="sled-verdict" data-r="verdict" aria-live="polite">No bribe paid yet.</p>
+        </div>
+        <button class="sreset" id="s3reset">Reset the run</button>
+      </div>
+    </div>
+
+    <div class="sim-grid rv" id="simpanel4" role="tabpanel" aria-labelledby="simtab4" hidden>
+  <div>
+    <div class="stage">
+      <div class="s4wrap">
+        <div class="s4row"><span>standing</span><input type="range" id="s4k" min="0" max="10" step="1" value="10" aria-label="Your standing. High standing prices the deposit down. It does not move the cap."><span>deposit per trade &middot; <b id="s4dep">5</b></span></div>
+        <div class="s4meta"><span>open value-at-risk &middot; <b id="s4exp">0</b></span><span>cap &middot; <b id="s4cap">300</b> = bond <b id="s4bond">100</b> &times;3</span></div>
+        <div class="s4meter" aria-hidden="true"><i id="s4fill"></i></div>
+        <div class="s4chips" id="s4chips"></div>
+      </div>
+      <p class="sim-status" id="sim4st" aria-live="polite">Years of standing. Deposit per trade: 5 of 100. Cap: 300, three times your locked bond.</p>
+    </div>
+    <p class="simcap">Units are illustrative. The bound is mechanical: open exposure never exceeds the locked bond times a fixed multiple.<br>An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+  </div>
+  <div class="sim-side">
+    <p class="intro">You are a seller with years of standing, and deposits priced thin because of it. Open every trade you can, collect the payments, then default on it all.</p>
+    <button class="sctl" id="s4open">Open a trade <span class="pr" id="s4op">&minus;5</span></button>
+    <p class="sctl-d">Adds 100 of counterparty value-at-risk against your cap. Standing prices your deposit down.</p>
+    <button class="sctl" id="s4lock">Lock more bond <span class="pr">&minus;100</span></button>
+    <p class="sctl-d">Raises the cap by 300. Only capital a verdict can seize moves it. Reclaimable after every deadline, unless you default.</p>
+    <button class="sctl" id="s4exit" disabled>Exit scam <span class="pr" id="s4xp">+0</span></button>
+    <p class="sctl-d">Default on everything open and keep the payments. Bond seized, deposits lost, account written off.</p>
+    <div class="sled">
+      <p class="sled-h">The ledger &middot; cap = bond &times;3</p>
+      <div class="sled-row"><span>take on exit</span><b id="s4take">0</b></div>
+      <div class="sled-row"><span>burned on exit</span><b id="s4burn">100</b></div>
+      <p class="sled-sub" id="s4sub">bond locked 100</p>
+      <p class="sled-verdict" id="s4ver" aria-live="polite">Nothing open. Karma opened the door cheap. It is not a credit line.</p>
+    </div>
+    <button class="sreset" id="s4reset">Reset the run</button>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section class="section rule-top" id="compare">
+  <div class="inner narrow">
+    <p class="eyebrow rv">Where judgment lives today</p>
+    <h2 class="statement rv">Four courts. One cannot be <span class="q">found</span>.</h2>
+    <div class="cmp-scrollwrap rv">
+      <div class="cmp-scroll" tabindex="0" role="region" aria-label="A court, a platform, a coin vote, and Nown, compared row by row">
+        <table>
+          <caption class="cmp-sr">Where judgment lives today: a court, a platform, a coin vote, and Nown, compared row by row.</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="cmp-sr">Judged on</span></th>
+              <th scope="col">A court</th>
+              <th scope="col">A platform</th>
+              <th scope="col">A coin vote</th>
+              <th scope="col">Nown</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Who judges?</th>
+              <td>A judge, appointed</td>
+              <td>An employee, assigned</td>
+              <td>Whoever holds the most</td>
+              <td>Proven peers, drawn at random</td>
+            </tr>
+            <tr>
+              <th scope="row">Who holds the money?</th>
+              <td>The court, or a bank</td>
+              <td>The platform</td>
+              <td>A contract its voters steer</td>
+              <td>The two traders alone</td>
+            </tr>
+            <tr>
+              <th scope="row">Who owns your reputation?</th>
+              <td>The public docket</td>
+              <td>The platform, not you</td>
+              <td>Your holdings are your standing</td>
+              <td>You do. It travels.</td>
+            </tr>
+            <tr>
+              <th scope="row">The pressure point</th>
+              <td>A judge to lobby</td>
+              <td>An office to subpoena</td>
+              <td>Whoever buys the most</td>
+              <td>No one to find</td>
+            </tr>
+            <tr>
+              <th scope="row">How it ends</th>
+              <td>Years of appeals</td>
+              <td>A support ticket</td>
+              <td>A plutocrat majority</td>
+              <td>Final in days</td>
+            </tr>
+            <tr>
+              <th scope="row">What it costs</th>
+              <td>Lawyers by the hour</td>
+              <td>The platform's cut</td>
+              <td>Fees and governance</td>
+              <td>The loser's deposit</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cmp-fade" aria-hidden="true"></div>
+    </div>
+    <p class="cmp-hint" aria-hidden="true">slide &rarr;</p>
+    <p class="disc rv">Each column judged by its failure mode.</p>
+  </div>
+</section>
+
+<section class="section rule-top" id="principles">
+  <div class="inner narrow">
+    <p class="eyebrow rv">What it stands on</p>
+    <h2 class="statement rv">Trust should be portable. Judgment should be temporary. Authority should be earned.</h2>
+    <p class="lead rv">Merit, not equality. Reputation, not identity. Stewards, not rulers.</p>
+    <p class="lead rv">Nown cannot be proven in advance, only adopted. It claims no more than its axioms support, and it names its own limits.</p>
+  </div>
+</section>
+
+<section class="section rule-top" id="faq">
+  <div class="inner narrow">
+    <p class="eyebrow rv">Before you ask</p>
+    <h2 class="statement rv">The obvious <span class="q">objections</span>.</h2>
+    <p class="lead rv">Answered from the design, not from promises.</p>
+
+    <div class="faq-list rv">
+
+      <details open>
+        <summary><span class="faq-no">01</span><span class="faq-q">What if the stewards collude?</span><span class="faq-mk" aria-hidden="true">&rsaquo;</span></summary>
+        <div class="faq-a"><p>They would first have to find each other. The stewards are anonymous even to each other; there is no list to steal, no room to meet in, no colleague to approach. Slashing is majority-relative, so a bloc that errs together loses its bonds together, while a lone honest dissent costs little. To coordinate at all, a steward must reveal themselves to strangers and conspire against the very system their standing lives in.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="faq-no">02</span><span class="faq-q">Why is there no appeal?</span><span class="faq-mk" aria-hidden="true">&rsaquo;</span></summary>
+        <div class="faq-a"><p>Because every appeal path ends somewhere, and wherever it ends sits an authority that can be captured. A verdict that is final in days is worth more than one still grinding through instances years later. The patient and the rich win wars of attrition, so here there are none to win.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="faq-no">03</span><span class="faq-q">Why would anyone serve as a steward?</span><span class="faq-mk" aria-hidden="true">&rsaquo;</span></summary>
+        <div class="faq-a"><p>Because it is paid work. Stewards who vote with the outcome earn the dispute fees, the loser&rsquo;s deposit, and the bonds of the stewards who voted against it. Serving well also compounds karma, and karma is worth real opportunity: better counterparties, larger trades, future service. The judge is paid by the judged and owned by no one.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="faq-no">04</span><span class="faq-q">Can the rich buy a verdict?</span><span class="faq-mk" aria-hidden="true">&rsaquo;</span></summary>
+        <div class="faq-a"><p>They can try to outspend, but the design spends back. Deposits scale with the dispute, and the quorum grows with the stake. Karma is capped by tenure, and no amount of money lifts the cap. Each ballot is sealed and can be silently revised, so a bribed steward can take the money and vote honestly anyway. An unverifiable bribe buys nothing.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="faq-no">05</span><span class="faq-q">What stops someone from creating a thousand accounts?</span><span class="faq-mk" aria-hidden="true">&rsaquo;</span></summary>
+        <div class="faq-a"><p>Every account begins with the same irreversible creation sacrifice; a thousand accounts cost a thousand sacrifices, with no volume discount. Karma flows only from settled dealings with independent counterparties, so a ring that praises itself has no inflow. Telling persons apart without documents is an unsolved problem. The protocol raises the cost of pretending until it stops paying; it does not claim to make it impossible.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="faq-no">06</span><span class="faq-q">What happens if the quorum never delivers a verdict?</span><span class="faq-mk" aria-hidden="true">&rsaquo;</span></summary>
+        <div class="faq-a"><p>The verdict has a deadline that no one can hurry. Every signing round either completes or names the withholders; a named withholder pays and loses its seat in the retry. Failing every verdict, a pre-signed default becomes valid after a generous delay: the outcome the record itself committed, or, where the record commits nothing, a refund to the two traders. A stall burns the staller and captures nothing.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="faq-no">07</span><span class="faq-q">What can it <em>not</em> judge?</span><span class="faq-mk" aria-hidden="true">&rsaquo;</span></summary>
+        <div class="faq-a"><p>Claims that rest on facts that cannot reach the record. If the evidence cannot be checked, the quorum cannot weigh it, and the protocol says so rather than guessing. Private, reversible payment rails wait until a checkable proof exists. And it rules on the trade, never on the person: your beliefs, your politics, your life sit outside its jurisdiction.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="faq-no">08</span><span class="faq-q">Is this legal? Who is liable?</span><span class="faq-mk" aria-hidden="true">&rsaquo;</span></summary>
+        <div class="faq-a"><p>The quorum attests and never holds funds. The two traders are the only custodians of their own escrow, at every moment. There is no company to sue, no fee-taker to fine, no owner to subpoena. The protocol itself is public-domain text and mathematics.</p></div>
+      </details>
+
+    </div>
+
+    <p class="faq-more rv">A harder question? <a href="#contribute">Attack the design.</a></p>
+  </div>
+</section>
+
+<!-- ============ CONTRIBUTE ============ -->
+<section class="section contribute" id="contribute">
+  <div class="inner narrow">
+    <p class="eyebrow rv">Contribute</p>
+    <h2 class="statement rv">This exists only if people build it.</h2>
+    <p class="lead rv">The repository holds one thing today: the whitepaper. Everything else is open, and yours to build. A protocol with no company behind it moves only by the people who decide it should.</p>
+    <div class="ways">
+      <div class="way rv"><span class="d">&rsaquo;</span><span><b>Write the code.</b> This is the one that matters. Turn the paper into a running protocol. Open a pull request; a human reviews and approves every merge.</span></div>
+      <div class="way rv"><span class="d">&rsaquo;</span><span><b>Attack the design.</b> Find the flaw. The limits are written down on purpose.</span></div>
+      <div class="way rv"><span class="d">&rsaquo;</span><span><b>Carry the reputation.</b> Build a place that reads karma, so people earn standing they own.</span></div>
+      <div class="way rv"><span class="d">&rsaquo;</span><span><b>Fund the work.</b> Grants and patronage, the way open protocols are funded. No token, no equity.</span></div>
+    </div>
+    <div class="btns rv" style="margin-top:2.6rem">
+      <a class="b b-primary" href="https://github.com/nownto/nown" rel="noopener">Contribute on GitHub</a>
+      <a class="b b-ghost" href="nown-whitepaper.html">Read the whitepaper first</a>
+    </div>
+    <p class="disc rv">No token. No sale. No equity. You contribute because it should exist.<br>Released into the public domain under the Unlicense. No rights reserved. No owner.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="rule-top">
+  <div class="inner">
+    <div class="col">
+      <div class="word wm"><span class="top">NOWN</span></div>
+      <p>A peer-to-peer protocol for portable trust<br>and merit-based arbitration.</p>
+    </div>
+    <div class="col">
+      <p><a href="nown-whitepaper.html">Whitepaper</a></p>
+      <p><a href="https://github.com/nownto/nown" rel="noopener">GitHub</a></p>
+      <p><a href="#contribute">Contribute</a></p>
+    </div>
+    <div class="col">
+      <p>Ownerless &middot; no token &middot; no company</p>
+      <p>A design and research draft, not running code</p>
+      <p>Public domain &middot; the Unlicense &middot; no owner</p>
+    </div>
+    <p class="sig">Portable merit. Action driven. Nown to all.</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var root=document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- theme ---- */
+  var themeBtn=document.getElementById('themeBtn'), themeIcon=document.getElementById('themeIcon');
+  var sun='M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4l1.4-1.4M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z';
+  var moon='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z';
+  function stored(){ try{ return localStorage.getItem('nown-theme'); }catch(e){ return null; } }
+  function systemDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  function apply(t){ root.setAttribute('data-theme', t); themeIcon.querySelector('path').setAttribute('d', t==='dark'?sun:moon); readColors(); }
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    apply(next); try{ localStorage.setItem('nown-theme', next); }catch(e){}
+  });
+
+  /* ---- nav shadow on scroll ---- */
+  var nav=document.getElementById('nav');
+  function onscroll(){ nav.classList.toggle('scrolled', window.pageYOffset>10); }
+  document.addEventListener('scroll', onscroll, {passive:true}); onscroll();
+
+  /* ---- reveal (enhance only) ---- */
+  if(reduce){ [].forEach.call(document.querySelectorAll('.rv'), function(el){ el.classList.add('in'); }); }
+  else {
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -10% 0px', threshold:.08});
+    [].forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+    // safety: if anything is still hidden after load, reveal it
+    window.addEventListener('load', function(){ setTimeout(function(){
+      [].forEach.call(document.querySelectorAll('.rv:not(.in)'), function(el){
+        if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
+      });
+    }, 400); });
+  }
+
+  /* ---- sortition canvas: a field of many, a quorum selected at random ---- */
+  var cv=document.getElementById('sortition'), ctx=cv&&cv.getContext&&cv.getContext('2d');
+  var cRule='#c4bcac', cBronze='#825f27';
+  function readColors(){
+    var cs=getComputedStyle(root);
+    cRule=(cs.getPropertyValue('--rule-2')||cRule).trim();
+    cBronze=(cs.getPropertyValue('--bronze')||cBronze).trim();
+  }
+  apply(stored() || (systemDark() ? 'dark' : 'light'));
+
+  if(ctx){
+    var dots=[], W=0, H=0, dpr=Math.min(window.devicePixelRatio||1, 2);
+    function layout(){
+      var r=cv.getBoundingClientRect(); W=r.width; H=r.height;
+      cv.width=Math.max(1,W*dpr); cv.height=Math.max(1,H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+      dots=[];
+      var gap=Math.max(38, Math.min(64, W/22));
+      for(var y=gap*0.6; y<H-gap*0.3; y+=gap){
+        for(var x=gap*0.6; x<W-gap*0.3; x+=gap){
+          dots.push({ x:x+(pseudo(x,y)-0.5)*gap*0.5, y:y+(pseudo(y,x)-0.5)*gap*0.5, lit:0, tgt:0, ph:pseudo(x*y,7)*6.28 });
+        }
+      }
+    }
+    function pseudo(a,b){ var s=Math.sin(a*12.9898+b*78.233)*43758.5453; return s-Math.floor(s); }
+    var quorum=[], nextDraw=0, drawn=false;
+    function pickQuorum(t){
+      dots.forEach(function(d){ d.tgt=0; });
+      quorum=[]; var k=Math.min(7, dots.length); var seen={};
+      for(var i=0;i<k;i++){
+        var idx=Math.floor(pseudo(t*0.001+i*13.7, i*3.1)*dots.length)%dots.length;
+        var guard=0; while(seen[idx] && guard<20){ idx=(idx+7)%dots.length; guard++; }
+        seen[idx]=1; if(dots[idx]){ dots[idx].tgt=1; quorum.push(dots[idx]); }
+      }
+    }
+    var t0=0;
+    function frame(t){
+      if(!t0) t0=t;
+      if(!reduce && t>nextDraw){ pickQuorum(t); nextDraw=t+4200; }
+      ctx.clearRect(0,0,W,H);
+      // faint links among the drawn quorum
+      if(quorum.length>1){
+        ctx.strokeStyle=hexA(cBronze,0.10*avgLit()); ctx.lineWidth=1;
+        for(var i=0;i<quorum.length;i++){ for(var j=i+1;j<quorum.length;j++){
+          ctx.beginPath(); ctx.moveTo(quorum[i].x,quorum[i].y); ctx.lineTo(quorum[j].x,quorum[j].y); ctx.stroke();
+        } }
+      }
+      for(var n=0;n<dots.length;n++){
+        var d=dots[n];
+        d.lit += (d.tgt-d.lit)*0.06;
+        var breathe = reduce?0:(Math.sin(t*0.0011+d.ph)*0.18+0.18);
+        var base=1.4+breathe;
+        var r=base + d.lit*2.7;
+        ctx.beginPath(); ctx.arc(d.x,d.y,r,0,6.2832);
+        ctx.fillStyle = d.lit>0.02 ? mix(cRule,cBronze,d.lit) : hexA(cRule, 0.42+breathe*0.5);
+        ctx.globalAlpha = 0.5 + d.lit*0.5;
+        ctx.fill(); ctx.globalAlpha=1;
+        if(d.lit>0.3){ ctx.beginPath(); ctx.arc(d.x,d.y,r+3+d.lit*3,0,6.2832); ctx.strokeStyle=hexA(cBronze,0.25*d.lit); ctx.lineWidth=1; ctx.stroke(); }
+      }
+      requestAnimationFrame(frame);
+    }
+    function avgLit(){ var s=0; quorum.forEach(function(d){ s+=d.lit; }); return quorum.length? s/quorum.length : 0; }
+    function toRGB(c){ c=c.trim(); if(c[0]==='#'){ if(c.length===4) c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]; return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]; } var m=c.match(/\d+/g); return m?[+m[0],+m[1],+m[2]]:[150,150,150]; }
+    function mix(a,b,t){ var A=toRGB(a),B=toRGB(b); return 'rgb('+Math.round(A[0]+(B[0]-A[0])*t)+','+Math.round(A[1]+(B[1]-A[1])*t)+','+Math.round(A[2]+(B[2]-A[2])*t)+')'; }
+    function hexA(c,a){ var R=toRGB(c); return 'rgba('+R[0]+','+R[1]+','+R[2]+','+a.toFixed(3)+')'; }
+    var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(layout,150); });
+    layout();
+    if(reduce){ pickQuorum(1000); dots.forEach(function(d){ d.lit=d.tgt; }); frame(0); }
+    else { requestAnimationFrame(frame); }
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var sec=document.getElementById('karma-time'); if(!sec) return;
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- act one: staggered line draw on first view (never gates content) ---- */
+  var fig=document.getElementById('kt-fig1');
+  if(!reduce && fig && 'IntersectionObserver' in window){
+    sec.classList.add('kt-armed');
+    var played=false;
+    function play(){ if(played) return; played=true;
+      requestAnimationFrame(function(){ sec.classList.add('kt-play'); }); }
+    var io=new IntersectionObserver(function(es){
+      for(var i=0;i<es.length;i++){ if(es[i].isIntersecting){ play(); io.disconnect(); return; } }
+    },{threshold:.3});
+    io.observe(fig);
+    setTimeout(function(){ if(!played){
+      var r=fig.getBoundingClientRect();
+      if(r.top<window.innerHeight && r.bottom>0) play();
+    } },2500);
+    setTimeout(play,8000); /* hard release: lines can never stay hidden */
+  }
+
+  /* ---- toy model (an illustration, matching the baked curves) ----
+     ceiling(s): tenure cap, rises only with service time s
+     conduct(s): honest accrual, compounds sublinearly under the ceiling
+     lift(c):    diminishing capital term, identical for both operators   */
+  function ceil(s){ return 10+90*(1-Math.exp(-s/6)); }
+  function conduct(s){ return .88*ceil(s)*(1-Math.exp(-s/3)); }
+  function lift(c){ return 8*(1-Math.exp(-c/10)); }
+  var ML=48, MT=16, PW=576, PH=288;
+  function X(t){ return ML+PW/10*t; }
+  function Y(v){ return MT+PH*(1-v/100); }
+  function dPath(f,t0){
+    var d='', n=Math.round((10-t0)*10), i, t;
+    for(i=0;i<=n;i++){ t=t0+i/10; d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(f(t)).toFixed(1); }
+    return d;
+  }
+
+  /* ---- act two: two equal operators, different start years ---- */
+  var sA=document.getElementById('kt-ja'), sB=document.getElementById('kt-jb'), sC=document.getElementById('kt-cap');
+  if(!sA||!sB||!sC) return;
+  var vA=document.getElementById('kt-va'), vB=document.getElementById('kt-vb'), vC=document.getElementById('kt-vc'),
+      pA=document.getElementById('kt-pa'), pB=document.getElementById('kt-pb'),
+      cA=document.getElementById('kt-ca'), cB=document.getElementById('kt-cb'),
+      lA=document.getElementById('kt-la'), lB=document.getElementById('kt-lb'),
+      read=document.getElementById('kt-read');
+
+  function op(j,L){ return function(t){ var s=t-j; return s<=0?0:Math.min(ceil(s), conduct(s)+L); }; }
+  function R(v){ return Math.round(v); }
+
+  function render(){
+    var ja=+sA.value, jb=+sB.value, c=+sC.value, L=lift(c);
+    vA.textContent='year '+ja; vB.textContent='year '+jb; vC.textContent=c+'× escrow';
+    sA.setAttribute('aria-valuetext','year '+ja);
+    sB.setAttribute('aria-valuetext','year '+jb);
+    sC.setAttribute('aria-valuetext',c+' times escrow');
+    var fA=op(ja,L), fB=op(jb,L);
+    pA.setAttribute('d', dPath(fA,ja));
+    pB.setAttribute('d', dPath(fB,jb));
+    cA.setAttribute('d', dPath(function(t){ return ceil(t-ja); },ja));
+    cB.setAttribute('d', dPath(function(t){ return ceil(t-jb); },jb));
+    var kA=fA(10), kB=fB(10), yA=Y(kA), yB=Y(kB);
+    if(Math.abs(yA-yB)<14){ var m=(yA+yB)/2, hi=Math.min(yA,yB);
+      if(yA===hi){ yA=m-7; yB=m+7; } else { yB=m-7; yA=m+7; } }
+    lA.setAttribute('y',(yA+4).toFixed(1)); lA.textContent='A · '+R(kA);
+    lB.setAttribute('y',(yB+4).toFixed(1)); lB.textContent='B · '+R(kB);
+
+    var html;
+    if(ja===jb){
+      html='Same conduct, same capital, same start. A and B stand equal at <b>'+R(kA)+'&nbsp;karma</b>. There is no gap for money to close.';
+      if(c>0) html+=' Capital lifted both by +'+L.toFixed(1)+'. Equals stay equal.';
+    } else {
+      var later = jb>ja ? 'B' : 'A', senior = jb>ja ? 'A' : 'B';
+      var kL = jb>ja ? kB : kA, kS = jb>ja ? kA : kB;
+      var d = Math.abs(jb-ja), pct = R(100*kL/kS);
+      html='Same conduct, same capital. '+later+' joined '+d+'&nbsp;year'+(d>1?'s':'')+
+        ' later and stands at <b>'+pct+'% of '+senior+'</b>: '+R(kL)+'&nbsp;karma against&nbsp;'+R(kS)+
+        '. Nothing but time closes the rest.';
+      if(c>0) html+=' Capital lifted both by +'+L.toFixed(1)+'. The gap of <b>'+R(kS-kL)+'&nbsp;karma</b> did not move.';
+    }
+    read.innerHTML=html;
+  }
+  sA.addEventListener('input',render);
+  sB.addEventListener('input',render);
+  sC.addEventListener('input',render);
+  render();
+})();
+
+/* ===== */
+
+(function(){
+  var sec=document.getElementById('case'); if(!sec) return;
+  var stage=sec.querySelector('.case-stage');
+  var svg=stage.querySelector('svg');
+  var NS='http://www.w3.org/2000/svg';
+  var titles=['Agreement','Funding','The break','The draw','Sealed verdict','Execution'];
+
+  /* deterministic dot field; seven stewards lit in bronze */
+  (function(){
+    var g=svg.querySelector('.cs-fieldg'); if(!g) return;
+    function ps(a,b){ var s=Math.sin(a*12.9898+b*78.233)*43758.5453; return s-Math.floor(s); }
+    var stew={3:1,8:1,13:1,19:1,22:1,28:1,32:1}, i=0;
+    for(var r=0;r<4;r++){ for(var c=0;c<9;c++,i++){
+      var x=300+c*45+(ps(c+1,r+1)-.5)*14, y=158+r*30+(ps(r+1,c+1)-.5)*12;
+      if(stew[i]){
+        var ring=document.createElementNS(NS,'circle');
+        ring.setAttribute('cx',x); ring.setAttribute('cy',y); ring.setAttribute('r','8.5');
+        ring.setAttribute('fill','none'); ring.setAttribute('stroke','var(--bronze)');
+        ring.setAttribute('stroke-width','1'); ring.setAttribute('opacity','.8');
+        g.appendChild(ring);
+      }
+      var d=document.createElementNS(NS,'circle');
+      d.setAttribute('cx',x); d.setAttribute('cy',y); d.setAttribute('r',stew[i]?4:2.6);
+      d.setAttribute('fill',stew[i]?'var(--bronze)':'var(--rule-2)');
+      if(!stew[i]) d.setAttribute('opacity','.75');
+      g.appendChild(d);
+    } }
+  })();
+
+  var caps=[].map.call(sec.querySelectorAll('.case-caps li'),function(li){ return li.textContent; });
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reduced motion: replace the live stage with a static six-panel storyboard */
+  if(reduce){
+    var board=sec.querySelector('.case-board');
+    for(var k=1;k<=6;k++){
+      var p=document.createElement('div'); p.className='case-panel';
+      var h=document.createElement('p'); h.className='case-panel-k';
+      h.textContent='step '+k+' of 6 · '+titles[k-1]; p.appendChild(h);
+      var st=document.createElement('div'); st.className='fig-frame case-stage';
+      st.setAttribute('data-step',k);
+      var cl=svg.cloneNode(true);
+      cl.setAttribute('aria-hidden','true'); cl.removeAttribute('role'); cl.removeAttribute('aria-labelledby');
+      [].forEach.call(cl.querySelectorAll('[id]'),function(n){ n.removeAttribute('id'); });
+      st.appendChild(cl); p.appendChild(st);
+      var c=document.createElement('p'); c.className='case-panel-cap'; c.textContent=caps[k-1];
+      p.appendChild(c); board.appendChild(p);
+    }
+    board.hidden=false; sec.setAttribute('data-mode','board');
+    return;
+  }
+
+  /* live step-through */
+  sec.setAttribute('data-mode','live');
+  var cur=1;
+  var count=sec.querySelector('.case-count'), live=sec.querySelector('.case-sr');
+  var prev=sec.querySelector('.case-prev'), next=sec.querySelector('.case-next');
+  var dots=[].slice.call(sec.querySelectorAll('.case-dot'));
+  var lis=[].slice.call(sec.querySelectorAll('.case-caps li'));
+  function setStep(k,announce){
+    cur=Math.max(1,Math.min(6,k));
+    stage.setAttribute('data-step',cur);
+    count.textContent='step '+cur+' of 6';
+    prev.disabled=(cur===1); next.disabled=(cur===6);
+    dots.forEach(function(d,i){
+      if(i===cur-1) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current');
+    });
+    lis.forEach(function(li,i){ li.classList.toggle('on',i===cur-1); });
+    if(announce) live.textContent='Step '+cur+' of 6, '+titles[cur-1]+'. '+caps[cur-1];
+  }
+  prev.addEventListener('click',function(){ setStep(cur-1,true); });
+  next.addEventListener('click',function(){ setStep(cur+1,true); });
+  dots.forEach(function(d){
+    d.addEventListener('click',function(){ setStep(+d.getAttribute('data-step'),true); });
+  });
+  sec.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){ setStep(cur+1,true); e.preventDefault(); }
+    else if(e.key==='ArrowLeft'){ setStep(cur-1,true); e.preventDefault(); }
+    else if(e.key==='Home'){ setStep(1,true); e.preventDefault(); }
+    else if(e.key==='End'){ setStep(6,true); e.preventDefault(); }
+  });
+  setStep(1,false);
+})();
+
+/* ===== */
+
+(function(){
+'use strict';
+var sec=document.getElementById('simulations'); if(!sec) return;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var root=document.documentElement, TAU=Math.PI*2;
+var MONO='"SFMono-Regular","SF Mono",Menlo,Consolas,monospace';
+function q(s){ return sec.querySelector(s); }
+var C={}, KEYS=['ink','ink-2','ink-3','rule','rule-2','bronze','bronze-2','paper','paper-2','paper-3'];
+function pal(){ var cs=getComputedStyle(root); KEYS.forEach(function(k){ var v=cs.getPropertyValue('--'+k).trim(); if(v) C[k]=v; }); }
+function toRGB(c){ c=c.trim(); if(c[0]==='#'){ if(c.length===4) c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]; return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]; } var m=c.match(/\d+/g); return m?[+m[0],+m[1],+m[2]]:[128,128,128]; }
+function hexA(c,a){ var r=toRGB(c); return 'rgba('+r[0]+','+r[1]+','+r[2]+','+Math.max(0,Math.min(1,a)).toFixed(3)+')'; }
+function mix(a,b,t){ var A=toRGB(a),B=toRGB(b); return 'rgb('+Math.round(A[0]+(B[0]-A[0])*t)+','+Math.round(A[1]+(B[1]-A[1])*t)+','+Math.round(A[2]+(B[2]-A[2])*t)+')'; }
+function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+function times(c){ return c>=10 ? Math.round(c)+'×' : (Math.round(c*10)/10).toFixed(1)+'×'; }
+function sample(arr,n){ var a=arr.slice(), out=[]; n=Math.min(n,a.length); for(var i=0;i<n;i++){ var j=i+Math.floor(Math.random()*(a.length-i)); var t=a[i]; a[i]=a[j]; a[j]=t; out.push(a[i]); } return out; }
+function fit(cv){ var r=cv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.max(1,Math.round(r.width*dpr)); cv.height=Math.max(1,Math.round(r.height*dpr));
+  var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); return { w:r.width, h:r.height }; }
+function Ledger(panelEl){
+  var cost=panelEl.querySelector('[data-r="cost"]'), gain=panelEl.querySelector('[data-r="gain"]'),
+      sub=panelEl.querySelector('[data-r="sub"]'), ver=panelEl.querySelector('[data-r="verdict"]');
+  return { set:function(c,g,s,v){ cost.textContent=fmt(c); gain.textContent=fmt(g); if(s!=null) sub.innerHTML=s; if(v!=null) ver.textContent=v; } };
+}
+pal();
+
+/* ================= SIM 1 : capture the quorum ================= */
+var sim1=(function(){
+  var cv=q('#sim1cv'), ctx=cv.getContext('2d'), st=q('#sim1st'), led=Ledger(q('#simpanel1'));
+  var W=0,H=0,cx=0,cy=0,EX=0,EY=0, N0=300, KT=0.62, RtN=0.10+0.90*(1-KT);
+  var dots=[], panel=[], lastPanel=[], drawNo=0, nextDraw=0;
+  var bribes=0, minting=0, bought=0;
+  function seed(){
+    dots=[];
+    for(var i=0;i<N0;i++){
+      var k=(i<34)? KT+Math.random()*(1-KT) : Math.pow(Math.random(),2.4)*0.9;
+      dots.push({ k:k, a:Math.random()*TAU, j:(Math.random()-0.5), boost:0, flash:0, lit:0, tgt:0, born:0 });
+    }
+  }
+  function rN(d){ var r=(0.10+0.90*(1-d.k))*(1+d.j*0.07); if(d.boost>0.01) r=Math.max(RtN+0.035, r-d.boost*0.10); return Math.min(r,0.99); }
+  function px(d){ return cx+Math.cos(d.a)*EX*rN(d); }
+  function py(d){ return cy+Math.sin(d.a)*EY*rN(d); }
+  function resize(){ var s=fit(cv); W=s.w; H=s.h; cx=W/2; cy=H/2; EX=W/2-18; EY=H/2-16; }
+  function pick(){
+    lastPanel=panel; dots.forEach(function(d){ d.tgt=0; });
+    panel=sample(dots.filter(function(d){ return d.k>=KT; }),7);
+    panel.forEach(function(d){ d.tgt=1; }); drawNo++;
+  }
+  function cost(){ return bribes+minting+bought; }
+  function ledger(sub){
+    var c=cost(), v = c>0 ? 'Cost '+times(c/100)+' the prize. Captured nothing.' : 'No attack yet. The draw runs regardless.';
+    var parts=[]; if(bribes)parts.push('bribes '+fmt(bribes)); if(minting)parts.push('minting '+fmt(minting)); if(bought)parts.push('bought karma '+fmt(bought));
+    led.set(c,0,parts.length?parts.join(' &middot; '):'&mdash;',v);
+    if(sub) st.textContent=sub;
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    ctx.setLineDash([4,5]); ctx.strokeStyle=hexA(C['rule-2'],0.95); ctx.lineWidth=1;
+    ctx.beginPath(); ctx.ellipse(cx,cy,EX*RtN,EY*RtN,0,0,TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font='600 8.5px '+MONO; ctx.textAlign='center'; ctx.fillStyle=hexA(C['ink-3'],0.95);
+    ctx.fillText('KARMA THRESHOLD · PRICED IN TIME', cx, cy-EY*RtN-8);
+    if(panel.length>1){
+      var al=0; panel.forEach(function(d){ al+=d.lit; }); al/=panel.length;
+      ctx.strokeStyle=hexA(C.bronze,0.13*al); ctx.lineWidth=1;
+      for(var i=0;i<panel.length;i++) for(var j=i+1;j<panel.length;j++){
+        ctx.beginPath(); ctx.moveTo(px(panel[i]),py(panel[i])); ctx.lineTo(px(panel[j]),py(panel[j])); ctx.stroke();
+      }
+    }
+    for(var n=0;n<dots.length;n++){
+      var d=dots[n];
+      d.lit+=(d.tgt-d.lit)*(reduce?1:0.07);
+      if(!reduce){ d.boost*=0.985; d.flash*=0.96; } else { d.boost=0; d.flash=0; }
+      var grow = d.born&&!reduce ? Math.min(1,(t-d.born)/500) : 1;
+      var r=(1.1+d.k*2.6)*(1+d.boost*1.1)*Math.max(0.05,grow) + d.lit*2.4;
+      var x=px(d), y=py(d);
+      ctx.beginPath(); ctx.arc(x,y,r,0,TAU);
+      ctx.fillStyle = d.lit>0.03 ? mix(C['rule-2'],C.bronze,d.lit) : hexA(C['rule-2'],0.55+d.k*0.35);
+      ctx.fill();
+      if(d.lit>0.3){ ctx.beginPath(); ctx.arc(x,y,r+3+d.lit*3,0,TAU); ctx.strokeStyle=hexA(C.bronze,0.28*d.lit); ctx.lineWidth=1; ctx.stroke(); }
+      if(d.flash>0.05){ ctx.beginPath(); ctx.arc(x,y,r+4,0,TAU); ctx.strokeStyle=hexA(C['ink-3'],0.7*d.flash); ctx.lineWidth=1.2; ctx.stroke(); }
+    }
+  }
+  function tick(t){
+    if(t>nextDraw){ pick(); nextDraw=t+3900; st.textContent='Draw №'+drawNo+' · seven drawn, all from inside the ring.'; }
+    draw(t);
+  }
+  function bribe(){
+    var tg=lastPanel.length?lastPanel:panel;
+    tg.forEach(function(d){ d.flash=1; });
+    bribes+=210; nextDraw=0;
+    ledger('Bribe paid to the seven who just served. The next panel is a fresh draw. The money is gone.');
+    if(reduce){ pick(); dots.forEach(function(d){ d.lit=d.tgt; }); draw(0); }
+  }
+  function mint(){
+    var now=performance.now();
+    for(var i=0;i<50;i++) dots.push({ k:0.02+Math.random()*0.05, a:Math.random()*TAU, j:(Math.random()-0.5)*0.3, boost:0, flash:0, lit:0, tgt:0, born:now });
+    minting+=400;
+    ledger('50 accounts minted at the rim, sacrifice paid on each. None crosses the ring. Draws keep landing inside it.');
+    if(reduce) draw(0);
+  }
+  function buy(){
+    sample(dots.filter(function(d){ return d.k<0.55; }),36).forEach(function(d){ d.boost=1; });
+    bought+=150;
+    ledger(reduce ? 'Karma bought, and already decayed. The ceiling is time, and time cannot be bought.'
+                  : 'Karma bought. Watch it swell, then decay: bought volume fades, the time ceiling holds.');
+    if(reduce) draw(0);
+  }
+  function reset(){
+    bribes=minting=bought=0; drawNo=0; nextDraw=0; seed(); pick();
+    if(reduce) dots.forEach(function(d){ d.lit=d.tgt; });
+    ledger(); st.textContent='Watch the draw run. Then attack it.'; draw(0);
+  }
+  q('#s1bribe').addEventListener('click',bribe);
+  q('#s1mint').addEventListener('click',mint);
+  q('#s1buy').addEventListener('click',buy);
+  q('#s1reset').addEventListener('click',reset);
+  seed();
+  return { tick:tick, resize:resize,
+    onshow:function(){ resize(); if(!panel.length){ pick(); if(reduce) dots.forEach(function(d){ d.lit=d.tgt; }); } draw(0); },
+    redraw:function(){ draw(0); } };
+})();
+
+/* ================= SIM 2 : poison the vouch graph ================= */
+var sim2=(function(){
+  var cv=q('#sim2cv'), ctx=cv.getContext('2d'), st=q('#sim2st'), led=Ledger(q('#simpanel2'));
+  var W=0,H=0, mn=[], me=[], flows=[], seekers=[], rcx=0, rcy=0, rr=60;
+  var S=3, SMAX=12, bled=[], bleedT=[], fraudPhase=0, pulse=0, done=false, running=false;
+  var SAC=8, STAKE=40, DEP=50, TAKE=100, stakes=0, timers=[];
+  function resize(){
+    var s=fit(cv); W=s.w; H=s.h;
+    rcx=W*0.76; rcy=H*0.52; rr=Math.max(40,Math.min(H*0.30,W*0.155));
+    mn=[]; var tries=0, md=Math.pow(Math.min(W,H)*0.11,2);
+    while(mn.length<30&&tries<900){ tries++;
+      var x=(0.06+0.47*Math.random())*W, y=(0.13+0.74*Math.random())*H, ok=true;
+      for(var i=0;i<mn.length;i++){ var dx=mn[i].x-x,dy=mn[i].y-y; if(dx*dx+dy*dy<md){ ok=false; break; } }
+      if(ok) mn.push({ x:x, y:y, k:0.3+Math.random()*0.7 });
+    }
+    me=[]; var key={};
+    mn.forEach(function(a,i){
+      var ds=mn.map(function(b,j){ return { j:j, d:(a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y) }; }).sort(function(p,r){ return p.d-r.d; });
+      for(var n=1;n<=2&&n<ds.length;n++){ var j=ds[n].j, kk=Math.min(i,j)+'-'+Math.max(i,j); if(!key[kk]){ key[kk]=1; me.push([i,j]); } }
+    });
+    flows=[]; for(var f=0;f<38;f++) flows.push({ e:Math.floor(Math.random()*me.length), t:Math.random(), sp:0.004+Math.random()*0.006 });
+    seekers=[]; for(var sk=0;sk<7;sk++) seekers.push({ n:Math.floor(Math.random()*mn.length), t:Math.random()*0.6, sp:0.003+Math.random()*0.003 });
+  }
+  function sy(i){ var a=-Math.PI/2+i*TAU/S; return { x:rcx+Math.cos(a)*rr*0.68, y:rcy+Math.sin(a)*rr*0.68 }; }
+  function defIdx(){ var best=0,bx=1e9; for(var i=0;i<S;i++){ var p=sy(i); if(p.x<bx){ bx=p.x; best=i; } } return best; }
+  function target(){ var best=0,bx=-1e9; for(var i=0;i<mn.length;i++) if(mn[i].x>bx){ bx=mn[i].x; best=i; } return mn[best]; }
+  function cost(){ return S*SAC + stakes + (fraudPhase>=3?DEP:0); }
+  function ledger(msg){
+    var parts=['sacrifices '+fmt(S*SAC)];
+    if(fraudPhase>=3) parts.push('deposit '+fmt(DEP));
+    if(stakes) parts.push('stakes bled '+fmt(stakes));
+    var v;
+    if(done) v='Took '+fmt(TAKE)+'. Paid '+fmt(cost())+'. Cost '+times(cost()/TAKE)+' the takings.';
+    else if(fraudPhase>0) v='The verdict landed. The chargeback is following every vouch.';
+    else v='Ring karma ≈ 0. Nothing flows in.';
+    led.set(cost(), fraudPhase>0?TAKE:0, parts.join(' &middot; '), v);
+    if(msg) st.textContent=msg;
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle=hexA(C.rule,0.9); ctx.lineWidth=1;
+    me.forEach(function(e){ ctx.beginPath(); ctx.moveTo(mn[e[0]].x,mn[e[0]].y); ctx.lineTo(mn[e[1]].x,mn[e[1]].y); ctx.stroke(); });
+    if(!reduce){
+      flows.forEach(function(p){ p.t+=p.sp; if(p.t>1){ p.t=0; p.e=Math.floor(Math.random()*me.length); }
+        var e=me[p.e], x=mn[e[0]].x+(mn[e[1]].x-mn[e[0]].x)*p.t, y=mn[e[0]].y+(mn[e[1]].y-mn[e[0]].y)*p.t;
+        ctx.beginPath(); ctx.arc(x,y,1.3,0,TAU); ctx.fillStyle=hexA(C.bronze,0.4); ctx.fill(); });
+      seekers.forEach(function(p){ p.t+=p.sp; if(p.t>0.62){ p.t=0; p.n=Math.floor(Math.random()*mn.length); }
+        var n=mn[p.n], tx=rcx-rr*1.2, x=n.x+(tx-n.x)*p.t, y=n.y+(rcy-n.y)*p.t;
+        ctx.beginPath(); ctx.arc(x,y,1.3,0,TAU); ctx.fillStyle=hexA(C.bronze,Math.max(0,0.42*(1-p.t*1.6))); ctx.fill(); });
+    } else {
+      seekers.forEach(function(p){ var n=mn[p.n], tx=rcx-rr*1.2, tt=Math.min(p.t,0.5), x=n.x+(tx-n.x)*tt, y=n.y+(rcy-n.y)*tt;
+        ctx.beginPath(); ctx.arc(x,y,1.3,0,TAU); ctx.fillStyle=hexA(C.bronze,Math.max(0.05,0.35*(1-tt*1.6))); ctx.fill(); });
+    }
+    mn.forEach(function(n){ ctx.beginPath(); ctx.arc(n.x,n.y,1.4+n.k*2.2,0,TAU); ctx.fillStyle=hexA(C['ink-3'],0.8); ctx.fill(); });
+    ctx.font='600 8.5px '+MONO; ctx.textAlign='center'; ctx.fillStyle=hexA(C['ink-3'],0.95);
+    ctx.fillText('THE WEB OF TRUST', W*0.30, H*0.07+6);
+    var edges=[]; for(var i=0;i<S;i++){ edges.push([i,(i+1)%S]); if(S>=5) edges.push([i,(i+2)%S]); }
+    edges.forEach(function(e){ var a=sy(e[0]), b=sy(e[1]);
+      var dead=Math.min(bleedT[e[0]]||0,bleedT[e[1]]||0);
+      ctx.strokeStyle=hexA(C['rule-2'],0.9-dead*0.6); ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); });
+    if(fraudPhase>=1&&S>0){ var d0=sy(defIdx()), tg=target();
+      ctx.strokeStyle=hexA(C.ink,0.6); ctx.lineWidth=1.2; ctx.setLineDash([3,3]);
+      ctx.beginPath(); ctx.moveTo(d0.x,d0.y); ctx.lineTo(tg.x,tg.y); ctx.stroke(); ctx.setLineDash([]); }
+    if(pulse>0.02){ var dp=sy(defIdx());
+      ctx.beginPath(); ctx.arc(dp.x,dp.y,10+(1-pulse)*26,0,TAU); ctx.strokeStyle=hexA(C.bronze,0.5*pulse); ctx.lineWidth=1.4; ctx.stroke();
+      if(!reduce) pulse*=0.965; }
+    for(var s2=0;s2<S;s2++){ var p=sy(s2), b=bleedT[s2]||0;
+      ctx.beginPath(); ctx.arc(p.x,p.y,2,0,TAU);
+      if(b>0.02){ ctx.strokeStyle=hexA(C.bronze,0.85); ctx.lineWidth=1; ctx.stroke();
+        ctx.beginPath(); ctx.arc(p.x,p.y,2+b*7,0,TAU); ctx.strokeStyle=hexA(C.bronze,0.35*(1-b)+0.1); ctx.stroke(); }
+      else { ctx.fillStyle=hexA(C['ink-3'],0.9); ctx.fill(); } }
+    ctx.fillStyle=hexA(C['ink-3'],0.95);
+    ctx.fillText(done?'THE RING · STAKES BLED OUT':'THE VOUCH RING · KARMA ≈ 0', rcx, Math.min(H-8,rcy+rr+16));
+  }
+  function bleedStep(i,ord){
+    if(i>=ord.length){ done=true; running=false;
+      ledger('The chargeback followed every vouch. The ring is spent, and the record remembers each account.');
+      if(reduce) draw(); return; }
+    bled[ord[i]]=1; if(reduce) bleedT[ord[i]]=1; stakes+=STAKE; ledger();
+    timers.push(setTimeout(function(){ bleedStep(i+1,ord); }, reduce?0:240));
+  }
+  function runFraud(){
+    if(running||done||S<2) return; running=true;
+    q('#s2add').disabled=true; q('#s2run').disabled=true;
+    var d0=defIdx(), ord=[];
+    for(var i=0;i<S;i++) ord.push(i);
+    ord.sort(function(a,b){ var da=Math.min((a-d0+S)%S,(d0-a+S)%S), db=Math.min((b-d0+S)%S,(d0-b+S)%S); return da-db; });
+    fraudPhase=1;
+    ledger('A ring account defects in a trade with a real one. Takings: 100. A dispute opens.');
+    if(reduce) draw();
+    timers.push(setTimeout(function(){ fraudPhase=2; pulse=1;
+      st.textContent='Quorum drawn at random, far from both sides. Verdict: fraud. Now the vouches answer for it.';
+      if(reduce) draw();
+      timers.push(setTimeout(function(){ fraudPhase=3; bleedStep(0,ord); }, reduce?0:800));
+    }, reduce?0:900));
+  }
+  function addSybil(){
+    if(S>=SMAX||done||running) return; S++;
+    ledger('Sybil №'+S+' added, sacrifice paid. The ring vouches only for itself: ring karma stays ≈ 0.');
+    if(S>=SMAX) q('#s2add').disabled=true;
+    if(reduce) draw();
+  }
+  function reset(){
+    timers.forEach(clearTimeout); timers=[];
+    S=3; bled=[]; bleedT=[]; fraudPhase=0; pulse=0; done=false; running=false; stakes=0;
+    q('#s2add').disabled=false; q('#s2run').disabled=false;
+    ledger('Three sybils seeded for you. Their sacrifice is already on the ledger.'); draw();
+  }
+  q('#s2add').addEventListener('click',addSybil);
+  q('#s2run').addEventListener('click',runFraud);
+  q('#s2reset').addEventListener('click',reset);
+  function tick(){ for(var i=0;i<S;i++){ var g=bled[i]||0; bleedT[i]=(bleedT[i]||0)+(g-(bleedT[i]||0))*0.08; } draw(); }
+  return { tick:tick, resize:resize, onshow:function(){ resize(); draw(); }, redraw:draw };
+})();
+
+/* ================= SIM 3 : stall the verdict ================= */
+var sim3=(function(){
+  var bench=q('#s3bench'), st=q('#sim3st'), bar=q('#s3bar'), tl=q('#s3t'), priceEl=q('#s3price'), led=Ledger(q('#simpanel3'));
+  var PRICES=[40,60,90,135,200,300,450,680,1020,1530,2300,3450,5170,7760], BOND=50, WINDOW=11000;
+  var pi=0, bribes=0, bonds=0, phase=1, held={}, heldN=0, locked=true, clockLeft=0, clockOn=false, clockIv=null, timers=[], demoDone=false, stews=[];
+  function ledger(msg){
+    var parts=[]; if(bribes)parts.push('bribes '+fmt(bribes)); if(bonds)parts.push('bonds slashed '+fmt(bonds));
+    led.set(bribes+bonds,0,parts.length?parts.join(' &middot; '):'&mdash;',null);
+    if(msg) st.textContent=msg;
+  }
+  function verdictLine(txt){ led.set(bribes+bonds,0,null,txt); }
+  function build(){
+    bench.innerHTML=''; stews=[]; held={}; heldN=0;
+    for(var i=0;i<7;i++)(function(i){
+      var b=document.createElement('button');
+      b.className='stew'; b.type='button';
+      b.innerHTML='<span class="sn">'+(i+1)+'</span><span class="sb">bond '+BOND+'</span>';
+      b.setAttribute('aria-label','Corrupt steward '+(i+1));
+      b.addEventListener('click',function(){ corrupt(i); });
+      bench.appendChild(b); stews.push(b);
+    })(i);
+    updatePrice();
+  }
+  function updatePrice(){ priceEl.textContent = pi<PRICES.length ? fmt(PRICES[pi]) : '—'; }
+  function setBar(f){ bar.style.width=(f*100).toFixed(1)+'%'; tl.textContent = clockOn ? 'T−'+(clockLeft/1000).toFixed(1)+'s' : '—'; }
+  function startClock(){
+    if(clockOn) return; clockOn=true; clockLeft=WINDOW;
+    var step=reduce?1000:100, last=performance.now();
+    clockIv=setInterval(function(){
+      var now=performance.now(); clockLeft-=(now-last); last=now;
+      if(clockLeft<=0){ clockLeft=0; stopClock(); setBar(1); tl.textContent='T−0.0s'; expire(); return; }
+      setBar(1-clockLeft/WINDOW);
+    },step);
+    setBar(0);
+  }
+  function stopClock(){ clockOn=false; if(clockIv){ clearInterval(clockIv); clockIv=null; } }
+  function corrupt(i){
+    if(locked||held[i]||pi>=PRICES.length) return;
+    bribes+=PRICES[pi]; pi++; held[i]=true; heldN++;
+    stews[i].classList.add('held'); stews[i].disabled=true;
+    stews[i].setAttribute('aria-label','Steward '+(i+1)+' withholding');
+    updatePrice(); startClock();
+    ledger(heldN+' of 7 withholding. The signature needs only 4. The deadline is running.');
+    verdictLine('Bribes paid: '+fmt(bribes)+'. Nothing captured yet.');
+  }
+  function slashHeld(){
+    for(var i=0;i<7;i++) if(held[i]){ stews[i].classList.remove('held'); stews[i].classList.add('slashed'); bonds+=BOND; }
+  }
+  function signRest(){ for(var i=0;i<7;i++) if(!held[i]){ stews[i].classList.add('signed'); stews[i].disabled=true; } }
+  function lockAll(){ locked=true; stews.forEach(function(b){ b.disabled=true; }); }
+  function finalVerdict(extra){
+    var c=bribes+bonds;
+    verdictLine('Burned '+fmt(c)+' for a prize of 100: '+times(c/100)+' the prize. '+extra);
+  }
+  function expire(){
+    lockAll();
+    if(heldN===0){
+      signRest();
+      ledger('Sealed votes in. Signature 7 of 7 · verdict executed. Nothing stalled.');
+      if(bribes+bonds>0) finalVerdict('The stall failed upstream.');
+      return;
+    }
+    if(heldN<=3){
+      ledger('Signing rounds abort: '+heldN+' withheld, each named by the round it killed.');
+      timers.push(setTimeout(function(){
+        slashHeld(); signRest();
+        ledger('Signature complete · '+(7-heldN)+' of 7 · verdict executed. The withholders are slashed.');
+        finalVerdict('The verdict landed anyway.');
+      },reduce?0:1100));
+      return;
+    }
+    if(phase===1){
+      phase=2; slashHeld();
+      ledger('Deadline passed with '+heldN+' withheld, all slashed. The struck seats refill once, in the order the draw fixed, and the clock restarts.');
+      verdictLine('Burned '+fmt(bribes+bonds)+' so far. The case is still alive.');
+      timers.push(setTimeout(function(){ build(); locked=false; startClock(); },reduce?0:1300));
+      return;
+    }
+    slashHeld();
+    ledger('No second redraw. The case defaults: the escrow returns to the traders. Every withholder slashed.');
+    finalVerdict('The prize went home.');
+  }
+  function reset(){
+    timers.forEach(clearTimeout); timers=[]; stopClock();
+    pi=0; bribes=0; bonds=0; phase=1; locked=false;
+    build(); setBar(0); tl.textContent='—';
+    ledger('Seven drawn. Signature needs 4 of 7. Corrupt a steward to begin.');
+    verdictLine('No bribe paid yet.');
+  }
+  function demo(){
+    if(demoDone) return;
+    demoDone=true;
+    if(reduce){ locked=false; return; }
+    st.textContent='A case arrives. Seven stewards drawn at random. Watch one clean signing first.';
+    stews.forEach(function(b,i){ timers.push(setTimeout(function(){ b.classList.add('signed'); },900+i*160)); });
+    timers.push(setTimeout(function(){ st.textContent='Signature 7 of 7 · verdict executed · case closed. No one to stop it.'; },2400));
+    timers.push(setTimeout(function(){ timers=[]; build(); locked=false;
+      st.textContent='Your turn. Corrupt a steward. Each bribe costs more than the last.'; },4500));
+  }
+  q('#s3reset').addEventListener('click',reset);
+  build();
+  return { resize:function(){}, onshow:function(){ demo(); }, redraw:function(){} };
+})();
+
+/* ================= tabs + loop + wiring ================= */
+var sims=[sim1,sim2,sim3];
+var tabs=[].slice.call(sec.querySelectorAll('[role="tab"]'));
+var panels=tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
+var activeIdx=0, visible=false, started=false, raf=null;
+function loop(t){
+  raf=null;
+  var s=sims[activeIdx];
+  if(visible&&s.tick) s.tick(t);
+  if(visible&&!reduce) raf=requestAnimationFrame(loop);
+}
+function ensureLoop(){ if(!raf&&visible&&!reduce) raf=requestAnimationFrame(loop); }
+function select(i){
+  activeIdx=i;
+  tabs.forEach(function(t,j){
+    t.setAttribute('aria-selected', j===i?'true':'false');
+    t.tabIndex = j===i?0:-1;
+    panels[j].hidden = j!==i;
+  });
+  sims[i].onshow();
+  ensureLoop();
+}
+tabs.forEach(function(t,i){
+  t.addEventListener('click',function(){ select(i); });
+  t.addEventListener('keydown',function(e){
+    var k=e.key, n=null;
+    if(k==='ArrowRight') n=(i+1)%tabs.length;
+    else if(k==='ArrowLeft') n=(i+tabs.length-1)%tabs.length;
+    else if(k==='Home') n=0; else if(k==='End') n=tabs.length-1;
+    if(n!==null){ e.preventDefault(); select(n); tabs[n].focus(); }
+  });
+});
+var rt; window.addEventListener('resize',function(){
+  clearTimeout(rt);
+  rt=setTimeout(function(){ sims[activeIdx].resize(); sims[activeIdx].redraw(); },160);
+});
+if('IntersectionObserver' in window && !reduce){
+  new IntersectionObserver(function(en){
+    visible=en.some(function(e){ return e.isIntersecting; });
+    if(visible) ensureLoop();
+  },{threshold:0.12}).observe(sec);
+} else { visible=true; }
+if(window.MutationObserver){
+  new MutationObserver(function(){ pal(); sims[activeIdx].redraw(); })
+    .observe(root,{attributes:true,attributeFilter:['data-theme']});
+}
+select(0);
+})();
+
+/* ===== */
+
+(function(){
+  var sect=document.getElementById('compare'); if(!sect) return;
+  var sc=sect.querySelector('.cmp-scroll'); if(!sc) return;
+  function check(){
+    var canScroll = sc.scrollWidth - sc.clientWidth > 4;
+    var more = canScroll && (sc.scrollWidth - sc.clientWidth - sc.scrollLeft > 4);
+    sect.classList.toggle('cmp-over', more);
+    sc.setAttribute('tabindex', canScroll ? '0' : '-1');
+  }
+  sc.addEventListener('scroll', check, {passive:true});
+  window.addEventListener('resize', check);
+  window.addEventListener('load', check);
+  check();
+})();
+
+/* ===== */
+
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return; /* native <details> snap: fully legible, no animation */
+  [].forEach.call(document.querySelectorAll('#faq details'), function(d){
+    var s=d.querySelector('summary'), a=d.querySelector('.faq-a');
+    if(!s || !a || !a.animate) return;
+    var busy=false;
+    s.addEventListener('click', function(e){
+      e.preventDefault();
+      if(busy) return; busy=true;
+      var ease='cubic-bezier(.2,.7,.2,1)';
+      if(d.open){
+        var h=a.offsetHeight, pb=getComputedStyle(a).paddingBottom;
+        a.style.overflow='hidden';
+        var an=a.animate({height:[h+'px','0px'], paddingBottom:[pb,'0px'], opacity:[1,0]}, {duration:240, easing:ease, fill:'forwards'});
+        an.onfinish=function(){ d.open=false; an.cancel(); a.style.overflow=''; busy=false; };
+        an.oncancel=function(){ a.style.overflow=''; busy=false; };
+      } else {
+        d.open=true;
+        var h2=a.offsetHeight, pb2=getComputedStyle(a).paddingBottom;
+        a.style.overflow='hidden';
+        var an2=a.animate({height:['0px',h2+'px'], paddingBottom:['0px',pb2], opacity:[0,1]}, {duration:300, easing:ease});
+        an2.onfinish=function(){ a.style.overflow=''; busy=false; };
+        an2.oncancel=function(){ a.style.overflow=''; busy=false; };
+      }
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var sec=document.getElementById('simulations'); if(!sec) return;
+var tab=document.getElementById('simtab4'), panel=document.getElementById('simpanel4'); if(!tab||!panel) return;
+var strip=tab.closest('[role="tablist"]')||tab.parentNode;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function q(s){ return panel.querySelector(s); }
+function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+
+/* ---- tab wiring: coexist with the page's generic tab handler.
+   The page script enumerates [role=tab] but only knows sims 1-3, so
+   selection of THIS tab is intercepted in the capture phase and
+   handled here; selection of tabs 1-3 passes through untouched. ---- */
+function allTabs(){ return [].slice.call(strip.querySelectorAll('[role="tab"]')); }
+function show4(){
+  allTabs().forEach(function(t){
+    var on=(t===tab), p=document.getElementById(t.getAttribute('aria-controls'));
+    t.setAttribute('aria-selected', on?'true':'false'); t.tabIndex=on?0:-1;
+    if(p) p.hidden=!on;
+  });
+}
+strip.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('[role="tab"]'):null; if(!t) return;
+  if(t===tab){ e.stopPropagation(); show4(); }
+  else { panel.hidden=true; tab.setAttribute('aria-selected','false'); tab.tabIndex=-1; }
+},true);
+strip.addEventListener('keydown',function(e){
+  var t=e.target.closest?e.target.closest('[role="tab"]'):null; if(!t) return;
+  var ts=allTabs(), i=ts.indexOf(t), n=null;
+  if(e.key==='ArrowRight') n=(i+1)%ts.length;
+  else if(e.key==='ArrowLeft') n=(i+ts.length-1)%ts.length;
+  else if(e.key==='Home') n=0; else if(e.key==='End') n=ts.length-1;
+  if(n!==null&&ts[n]===tab){ e.preventDefault(); e.stopPropagation(); show4(); tab.focus(); }
+},true);
+
+/* ---- the sim ---- */
+var TRADE=100, MULT=3, LOCK=100, BONDMAX=400;
+var bond, open_, deps, done, timers=[];
+var kEl=q('#s4k'), depEl=q('#s4dep'), expEl=q('#s4exp'), capEl=q('#s4cap'), bondEl=q('#s4bond'),
+    fill=q('#s4fill'), chips=q('#s4chips'), st=q('#sim4st'),
+    take=q('#s4take'), burn=q('#s4burn'), sub=q('#s4sub'), ver=q('#s4ver'),
+    bOpen=q('#s4open'), opPr=q('#s4op'), bLock=q('#s4lock'), bExit=q('#s4exit'), xPr=q('#s4xp');
+function dep(){ return Math.max(5, Math.round(80-7.5*(+kEl.value))); }
+function cap(){ return bond*MULT; }
+function paint(){
+  depEl.textContent=fmt(dep()); opPr.textContent='−'+fmt(dep());
+  expEl.textContent=fmt(open_*TRADE); capEl.textContent=fmt(cap()); bondEl.textContent=fmt(bond);
+  fill.style.width=Math.min(100,open_*TRADE/cap()*100).toFixed(1)+'%';
+  take.textContent=fmt(open_*TRADE); burn.textContent=fmt(bond+deps);
+  xPr.textContent='+'+fmt(open_*TRADE);
+  var parts=['bond locked '+fmt(bond)];
+  if(deps) parts.push('deposits '+fmt(deps));
+  if(open_) parts.push('open '+open_);
+  sub.textContent=parts.join(' · ');
+  bExit.disabled=done||!open_;
+  bLock.disabled=done||bond>=BONDMAX;
+  bOpen.disabled=done; kEl.disabled=done;
+}
+function refuse(){
+  st.textContent='Counterparty client refuses: cap reached. Lock more bond to open more.';
+  ver.textContent='No signature, no opening. No authority polices the cap: the counterparty’s client reads the record and declines.';
+  if(reduce) return;
+  var c=document.createElement('span');
+  c.className='s4chip refused'; c.textContent='№'+(open_+1)+' · refused';
+  chips.appendChild(c);
+  timers.push(setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); },700));
+}
+function openTrade(){
+  if(done) return;
+  if((open_+1)*TRADE>cap()){ refuse(); return; }
+  open_++; deps+=dep();
+  var c=document.createElement('span');
+  c.className='s4chip'; c.textContent='№'+open_+' · '+fmt(TRADE);
+  chips.appendChild(c);
+  st.textContent='Trade №'+open_+' open · counterparty at risk '+fmt(TRADE)+' · your deposit '+fmt(dep())+'.';
+  ver.textContent='Exit now and the take is '+fmt(open_*TRADE)+', against '+fmt(bond+deps)+' burned, and the account with it.';
+  paint();
+}
+function lock(){
+  if(done||bond>=BONDMAX) return; bond+=LOCK;
+  st.textContent='Bond '+fmt(bond)+' locked past every open deadline. Cap: '+fmt(cap())+'.';
+  ver.textContent='More room cost real capital, not history. Karma never raises the cap.';
+  paint();
+}
+function exitScam(){
+  if(done||!open_) return; done=true;
+  var t=open_*TRADE, b=bond+deps;
+  [].forEach.call(chips.children,function(c,i){
+    if(reduce) c.classList.add('dead');
+    else timers.push(setTimeout(function(){ c.classList.add('dead'); },i*110));
+  });
+  fill.classList.add('seized');
+  paint();
+  st.textContent='Defaulted on '+open_+' trades at once. The pre-signed outcomes fire: the seized bond pays the wronged.';
+  sub.textContent='bond seized '+fmt(bond)+' · deposits lost '+fmt(deps)+' · account written off';
+  ver.textContent='Take '+fmt(t)+'. Burned '+fmt(b)+'. The account is gone. The take is capped at '+MULT+'× the bond, once. A fresh account posts near-full deposits.';
+}
+function reset(){
+  timers.forEach(clearTimeout); timers=[];
+  bond=100; open_=0; deps=0; done=false; kEl.value=10;
+  chips.innerHTML=''; fill.classList.remove('seized');
+  st.textContent='Years of standing. Deposit per trade: '+fmt(dep())+' of '+fmt(TRADE)+'. Cap: '+fmt(cap())+', three times your locked bond.';
+  ver.textContent='Nothing open. Karma opened the door cheap. It is not a credit line.';
+  paint();
+  sub.textContent='bond locked '+fmt(bond);
+}
+kEl.addEventListener('input',function(){
+  if(done) return; paint();
+  st.textContent='Standing prices the deposit: '+fmt(dep())+' per trade. The cap stays '+fmt(cap())+'. Karma never raises it.';
+});
+bOpen.addEventListener('click',openTrade);
+bLock.addEventListener('click',lock);
+bExit.addEventListener('click',exitScam);
+q('#s4reset').addEventListener('click',reset);
+reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Steward
+
+A [[quorum]] member: one of the strangers drawn to judge a single case. Serves under a case-scoped pseudonym, reads the evidence in the [[case-file]], and answers in private which party it favors. The answer that carries is the majority. A steward is paid enough to cover the cost of reading with care, and earns by answering with the majority, since honest strangers reading the same evidence land together while careless ones scatter. Its vote is secret and unprovable, so there is no vote to buy and no voter to punish. No later panel reviews it; the ruling is final over funds and record. Stewarding is service, not a dealing, so it flows the steward no [[karma-flow|karma]]; the ruling instead writes a karma event between the parties like any settled dealing.
+
+Supersedes the old sealed-ballot / batch-score / correlated-error version (cut 2026-07-21, [[GUARDRAILS]]). Related: [[quorum]] · [[sortition]] · [[deadline]] · [[case-file]] · [[karma-flow]] · [[GUARDRAILS]] · [[SPEC]] · [[MASTER-DESIGN]]

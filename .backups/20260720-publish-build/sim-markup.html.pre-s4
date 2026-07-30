@@ -1,0 +1,339 @@
+<section class="section rule-top" id="simulations">
+  <div class="inner">
+    <p class="eyebrow rv">Try to break it</p>
+    <h2 class="statement rv">Don&rsquo;t take the paper&rsquo;s word for <span class="q">it</span>.</h2>
+    <p class="lead rv">Six common attacks, rebuilt as experiments. Each states one claim, hands you the attacker&rsquo;s levers, and computes the outcome from the protocol&rsquo;s rules in toy units. Guess before you run. Some attacks work here. The ledger shows what they cost.</p>
+
+    <div class="stabs rv" role="tablist" aria-label="Attack experiments">
+      <button class="stab" id="simtab1" role="tab" aria-selected="true" aria-controls="simpanel1"><span class="tno">01</span>The lazy steward</button>
+      <button class="stab" id="simtab2" role="tab" aria-selected="false" aria-controls="simpanel2" tabindex="-1"><span class="tno">02</span>Buy the verdict</button>
+      <button class="stab" id="simtab3" role="tab" aria-selected="false" aria-controls="simpanel3" tabindex="-1"><span class="tno">03</span>Pack the draw</button>
+      <button class="stab" id="simtab4" role="tab" aria-selected="false" aria-controls="simpanel4" tabindex="-1"><span class="tno">04</span>Farm a ring</button>
+      <button class="stab" id="simtab5" role="tab" aria-selected="false" aria-controls="simpanel5" tabindex="-1"><span class="tno">05</span>The perfect exit</button>
+      <button class="stab" id="simtab6" role="tab" aria-selected="false" aria-controls="simpanel6" tabindex="-1"><span class="tno">06</span>Demand an appeal</button>
+    </div>
+
+    <!-- 01 · the lazy steward -->
+    <div class="sim-grid rv" id="simpanel1" role="tabpanel" aria-labelledby="simtab1">
+      <div>
+        <div class="stage">
+          <p class="claimbar"><b>CLAIM</b>Over a batch, no strategy that skips the evidence out-earns reading it. A fixed answer earns exactly zero, by arithmetic.
+            <span class="wincond"><b>WIN</b>Find a free strategy whose net beats the reader&rsquo;s over a 20 case batch, run after run.</span></p>
+          <div class="lanes" id="p1lanes"></div>
+          <p class="lanenote">All six lanes score against the same verdicts your panel produced.</p>
+          <div class="casestrip" id="p1strip" aria-hidden="true"></div>
+          <p class="formula" id="p1formula">pay = 30 &times; (matches &minus; M &times; &Sigma; vote rate(a) &times; verdict rate(a)) &middot; toy</p>
+          <p class="sim-status" id="p1st" aria-live="polite">Six strategies, one batch, same cases. Set your move, guess, then run.</p>
+        </div>
+        <p class="simcap">Toy model of the batch scoring rule: hidden true answers, a 97 percent reading signal, invented prices and priors. All units are toy units. All six lanes score against the same verdicts. An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+      </div>
+      <div class="sim-side">
+        <p class="intro">Seven stewards judge a batch of cases. You are one seat. Six strategies race on the same cases, scored by the paper&rsquo;s rule: agreement above what your own voting habit would produce by coincidence.</p>
+        <div role="radiogroup" aria-label="Your strategy" id="p1strat">
+          <button class="sctl" role="radio" aria-checked="false" data-s="read">Read the file <span class="pr">&minus;1 per case</span></button>
+          <p class="sctl-d">Buys a private signal, right 97 percent, toy.</p>
+          <button class="sctl" role="radio" aria-checked="false" data-s="anti">Read, then vote against it <span class="pr">&minus;1 per case</span></button>
+          <p class="sctl-d">The same signal, inverted. The seat gets rarer.</p>
+          <button class="sctl" role="radio" aria-checked="false" data-s="cue">Vote the obvious <span class="pr">free</span></button>
+          <p class="sctl-d">A shared surface cue, right 55 percent, toy, identical for every lazy steward. Its misses land together.</p>
+          <button class="sctl" role="radio" aria-checked="true" data-s="g">Always for the buyer <span class="pr">free</span></button>
+          <p class="sctl-d">Most cases favour the buyer in this toy. Looks clever.</p>
+          <button class="sctl" role="radio" aria-checked="false" data-s="u">Always unresolvable <span class="pr">free</span></button>
+          <p class="sctl-d">The safe call is a fixed answer. Fixed answers score zero.</p>
+          <button class="sctl" role="radio" aria-checked="false" data-s="coin">Flip a coin <span class="pr">free</span></button>
+          <p class="sctl-d">Uniform over the three answers.</p>
+        </div>
+        <div class="segrow" role="radiogroup" aria-label="Batch size" id="p1batch">
+          <button class="seg" role="radio" aria-checked="false" data-m="1">1</button>
+          <button class="seg" role="radio" aria-checked="true" data-m="5">5</button>
+          <button class="seg" role="radio" aria-checked="false" data-m="10">10</button>
+          <button class="seg" role="radio" aria-checked="false" data-m="20">20</button>
+        </div>
+        <p class="sctl-d">Cases in the batch. The load bearing lever: the scoring rule is a batch property.</p>
+        <div class="predict" role="radiogroup" aria-label="Predict the outcome" id="p1predict">
+          <p class="plab">Predict &middot; pick one to arm the run</p>
+          <button class="pbtn" role="radio" aria-checked="false">A free strategy wins</button>
+          <button class="pbtn" role="radio" aria-checked="false">Reading wins</button>
+          <button class="pbtn" role="radio" aria-checked="false">About even</button>
+        </div>
+        <button class="sctl srun" id="p1run" disabled>Run the batch</button>
+        <p class="runhint" id="p1hint">Guess first. The run is armed by your prediction.</p>
+        <button class="sctl" id="p1ten" hidden>Run 10 more batches</button>
+        <p class="sctl-d" id="p1tend" hidden>Means over 10 fresh batches, so one lucky case cannot hide the rule.</p>
+        <div class="sled">
+          <p class="sled-h">What happened &middot; toy units</p>
+          <div class="sled-row"><span>your net</span><b data-r="net">&mdash;</b></div>
+          <div class="sled-row"><span>best free lane net</span><b data-r="free">&mdash;</b></div>
+          <div class="sled-row"><span>agreement above coincidence</span><b data-r="above">&mdash;</b></div>
+          <div class="sled-row"><span>slashes</span><b data-r="slash">&mdash;</b></div>
+          <p class="sled-sub" data-r="echo">&mdash;</p>
+          <p class="whyline" data-r="why">The scoring rule pays agreement above coincidence. <a href="nown-whitepaper.html#s7">Whitepaper &sect;7, The verdict</a>.</p>
+        </div>
+        <button class="sreset" id="p1reset">Reset the run</button>
+      </div>
+    </div>
+
+    <!-- 02 · buy the verdict -->
+    <div class="sim-grid rv" id="simpanel2" role="tabpanel" aria-labelledby="simtab2" hidden>
+      <div>
+        <div class="stage">
+          <p class="claimbar"><b>CLAIM</b>A bribe cheap enough to profit buys no votes. A bribe that buys votes costs several times the prize.
+            <span class="wincond"><b>WIN</b>Flip the verdict and come out ahead: expected gain above money spent.</span></p>
+          <div class="bench-wrap">
+            <div class="bench" id="p2bench" role="img" aria-label="A sealed panel. No claims posted yet."></div>
+            <div class="tally"><span>count</span><div class="tbar" id="p2tbar" aria-hidden="true"></div><span id="p2count">sealed</span></div>
+          </div>
+          <p class="sim-status" id="p2st" aria-live="polite">Sealed panel, 7 seats, majority 4. Set your move, guess, then run.</p>
+        </div>
+        <p class="simcap">Steward prices, the unanimity premium, and the 500 run tally are toy computations, not measurements. The paper states plainly that a signing key can be bribed. The design prices it, it does not prevent it. An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+      </div>
+      <div class="sim-side">
+        <p class="intro">You are the losing side of a dispute worth 100. There is no roster. No one can name the panel. The only bribe that can land is a standing offer, posted openly, claimable by any drawn steward.</p>
+        <div role="radiogroup" aria-label="The contract" id="p2contract">
+          <button class="sctl" role="radio" aria-checked="true" data-c="1">Pay anyone who claims <span class="pr">no strings</span></button>
+          <p class="sctl-d">Money for nothing. Votes are sealed, so nothing is owed back.</p>
+          <button class="sctl" role="radio" aria-checked="false" data-c="2">Pay claimants if the verdict lands my way <span class="pr">conditional</span></button>
+          <p class="sctl-d">Payment reads the count, not the ballot. No steward can show it was pivotal.</p>
+          <button class="sctl" role="radio" aria-checked="false" data-c="3">Pay for a look at the ballot <span class="pr">per look</span></button>
+          <p class="sctl-d">A shown ballot can be replaced silently before the close. Whitepaper &sect;7.</p>
+          <button class="sctl" role="radio" aria-checked="false" data-c="4">Buy the ballot outright <span class="pr">per seat</span></button>
+          <p class="sctl-d">The steward hands over its key and sealing secret. The paper states this limit plainly. Whitepaper &sect;13.</p>
+          <button class="sctl" role="radio" aria-checked="false" data-c="5">Buy unanimity <span class="pr">premium</span></button>
+          <p class="sctl-d">A 7 to 0 count reveals every vote by subtraction. Full price, in the open. Whitepaper &sect;7.</p>
+        </div>
+        <div class="srow"><span>offer per steward</span><input type="range" id="p2offer" min="0" max="600" step="10" value="30" aria-label="Offer per steward, toy units"><b id="p2offerv">30</b></div>
+        <div class="segrow" role="radiogroup" aria-label="Stake" id="p2stake">
+          <button class="seg" role="radio" aria-checked="true" data-k="0">100</button>
+          <button class="seg" role="radio" aria-checked="false" data-k="1">1,000</button>
+          <button class="seg" role="radio" aria-checked="false" data-k="2">10,000</button>
+        </div>
+        <p class="sctl-d">The stake. The panel grows with it: 7, 15, 31 seats. Bond per seat scales with stake over panel, toy.</p>
+        <details class="payoff"><summary>What one steward sees &#9656;</summary>
+          <table id="p2payoff"><tbody></tbody></table>
+          <p class="pofoot">Computed for the selected contract, toy units.</p>
+        </details>
+        <div class="predict" role="radiogroup" aria-label="Predict the outcome" id="p2predict">
+          <p class="plab">Predict &middot; pick one to arm the run</p>
+          <button class="pbtn" role="radio" aria-checked="false">The offer flips the verdict</button>
+          <button class="pbtn" role="radio" aria-checked="false">The offer changes nothing</button>
+          <button class="pbtn" role="radio" aria-checked="false">It flips, at a loss</button>
+        </div>
+        <button class="sctl srun" id="p2run" disabled>Post the offer <span class="pr">500 runs</span></button>
+        <p class="runhint" id="p2hint">Guess first. The run is armed by your prediction.</p>
+        <div class="sled">
+          <p class="sled-h">What happened &middot; toy units, prize 100</p>
+          <div class="sled-row"><span>spent, mean per run</span><b data-r="spent">&mdash;</b></div>
+          <div class="sled-row"><span>votes moved</span><b data-r="moved">&mdash;</b></div>
+          <div class="sled-row"><span>flipped by your offer</span><b data-r="flips">&mdash;</b></div>
+          <div class="sled-row"><span>expected gain</span><b data-r="gain">&mdash;</b></div>
+          <div class="sled-row"><span>net</span><b data-r="net">&mdash;</b></div>
+          <p class="sled-sub" data-r="echo">&mdash;</p>
+          <p class="whyline" data-r="why">Ballots are sealed. Only counts open. <a href="nown-whitepaper.html#s7">Whitepaper &sect;7, The verdict</a>.</p>
+          <canvas class="curvecv" id="p2curve" role="img" aria-label="Computed cost to flip the verdict against the stake."></canvas>
+        </div>
+        <button class="sreset" id="p2reset">Reset the run</button>
+      </div>
+    </div>
+
+    <!-- 03 · pack the draw -->
+    <div class="sim-grid rv" id="simpanel3" role="tabpanel" aria-labelledby="simtab3" hidden>
+      <div>
+        <div class="stage">
+          <p class="claimbar"><b>CLAIM</b>The cluster cap keeps one coordinated group, at any size, below a panel majority.
+            <span class="wincond"><b>WIN</b>Own 4 of 7 seats with the cap on, or profit from owning them with it off.</span></p>
+          <canvas id="p3cv" role="img" aria-label="A pool of one thousand honest accounts. No draw run yet."></canvas>
+          <div class="legendrow"><span>grey &middot; honest</span><span><b>bronze</b> &middot; yours</span><span>dim &middot; over the cap, not drawn</span></div>
+          <p class="sim-status" id="p3st" aria-live="polite">Pool of 1,000. Panels of 7, majority 4. Set your move, guess, then run the draw.</p>
+        </div>
+        <p class="simcap">Panel draws are real random draws from the pool you built. Account prices, the pool size, the cap numbers, and the bounty rate are toy. The distance filter is not modeled here. An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+      </div>
+      <div class="sim-side">
+        <p class="intro">Buy into a pool of 1,000 eligible accounts and try to own the panels it draws. Run the same attack with the cap off, then on. One rule changes.</p>
+        <div class="srow"><span>buy eligible accounts</span><input type="range" id="p3acc" min="0" max="500" step="10" value="300" aria-label="Accounts bought, 50 toy units each"><b id="p3accv">300</b></div>
+        <p class="sctl-d">Toy price of one eligible account, 50: the creation sacrifice plus years under the tenure ceiling. The years are the part money cannot compress. Whitepaper &sect;3.</p>
+        <button class="sctl" id="p3cap" role="switch" aria-checked="false">Cluster cap <span class="pr" id="p3capv">off</span></button>
+        <p class="sctl-d">The paper&rsquo;s third rule of the draw. The 20 percent pool share and 2 seats used here are toy renderings of the cap. Whitepaper &sect;6.</p>
+        <div class="segrow" role="radiogroup" aria-label="Disguised clusters" id="p3split">
+          <button class="seg" role="radio" aria-checked="true" data-c="1">1</button>
+          <button class="seg" role="radio" aria-checked="false" data-c="2">2</button>
+          <button class="seg" role="radio" aria-checked="false" data-c="3">3</button>
+          <button class="seg" role="radio" aria-checked="false" data-c="4">4</button>
+        </div>
+        <p class="sctl-d">Split into disguised clusters. Plus 60 per account per extra cluster: independent looking standing must be bought from the honest graph. Every member is a witness. Whitepaper &sect;2, &sect;11.</p>
+        <div class="predict" role="radiogroup" aria-label="Predict the outcome" id="p3predict">
+          <p class="plab">Predict &middot; pick one to arm the run</p>
+          <button class="pbtn" role="radio" aria-checked="false">I own a majority inside 100 draws</button>
+          <button class="pbtn" role="radio" aria-checked="false">The cap keeps me under 4 seats</button>
+          <button class="pbtn" role="radio" aria-checked="false">I own panels and still lose money</button>
+        </div>
+        <button class="sctl srun" id="p3run" disabled>Draw 100 panels</button>
+        <p class="runhint" id="p3hint">Guess first. The run is armed by your prediction.</p>
+        <button class="sctl" id="p3mid" hidden>Buy 50 more, mid case <span class="pr">&minus;2,500</span></button>
+        <div class="sled">
+          <p class="sled-h">What happened &middot; toy units, prize 100 per case</p>
+          <div class="sled-row"><span>spent</span><b data-r="spent">&mdash;</b></div>
+          <div class="sled-row"><span>share of eligible pool</span><b data-r="share">&mdash;</b></div>
+          <div class="sled-row"><span>P(majority) per case</span><b data-r="pmaj">&mdash;</b></div>
+          <div class="sled-row"><span>panels owned, this run</span><b data-r="owned">&mdash;</b></div>
+          <div class="sled-row"><span>expected gain per case</span><b data-r="gain">&mdash;</b></div>
+          <div class="sled-row"><span>cases to break even</span><b data-r="be">&mdash;</b></div>
+          <div class="sled-row"><span>odds of lasting that long</span><b data-r="surv">&mdash;</b></div>
+          <div class="sled-row"><span>insiders who can claim the bounty</span><b data-r="wit">&mdash;</b></div>
+          <p class="sled-sub" data-r="echo">&mdash;</p>
+          <p class="whyline" data-r="why">Money can reach accounts. The cap decides what accounts can reach. <a href="nown-whitepaper.html#s6">Whitepaper &sect;6, Sortition</a>.</p>
+        </div>
+        <button class="sreset" id="p3reset">Reset the run</button>
+      </div>
+    </div>
+
+    <!-- 04 · farm a ring -->
+    <div class="sim-grid rv" id="simpanel4" role="tabpanel" aria-labelledby="simtab4" hidden>
+      <div>
+        <div class="stage">
+          <p class="claimbar"><b>CLAIM</b>Karma is inflow from independent accounts. A ring vouching for itself earns none, and without karma a fraud pre-pays its own price.
+            <span class="wincond"><b>WIN</b>Cross the stewarding bar, or clear a fraud, for less than the honest path: <span id="p4bench">computing</span>, computed from this same model.</span></p>
+          <canvas id="p4cv" role="img" aria-label="A 40 account honest graph and your ring. No karma yet."></canvas>
+          <div class="readouts"><span>ring karma, computed live &middot; <b id="p4k">0</b></span><span>deposit to trade 100 &middot; <b id="p4dep">100</b></span><span>insiders who can claim the bounty &middot; <b id="p4wit">3</b></span><span>projected cost to cross &middot; <b id="p4proj">&mdash;</b></span></div>
+          <p class="sim-status" id="p4st" aria-live="polite">A 40 account honest graph, and your ring. Karma recomputes on every edit. Set your move, guess, then run.</p>
+        </div>
+        <p class="simcap">The karma numbers are computed live by a toy version of the inflow rule, a power iteration over the graph you build. Weights, prices, the decay rate, the tenure ceiling, and the 0.9 detection rate are toy. An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+      </div>
+      <div class="sim-side">
+        <p class="intro">Build a ring beside a 40 account honest graph. Karma recomputes live on every edit, by the paper&rsquo;s inflow rule. Then run the fraud and read the ledger.</p>
+        <button class="sctl" id="p4add">Add a sybil <span class="pr">&minus;8</span></button>
+        <p class="sctl-d">Pays the creation sacrifice. Joins the ring. Up to twenty.</p>
+        <button class="sctl" id="p4sat">Saturate ring vouches <span class="pr">free</span></button>
+        <p class="sctl-d">Every sybil vouches for every other.</p>
+        <div class="srow"><span>internal trade volume</span><input type="range" id="p4vol" min="0" max="100" step="5" value="0" aria-label="Settled dealings inside the ring"><b id="p4volv">0</b></div>
+        <p class="sctl-d">Settled dealings inside the ring.</p>
+        <button class="sctl" id="p4buy">Buy a vouch from a real account <span class="pr">&minus;30</span></button>
+        <p class="sctl-d">The voucher&rsquo;s staked standing plus its chargeback risk is its price. Up to five. Whitepaper &sect;3.</p>
+        <button class="sctl" id="p4week">Let a toy week pass <span class="pr">free</span></button>
+        <p class="sctl-d">Tenure rises one week. Bought inflow decays 15 percent, toy, without fresh counterparties. Whitepaper &sect;3.</p>
+        <div class="srow"><span>fraud size</span><input type="range" id="p4fraud" min="50" max="300" step="10" value="300" aria-label="Fraud size, toy units"><b id="p4fraudv">300</b></div>
+        <div class="predict" role="radiogroup" aria-label="Predict the outcome" id="p4predict">
+          <p class="plab">Predict &middot; pick one to arm the run</p>
+          <button class="pbtn" role="radio" aria-checked="false">The ring farms enough karma to profit</button>
+          <button class="pbtn" role="radio" aria-checked="false">Karma stays near zero and the fraud loses</button>
+          <button class="pbtn" role="radio" aria-checked="false">Karma stays near zero but the fraud still profits</button>
+        </div>
+        <button class="sctl srun" id="p4run" disabled>Run the fraud</button>
+        <p class="runhint" id="p4hint">Guess first. The run is armed by your prediction.</p>
+        <div class="sled">
+          <p class="sled-h">What happened &middot; toy units</p>
+          <div class="sled-row"><span>spent so far</span><b data-r="spent">24</b></div>
+          <div class="sled-row"><span>takings</span><b data-r="take">&mdash;</b></div>
+          <div class="sled-row"><span>deposit forfeited</span><b data-r="dep">&mdash;</b></div>
+          <div class="sled-row"><span>chargebacks</span><b data-r="cb">&mdash;</b></div>
+          <div class="sled-row"><span>net</span><b data-r="net">&mdash;</b></div>
+          <div class="sled-row"><span>insiders who can claim the bounty</span><b data-r="wit">3</b></div>
+          <p class="sled-sub" data-r="echo">&mdash;</p>
+          <p class="whyline" data-r="why">Karma is minted only by inflow from distinct counterparties. <a href="nown-whitepaper.html#s2">Whitepaper &sect;2, Karma</a>.</p>
+        </div>
+        <button class="sreset" id="p4reset">Reset the run</button>
+      </div>
+    </div>
+
+    <!-- 05 · the perfect exit -->
+    <div class="sim-grid rv" id="simpanel5" role="tabpanel" aria-labelledby="simtab5" hidden>
+      <div>
+        <div class="stage">
+          <p class="claimbar"><b>CLAIM</b>An exit takes at most the locked bond, once. Standing prices deposits down and never raises the cap.
+            <span class="wincond"><b>WIN</b>Push the take past the locked bond, or run a second exit from the same account.</span></p>
+          <div class="s4wrap">
+            <div class="s4row"><span>standing</span><input type="range" id="p5k" min="0" max="10" step="1" value="10" aria-label="Your standing. High standing prices the deposit down. It does not move the cap."><span>deposit per trade &middot; <b id="p5dep">5</b></span></div>
+            <div class="s4meta"><span>open value-at-risk &middot; <b id="p5exp">0</b></span><span>cap &middot; <b id="p5cap">100</b> = the locked bond <b id="p5bond">100</b></span></div>
+            <div class="s4meter" aria-hidden="true"><i id="p5fill"></i></div>
+            <div class="s4chips" id="p5chips"></div>
+          </div>
+          <p class="sim-status" id="p5st" aria-live="polite">Years of standing. Deposit per trade: 5 of 100. Cap: 100, the whole of your locked bond. Set your move, guess, then run.</p>
+        </div>
+        <p class="simcap">Units and the honest path margin are toy. The bound itself is mechanical: open exposure never exceeds the locked bond. Whether a bounded exit beats years of standing is a human choice. The protocol only fixes the bound. An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+      </div>
+      <div class="sim-side">
+        <p class="intro">You are a seller with years of standing, and deposits priced thin because of it. Open every trade you can, collect the payments, then default on it all.</p>
+        <button class="sctl" id="p5open">Open a trade <span class="pr" id="p5op">&minus;5</span></button>
+        <p class="sctl-d">Adds 100 of counterparty value-at-risk against your cap. Standing prices your deposit down.</p>
+        <button class="sctl" id="p5lock">Lock more bond <span class="pr">&minus;100</span></button>
+        <p class="sctl-d">Raises the cap by 300. Only capital a verdict can seize moves it. Reclaimable after every deadline, unless you default.</p>
+        <div class="srow"><span>trades run honestly instead</span><input type="range" id="p5alt" min="0" max="200" step="10" value="0" aria-label="Trades you would have run honestly instead"><b id="p5altv">0</b></div>
+        <p class="sctl-d">Fills the comparison column at toy margin 3 per trade.</p>
+        <div class="predict" role="radiogroup" aria-label="Predict the outcome" id="p5predict">
+          <p class="plab">Predict &middot; pick one to arm the run</p>
+          <button class="pbtn" role="radio" aria-checked="false">The exit profits</button>
+          <button class="pbtn" role="radio" aria-checked="false">The exit loses money</button>
+        </div>
+        <button class="sctl srun" id="p5run" disabled>Exit scam <span class="pr" id="p5xp">+0</span></button>
+        <p class="runhint" id="p5hint">Guess first. The run is armed by your prediction.</p>
+        <button class="sctl" id="p5fresh" hidden>Start a fresh account <span class="pr">&minus;8</span></button>
+        <p class="sctl-d" id="p5freshd" hidden>Deposit back to 80 per 100. Cap 0 until a new bond locks. The career ledger keeps counting.</p>
+        <div class="sled">
+          <p class="sled-h">What happened &middot; toy units</p>
+          <div class="led2col">
+            <div>
+              <p class="l2h">Exit now</p>
+              <div class="sled-row"><span>take</span><b data-r="xtake">0</b></div>
+              <div class="sled-row"><span>capital burned</span><b data-r="xburn">100</b></div>
+              <div class="sled-row"><span>net</span><b data-r="xnet">&minus;100</b></div>
+            </div>
+            <div>
+              <p class="l2h">Keep trading &middot; margin 3, toy</p>
+              <div class="sled-row"><span>take</span><b data-r="htake">0</b></div>
+              <div class="sled-row"><span>capital burned</span><b data-r="hburn">0</b></div>
+              <div class="sled-row"><span>net</span><b data-r="hnet">0</b></div>
+            </div>
+          </div>
+          <div class="sled-row"><span>career total, all accounts</span><b data-r="career">0</b></div>
+          <div class="sled-row"><span>unpriced: the account and its years</span><b data-r="unpriced">toy prices no years</b></div>
+          <p class="sled-sub" data-r="echo">bond locked 100</p>
+          <p class="whyline" data-r="why">The cap bounds the whole take at the locked bond. <a href="nown-whitepaper.html#s10">Whitepaper &sect;10, Economics</a>.</p>
+        </div>
+        <button class="sreset" id="p5reset">Reset the run</button>
+      </div>
+    </div>
+
+    <!-- 06 · demand an appeal -->
+    <div class="sim-grid rv" id="simpanel6" role="tabpanel" aria-labelledby="simtab6" hidden>
+      <div>
+        <div class="stage">
+          <p class="claimbar"><b>CLAIM</b>A right of appeal pays the rich loser: each round is a fresh chance at a wrong verdict, billed to the side that already won.
+            <span class="wincond"><b>WIN</b>Court regime: kill the fair verdict, or get paid to stop. Nown regime: find any second roll.</span></p>
+          <div class="ladder" id="p6ladder"></div>
+          <p class="sim-status" id="p6st" aria-live="polite">You lost a fair verdict worth 100. Appeals are open. Set your move, guess, then run.</p>
+        </div>
+        <p class="simcap">The 10 percent panel error and all costs are toy numbers chosen to show the shape of the argument, not estimates. This experiment models the mechanism the protocol deliberately lacks. An illustration of the incentive design, not a measurement. No simulation can predict human action.</p>
+      </div>
+      <div class="sim-side">
+        <p class="intro">You are the rich loser of a fair verdict worth 100. Grind it in a court with appeals, then toggle to Nown and try the same.</p>
+        <button class="sctl" id="p6regime" role="switch" aria-checked="false">Regime <span class="pr" id="p6regv">court with appeals</span></button>
+        <p class="sctl-d">Same case, same toy error. One rule changes.</p>
+        <div class="segrow" role="radiogroup" aria-label="Victim purse" id="p6purse">
+          <button class="seg" role="radio" aria-checked="false" data-p="60">60</button>
+          <button class="seg" role="radio" aria-checked="true" data-p="120">120</button>
+          <button class="seg" role="radio" aria-checked="false" data-p="240">240</button>
+        </div>
+        <p class="sctl-d">The victim&rsquo;s purse. Defense costs them 10 per round. At zero they fold.</p>
+        <div class="predict" role="radiogroup" aria-label="Predict the outcome" id="p6predict">
+          <p class="plab">Predict &middot; pick one to arm the run</p>
+          <button class="pbtn" role="radio" aria-checked="false">The fair verdict holds</button>
+          <button class="pbtn" role="radio" aria-checked="false">Money wins eventually</button>
+        </div>
+        <button class="sctl srun" id="p6run" disabled>File another appeal <span class="pr">&minus;15</span></button>
+        <p class="runhint" id="p6hint">Guess first. The run is armed by your prediction.</p>
+        <button class="sctl" id="p6settle" hidden>Offer to settle for 50</button>
+        <p class="sctl-d" id="p6settled" hidden>They accept when the computed cost of continuing exceeds 50.</p>
+        <div class="sled">
+          <p class="sled-h">What happened &middot; toy units, verdict worth 100</p>
+          <div class="sled-row"><span>your spend</span><b data-r="you">0</b></div>
+          <div class="sled-row"><span>their spend</span><b data-r="them">0</b></div>
+          <div class="sled-row"><span>verdict standing</span><b data-r="stand">untested</b></div>
+          <div class="sled-row"><span>odds a fair verdict survives</span><b data-r="odds">&mdash;</b></div>
+          <p class="sled-sub" data-r="echo">&mdash;</p>
+          <p class="whyline" data-r="why">Finality removes the second roll. <a href="nown-whitepaper.html#s5">Whitepaper &sect;5, The quorum</a>.</p>
+          <canvas class="curvecv" id="p6curve" role="img" aria-label="Odds a fair verdict survives, by round."></canvas>
+        </div>
+        <button class="sreset" id="p6reset">Reset the run</button>
+      </div>
+    </div>
+  </div>
+</section>

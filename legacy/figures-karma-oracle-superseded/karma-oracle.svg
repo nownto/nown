@@ -1,0 +1,34 @@
+<svg viewBox="0 0 680 220" role="img" aria-label="Karma as its own oracle: an application sets a karma bar, and keys whose standing clears it are read in, with no panel called." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <style>
+    .axis{ stroke:var(--ink-3,#726c60); stroke-width:1.3 }
+    .bar{ stroke:var(--ink,#1b1a16); stroke-width:1.8; stroke-dasharray:5 4 }
+    .pass{ fill:var(--bronze,#9c7635) }
+    .under{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.5 }
+    .lbl{ font-family:var(--serif,Georgia,serif); font-size:13.5px; fill:var(--ink,#1b1a16) }
+    .lblq{ font-family:var(--serif,Georgia,serif); font-size:12.5px; fill:var(--ink-3,#726c60); font-style:italic }
+    .ax{ font-family:var(--mono,monospace); font-size:12px; fill:var(--ink-3,#726c60) }
+  </style>
+
+  <!-- karma axis -->
+  <line class="axis" x1="60" y1="120" x2="620" y2="120"/>
+  <polygon class="pass" points="628,120 618,115 618,125" fill="var(--ink-3,#726c60)"/>
+  <text class="ax" x="60" y="146">karma &#8594;</text>
+
+  <!-- the bar the application sets -->
+  <line class="bar" x1="360" y1="52" x2="360" y2="150"/>
+  <text class="lbl" x="360" y="42" text-anchor="middle">the bar the app sets</text>
+
+  <!-- keys below the bar (dim, not read in) -->
+  <circle class="under" cx="110" cy="120" r="6"/>
+  <circle class="under" cx="170" cy="120" r="6"/>
+  <circle class="under" cx="250" cy="120" r="6"/>
+  <circle class="under" cx="315" cy="120" r="6"/>
+
+  <!-- keys past the bar (bronze, read in) -->
+  <circle class="pass" cx="415" cy="120" r="6"/>
+  <circle class="pass" cx="475" cy="120" r="6"/>
+  <circle class="pass" cx="545" cy="120" r="6"/>
+
+  <text class="lblq" x="210" y="180" text-anchor="middle">below the bar</text>
+  <text class="lbl" x="490" y="180" text-anchor="middle">read in, no panel called</text>
+</svg>

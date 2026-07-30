@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Latex,font=\footnotesize]
+  % title
+  \node[ink] at (4.0,3.9) {MINTED ONLY BY A BURN};
+  % accounts trading in a circle
+  \node[draw=ink,text=ink,circle,line width=1pt,minimum size=1.0cm] (A) at (3.0,2.5) {A};
+  \node[draw=ink,text=ink,circle,line width=1pt,minimum size=1.0cm] (B) at (5.0,2.5) {B};
+  % the ring circulates value but mints no karma
+  \draw[ink,->] (A) to[bend left=45] node[above,muted]{trade} (B);
+  \draw[ink,->] (B) to[bend left=45] node[below,muted]{trade} (A);
+  \node[muted,font=\scriptsize] at (4.0,1.28) {mints no karma};
+  % the only mint: an irreversible burn of value into the sink
+  \draw[bronze,line width=1pt,->] (A.south) -- node[bronze,anchor=east,xshift=-1pt]{burn} (3.0,0.62);
+  \draw[bronze,line width=1pt,->] (B.south) -- node[bronze,anchor=west,xshift=1pt]{burn} (5.0,0.62);
+  % value destroyed beyond recovery
+  \draw[muted,line width=1pt,rounded corners=2pt] (1.5,0.05) rectangle (6.5,0.6);
+  \node[muted] at (4.0,0.325) {burned, unspendable};
+  % thesis: karma equals what an account has burned
+  \node[bronze] at (4.0,-0.5) {a burn mints karma; a circle mints only its burns};
+\end{tikzpicture}

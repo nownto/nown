@@ -1,0 +1,5 @@
+# Sortition
+
+The draw that seats a [[quorum]]. The panel is drawn at random from keys of high standing, several steps removed on the record from both parties so no one who has dealt with either can sit, and for the one case only. The draw must be unpredictable and unpackable: no one can learn the panel in advance to bribe it, and no one can steer the draw toward a panel he likes. Eligibility is frozen the moment the case opens, and each eligible key checks privately whether it was drawn, so the panel is a set of pseudonyms unknown to the parties, to each other, and to any relay. The exact draw is an implementation detail (a public, verifiable source of randomness no party controls); the properties above are what the protocol commits to.
+
+Supersedes the old entropy-seed / delay-function / no-redraw construction (trimmed 2026-07-21 as overcomplication, [[GUARDRAILS]]). Related: [[quorum]] · [[case-file]] · [[steward]] · [[deadline]] · [[karma-flow]] · [[GUARDRAILS]] · [[SPEC]] · [[MASTER-DESIGN]]

@@ -1,0 +1,8 @@
+# pack-refs with: peeled fully-peeled sorted 
+74bbb4d5b7eac0fc9663bdbdb78bdbc94c27e4c8 refs/heads/cloudflare/workers-autoconfig
+b30d2545885dcd14d87f3cc87bbd5405138ce576 refs/heads/main
+b387caa48d77b3ef13d1d26c3d55bbbff63ea556 refs/pull/1/head
+f0901cd2b0da5bf111b0d4a05500567adde3112e refs/pull/2/head
+5a4c40a9d8495929ca8f270618cdd2d2ce75f418 refs/pull/3/head
+74bbb4d5b7eac0fc9663bdbdb78bdbc94c27e4c8 refs/pull/4/head
+8a29622d26ef7034d508b51fd5877b008e277a6e refs/pull/4/merge

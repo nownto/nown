@@ -1,0 +1,97 @@
+<svg viewBox="0 0 680 368" role="img" aria-label="A dealing moves through six stages: it opens with pre-signed outcomes and deposits in a 2-of-2 escrow, a disagreement invokes the quorum path, the call gathers bonded stewards, an evidence window fixes the case file at the close block, secret ballots decide the verdict by majority at the deadline, and at settlement the loser's deposit pays the fee, incorrect stewards' bonds flow to the correct stewards, and karma is written." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <style>
+    .box{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.3 }
+    .flow{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.5 }
+    .axis{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.2 }
+    .lead{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1 }
+    .tick{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:1.8 }
+    .pay{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:1.8 }
+    .arr{ fill:var(--ink-3,#726c60) }
+    .arrb{ fill:var(--bronze,#9c7635) }
+    .lbl{ font-family:var(--serif,Georgia,serif); font-size:18px; fill:var(--ink,#1b1a16) }
+    .ann{ font-family:var(--serif,Georgia,serif); font-size:16px; fill:var(--ink-3,#726c60); font-style:italic }
+    .annb{ font-family:var(--serif,Georgia,serif); font-size:16px; fill:var(--bronze,#9c7635); font-style:italic }
+    .num{ font-family:var(--mono,monospace); font-size:16px; fill:var(--ink-3,#726c60) }
+  </style>
+
+  <!-- annotations above: stages 1, 3, 5 -->
+  <text class="ann" x="14" y="63">outcomes pre-signed,</text>
+  <text class="ann" x="14" y="80">deposits in 2-of-2 escrow</text>
+  <path class="lead" d="M66,86 L66,97"/>
+
+  <text class="ann" x="286" y="46" text-anchor="middle">preview published;</text>
+  <text class="ann" x="286" y="63" text-anchor="middle">stewards commit bonds;</text>
+  <text class="ann" x="286" y="80" text-anchor="middle">panel minimum reached</text>
+  <path class="lead" d="M286,86 L286,97"/>
+
+  <text class="ann" x="506" y="46" text-anchor="middle">each steward picks one pre-agreed</text>
+  <text class="ann" x="506" y="63" text-anchor="middle">outcome before the deadline;</text>
+  <text class="ann" x="506" y="80" text-anchor="middle">majority = verdict, final</text>
+  <path class="lead" d="M506,86 L506,97"/>
+
+  <!-- the six stages -->
+  <rect class="box" x="15" y="100" width="102" height="44" rx="4"/>
+  <text class="num" x="21" y="114">1</text>
+  <text class="lbl" x="66" y="131" text-anchor="middle">dealing opens</text>
+
+  <path class="flow" d="M117,122 L119,122"/><polygon class="arr" points="125,122 118.5,118 118.5,126"/>
+
+  <rect class="box" x="125" y="100" width="102" height="44" rx="4"/>
+  <text class="num" x="131" y="114">2</text>
+  <text class="lbl" x="176" y="131" text-anchor="middle">disagreement</text>
+
+  <path class="flow" d="M227,122 L229,122"/><polygon class="arr" points="235,122 228.5,118 228.5,126"/>
+
+  <rect class="box" x="235" y="100" width="102" height="44" rx="4"/>
+  <text class="num" x="241" y="114">3</text>
+  <text class="lbl" x="286" y="131" text-anchor="middle">the call</text>
+
+  <path class="flow" d="M337,122 L339,122"/><polygon class="arr" points="345,122 338.5,118 338.5,126"/>
+
+  <rect class="box" x="345" y="100" width="102" height="44" rx="4"/>
+  <text class="num" x="351" y="114">4</text>
+  <text class="lbl" x="396" y="120" text-anchor="middle">evidence</text>
+  <text class="lbl" x="396" y="138" text-anchor="middle">window</text>
+
+  <path class="flow" d="M447,122 L449,122"/><polygon class="arr" points="455,122 448.5,118 448.5,126"/>
+
+  <rect class="box" x="455" y="100" width="102" height="44" rx="4"/>
+  <text class="num" x="461" y="114">5</text>
+  <text class="lbl" x="506" y="131" text-anchor="middle">secret ballots</text>
+
+  <path class="flow" d="M557,122 L559,122"/><polygon class="arr" points="565,122 558.5,118 558.5,126"/>
+
+  <rect class="box" x="565" y="100" width="102" height="44" rx="4"/>
+  <text class="num" x="571" y="114">6</text>
+  <text class="lbl" x="616" y="131" text-anchor="middle">settlement</text>
+
+  <!-- annotations below: stages 2, 4 -->
+  <path class="lead" d="M176,146 L176,157"/>
+  <text class="ann" x="176" y="172" text-anchor="middle">a party invokes</text>
+  <text class="ann" x="176" y="189" text-anchor="middle">the quorum path</text>
+
+  <path class="lead" d="M396,146 L396,157"/>
+  <text class="ann" x="396" y="172" text-anchor="middle">both parties post exhibits to the case</text>
+  <text class="ann" x="396" y="189" text-anchor="middle">file until the close block; every</text>
+  <text class="ann" x="396" y="206" text-anchor="middle">steward then reads the same fixed file</text>
+
+  <!-- block-time axis -->
+  <path class="axis" d="M20,238 L646,238"/><polygon class="arr" points="656,238 646,233 646,243"/>
+  <text class="ann" x="640" y="230" text-anchor="end">block time</text>
+  <path class="tick" d="M447,231 L447,245"/>
+  <text class="annb" x="447" y="262" text-anchor="middle">close block</text>
+  <path class="tick" d="M557,231 L557,245"/>
+  <text class="annb" x="557" y="262" text-anchor="middle">deadline</text>
+
+  <!-- settlement: the three writes -->
+  <text class="ann" x="196" y="284">once the verdict is final</text>
+
+  <path class="pay" d="M168,301 L178,301"/><polygon class="arrb" points="186,301 177,297 177,305"/>
+  <text class="lbl" x="196" y="306">loser's deposit pays the fee</text>
+
+  <path class="pay" d="M168,323 L178,323"/><polygon class="arrb" points="186,323 177,319 177,327"/>
+  <text class="lbl" x="196" y="328">incorrect stewards' bonds flow to the correct stewards</text>
+
+  <path class="pay" d="M168,345 L178,345"/><polygon class="arrb" points="186,345 177,341 177,349"/>
+  <text class="lbl" x="196" y="350">karma written: winners plus, losers minus</text>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "userIgnoreFilters": [
+    "archive/",
+    "legacy/",
+    "backups/",
+    "build/",
+    "raw/",
+    "public/",
+    "diagrams/",
+    "figures/"
+  ],
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "shortest",
+  "useMarkdownLinks": false,
+  "attachmentFolderPath": "raw",
+  "showUnsupportedFiles": false
+}

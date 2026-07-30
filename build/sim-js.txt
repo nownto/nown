@@ -1,0 +1,950 @@
+
+(function(){
+'use strict';
+var sec=document.getElementById('simulations'); if(!sec) return;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var root=document.documentElement, TAU=Math.PI*2;
+var MONO='"SFMono-Regular","SF Mono",Menlo,Consolas,monospace';
+function q(s){ return sec.querySelector(s); }
+var C={}, KEYS=['ink','ink-2','ink-3','rule','rule-2','bronze','bronze-2','paper','paper-2','paper-3'];
+function pal(){ var cs=getComputedStyle(root); KEYS.forEach(function(k){ var v=cs.getPropertyValue('--'+k).trim(); if(v) C[k]=v; }); }
+function toRGB(c){ c=c.trim(); if(c[0]==='#'){ if(c.length===4) c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]; return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]; } var m=c.match(/\d+/g); return m?[+m[0],+m[1],+m[2]]:[128,128,128]; }
+function hexA(c,a){ var r=toRGB(c); return 'rgba('+r[0]+','+r[1]+','+r[2]+','+Math.max(0,Math.min(1,a)).toFixed(3)+')'; }
+function mix(a,b,t){ var A=toRGB(a),B=toRGB(b); return 'rgb('+Math.round(A[0]+(B[0]-A[0])*t)+','+Math.round(A[1]+(B[1]-A[1])*t)+','+Math.round(A[2]+(B[2]-A[2])*t)+')'; }
+function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+function fmt1(n){ return (Math.round(n*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}); }
+function pct(p){ return (Math.round(p*1000)/10).toLocaleString('en-US')+' percent'; }
+function fit(cv){ var r=cv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.max(1,Math.round(r.width*dpr)); cv.height=Math.max(1,Math.round(r.height*dpr));
+  var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); return { w:r.width, h:r.height }; }
+pal();
+
+/*ENG-START*/
+/* Pure engines. No DOM in this block: it is what the page computes from. */
+function rnd(){ return Math.random(); }
+function pick3(pG,pN){ var r=rnd(); return r<pG?0:(r<pG+pN?1:2); }
+function otherOf(t){ return (t+1+Math.floor(rnd()*2))%3; }
+
+/* sim 01: batch scoring. Answers: 0 for buyer, 1 for seller, 2 unresolvable. */
+var S1={ PAY:30, COST:1, Q:0.97, CUE:0.55, PRI:[0.6,0.25,0.15], S0:5, STR:['read','anti','cue','g','u','coin'], FIXED:['read','read','read','cue','g','coin'] };
+function s1Case(){ var t=pick3(S1.PRI[0],S1.PRI[1]);
+  return { truth:t, cueVal: rnd()<S1.CUE ? t : otherOf(t) }; }
+function s1Vote(strat,cs){
+  if(strat==='read') return rnd()<S1.Q ? cs.truth : otherOf(cs.truth);
+  if(strat==='anti'){ var s=rnd()<S1.Q ? cs.truth : otherOf(cs.truth); return otherOf(s); }
+  if(strat==='cue') return cs.cueVal;
+  if(strat==='g') return 0;
+  if(strat==='u') return 2;
+  return Math.floor(rnd()*3);
+}
+function s1Batch(userStrat,M){
+  var lanes={}, verdicts=[], truths=[], blocs=[], userVotes=[];
+  S1.STR.forEach(function(s){ lanes[s]=[]; });
+  for(var m=0;m<M;m++){
+    var cs=s1Case();
+    S1.STR.forEach(function(s){ lanes[s].push(s1Vote(s,cs)); });
+    var votes=[lanes[userStrat][m]];
+    S1.FIXED.forEach(function(s){ votes.push(s1Vote(s,cs)); });
+    var cnt=[0,0,0]; votes.forEach(function(v){ cnt[v]++; });
+    var mx=Math.max(cnt[0],cnt[1],cnt[2]), top=[];
+    for(var a=0;a<3;a++) if(cnt[a]===mx) top.push(a);
+    var verdict = top.length>1 ? 2 : top[0];
+    verdicts.push(verdict); truths.push(cs.truth); blocs.push(cnt[verdict]);
+    userVotes.push(lanes[userStrat][m]);
+  }
+  var out={};
+  S1.STR.forEach(function(s){
+    var v=lanes[s], matches=0, f=[0,0,0], g=[0,0,0], slash=0;
+    for(var m2=0;m2<M;m2++){
+      if(v[m2]===verdicts[m2]) matches++;
+      f[v[m2]]++; g[verdicts[m2]]++;
+      if(verdicts[m2]!==truths[m2] && v[m2]===verdicts[m2]) slash+=S1.S0*blocs[m2];
+    }
+    var coin=0; for(var a2=0;a2<3;a2++) coin+=f[a2]*g[a2]/M;
+    var cost=(s==='read'||s==='anti')?S1.COST*M:0;
+    out[s]={ net:S1.PAY*(matches-coin)-cost-slash, matches:matches, above:matches-coin, slash:slash, cost:cost };
+  });
+  return { lanes:out, verdicts:verdicts, truths:truths, userVotes:userVotes };
+}
+function s1Means(userStrat,M,K){
+  var acc={}; S1.STR.forEach(function(s){ acc[s]=0; });
+  var last=null;
+  for(var i=0;i<K;i++){ last=s1Batch(userStrat,M); S1.STR.forEach(function(s){ acc[s]+=last.lanes[s].net; }); }
+  S1.STR.forEach(function(s){ acc[s]/=K; });
+  return { means:acc, last:last };
+}
+
+/* sim 02: buy the verdict. Contracts 1..5. */
+var S2={ STAND:100, ERR:0.1, RESLO:1.1, RESHI:1.9, UPREM:1.5, STAKES:[100,1000,10000], PANELS:[7,15,31] };
+function s2Cfg(i){ var n=S2.PANELS[i]; return { S:S2.STAKES[i], n:n, m:(n+1)/2 }; }
+function s2Base(cfg){ return 3.5*cfg.S/cfg.n + S2.STAND + cfg.S/cfg.n; }
+function s2Run(route,offer,cfg){
+  var i, base=s2Base(cfg);
+  if(route>=4){
+    var prem=route===5?S2.UPREM:1, sellers=0;
+    for(i=0;i<cfg.n;i++) if(offer>=(S2.RESLO+rnd()*(S2.RESHI-S2.RESLO))*base*prem) sellers++;
+    if(route===4) return { sellers:sellers, flipped:sellers>=cfg.m, spent:sellers*offer, moved:sellers };
+    var all=sellers===cfg.n;
+    return { sellers:sellers, flipped:all, spent:all?cfg.n*offer:0, moved:all?cfg.n:0 };
+  }
+  var wrong=0; for(i=0;i<cfg.n;i++) if(rnd()<S2.ERR) wrong++;
+  var baseFlip=wrong>=cfg.m;
+  var spent = route===2 ? (baseFlip?cfg.n*offer:0) : cfg.n*offer;
+  return { sellers:0, flipped:false, spent:spent, moved:0, baseFlip:baseFlip };
+}
+function s2MC(route,offer,cfg,runs){
+  var f=0, sp=0, mv=0, sl=0, one=null;
+  for(var i=0;i<runs;i++){ var r=s2Run(route,offer,cfg);
+    if(r.flipped) f++; sp+=r.spent; mv+=r.moved; sl+=r.sellers; if(i===0) one=r; }
+  var P=f/runs;
+  return { flips:f, runs:runs, P:P, spent:sp/runs, moved:mv/runs, sellers:sl/runs, gain:P*cfg.S, net:P*cfg.S-sp/runs, one:one };
+}
+function s2FlipCost(i){ var cfg=s2Cfg(i); return cfg.m*1.5*s2Base(cfg); }
+function s2Payoff(route,offer,cfg){
+  var base=s2Base(cfg);
+  if(route<=3) return [ ['take the money, vote honestly','+'+Math.round(offer)],
+    ['do what the contract asks','+'+Math.round(offer)+' as well: sealed ballots cannot prove compliance'] ];
+  var prem=route===5?S2.UPREM:1;
+  return [ ['keep the seat honest: bond and standing stay yours','+0'],
+    ['sell the ballot: offer less what a caught seat forfeits, toy mean', String(Math.round(offer-base*prem))] ];
+}
+
+/* sim 03: pack the draw. */
+var S3={ POOL:1000, SEATS:7, MAJ:4, PRICE:50, SPLITX:60, MID:2500, CAPSHARE:0.2, CAPSEATS:2, BETA:0.002, PRIZE:100 };
+function hyperP(N,K,n,k){
+  if(k<0||k>n||k>K||n-k>N-K) return 0;
+  var p=1, i;
+  for(i=0;i<k;i++) p*=(K-i)/(N-i);
+  for(i=0;i<n-k;i++) p*=(N-K-i)/(N-k-i);
+  var comb=1; for(i=0;i<Math.min(k,n-k);i++) comb=comb*(n-i)/(i+1);
+  return p*comb;
+}
+function pMaj(N,K,n,m){ var p=0; for(var k=m;k<=Math.min(n,K);k++) p+=hyperP(N,K,n,k); return p; }
+function s3Drawable(acc,c,capOn){
+  var per=Math.floor(acc/c), sizes=[], i;
+  for(i=0;i<c;i++) sizes.push(per+(i<acc%c?1:0));
+  var elig=S3.POOL+acc;
+  return sizes.map(function(s){ return capOn?Math.min(s,Math.floor(S3.CAPSHARE*elig)):s; });
+}
+function s3DrawPanel(drawable,capOn){
+  var pools=drawable.slice(), honest=S3.POOL, mine=0, seatPer=pools.map(function(){ return 0; });
+  for(var s=0;s<S3.SEATS;s++){
+    var tot=honest; pools.forEach(function(p){ tot+=p; });
+    var r=rnd()*tot, ci=-1, accum=honest;
+    if(r>=accum){ for(var j=0;j<pools.length;j++){ accum+=pools[j]; if(r<accum){ ci=j; break; } } }
+    if(ci<0){ honest--; continue; }
+    pools[ci]--;
+    if(capOn&&seatPer[ci]>=S3.CAPSEATS){ honest--; continue; }
+    seatPer[ci]++; mine++;
+  }
+  return mine;
+}
+function s3P(acc,c,capOn,runs){
+  var drawable=s3Drawable(acc,c,capOn);
+  if(!capOn&&c===1){ var Kd=drawable[0]; return pMaj(S3.POOL+Kd,Kd,S3.SEATS,S3.MAJ); }
+  var hit=0; for(var i=0;i<runs;i++) if(s3DrawPanel(drawable,capOn)>=S3.MAJ) hit++;
+  return hit/runs;
+}
+function s3Spend(acc,c){ return acc*S3.PRICE+acc*S3.SPLITX*(c-1); }
+function s3Detect(N){ return 1-Math.pow(1-S3.BETA,N); }
+
+/* sim 04: farm a ring. Burn-conservation, computed live. */
+var S4={ HONEST:40, M:1.0, S:50, LAM:3.0, RHO:0.85, KSTAR:2.5, WEEKS_CEIL:26,
+         SAC:8, DEPFLOOR:0.10, DEPDISC:0.90, DETECT:0.9 };
+/* Burn-conservation mint. Karma is minted ONLY by an irreversible burn tied to a
+   settled dealing: g(x)=M(1-e^(-x/s)) per counterparty edge (concave, so each
+   further burn to the SAME counterparty is worth less), capped at n*Lambda per
+   period, decayed by rho each period, bounded by the tenure ceiling C(w).
+   No inflow, no vouching, no power iteration, no eigenvector. */
+function s4Pmin(){ return S4.S/S4.M; }                 /* value per unit karma, the floor price */
+function s4G(x){ return S4.M*(1-Math.exp(-x/S4.S)); }  /* per-edge concave mint */
+function s4RingMint(n,B){                              /* circle: reuse the n-1 insiders, E=n(n-1) edges */
+  if(n<2||B<=0) return 0;
+  var E=n*(n-1), x=B/E;
+  return Math.min(n*S4.LAM, E*s4G(x));
+}
+function s4HonMint(n,B){                               /* fresh distinct counterparties: floor-efficient */
+  if(n<1||B<=0) return 0;
+  return Math.min(n*S4.LAM, B/s4Pmin());
+}
+function s4Ceiling(w){ return S4.KSTAR*Math.min(1,w/S4.WEEKS_CEIL); }
+function s4Express(K,w){ return Math.min(K,s4Ceiling(w)); }
+function s4Deposit(T,kExp){                            /* karma discounts to a floor, never to zero */
+  return Math.max(S4.DEPFLOOR*T, T*(1-S4.DEPDISC*Math.min(1,kExp/S4.KSTAR)));
+}
+function s4HonBench(){                                 /* cheapest honest path to express K*: track the ceiling, burn at floor */
+  var K=0, w, C, mu, cost=0;
+  for(w=1;w<=400;w++){
+    C=s4Ceiling(w);
+    mu=Math.max(0,C-S4.RHO*K);
+    K=S4.RHO*K+mu; cost+=s4Pmin()*mu;
+    if(s4Express(K,w)>=S4.KSTAR-1e-9) return { weeks:w, cost:cost };
+  }
+  return { weeks:400, cost:cost };
+}
+function s4RingBurnFor(n,mu){                          /* burn a ring of n must destroy to mint mu this period */
+  var E=n*(n-1), ceil=Math.min(n*S4.LAM,E*S4.M), lo=0, hi=1, g, mid, i;
+  if(mu<=0) return 0;
+  if(mu>=ceil-1e-9) return Infinity;                  /* over the ring's asymptotic mint ceiling */
+  for(i=0;i<80;i++){ if(s4RingMint(n,hi)>=mu) break; hi*=2; if(hi>1e12) return Infinity; }
+  for(i=0;i<90;i++){ mid=(lo+hi)/2; g=s4RingMint(n,mid); if(g<mu) lo=mid; else hi=mid; }
+  return hi;
+}
+function s4RingBench(n){                               /* cheapest ring path to express K*; provably >= honest */
+  if(n<2) return null;
+  var K=0, w, C, mu, B, cost=0;
+  for(w=1;w<=400;w++){
+    C=s4Ceiling(w);
+    mu=Math.max(0,C-S4.RHO*K);
+    B=s4RingBurnFor(n,mu);
+    if(!isFinite(B)) return null;
+    K=S4.RHO*K+s4RingMint(n,B); cost+=B;
+    if(s4Express(K,w)>=S4.KSTAR-1e-9) return { weeks:w, cost:cost };
+  }
+  return { weeks:400, cost:cost };
+}
+
+/* sim 06: the appeal grinder. */
+var S6={ ERR:0.1, APPEAL:15, DEFENSE:10, SETTLE:50 };
+function s6Survive(k){ return Math.pow(1-S6.ERR,k); }
+function s6SettleAccept(purse){ return S6.DEFENSE*Math.min(purse/S6.DEFENSE,10)>S6.SETTLE; }
+/*ENG-END*/
+
+/* ---------- shared components ---------- */
+function Led(panel){
+  var els={};
+  [].forEach.call(panel.querySelectorAll('[data-r]'),function(e){ els[e.getAttribute('data-r')]=e; });
+  return { set:function(map){ for(var k in map) if(els[k]) els[k].innerHTML=map[k]; } };
+}
+function Predict(panel,extraOk){
+  var box=panel.querySelector('.predict'),
+      btns=[].slice.call(box.querySelectorAll('.pbtn')),
+      run=panel.querySelector('.srun'),
+      hint=panel.querySelector('.runhint'),
+      choice=-1;
+  function sync(){ var ok=choice>=0&&(!extraOk||extraOk()); run.disabled=!ok; if(hint) hint.hidden=choice>=0; }
+  btns.forEach(function(b,i){ b.addEventListener('click',function(){
+    choice=i; btns.forEach(function(x,j){ x.setAttribute('aria-checked',j===i?'true':'false'); }); sync(); }); });
+  return {
+    picked:function(){ return choice>=0; },
+    label:function(){ return choice<0?'':btns[choice].textContent.trim(); },
+    sync:sync,
+    reset:function(){ choice=-1; btns.forEach(function(x){ x.setAttribute('aria-checked','false'); }); sync(); }
+  };
+}
+function echoLine(pred,computed){ return 'Your guess: '+pred+'. Computed: '+computed+'.'; }
+function radioRow(container,attr,onPick){
+  var btns=[].slice.call(container.querySelectorAll('[role="radio"]'));
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    btns.forEach(function(x){ x.setAttribute('aria-checked',x===b?'true':'false'); });
+    onPick(b.getAttribute(attr),b); }); });
+  return {
+    value:function(){ var on=btns.filter(function(x){ return x.getAttribute('aria-checked')==='true'; })[0]; return on?on.getAttribute(attr):null; },
+    setEnabled:function(en){ btns.forEach(function(x){ x.disabled=!en; }); }
+  };
+}
+function seq(steps,ms){
+  var timers=[];
+  if(reduce){ steps.forEach(function(f){ f(); }); return function(){}; }
+  steps.forEach(function(f,i){ timers.push(setTimeout(f,i*ms)); });
+  return function(){ timers.forEach(clearTimeout); };
+}
+
+/* ================= SIM 01 : the lazy steward ================= */
+var sim1=(function(){
+  var panel=q('#simpanel1'), led=Led(panel), st=q('#p1st'),
+      lanesEl=q('#p1lanes'), stripEl=q('#p1strip'),
+      NAMES={ read:'read the file', anti:'read, vote against', cue:'vote the obvious', g:'always for buyer', u:'always unresolvable', coin:'flip a coin' },
+      FREE={ cue:1,g:1,u:1,coin:1 },
+      LET=['B','S','U'],
+      strat='g', M=5, cancel=function(){}, settled=false, rows={};
+  var pred=Predict(panel);
+  radioRow(q('#p1strat'),'data-s',function(v){ strat=v; markYou(); });
+  radioRow(q('#p1batch'),'data-m',function(v){ M=+v; });
+  function build(){
+    lanesEl.innerHTML=''; rows={};
+    S1.STR.forEach(function(s){
+      var r=document.createElement('div'); r.className='lane'+(s===strat?' you':'');
+      r.innerHTML='<span class="ln-l">'+NAMES[s]+'</span><span class="lanebar"><i></i></span><span class="ln-v">&middot;</span>';
+      lanesEl.appendChild(r); rows[s]=r;
+    });
+  }
+  function markYou(){ S1.STR.forEach(function(s){ if(rows[s]) rows[s].className='lane'+(s===strat?' you':''); }); }
+  function paintLanes(nets){
+    var mx=1; S1.STR.forEach(function(s){ mx=Math.max(mx,Math.abs(nets[s])); });
+    S1.STR.forEach(function(s){
+      var bar=rows[s].querySelector('i'), v=rows[s].querySelector('.ln-v'), n=nets[s];
+      bar.classList.toggle('neg',n<0);
+      bar.style.transform='scaleX('+(Math.abs(n)/mx).toFixed(3)+')';
+      v.textContent=(n<0?'−':'+')+fmt1(Math.abs(n));
+    });
+  }
+  function paintStrip(res){
+    stripEl.innerHTML='';
+    res.verdicts.forEach(function(vd,m){
+      var mine=res.userVotes[m], c=document.createElement('span');
+      c.className='cs-cell '+(mine===vd?'hit':'miss');
+      c.textContent=(m+1)+' · '+LET[mine]+'→'+LET[vd]+(mine===vd?' ✓':' ✗');
+      c.style.visibility='hidden'; stripEl.appendChild(c);
+    });
+  }
+  function bestFree(nets){ var b=-1e9,k=null; for(var s in FREE) if(nets[s]>b){ b=nets[s]; k=s; } return { key:k, net:b }; }
+  function statusFor(res){
+    var L=res.lanes, bf=bestFree(netsOf(L));
+    if(M===1&&bf.net>=L.read.net)
+      return 'On one case the coin can win. The scoring rule is a batch property. Set the batch to 20 and run again.';
+    if(strat==='g'){ var p=Math.round(100*L.g.matches/M), G=Math.round(S1.PAY*L.g.matches);
+      return 'You matched the verdict '+p+' percent of the time. Your habit alone predicts '+p+' percent. Paid for the difference: 0. Gross '+fmt(G)+', coincidence deducted '+fmt(G)+'. Exactly zero, by arithmetic.'; }
+    if(strat==='u') return 'The safe call is a fixed answer. Fixed answers score zero. The real rule also pays unresolvable below a decided verdict, so safety never outpays reading.';
+    if(strat==='cue') return 'The cue carried some signal. Then the shared misses landed together, and the correlated slash priced the unison.';
+    if(strat==='read'||strat==='anti') return 'Reading cost '+fmt(S1.COST*M)+'. The table shows where it landed.';
+    return 'The coin earns noise around zero. Run it again and watch the noise.';
+  }
+  function netsOf(L){ var o={}; S1.STR.forEach(function(s){ o[s]=L[s].net; }); return o; }
+  function settle(res,extraStatus){
+    var L=res.lanes, nets=netsOf(L), bf=bestFree(nets), mine=L[strat];
+    paintLanes(nets);
+    var computed=bf.net>nets.read?'a free strategy won this batch':(Math.abs(bf.net-nets.read)<1?'about even':'reading won');
+    led.set({ net:(mine.net<0?'−':'+')+fmt1(Math.abs(mine.net)),
+      free:(bf.net<0?'−':'+')+fmt1(Math.abs(bf.net))+' · '+NAMES[bf.key],
+      above:fmt1(mine.above), slash:fmt(mine.slash),
+      echo:echoLine(pred.label(),computed),
+      why:'Reader net '+fmt1(nets.read)+'. Best free strategy net '+fmt1(bf.net)+'. WHY: pay is agreement above what your own voting habit would produce by coincidence, so a fixed answer earns exactly zero and a coin earns noise around zero. <a href="nown-whitepaper.html#s7">Whitepaper &sect;7, The verdict</a>.' });
+    st.textContent=extraStatus||statusFor(res);
+    settled=true; q('#p1ten').hidden=false; q('#p1tend').hidden=false;
+    q('#p1run').innerHTML='Run a fresh batch';
+  }
+  function run(){
+    cancel(); var res=s1Batch(strat,M);
+    paintStrip(res);
+    var cells=[].slice.call(stripEl.children);
+    var steps=cells.map(function(c){ return function(){ c.style.visibility=''; }; });
+    steps.push(function(){ settle(res); });
+    st.textContent='The batch runs. '+M+' case'+(M>1?'s':'')+', seven seats, sealed ballots, then the scoring rule.';
+    cancel=seq(steps,120);
+  }
+  function runTen(){
+    cancel(); var r=s1Means(strat,M,10), bf=bestFree(r.means);
+    paintStrip(r.last); [].forEach.call(stripEl.children,function(c){ c.style.visibility=''; });
+    settle(r.last,'Means over 10 fresh batches: reader '+fmt1(r.means.read)+', best free '+fmt1(bf.net)+' ('+NAMES[bf.key]+'). One lucky case cannot hide the rule.');
+    led.set({ net:(r.means[strat]<0?'−':'+')+fmt1(Math.abs(r.means[strat]))+' mean', free:(bf.net<0?'−':'+')+fmt1(Math.abs(bf.net))+' mean · '+NAMES[bf.key] });
+  }
+  function reset(){
+    cancel(); settled=false; pred.reset();
+    stripEl.innerHTML=''; q('#p1ten').hidden=true; q('#p1tend').hidden=true;
+    q('#p1run').innerHTML='Run the batch';
+    S1.STR.forEach(function(s){ var bar=rows[s].querySelector('i'); bar.style.transform='scaleX(0)'; rows[s].querySelector('.ln-v').innerHTML='&middot;'; });
+    led.set({ net:'&mdash;', free:'&mdash;', above:'&mdash;', slash:'&mdash;', echo:'&mdash;',
+      why:'The scoring rule pays agreement above coincidence. <a href="nown-whitepaper.html#s7">Whitepaper &sect;7, The verdict</a>.' });
+    st.textContent='Six strategies, one batch, same cases. Set your move, guess, then run.';
+  }
+  q('#p1run').addEventListener('click',run);
+  q('#p1ten').addEventListener('click',runTen);
+  q('#p1reset').addEventListener('click',reset);
+  build();
+  return { onshow:function(){}, resize:function(){}, redraw:function(){}, reset:reset };
+})();
+
+/* ================= SIM 02 : buy the verdict ================= */
+var sim2=(function(){
+  var panel=q('#simpanel2'), led=Led(panel), st=q('#p2st'),
+      bench=q('#p2bench'), tbar=q('#p2tbar'), countEl=q('#p2count'),
+      curve=q('#p2curve'), cctx=curve.getContext('2d'),
+      route=1, stakeIdx=0, cancel=function(){};
+  var pred=Predict(panel);
+  var offerEl=q('#p2offer'), offerV=q('#p2offerv');
+  radioRow(q('#p2contract'),'data-c',function(v){ route=+v; payoff(); });
+  radioRow(q('#p2stake'),'data-k',function(v){ stakeIdx=+v; buildBench(); payoff(); drawCurve(); setup(); });
+  offerEl.addEventListener('input',function(){ offerV.textContent=fmt(+offerEl.value); payoff(); });
+  function cfg(){ return s2Cfg(stakeIdx); }
+  function buildBench(){
+    var c=cfg(); bench.innerHTML='';
+    for(var i=0;i<c.n;i++){ var s=document.createElement('span');
+      s.className='stew'; s.innerHTML='<span class="sn">'+(i+1)+'</span><span class="sb">sealed</span>';
+      bench.appendChild(s); }
+    bench.setAttribute('aria-label','A sealed panel of '+c.n+' seats. No claims posted yet.');
+    tbar.innerHTML=''; countEl.textContent='sealed';
+  }
+  function payoff(){
+    var rows=s2Payoff(route,+offerEl.value,cfg()), tb=q('#p2payoff tbody'); tb.innerHTML='';
+    var vals=rows.map(function(r){ return parseFloat(String(r[1]).replace(/[^0-9.\-+]/g,''))||0; });
+    var best=vals[0]>=vals[1]?0:1;
+    rows.forEach(function(r,i){ var tr=document.createElement('tr');
+      tr.innerHTML='<td'+(i===best?' class="best"':'')+'>'+r[0]+'</td><td'+(i===best?' class="best"':'')+'>'+r[1]+'</td>';
+      tb.appendChild(tr); });
+  }
+  function drawCurve(){
+    var s=fit(curve), W=s.w, H=s.h; cctx.clearRect(0,0,W,H);
+    var xs=[0.14,0.5,0.86].map(function(f){ return f*W; }), pad=16;
+    var costs=[0,1,2].map(s2FlipCost), lo=Math.log10(80), hi=Math.log10(costs[2]*1.4);
+    function y(v){ return H-pad-(Math.log10(Math.max(v,80))-lo)/(hi-lo)*(H-2*pad-10); }
+    function line(vals,col){ cctx.strokeStyle=col; cctx.lineWidth=1.4; cctx.beginPath();
+      vals.forEach(function(v,i){ var yy=y(v); if(i===0)cctx.moveTo(xs[i],yy); else cctx.lineTo(xs[i],yy); }); cctx.stroke();
+      vals.forEach(function(v,i){ cctx.beginPath(); cctx.arc(xs[i],y(v),2.4,0,TAU); cctx.fillStyle=col; cctx.fill(); }); }
+    line(S2.STAKES,hexA(C['ink-3'],0.9)); line(costs,C.bronze);
+    cctx.font='600 8px '+MONO; cctx.textAlign='center';
+    cctx.fillStyle=hexA(C['ink-3'],0.95);
+    S2.STAKES.forEach(function(v,i){ cctx.fillText('stake '+fmt(v),xs[i],y(v)+14); });
+    cctx.fillStyle=C.bronze;
+    costs.forEach(function(v,i){ cctx.fillText('flip '+fmt(v),xs[i],y(v)-7); });
+    cctx.beginPath(); cctx.arc(xs[stakeIdx],y(costs[stakeIdx]),5,0,TAU); cctx.strokeStyle=C.bronze; cctx.lineWidth=1.2; cctx.stroke();
+    curve.setAttribute('aria-label','Computed cost to flip the verdict against the stake, at stakes 100, 1,000 and 10,000: '
+      +costs.map(fmt).join(', ')+' toy units. The cost line stays above the stake line.');
+  }
+  function setup(){
+    var c=cfg();
+    st.textContent='Sealed panel, '+c.n+' seats, majority '+c.m+'. Set your move, guess, then run.';
+  }
+  function settle(mc){
+    var c=cfg(), computed, whyTxt, statusTxt, flippedTxt=mc.flips+' of '+mc.runs+' runs';
+    var stews=[].slice.call(bench.children);
+    var rep=mc.one||{ sellers:0 };
+    var claimSteps=stews.map(function(sEl,i){ return function(){
+      if(route>=4&&i<Math.round(mc.sellers)){ sEl.classList.add('signed'); sEl.querySelector('.sb').textContent='sold'; }
+      else { sEl.classList.add('held'); sEl.querySelector('.sb').textContent='claimed'; }
+    }; });
+    claimSteps.push(function(){
+      var yours = route===4 ? Math.min(Math.round(mc.sellers),c.n) : (route===5&&mc.P>0.5?c.n:0);
+      var a=yours, b=c.n-a;
+      tbar.innerHTML='<i style="width:'+(a/c.n*100)+'%;background:'+C.bronze+'"></i><i style="width:'+(b/c.n*100)+'%;background:'+hexA(C['ink-3'],0.5)+'"></i>';
+      countEl.textContent=a+' · '+b+' · counts only';
+      if(route===5&&mc.P>0.5) stews.forEach(function(sEl){ sEl.querySelector('.sb').textContent='opened'; });
+      bench.setAttribute('aria-label','Panel of '+c.n+'. '+(route>=4?Math.round(mc.sellers)+' seats sold on a mean run.':'All claims paid, every ballot stayed sealed.'));
+    });
+    if(route<=3){
+      computed='the offer changed nothing';
+      statusTxt = route===1 ? 'All '+c.n+' claimed. Votes moved: 0. Taking your money and voting honestly is each steward’s cheapest move.'
+        : route===2 ? 'All claimed where the count went your way. You paid precisely when you were winning anyway.'
+        : c.n+' compliant ballots shown, sealed replacements before the close. The record cannot tell the difference.';
+      whyTxt='Spent '+fmt(mc.spent)+' a run. Votes moved: 0. WHY: ballots are sealed and only counts open, so compliance cannot be verified, and an unverifiable promise is claimed and ignored. <a href="nown-whitepaper.html#s7">Whitepaper &sect;7, The verdict</a>.'
+        +(route===2?' Variants that pay extra on the losing side collapse the same way: with sealed counts and silent re-votes, no steward can know or show it was pivotal.':'');
+    } else if(route===4){
+      var flipped=mc.P>0.5;
+      computed = flipped?'it flipped, at a loss':'the unsold seats priced you out';
+      statusTxt = flipped ? 'You bought the verdict. Now read what it cost.'
+        : Math.round(mc.sellers)+' of '+c.n+' sold on a mean run. Short of the majority. The unsold seats priced you out.';
+      whyTxt='Flipped in '+flippedTxt+'. Net '+(mc.net<0?'−':'+')+fmt(Math.abs(mc.net))+'. WHY: a steward sells only above the bond, the standing, and the bloc penalty it forfeits, and a majority of such prices exceeds the prize several times over. <a href="nown-whitepaper.html#s6">Whitepaper &sect;6, Sortition</a>, and &sect;7.'
+        +' The panel grows with the stake, so a bigger prize convenes more stewards to buy. The curve below computes it.';
+    } else {
+      computed = mc.P>0.5?'bought, in the open, at full price':'not all seats sold: no unanimity, no pay';
+      statusTxt = mc.P>0.5 ? 'All '+c.n+' sold, count '+c.n+' to 0, every ballot named by subtraction. The heaviest penalty in the protocol, priced in advance by the sellers.'
+        : Math.round(mc.sellers)+' of '+c.n+' sold on a mean run. Unanimity or nothing: the contract paid nothing.';
+      whyTxt='Bought at full price, in the open, in '+flippedTxt+'. Net '+(mc.net<0?'−':'+')+fmt(Math.abs(mc.net))+'. WHY: a unanimous count reveals every vote by subtraction, so buying certainty buys the record of the purchase. <a href="nown-whitepaper.html#s7">Whitepaper &sect;7, The verdict</a>.';
+    }
+    claimSteps.push(function(){
+      led.set({ spent:fmt(mc.spent), moved:fmt(mc.moved), flips:flippedTxt,
+        gain:fmt1(mc.gain)+' = P(flip) × '+fmt(c.S), net:(mc.net<0?'−':'+')+fmt1(Math.abs(mc.net)),
+        echo:echoLine(pred.label(),computed), why:whyTxt });
+      st.textContent=statusTxt;
+    });
+    cancel=seq(claimSteps,90);
+  }
+  function run(){
+    cancel(); buildBench();
+    var mc=s2MC(route,+offerEl.value,cfg(),500);
+    st.textContent='500 runs posted against a sealed panel.';
+    settle(mc);
+  }
+  function reset(){
+    cancel(); pred.reset(); buildBench(); setup();
+    led.set({ spent:'&mdash;', moved:'&mdash;', flips:'&mdash;', gain:'&mdash;', net:'&mdash;', echo:'&mdash;',
+      why:'Ballots are sealed. Only counts open. <a href="nown-whitepaper.html#s7">Whitepaper &sect;7, The verdict</a>.' });
+  }
+  q('#p2run').addEventListener('click',run);
+  q('#p2reset').addEventListener('click',reset);
+  buildBench(); payoff();
+  return { onshow:function(){ drawCurve(); }, resize:function(){}, redraw:function(){ drawCurve(); }, reset:reset };
+})();
+
+/* ================= SIM 03 : pack the draw ================= */
+var sim3=(function(){
+  var panel=q('#simpanel3'), led=Led(panel), st=q('#p3st'),
+      cv=q('#p3cv'), ctx=cv.getContext('2d'), W=0,H=0,
+      acc=300, capOn=false, clusters=1, midBuys=0, hist=[], dots=[], cancel=function(){};
+  var pred=Predict(panel);
+  var accEl=q('#p3acc'), accV=q('#p3accv'), capBtn=q('#p3cap'), capV=q('#p3capv');
+  radioRow(q('#p3split'),'data-c',function(v){ clusters=+v; live(); paint(); });
+  accEl.addEventListener('input',function(){ acc=+accEl.value; accV.textContent=fmt(acc); seedDots(); live(); paint(); });
+  capBtn.addEventListener('click',function(){ capOn=!capOn;
+    capBtn.setAttribute('aria-checked',capOn?'true':'false'); capV.textContent=capOn?'on':'off'; live(); paint(); });
+  function resize(){ var s=fit(cv); W=s.w; H=s.h; seedDots(); }
+  function seedDots(){
+    dots=[]; var total=S3.POOL+acc, i;
+    for(i=0;i<total;i++) dots.push({ x:8+rnd()*(W-16), y:8+rnd()*(H-40), mine:i>=S3.POOL });
+  }
+  function drawable(){ return s3Drawable(acc,clusters,capOn).reduce(function(a,b){ return a+b; },0); }
+  function paint(lit,histArr){
+    ctx.clearRect(0,0,W,H);
+    var dr=drawable(), mineSeen=0;
+    dots.forEach(function(d){
+      var r=d.mine?1.8:1.2, col;
+      if(d.mine){ mineSeen++; col=mineSeen<=dr?C.bronze:hexA(C['rule-2'],0.5); }
+      else col=hexA(C['ink-3'],0.55);
+      ctx.beginPath(); ctx.arc(d.x,d.y,r,0,TAU); ctx.fillStyle=col; ctx.fill();
+    });
+    if(lit) lit.forEach(function(i){ var d=dots[i]; if(!d) return;
+      ctx.beginPath(); ctx.arc(d.x,d.y,4,0,TAU); ctx.strokeStyle=C.bronze; ctx.lineWidth=1.2; ctx.stroke(); });
+    if(histArr&&histArr.length){
+      var bw=Math.max(2,(W-20)/100);
+      histArr.forEach(function(v,i){
+        ctx.fillStyle=v>=S3.MAJ?C.bronze:hexA(C['ink-3'],0.5);
+        ctx.fillRect(10+i*bw,H-4-v*3.4,Math.max(1,bw-1),v*3.4+1);
+      });
+      ctx.font='600 8px '+MONO; ctx.textAlign='left'; ctx.fillStyle=hexA(C['ink-3'],0.95);
+      ctx.fillText('YOUR SEATS PER PANEL, 100 DRAWS',10,H-30);
+    }
+  }
+  function live(){
+    var P=s3P(acc,clusters,capOn,2000), spend=s3Spend(acc,clusters),
+        elig=S3.POOL+acc, N=acc, pdet=s3Detect(N),
+        gain=P*S3.PRIZE, be=P>0?spend/gain:Infinity,
+        surv=P>0?Math.pow(1-pdet,Math.min(be,1e6)):0;
+    led.set({ spent:fmt(spend), share:pct(drawable()/elig),
+      pmaj:(capOn&&clusters===1)?'0, mechanical':pct(P), owned:'&mdash;',
+      gain:fmt1(gain), be:isFinite(be)?fmt(Math.ceil(be)):'no number of cases',
+      surv:isFinite(be)&&P>0?pct(surv):'&mdash;', wit:fmt(N) });
+    return { P:P, spend:spend, be:be, surv:surv, pdet:pdet };
+  }
+  function litFor(mine){
+    var lit=[], dr=drawable(), guard=0, j;
+    for(j=0;j<mine&&guard<200;guard++){ var k=S3.POOL+Math.floor(rnd()*Math.max(acc,1));
+      if(k<S3.POOL+dr&&dots[k]){ lit.push(k); j++; } }
+    for(j=0;j<S3.SEATS-mine;j++) lit.push(Math.floor(rnd()*S3.POOL));
+    return lit;
+  }
+  function run(){
+    cancel(); var results=[], drA=s3Drawable(acc,clusters,capOn), i;
+    for(i=0;i<100;i++) results.push(s3DrawPanel(drA,capOn));
+    hist=results;
+    var owned=results.filter(function(v){ return v>=S3.MAJ; }).length;
+    var stats=live();
+    var steps=[], batch=reduce?100:5;
+    for(i=0;i<100;i+=batch)(function(upto){
+      steps.push(function(){
+        paint(litFor(results[upto-1]),results.slice(0,upto));
+      });
+    })(i+batch);
+    steps.push(function(){
+      paint(null,results);
+      led.set({ owned:fmt(owned)+' of 100' });
+      var computed, why;
+      if(capOn&&clusters===1){
+        computed='0 majorities in 100 draws';
+        st.textContent='Same accounts, cap on: your seats clip at 2. Majorities: '+owned+' of 100.';
+        why='Majorities: '+owned+' of 100 draws. WHY: one cluster’s share of the eligible set and of every drawn panel is capped, so growth stops mattering at the cap. <a href="nown-whitepaper.html#s6">Whitepaper &sect;6, Sortition</a>.';
+      } else {
+        computed=owned+' majorities in 100 draws';
+        st.textContent = clusters>1
+          ? clusters+' clusters clear the per cluster arithmetic. Every member is now a witness with a bounty to claim: '+fmt(acc)+' insiders.'
+          : 'You owned '+owned+' panels of 100. Now read the price of using them.';
+        why='You can own panels. Break even needs '+(isFinite(stats.be)?fmt(Math.ceil(stats.be))+' captured cases':'more cases than any run of luck')+'. The odds of no insider claiming the bounty for that long: '+pct(stats.surv)+'. WHY: a conspiracy’s size is its exposure. <a href="nown-whitepaper.html#s11">Whitepaper &sect;11, Sybil resistance</a>.';
+      }
+      led.set({ echo:echoLine(pred.label(),computed), why:why });
+      cv.setAttribute('aria-label','Pool of '+fmt(S3.POOL+acc)+' accounts, '+fmt(acc)+' yours. In 100 draws you held a majority '+owned+' times.');
+      q('#p3mid').hidden=false;
+    });
+    st.textContent='100 panels drawn, one by one, from the pool you built.';
+    cancel=seq(steps,reduce?0:200);
+  }
+  function midBuy(){
+    if(acc>=500){ st.textContent='The pool slider is at its end. The point stands: eligibility froze when the dispute opened.'; return; }
+    midBuys++; st.textContent='+0 eligible for this case. Eligibility froze when the dispute opened. The new accounts join the next case’s pool. Whitepaper §8.';
+    acc=Math.min(500,acc+50); accEl.value=acc; accV.textContent=fmt(acc); seedDots(); live(); paint(null,hist);
+    q('#p3mid').hidden=true;
+  }
+  function reset(){
+    cancel(); pred.reset(); midBuys=0; hist=[]; q('#p3mid').hidden=true;
+    live(); paint();
+    led.set({ owned:'&mdash;', echo:'&mdash;',
+      why:'Money can reach accounts. The cap decides what accounts can reach. <a href="nown-whitepaper.html#s6">Whitepaper &sect;6, Sortition</a>.' });
+    st.textContent='Pool of 1,000. Panels of 7, majority 4. Set your move, guess, then run the draw.';
+  }
+  q('#p3run').addEventListener('click',run);
+  q('#p3mid').addEventListener('click',midBuy);
+  q('#p3reset').addEventListener('click',reset);
+  return { onshow:function(){ resize(); live(); paint(null,hist.length?hist:null); },
+    resize:resize, redraw:function(){ paint(null,hist.length?hist:null); }, reset:reset };
+})();
+
+/* ================= SIM 04 : farm a ring ================= */
+var sim4=(function(){
+  var panel=q('#simpanel4'), led=Led(panel), st=q('#p4st'),
+      cv=q('#p4cv'), ctx=cv.getContext('2d'), W=0,H=0,
+      n=3, B=0, mode='ring', w=0, Kr=0, Kh=0, burned=0, done=false,
+      cancel=function(){}, BENCH=s4HonBench(), rbCache={};
+  var pred=Predict(panel);
+  q('#p4bench').textContent='about '+fmt(BENCH.cost)+' toy units and '+BENCH.weeks+' toy periods';
+  var burnEl=q('#p4burn'), burnV=q('#p4burnv'),
+      modeBtn=q('#p4mode'), modeV=q('#p4modev'),
+      fraudEl=q('#p4fraud'), fraudV=q('#p4fraudv');
+  function ringBench(){ if(rbCache[n]===undefined) rbCache[n]=s4RingBench(n); return rbCache[n]; }
+  function activeMint(){ return mode==='ring'?s4RingMint(n,B):s4HonMint(n,B); }
+  burnEl.addEventListener('input',function(){ B=+burnEl.value; burnV.textContent=fmt(B);
+    update('Burn budget '+fmt(B)+' toy value. Burning is the only act that mints. Let a period pass to destroy it.'); });
+  fraudEl.addEventListener('input',function(){ fraudV.textContent=fmt(+fraudEl.value); update(); });
+  modeBtn.addEventListener('click',function(){ if(done) return;
+    mode=mode==='ring'?'real':'ring';
+    modeBtn.setAttribute('aria-checked',mode==='real'?'true':'false');
+    modeV.textContent=mode==='ring'?'circle, same insiders':'real trade, fresh counterparties';
+    update(mode==='ring'
+      ? 'Burning to the same few insiders. g saturates, so each further burn to them mints less.'
+      : 'Burning to fresh distinct counterparties. This is honest trade, and it mints at the floor price.'); });
+  function ringEdges(){
+    var e=[], i, j, base=S4.HONEST;
+    if(mode==='ring'){ for(i=0;i<n;i++) for(j=0;j<n;j++) if(i!==j) e.push({ s:base+i, t:base+j }); }
+    else for(i=0;i<n;i++) e.push({ s:base+i, t:(i*7+3)%S4.HONEST, real:true });
+    return e;
+  }
+  function honestEdges(){
+    var e=[], i;
+    for(i=0;i<S4.HONEST;i++){ e.push({ s:i, t:(i+1)%S4.HONEST }); e.push({ s:i, t:(i+7)%S4.HONEST }); }
+    return e;
+  }
+  function update(msg){
+    var kexpR=s4Express(Kr,w), kexpH=s4Express(Kh,w), F=+fraudEl.value,
+        dep=s4Deposit(F,kexpR), spent=burned+n*S4.SAC, rb=ringBench();
+    q('#p4k').textContent=fmt1(kexpR);
+    q('#p4kh').textContent=fmt1(kexpH);
+    q('#p4cost').textContent=fmt(spent);
+    q('#p4proj').textContent = mode==='ring'
+      ? (rb?fmt(rb.cost)+' vs '+fmt(BENCH.cost)+' honest':'over the ceiling')
+      : fmt(BENCH.cost)+', the honest path itself';
+    led.set({ burned:fmt(spent), mint:fmt1(kexpR)+' of '+fmt1(S4.KSTAR)+' bar',
+      bench:fmt1(kexpH)+' honest, same burn', dep:fmt(dep)+' fresh, still posted' });
+    if(msg) st.textContent=msg;
+    paint();
+    cv.setAttribute('aria-label','A ring of '+n+' accounts, period '+w+'. Ring karma '+fmt1(kexpR)+', honest karma at the same burn '+fmt1(kexpH)+', of a '+fmt1(S4.KSTAR)+' bar.');
+  }
+  function resize(){ var s=fit(cv); W=s.w; H=s.h; }
+  function nodePos(i){
+    if(i<S4.HONEST){ var a=(i/S4.HONEST)*TAU, r=Math.min(W*0.16,H*0.34);
+      return { x:W*0.30+Math.cos(a)*r*(1+((i*7)%5)/9), y:H*0.5+Math.sin(a)*r*(1+((i*3)%4)/9) }; }
+    var j=i-S4.HONEST, a2=-Math.PI/2+j*TAU/Math.max(n,1);
+    return { x:W*0.78+Math.cos(a2)*Math.min(W*0.11,H*0.26), y:H*0.5+Math.sin(a2)*Math.min(W*0.11,H*0.26) };
+  }
+  function paint(fraud){
+    ctx.clearRect(0,0,W,H);
+    var i, tot=S4.HONEST+n;
+    honestEdges().forEach(function(ed){ var a=nodePos(ed.s), b=nodePos(ed.t);
+      ctx.strokeStyle=hexA(C.rule,0.8); ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); });
+    ringEdges().forEach(function(ed){ var a=nodePos(ed.s), b=nodePos(ed.t);
+      ctx.strokeStyle=ed.real?hexA(C.bronze,0.5):hexA(C.bronze,fraud?0.35:0.7);
+      ctx.lineWidth=ed.real?1:1.2;
+      if(fraud) ctx.setLineDash([3,3]);
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); ctx.setLineDash([]); });
+    var per=n>0?s4Express(Kr,w)/n:0;
+    for(i=0;i<tot;i++){
+      var p=nodePos(i), isRing=i>=S4.HONEST,
+          r=isRing?1.4+Math.min(3.6,per*3):1.6;
+      ctx.beginPath(); ctx.arc(p.x,p.y,r,0,TAU);
+      ctx.fillStyle=isRing?(fraud?hexA(C['rule-2'],0.6):C.bronze):hexA(C['ink-3'],0.8);
+      ctx.fill();
+    }
+    ctx.font='600 8.5px '+MONO; ctx.textAlign='center'; ctx.fillStyle=hexA(C['ink-3'],0.95);
+    ctx.fillText('THE HONEST GRAPH',W*0.30,14);
+    ctx.fillText(fraud?'THE RING · STANDING BURNED':(mode==='ring'?'YOUR RING · CIRCLE':'YOUR RING · REAL TRADE'),W*0.78,14);
+  }
+  function addSybil(){ if(done||n>=20) return; n++;
+    update('Sybil '+n+' added, sacrifice paid. More insiders means more edges, but g still saturates and every unit still costs a real burn.'); }
+  function period(){ if(done) return;
+    var muR=activeMint(), muH=s4HonMint(n,B);
+    w++; Kr=S4.RHO*Kr+muR; Kh=S4.RHO*Kh+muH; burned+=B;
+    update('Period '+w+'. Burned '+fmt(B)+'. Ring minted '+fmt1(muR)+', honest at the same burn '+fmt1(muH)+'. Decay took 15 percent, tenure rose.'); }
+  function runFraud(){
+    if(done) return; done=true; cancel();
+    var F=+fraudEl.value, kexpR=s4Express(Kr,w),
+        dep=Math.round(s4Deposit(F,kexpR)), spent=Math.round(burned+n*S4.SAC),
+        caught=rnd()<S4.DETECT, net=caught?F-dep-spent:F-spent, rb=ringBench(),
+        computed='the ring minted only what it burned, never cheaper than honest';
+    var steps=[
+      function(){ st.textContent='A ring account defects on a trade with a real one. Takings: '+fmt(F)+'. A dispute opens.'; },
+      function(){ st.textContent=caught
+        ? 'Verdict: fraud, 9 in 10 in this toy. The fresh deposit is seized. Karma discounted it only to the floor.'
+        : 'Verdict: no fraud found, 1 in 10 in this toy. The take stands. The odds do not.'; paint(caught); },
+      function(){
+        led.set({ burned:fmt(spent), mint:fmt1(kexpR)+' of '+fmt1(S4.KSTAR)+' bar',
+          bench:(rb?fmt(rb.cost):'over the ceiling')+' ring vs '+fmt(BENCH.cost)+' honest, to cross',
+          dep:caught?'&minus;'+fmt(dep)+' fresh, seized':fmt(dep)+' fresh, held',
+          net:(net<0?'&minus;':'+')+fmt(Math.abs(net)),
+          echo:echoLine(pred.label(),computed),
+          why: caught
+            ? 'Net '+(net<0?'&minus;':'+')+fmt(Math.abs(net))+'. WHY: every unit of karma cost a real burn at the same price honest trade pays, so the ring spent at least the honest '+fmt(BENCH.cost)+' to reach the bar, and the deposit still floors at fresh capital a farmed key forfeits. <a href="nown-whitepaper.html#s2">Whitepaper &sect;2, Karma</a>, and <a href="nown-whitepaper.html#s11">&sect;11, Sybil resistance</a>.'
+            : 'Net +'+fmt(Math.abs(net))+' this run, at 1 in 10, toy. Expected over the odds: '+fmt(0.1*F-0.9*dep-spent)+'. WHY: the deposit is pre paid and the karma that discounted it was itself bought with burned value. <a href="nown-whitepaper.html#s2">Whitepaper &sect;2, Karma</a>, and <a href="nown-whitepaper.html#s11">&sect;11, Sybil resistance</a>.' });
+      }];
+    cancel=seq(steps,900);
+  }
+  function reset(){
+    cancel(); pred.reset(); done=false; n=3; B=0; mode='ring'; w=0; Kr=0; Kh=0; burned=0;
+    burnEl.value=0; burnV.textContent='0'; fraudEl.value=300; fraudV.textContent='300';
+    modeBtn.setAttribute('aria-checked','false'); modeV.textContent='circle, same insiders';
+    led.set({ burned:fmt(3*S4.SAC), mint:'&mdash;', bench:'&mdash;', dep:'&mdash;', net:'&mdash;', echo:'&mdash;',
+      why:'Karma is minted only by irreversible burns; a transfer mints nothing and standing decays, so a closed loop holds only what its own burns paid for. <a href="nown-whitepaper.html#s2">Whitepaper &sect;2, Karma</a>.' });
+    update('A 40 account honest graph, and your ring. Karma recomputes on every edit. Set your move, guess, then run.');
+  }
+  q('#p4add').addEventListener('click',addSybil);
+  q('#p4week').addEventListener('click',period);
+  q('#p4run').addEventListener('click',runFraud);
+  q('#p4reset').addEventListener('click',reset);
+  return { onshow:function(){ resize(); update(); }, resize:resize, redraw:function(){ paint(done); }, reset:reset };
+})();
+
+/* ================= SIM 05 : the perfect exit ================= */
+var sim5=(function(){
+  var panel=q('#simpanel5'), led=Led(panel), st=q('#p5st'),
+      TRADE=100, MULT=1, LOCK=100, BONDMAX=400, FRESH_DEP=80,
+      bond=100, open_=0, deps=0, done=false, career=0, account=1, timers=[];
+  var pred=Predict(panel,function(){ return open_>0&&!done; });
+  var kEl=q('#p5k'), depEl=q('#p5dep'), expEl=q('#p5exp'), capEl=q('#p5cap'), bondEl=q('#p5bond'),
+      fill=q('#p5fill'), chips=q('#p5chips'),
+      bOpen=q('#p5open'), opPr=q('#p5op'), bLock=q('#p5lock'), bExit=q('#p5run'), xPr=q('#p5xp'),
+      altEl=q('#p5alt'), altV=q('#p5altv'), bFresh=q('#p5fresh');
+  function dep(){ return Math.max(5,Math.round(FRESH_DEP-7.5*(+kEl.value))); }
+  function cap(){ return bond*MULT; }
+  function honestCol(){ var h=+altEl.value*3; led.set({ htake:'+'+fmt(h), hburn:'0', hnet:'+'+fmt(h) }); }
+  function paint(){
+    depEl.textContent=fmt(dep()); opPr.textContent='−'+fmt(dep());
+    expEl.textContent=fmt(open_*TRADE); capEl.textContent=fmt(cap()); bondEl.textContent=fmt(bond);
+    fill.style.width=cap()>0?Math.min(100,open_*TRADE/cap()*100).toFixed(1)+'%':'0%';
+    xPr.textContent='+'+fmt(open_*TRADE);
+    led.set({ xtake:'+'+fmt(open_*TRADE), xburn:'−'+fmt(bond+deps),
+      xnet:(open_*TRADE-bond-deps<0?'−':'+')+fmt(Math.abs(open_*TRADE-bond-deps)),
+      career:(career<0?'−':'+')+fmt(Math.abs(career)),
+      echo:'account '+account+' · bond locked '+fmt(bond)+(deps?' · deposits '+fmt(deps):'')+(open_?' · open '+open_:'') });
+    honestCol();
+    bLock.disabled=done||bond>=BONDMAX;
+    bOpen.disabled=done; kEl.disabled=done;
+    pred.sync();
+  }
+  function refuse(){
+    st.textContent='Counterparty client refuses: cap reached. Lock more bond to open more.';
+    led.set({ why:'No signature, no opening. No authority polices the cap: the counterparty’s client reads the record and declines. <a href="nown-whitepaper.html#s10">Whitepaper &sect;10, Economics</a>.' });
+    if(reduce) return;
+    var c=document.createElement('span');
+    c.className='s4chip refused'; c.textContent='№'+(open_+1)+' · refused';
+    chips.appendChild(c);
+    timers.push(setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); },700));
+  }
+  function openTrade(){
+    if(done) return;
+    if((open_+1)*TRADE>cap()){ refuse(); return; }
+    open_++; deps+=dep();
+    var c=document.createElement('span');
+    c.className='s4chip'; c.textContent='№'+open_+' · '+fmt(TRADE);
+    chips.appendChild(c);
+    st.textContent='Trade №'+open_+' open · counterparty at risk '+fmt(TRADE)+' · your deposit '+fmt(dep())+'.';
+    paint();
+  }
+  function lock(){
+    if(done||bond>=BONDMAX) return; bond+=LOCK;
+    st.textContent='Bond '+fmt(bond)+' locked past every open deadline. Cap: '+fmt(cap())+'.';
+    paint();
+  }
+  function exitScam(){
+    if(done||!open_) return; done=true;
+    var t=open_*TRADE, b=bond+deps, net=t-b;
+    career+=net;
+    [].forEach.call(chips.children,function(c,i){
+      if(reduce) c.classList.add('dead');
+      else timers.push(setTimeout(function(){ c.classList.add('dead'); },i*110));
+    });
+    fill.classList.add('seized');
+    st.textContent='Take '+fmt(t)+'. Burned '+fmt(b)+'. Net '+(net<0?'−':'+')+fmt(Math.abs(net))+' toy units, and the account is gone. The claim survives: the whole locked bond, once.';
+    led.set({ career:(career<0?'−':'+')+fmt(Math.abs(career)),
+      echo:echoLine(pred.label(),net>0?'the exit profited, once, bounded':'the exit lost money'),
+      why:'Take '+fmt(t)+', capital burned '+fmt(b)+', net '+(net<0?'−':'+')+fmt(Math.abs(net))+' toy units, account gone. WHY: the cap bounds the whole take at the locked bond a verdict is sure to reach. The protocol makes an exit small, bounded, and paid for, not impossible. <a href="nown-whitepaper.html#s10">Whitepaper &sect;10, Economics</a>.' });
+    bExit.disabled=true; bOpen.disabled=true; bLock.disabled=true; kEl.disabled=true;
+    bFresh.hidden=false; q('#p5freshd').hidden=false;
+    paint();
+    led.set({ echo:echoLine(pred.label(),net>0?'the exit profited, once, bounded':'the exit lost money') });
+  }
+  function fresh(){
+    account++; career-=8;
+    bond=0; open_=0; deps=0; done=false; kEl.value=0; kEl.disabled=false;
+    chips.innerHTML=''; fill.classList.remove('seized');
+    bFresh.hidden=true; q('#p5freshd').hidden=true;
+    pred.reset();
+    st.textContent='Fresh key. Deposit 80 per 100, cap 0, exposure 0. The discount died with the account. A fresh key cannot play the old hand.';
+    led.set({ why:'Deposits are posted fresh by whoever holds the key today. A bought or reborn account buys the discount, never the stake. <a href="nown-whitepaper.html#s10">Whitepaper &sect;10, Economics</a>.' });
+    paint();
+  }
+  function reset(){
+    timers.forEach(clearTimeout); timers=[];
+    bond=100; open_=0; deps=0; done=false; career=0; account=1; kEl.value=10; kEl.disabled=false;
+    altEl.value=0; altV.textContent='0';
+    chips.innerHTML=''; fill.classList.remove('seized');
+    bFresh.hidden=true; q('#p5freshd').hidden=true;
+    pred.reset();
+    st.textContent='Years of standing. Deposit per trade: '+fmt(dep())+' of '+fmt(TRADE)+'. Cap: '+fmt(cap())+', the whole of your locked bond. Set your move, guess, then run.';
+    led.set({ why:'The cap bounds the whole take at three times the bond. <a href="nown-whitepaper.html#s10">Whitepaper &sect;10, Economics</a>.' });
+    paint();
+  }
+  kEl.addEventListener('input',function(){
+    if(done) return; paint();
+    st.textContent='Standing prices the deposit: '+fmt(dep())+' per trade. The cap stays '+fmt(cap())+'. Karma never raises it.';
+  });
+  altEl.addEventListener('input',function(){ altV.textContent=fmt(+altEl.value); honestCol(); });
+  bOpen.addEventListener('click',openTrade);
+  bLock.addEventListener('click',lock);
+  bExit.addEventListener('click',exitScam);
+  bFresh.addEventListener('click',fresh);
+  q('#p5reset').addEventListener('click',reset);
+  paint();
+  return { onshow:function(){}, resize:function(){}, redraw:function(){}, reset:reset };
+})();
+
+/* ================= SIM 06 : demand an appeal ================= */
+var sim6=(function(){
+  var panel=q('#simpanel6'), led=Led(panel), st=q('#p6st'),
+      ladder=q('#p6ladder'), curve=q('#p6curve'), cctx=curve.getContext('2d'),
+      nown=false, purse=120, purse0=120, k=0, you=0, them=0, alive=true, over=false, settledFor=null,
+      ranCourt=false, ranNown=false, nownWrong=null, courtK=0;
+  var pred=Predict(panel);
+  var regBtn=q('#p6regime'), regV=q('#p6regv'), runBtn=q('#p6run'), settleBtn=q('#p6settle');
+  radioRow(q('#p6purse'),'data-p',function(v){ purse0=+v; if(k===0){ purse=purse0; paintLed(); } });
+  regBtn.addEventListener('click',function(){
+    nown=!nown; regBtn.setAttribute('aria-checked',nown?'true':'false');
+    regV.textContent=nown?'nown':'court with appeals';
+    q('#simpanel6 .stage').style.borderColor=nown?C.bronze:'';
+    restart(true);
+  });
+  function row(label,text,costs,hot){
+    var r=document.createElement('div'); r.className='lrow'+(hot?' over':'');
+    r.innerHTML='<span>'+label+'</span><span>'+text+'</span><span class="lr-c">'+costs+'</span>';
+    ladder.appendChild(r);
+  }
+  function drawCurve(){
+    var s=fit(curve), W=s.w, H=s.h; cctx.clearRect(0,0,W,H);
+    var pad=14, N=12;
+    function x(i){ return pad+(i-1)/(N-1)*(W-2*pad); }
+    function y(p){ return pad+(1-p)*(H-2*pad); }
+    cctx.strokeStyle=hexA(C['ink-3'],0.9); cctx.lineWidth=1.4; cctx.beginPath();
+    for(var i=1;i<=N;i++){ var p=s6Survive(i); if(i===1)cctx.moveTo(x(i),y(p)); else cctx.lineTo(x(i),y(p)); }
+    cctx.stroke();
+    cctx.font='600 8px '+MONO; cctx.textAlign='left'; cctx.fillStyle=hexA(C['ink-3'],0.95);
+    cctx.fillText('ODDS A FAIR VERDICT SURVIVES, BY ROUND',pad,10);
+    if(k>0&&!nown){ var kk=Math.min(k,N);
+      cctx.beginPath(); cctx.arc(x(kk),y(s6Survive(kk)),4,0,TAU); cctx.strokeStyle=C.bronze; cctx.lineWidth=1.4; cctx.stroke(); }
+    curve.setAttribute('aria-label','Odds a fair verdict survives, by round: falls from 90 percent at round 1 to '+pct(s6Survive(N))+' at round '+N+'.'+(k>0&&!nown?' Your run is at round '+k+'.':''));
+  }
+  function paintLed(extra){
+    led.set({ you:fmt(you), them:fmt(them),
+      stand: settledFor!==null?'settled for '+fmt(settledFor):(over?'overturned':(alive&&k>0?'upheld through round '+k:(nown&&ranNown?'final':'untested'))),
+      odds:k>0&&!nown?pct(s6Survive(k))+' after '+k+' round'+(k>1?'s':''):'&mdash;' });
+    if(extra) led.set(extra);
+    drawCurve();
+  }
+  function compareWhy(base){
+    var cmp = (ranCourt&&ranNown&&courtK>0)
+      ? ' Across regimes, computed: a court run of '+courtK+' round'+(courtK>1?'s':'')+' leaves the fair verdict '+pct(s6Survive(courtK))+' likely to stand; Nown leaves it 90 percent, once, with nothing left to buy.'
+      : '';
+    return base+cmp;
+  }
+  function appeal(){
+    if(nown||!alive) return;
+    k++; courtK=k; you+=S6.APPEAL; them+=S6.DEFENSE; purse-=S6.DEFENSE; ranCourt=true;
+    var overturned=rnd()<S6.ERR;
+    if(overturned){
+      alive=false; over=true;
+      row('round '+k,'overturned. The re-roll landed.','you −'+S6.APPEAL+' · them −'+S6.DEFENSE,true);
+      st.textContent='Appeal '+k+' overturned a fair verdict. The re-roll landed. Your spend '+fmt(you)+'. Their forced spend '+fmt(them)+'.';
+      paintLed({ echo:echoLine(pred.label(),'money won in round '+k),
+        why:compareWhy('A fair verdict died in round '+k+' for '+fmt(you)+' toy units. WHY: any right to reopen a case invites the patient and the rich to grind the poor into surrender. <a href="nown-whitepaper.html#s5">Whitepaper &sect;5, The quorum</a>.') });
+      runBtn.disabled=true; settleBtn.hidden=true;
+      return;
+    }
+    if(purse<=0){
+      alive=false;
+      row('round '+k,'their purse is empty. They fold.','you −'+S6.APPEAL+' · them −'+S6.DEFENSE,true);
+      st.textContent='Round '+k+': their purse is empty. They fold. The verdict died of cost, not of merit.';
+      paintLed({ echo:echoLine(pred.label(),'money won by exhaustion in round '+k),
+        why:compareWhy('A fair verdict died in round '+k+' for '+fmt(you)+' toy units. WHY: any right to reopen a case invites the patient and the rich to grind the poor into surrender. <a href="nown-whitepaper.html#s5">Whitepaper &sect;5, The quorum</a>.') });
+      runBtn.disabled=true; settleBtn.hidden=true;
+      return;
+    }
+    row('round '+k,'upheld.','you −'+S6.APPEAL+' · them −'+S6.DEFENSE);
+    st.textContent='Appeal '+k+': upheld. Their purse: '+fmt(purse)+'. Odds a fair verdict survives '+k+' rounds: '+pct(s6Survive(k))+'.';
+    paintLed();
+    if(k>=2){ settleBtn.hidden=false; q('#p6settled').hidden=false; }
+  }
+  function settleOffer(){
+    if(nown||!alive) return;
+    var E=S6.DEFENSE*Math.min(purse/S6.DEFENSE,10);
+    if(s6SettleAccept(purse)){
+      alive=false; settledFor=S6.SETTLE; you-=S6.SETTLE; ranCourt=true;
+      row('settle','they pay you 50 to stop. Computed: expected remaining defense '+fmt(E)+' against 50.','you +'+S6.SETTLE,true);
+      st.textContent='They paid you 50 to stop. The threat was the product.';
+      paintLed({ echo:echoLine(pred.label(),'money got paid to stop'),
+        why:compareWhy('The fair verdict stood, and its owner still paid you '+fmt(S6.SETTLE)+'. WHY: where a case can be reopened, the threat to reopen it is itself worth money. <a href="nown-whitepaper.html#s5">Whitepaper &sect;5, The quorum</a>.') });
+      runBtn.disabled=true; settleBtn.hidden=true;
+    } else {
+      row('settle','refused. Computed: expected remaining defense '+fmt(E)+' against 50.','');
+      st.textContent='Refused: continuing computes cheaper than your price.';
+    }
+  }
+  function runNown(){
+    if(!nown||ranNown) return;
+    ranNown=true; nownWrong=rnd()<S6.ERR;
+    row('one verdict', nownWrong?'wrong, 1 in 10 in this toy. Final.':'right, 9 in 10 in this toy. Final.','you 0 · them 0',true);
+    st.textContent='One panel, one verdict, final. Wrong in this toy 1 time in 10, once.';
+    paintLed({ stand:'final'+(nownWrong?' · wrong, once':''),
+      echo:echoLine(pred.label(),'no second roll exists'),
+      why:compareWhy('One verdict, 90 percent right in this toy, final. WHY: with no re-roll, error stays at one roll’s worth and delay stops being worth money. <a href="nown-whitepaper.html#s5">Whitepaper &sect;5, The quorum</a>, and &sect;7. Finality keeps the error at one roll and removes the grinder. It does not make the one roll perfect.') });
+    runBtn.disabled=true;
+  }
+  function restart(keepPred){
+    ladder.innerHTML=''; k=0; you=0; them=0; alive=true; over=false; settledFor=null; purse=purse0;
+    if(nown){ ranNown=false; runBtn.innerHTML='Run the one verdict';
+      q('#p6hint').textContent='No appeal exists. There is no authority to file it with. Whitepaper §6.';
+      st.textContent='Same case, in Nown. One panel, one verdict, final. Guess, then run it.'; }
+    else { runBtn.innerHTML='File another appeal <span class="pr">−'+S6.APPEAL+'</span>';
+      q('#p6hint').textContent='Guess first. The run is armed by your prediction.';
+      st.textContent='You lost a fair verdict worth 100. Appeals are open. Set your move, guess, then run.'; }
+    settleBtn.hidden=true; q('#p6settled').hidden=true;
+    if(!keepPred) pred.reset(); else pred.sync();
+    runBtn.disabled=!pred.picked();
+    paintLed();
+  }
+  function reset(){ nown=false; regBtn.setAttribute('aria-checked','false'); regV.textContent='court with appeals';
+    q('#simpanel6 .stage').style.borderColor=''; ranCourt=false; ranNown=false; pred.reset(); restart(true);
+    led.set({ echo:'&mdash;', why:'Finality removes the second roll. <a href="nown-whitepaper.html#s5">Whitepaper &sect;5, The quorum</a>.' }); }
+  runBtn.addEventListener('click',function(){ if(nown) runNown(); else appeal(); });
+  settleBtn.addEventListener('click',settleOffer);
+  q('#p6reset').addEventListener('click',reset);
+  return { onshow:function(){ drawCurve(); }, resize:function(){}, redraw:drawCurve, reset:reset };
+})();
+
+/* ================= tabs + wiring ================= */
+var sims=[sim1,sim2,sim3,sim4,sim5,sim6];
+var tabs=[].slice.call(sec.querySelectorAll('[role="tab"]'));
+var panels=tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
+var activeIdx=0;
+function select(i){
+  activeIdx=i;
+  tabs.forEach(function(t,j){
+    t.setAttribute('aria-selected',j===i?'true':'false');
+    t.tabIndex=j===i?0:-1;
+    panels[j].hidden=j!==i;
+  });
+  sims[i].onshow();
+}
+tabs.forEach(function(t,i){
+  t.addEventListener('click',function(){ select(i); });
+  t.addEventListener('keydown',function(e){
+    var n=null;
+    if(e.key==='ArrowRight') n=(i+1)%tabs.length;
+    else if(e.key==='ArrowLeft') n=(i+tabs.length-1)%tabs.length;
+    else if(e.key==='Home') n=0; else if(e.key==='End') n=tabs.length-1;
+    if(n!==null){ e.preventDefault(); select(n); tabs[n].focus(); }
+  });
+});
+var rt; window.addEventListener('resize',function(){
+  clearTimeout(rt);
+  rt=setTimeout(function(){ sims[activeIdx].resize(); sims[activeIdx].redraw(); },160);
+});
+if(window.MutationObserver){
+  new MutationObserver(function(){ pal(); sims[activeIdx].redraw(); })
+    .observe(root,{attributes:true,attributeFilter:['data-theme']});
+}
+select(0);
+})();

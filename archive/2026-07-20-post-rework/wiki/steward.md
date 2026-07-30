@@ -1,0 +1,5 @@
+# Steward
+
+A [[quorum]] member: one of the strangers drawn to serve as the quorum oracle on a single case. Serves under a case-scoped pseudonym key, posts bond, reads the [[case-file]], votes a sealed ternary ballot ([[sealed-tally]]). Paid and bonded by its batch score against a coincidence baseline, settled once at the batch's close and computed from the opened counts and its own ballots, never on siding with this case's majority; slashed hardest for correlated error ([[correlated-error-slashing]]). No later panel reviews it: the verdict is final over funds and record ([[verdict-review]] keeps the rejected alternative). Withholding a signature or tally fragment is the one attributed act ([[deadline]]). Stewarding is service, not a dealing, so it flows the steward no [[karma-flow|karma]]; the ruling instead writes a karma event between the parties like any settled dealing.
+
+Related: [[quorum]] · [[case-file]] · [[sealed-tally]] · [[correlated-error-slashing]] · [[deadline]] · [[nameless-settlement]] · [[karma-flow]] · [[SPEC]] · [[MASTER-DESIGN]]

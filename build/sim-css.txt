@@ -1,0 +1,182 @@
+
+/* -- sims -- */
+/* ---------- simulations: try to break it ---------- */
+#simulations .stabs{ display:flex; gap:.2rem; border-bottom:1px solid var(--rule); margin-top:2.6rem; overflow-x:auto; scrollbar-width:none }
+#simulations .stabs::-webkit-scrollbar{ display:none }
+#simulations .stab{ font-family:var(--mono); font-size:.68rem; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3);
+  background:none; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; padding:.85rem 1rem .8rem; cursor:pointer; white-space:nowrap;
+  transition:color .2s ease, border-color .2s ease }
+#simulations .stab:hover{ color:var(--ink) }
+#simulations .stab[aria-selected="true"]{ color:var(--ink); border-bottom-color:var(--bronze) }
+#simulations .stab .tno{ color:var(--bronze); margin-right:.45em }
+#simulations .sim-grid{ display:grid; grid-template-columns:minmax(0,1fr) 16.5rem; gap:1.6rem; margin-top:1.9rem; align-items:start }
+@media (max-width:900px){ #simulations .sim-grid{ grid-template-columns:1fr } }
+#simulations .stage{ border:1px solid var(--rule); border-radius:12px; background:var(--paper-2); overflow:hidden; position:relative }
+#simulations .stage canvas{ display:block; width:100%; height:clamp(280px,42vw,380px) }
+#simulations .sim-status{ font-family:var(--mono); font-size:.7rem; letter-spacing:.03em; color:var(--ink-2); line-height:1.6;
+  border-top:1px solid var(--rule); padding:.75rem 1rem; min-height:3.1em; margin:0; font-variant-numeric:tabular-nums }
+#simulations .simcap{ font-family:var(--mono); font-size:.64rem; letter-spacing:.04em; color:var(--ink-3); line-height:1.7; margin:.8rem 0 0 }
+#simulations .sim-side .intro{ font-size:.98rem; line-height:1.55; color:var(--ink-2); margin:0 0 1.2rem }
+#simulations .sctl{ display:flex; width:100%; align-items:baseline; justify-content:space-between; gap:.8rem; text-align:left;
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink);
+  background:var(--paper-2); border:1px solid var(--rule-2); border-radius:9px; padding:.7rem .85rem; cursor:pointer; margin:0 0 .55rem;
+  transition:border-color .2s ease }
+#simulations .sctl:hover{ border-color:var(--bronze) }
+#simulations .sctl:disabled{ opacity:.45; cursor:default; border-color:var(--rule) }
+#simulations .sctl .pr{ color:var(--bronze); font-variant-numeric:tabular-nums; white-space:nowrap }
+#simulations .sctl-d{ font-family:var(--mono); font-size:.63rem; letter-spacing:.02em; text-transform:none; color:var(--ink-3); line-height:1.5; margin:-.15rem 0 .8rem .1rem }
+#simulations .sled{ border-top:2px solid var(--bronze); padding-top:.9rem; margin-top:1.4rem; font-family:var(--mono); font-variant-numeric:tabular-nums }
+#simulations .sled-h{ font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--bronze); margin:0 0 .7rem }
+#simulations .sled-row{ display:flex; justify-content:space-between; gap:1rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--ink-3); padding:.3rem 0; border-bottom:1px solid var(--rule) }
+#simulations .sled-row b{ font-weight:600; color:var(--ink); font-size:.82rem }
+#simulations .sled-sub{ font-size:.62rem; letter-spacing:.03em; color:var(--ink-3); margin:.55rem 0 0; line-height:1.6 }
+#simulations .sled-verdict{ font-family:var(--serif); font-style:italic; font-size:1.02rem; line-height:1.4; color:var(--ink);
+  border-left:3px solid var(--bronze); padding-left:.8rem; margin:1rem 0 0 }
+#simulations .sreset{ font-family:var(--mono); font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3);
+  background:none; border:0; border-bottom:1px solid var(--rule-2); padding:.15rem 0; margin-top:1.3rem; cursor:pointer }
+#simulations .sreset:hover{ color:var(--bronze); border-bottom-color:var(--bronze) }
+/* --- tab 3: the bench --- */
+#simulations .bench-wrap{ padding:2rem 1rem 1.4rem; min-height:clamp(230px,32vw,300px); display:flex; flex-direction:column; justify-content:center }
+#simulations .bench{ display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center }
+#simulations .stew{ width:52px; height:52px; border-radius:50%; border:1.4px solid var(--rule-2); background:var(--paper);
+  color:var(--ink-2); cursor:pointer; position:relative; font-family:var(--mono); display:inline-flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:.05rem; padding:0; transition:border-color .2s ease, opacity .3s ease, background .3s ease }
+#simulations .stew .sn{ font-size:.78rem; line-height:1 }
+#simulations .stew .sb{ font-size:.5rem; letter-spacing:.05em; color:var(--ink-3); line-height:1 }
+#simulations .stew:hover:not(:disabled){ border-color:var(--bronze) }
+#simulations .stew:disabled{ cursor:default }
+#simulations .stew.held{ border-style:dashed; border-color:var(--ink-3); color:var(--ink-3); background:var(--paper-3) }
+#simulations .stew.signed{ border-color:var(--bronze); background:var(--bronze-tint); color:var(--ink) }
+#simulations .stew.slashed{ opacity:.45 }
+#simulations .stew.slashed::after{ content:''; position:absolute; inset:-1px; border-radius:50%;
+  background:linear-gradient(135deg, transparent 46.5%, var(--bronze) 46.5%, var(--bronze) 53.5%, transparent 53.5%) }
+@media (max-width:640px){
+  #simulations .stew{ width:46px; height:46px }
+  #simulations .stage canvas{ height:300px }
+}
+
+/* --- sims v2: shared frame --- */
+#simulations [hidden]{ display:none !important }
+#simulations .claimbar{ font-family:var(--mono); font-size:.66rem; letter-spacing:.05em; line-height:1.75; color:var(--ink-2);
+  border-bottom:1px solid var(--bronze); padding:.85rem 1rem; margin:0; background:var(--paper-2) }
+#simulations .claimbar b{ color:var(--bronze); font-weight:600; letter-spacing:.15em; margin-right:.4em }
+#simulations .claimbar .wincond{ color:var(--ink-3); display:block }
+#simulations .predict{ margin:.2rem 0 .9rem }
+#simulations .plab{ font-family:var(--mono); font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--bronze); margin:0 0 .5rem }
+#simulations .pbtn{ display:block; width:100%; text-align:left; font-family:var(--mono); font-size:.65rem; letter-spacing:.04em;
+  color:var(--ink-2); background:var(--paper); border:1px solid var(--rule-2); border-radius:9px; padding:.55rem .8rem; margin:0 0 .4rem; cursor:pointer;
+  transition:border-color .2s ease }
+#simulations .pbtn:hover{ border-color:var(--bronze) }
+#simulations .pbtn[aria-checked="true"]{ border-color:var(--bronze); background:var(--bronze-tint); color:var(--ink) }
+#simulations .sctl[aria-checked="true"]{ border-color:var(--bronze); background:var(--bronze-tint) }
+#simulations .srun{ border-color:var(--bronze); background:var(--bronze-tint) }
+#simulations .srun:disabled{ background:var(--paper-2) }
+#simulations .runhint{ font-family:var(--mono); font-size:.62rem; letter-spacing:.03em; color:var(--ink-3); margin:-.2rem 0 .8rem .1rem }
+#simulations .whyline{ font-family:var(--mono); font-size:.66rem; letter-spacing:.03em; line-height:1.7; color:var(--ink-2); margin:.9rem 0 0 }
+#simulations .whyline a{ color:var(--bronze); text-decoration:none; border-bottom:1px solid var(--bronze) }
+#simulations .whyline a:hover{ color:var(--bronze-2) }
+#simulations .segrow{ display:flex; gap:.35rem; margin:0 0 .55rem }
+#simulations .seg{ flex:1; font-family:var(--mono); font-size:.64rem; letter-spacing:.06em; color:var(--ink-2); background:var(--paper-2);
+  border:1px solid var(--rule-2); border-radius:8px; padding:.5rem .3rem; cursor:pointer; font-variant-numeric:tabular-nums;
+  transition:border-color .2s ease }
+#simulations .seg:hover{ border-color:var(--bronze) }
+#simulations .seg[aria-checked="true"]{ border-color:var(--bronze); background:var(--bronze-tint); color:var(--ink) }
+#simulations .srow{ display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; font-family:var(--mono); font-size:.64rem;
+  letter-spacing:.05em; text-transform:uppercase; color:var(--ink-3); font-variant-numeric:tabular-nums; margin:0 0 .55rem }
+#simulations .srow b{ color:var(--bronze); font-weight:600 }
+#simulations input[type=range]{ -webkit-appearance:none; appearance:none; flex:1; min-width:6.5rem; height:22px; margin:0; background:transparent; cursor:pointer }
+#simulations input[type=range]::-webkit-slider-runnable-track{ height:2px; border-radius:1px; background:var(--rule-2) }
+#simulations input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none;
+  width:15px; height:15px; margin-top:-6.5px; border-radius:50%; background:var(--bronze); border:2px solid var(--paper-2) }
+#simulations input[type=range]::-moz-range-track{ height:2px; border-radius:1px; background:var(--rule-2) }
+#simulations input[type=range]::-moz-range-thumb{ width:11px; height:11px; border-radius:50%; background:var(--bronze); border:2px solid var(--paper-2) }
+#simulations input[type=range]:disabled{ opacity:.45; cursor:default }
+/* --- sim 01: lanes + case strip --- */
+#simulations .lanes{ padding:1.2rem 1rem .5rem; display:flex; flex-direction:column; gap:.5rem }
+#simulations .lane{ display:grid; grid-template-columns:minmax(7.5rem,10rem) 1fr 3.8rem; gap:.7rem; align-items:center;
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.04em; color:var(--ink-3); font-variant-numeric:tabular-nums }
+#simulations .lane.you{ color:var(--ink) }
+#simulations .lane .ln-v{ text-align:right; color:var(--ink-2) }
+#simulations .lane.you .ln-v{ color:var(--bronze); font-weight:600 }
+#simulations .lanebar{ position:relative; height:8px; background:var(--rule); border-radius:4px; overflow:hidden }
+#simulations .lanebar::after{ content:''; position:absolute; top:-1px; bottom:-1px; left:50%; width:1px; background:var(--rule-2) }
+#simulations .lanebar i{ position:absolute; top:0; bottom:0; left:50%; width:50%; border-radius:0 4px 4px 0; background:var(--ink-3);
+  transform:scaleX(0); transform-origin:left }
+#simulations .lanebar i.neg{ left:0; border-radius:4px 0 0 4px; transform-origin:right }
+#simulations .lane.you .lanebar i{ background:var(--bronze) }
+#simulations .casestrip{ display:flex; flex-wrap:wrap; gap:.3rem; padding:.9rem 1rem .3rem; min-height:2rem }
+#simulations .cs-cell{ font-family:var(--mono); font-size:.57rem; letter-spacing:.03em; color:var(--ink-3); border:1px solid var(--rule-2);
+  border-radius:5px; padding:.22rem .4rem; font-variant-numeric:tabular-nums }
+#simulations .cs-cell.hit{ border-color:var(--bronze); color:var(--ink) }
+#simulations .cs-cell.miss{ border-style:dashed }
+#simulations .formula{ font-family:var(--mono); font-size:.6rem; letter-spacing:.03em; color:var(--ink-3); padding:.5rem 1rem .9rem; margin:0 }
+#simulations .lanenote{ font-family:var(--mono); font-size:.58rem; letter-spacing:.03em; color:var(--ink-3); padding:0 1rem; margin:0 }
+/* --- sim 02: payoff + tally + curve --- */
+#simulations .payoff{ margin:.2rem 0 .9rem; font-family:var(--mono) }
+#simulations .payoff summary{ cursor:pointer; list-style:none; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); padding:.3rem 0 }
+#simulations .payoff summary::-webkit-details-marker{ display:none }
+#simulations .payoff summary:hover{ color:var(--bronze) }
+#simulations .payoff table{ width:100%; border-collapse:collapse; font-size:.62rem; letter-spacing:.03em; font-variant-numeric:tabular-nums }
+#simulations .payoff td{ text-align:left; padding:.35rem .4rem; border-bottom:1px solid var(--rule); color:var(--ink-2) }
+#simulations .payoff td+td{ text-align:right }
+#simulations .payoff td.best{ background:var(--bronze-tint); color:var(--ink) }
+#simulations .pofoot{ font-size:.58rem; color:var(--ink-3); margin:.4rem 0 0 }
+#simulations .tally{ display:flex; align-items:center; gap:.7rem; max-width:26rem; margin:1.2rem auto 0; width:100%;
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-variant-numeric:tabular-nums }
+#simulations .tbar{ flex:1; height:6px; background:var(--rule); border-radius:3px; overflow:hidden; display:flex }
+#simulations .tbar i{ display:block; height:100% }
+#simulations .curvecv{ display:block; width:100%; height:110px; margin:.7rem 0 0 }
+/* --- sim 03: legend --- */
+#simulations .legendrow{ display:flex; gap:.5rem 1.2rem; flex-wrap:wrap; font-family:var(--mono); font-size:.6rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); padding:.6rem 1rem 0; font-variant-numeric:tabular-nums }
+#simulations .legendrow b{ color:var(--bronze); font-weight:600 }
+/* --- sim 04: readouts --- */
+#simulations .readouts{ display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; font-family:var(--mono); font-size:.62rem; letter-spacing:.05em;
+  text-transform:uppercase; color:var(--ink-3); padding:.7rem 1rem; border-top:1px solid var(--rule); font-variant-numeric:tabular-nums }
+#simulations .readouts b{ color:var(--bronze); font-weight:600 }
+/* --- sim 05: two-column ledger --- */
+#simulations .led2col{ display:grid; grid-template-columns:1fr 1fr; gap:0 1.1rem }
+#simulations .l2h{ font-family:var(--mono); font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; color:var(--bronze);
+  padding:.3rem 0; border-bottom:1px solid var(--rule); margin:0 }
+/* --- sim 06: the ladder --- */
+#simulations .ladder{ display:flex; flex-direction:column; gap:.35rem; padding:1.1rem 1rem; min-height:11rem; justify-content:flex-start }
+#simulations .lrow{ display:grid; grid-template-columns:6.2rem 1fr auto; gap:.8rem; font-family:var(--mono); font-size:.62rem;
+  letter-spacing:.04em; color:var(--ink-2); font-variant-numeric:tabular-nums; border:1px solid var(--rule); border-radius:7px; padding:.45rem .65rem }
+#simulations .lrow.over{ border-color:var(--bronze); color:var(--ink) }
+#simulations .lrow .lr-c{ color:var(--ink-3); text-align:right }
+@media (prefers-reduced-motion: no-preference){
+  #simulations .lanebar i{ transition:transform .22s ease }
+}
+/* --- every dispute ends (static figure) --- */
+#case .ends{ margin:3rem auto 0; max-width:44rem; border-top:1px solid var(--rule); padding-top:1.6rem }
+#case .ends-h{ font-family:var(--serif); font-weight:600; font-size:clamp(1.25rem,2.4vw,1.5rem); letter-spacing:-.01em; color:var(--ink); margin:0 }
+#case .ends ol{ list-style:none; margin:.9rem 0 0; padding:0; counter-reset:ends }
+#case .ends li{ font-family:var(--mono); font-size:.7rem; letter-spacing:.05em; line-height:1.8; color:var(--ink-2);
+  counter-increment:ends; display:flex; gap:.9rem; padding:.6rem 0; border-bottom:1px solid var(--rule) }
+#case .ends li::before{ content:counter(ends,decimal-leading-zero); color:var(--bronze); font-variant-numeric:tabular-nums }
+#case .ends .figcap a{ color:var(--bronze); text-decoration:none; border-bottom:1px solid var(--bronze) }
+
+
+/* -- sim4: cash out and vanish -- */
+/* sim 4 : cash out and vanish (additions to #simulations) */
+#simulations .s4wrap{ padding:1.7rem 1.2rem 1.3rem; min-height:clamp(230px,32vw,300px); display:flex; flex-direction:column; justify-content:center; gap:.95rem }
+#simulations .s4row{ display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; font-family:var(--mono); font-size:.64rem;
+  letter-spacing:.05em; text-transform:uppercase; color:var(--ink-3); font-variant-numeric:tabular-nums }
+#simulations .s4row b{ color:var(--bronze); font-weight:600 }
+#simulations .s4meta{ display:flex; justify-content:space-between; gap:.6rem 1.2rem; flex-wrap:wrap; font-family:var(--mono);
+  font-size:.64rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-3); font-variant-numeric:tabular-nums }
+#simulations .s4meta b{ color:var(--bronze); font-weight:600 }
+#simulations .s4meter{ height:4px; background:var(--rule); border-radius:2px; overflow:hidden }
+#simulations .s4meter i{ display:block; height:100%; width:0%; background:var(--bronze) }
+#simulations .s4meter i.seized{ background:var(--ink-3) }
+#simulations .s4chips{ display:flex; flex-wrap:wrap; gap:.45rem; min-height:2.1rem; align-content:flex-start }
+#simulations .s4chip{ font-family:var(--mono); font-size:.62rem; letter-spacing:.06em; font-variant-numeric:tabular-nums;
+  color:var(--ink-2); border:1px solid var(--rule-2); border-radius:6px; padding:.3rem .55rem; background:var(--paper) }
+#simulations .s4chip.dead{ border-style:dashed; color:var(--ink-3); text-decoration:line-through; opacity:.55 }
+#simulations .s4chip.refused{ border-style:dashed; border-color:var(--ink-3); color:var(--ink-3); background:var(--paper-3) }
+@media (prefers-reduced-motion: no-preference){
+  #simulations .s4meter i{ transition:width .35s ease }
+  #simulations .s4chip.refused{ animation:s4bounce .55s ease }
+  @keyframes s4bounce{ 0%,100%{ transform:translateX(0) } 25%{ transform:translateX(-5px) } 55%{ transform:translateX(4px) } 80%{ transform:translateX(-2px) } }
+}

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nown · A Peer-to-Peer Protocol for Portable Trust</title>
+<link rel="canonical" href="https://nown.to/nown-whitepaper.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nown.to/nown-whitepaper.html">
+<meta property="og:title" content="Nown · whitepaper">
+<meta property="og:description" content="A peer-to-peer protocol for portable trust and merit-based arbitration. Public domain (the Unlicense).">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27f%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23c79b50%27%20stop-opacity%3D%27.32%27%2F%3E%3Cstop%20offset%3D%27.8%27%20stop-color%3D%27%23c79b50%27%20stop-opacity%3D%270%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2713%27%20fill%3D%27%231b1a16%27%2F%3E%3Cpath%20d%3D%27M22%2017%20V45%20M22%2029%20C22%2019.5%2042%2019.5%2042%2029%20V45%27%20stroke%3D%27%23c79b50%27%20stroke-width%3D%278.5%27%20fill%3D%27none%27%2F%3E%3Cpath%20d%3D%27M22%2073%20V49.5%20M22%2061%20C22%2070%2042%2070%2042%2061%20V49.5%27%20stroke%3D%27url%28%23f%29%27%20stroke-width%3D%278.5%27%20fill%3D%27none%27%20transform%3D%27translate%280%2C-1.5%29%27%2F%3E%3C%2Fsvg%3E">
+<meta name="description" content="Nown: an ownerless protocol for portable reputation and merit-based dispute resolution. Karma is a reputation you carry; disputes are judged by an anonymous quorum selected at random, acting as a verdict oracle over an escrow held only by the two traders. No owner, no token, no company. Public domain (the Unlicense).">
+<style>
+/* ============ Nown whitepaper · ink and minted bronze on laid paper ============ */
+:root{
+  --paper:#ece7dd; --paper-2:#f3efe6; --paper-3:#e3ddd0;
+  --ink:#1b1a16; --ink-2:#46423a; --ink-3:#726c60;
+  --rule:#d6cfc1; --rule-2:#c4bcac;
+  --bronze:#825f27; --bronze-2:#9c7635; --bronze-tint:rgba(130,95,39,.10);
+  --sel:rgba(130,95,39,.16);
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L","Sitka Text",Charter,Cambria,Georgia,serif;
+  --mono:"SFMono-Regular","SF Mono","JetBrains Mono","IBM Plex Mono",Menlo,"Roboto Mono",Consolas,"Liberation Mono",monospace;
+  --measure:38rem;
+  --dim:var(--ink-3); --mut:var(--ink-2);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14130e; --paper-2:#1c1a13; --paper-3:#100f0b;
+    --ink:#e7e1d1; --ink-2:#b4ad9b; --ink-3:#867f6d;
+    --rule:#2b2820; --rule-2:#3a3427;
+    --bronze:#c79b50; --bronze-2:#dcb96f; --bronze-tint:rgba(199,155,80,.13);
+    --sel:rgba(199,155,80,.20);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#ece7dd; --paper-2:#f3efe6; --paper-3:#e3ddd0;
+  --ink:#1b1a16; --ink-2:#46423a; --ink-3:#726c60;
+  --rule:#d6cfc1; --rule-2:#c4bcac;
+  --bronze:#825f27; --bronze-2:#9c7635; --bronze-tint:rgba(130,95,39,.10); --sel:rgba(130,95,39,.16);
+}
+:root[data-theme="dark"]{
+  --paper:#14130e; --paper-2:#1c1a13; --paper-3:#100f0b;
+  --ink:#e7e1d1; --ink-2:#b4ad9b; --ink-3:#867f6d;
+  --rule:#2b2820; --rule-2:#3a3427;
+  --bronze:#c79b50; --bronze-2:#dcb96f; --bronze-tint:rgba(199,155,80,.13); --sel:rgba(199,155,80,.20);
+}
+
+*{box-sizing:border-box}
+html{ -webkit-text-size-adjust:100% }
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:1.19rem; line-height:1.62;
+  font-feature-settings:"kern" 1,"liga" 1,"onum" 1; text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{ background:var(--sel) }
+a{ color:var(--bronze); text-decoration:none; text-underline-offset:.14em; text-decoration-thickness:.045em }
+a:hover{ color:var(--bronze-2); text-decoration:underline }
+:focus-visible{ outline:2px solid var(--bronze); outline-offset:3px; border-radius:2px }
+
+#progress{ position:fixed; inset:0 auto auto 0; height:2px; width:0; background:var(--bronze); z-index:60; transition:width .08s linear }
+@media (prefers-reduced-motion: reduce){ #progress{transition:none} }
+.topbar{
+  position:fixed; top:0; left:0; right:0; height:46px; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 clamp(14px,3vw,26px);
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter:saturate(1.1) blur(8px); -webkit-backdrop-filter:saturate(1.1) blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.brand{ display:flex; align-items:center; gap:.55em; font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2); white-space:nowrap }
+.brand a{ color:var(--ink-2); text-decoration:none }
+.brand a:hover{ color:var(--ink) }
+.brand a.bcur{ color:var(--ink); font-weight:600 }
+.bdot{ opacity:.45 }
+@media (max-width:620px) and (orientation:portrait){
+  .btn .blab{ display:none }
+  .btn{ padding:7px 9px }
+  .brand{ font-size:.64rem; letter-spacing:.08em; gap:.4em }
+}
+.tb-r{ display:flex; align-items:center; gap:6px }
+.btn{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-2); background:transparent; border:1px solid var(--rule-2); border-radius:999px;
+  padding:6px 11px; cursor:pointer; line-height:1; display:inline-flex; align-items:center; gap:7px; text-decoration:none;
+}
+.btn:hover{ color:var(--ink); border-color:var(--bronze); text-decoration:none }
+.btn svg{ width:13px; height:13px; display:block }
+#tocToggle{ display:none }
+
+.wrap{
+  display:grid; grid-template-columns:minmax(210px,244px) minmax(0,var(--measure));
+  justify-content:center; gap:0; padding:46px 0 0;
+}
+.toc{
+  position:sticky; top:46px; align-self:start; height:calc(100vh - 46px);
+  padding:44px 26px 40px 22px; overflow-y:auto;
+  border-right:1px solid var(--rule);
+  box-shadow:inset -13px 0 16px -15px color-mix(in srgb, var(--dim) 45%, transparent);
+  scrollbar-gutter:stable; scrollbar-width:thin; scrollbar-color:transparent transparent;
+}
+.toc:hover,.toc:focus-within{ scrollbar-color:color-mix(in srgb, var(--dim) 60%, transparent) transparent }
+.toc::-webkit-scrollbar{ width:12px; background:transparent }
+.toc::-webkit-scrollbar-track,.toc::-webkit-scrollbar-corner{ background:transparent; border:0 }
+.toc::-webkit-scrollbar-button{ width:0; height:0; display:none }
+.toc::-webkit-scrollbar-thumb{ background-color:transparent; background-clip:padding-box; border:3px solid transparent; border-radius:999px; min-height:40px }
+.toc:hover::-webkit-scrollbar-thumb,.toc:focus-within::-webkit-scrollbar-thumb{ background-color:color-mix(in srgb, var(--dim) 60%, transparent) }
+@media (hover:none){ .toc{ scrollbar-width:auto; scrollbar-color:auto } .toc::-webkit-scrollbar{ width:0 } }
+
+.toc .lbl{ font-family:var(--mono); font-size:.62rem; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin:0 0 14px }
+.toc ol{ list-style:none; margin:0; padding:0 }
+.toc li{ margin:0 }
+.toc a{
+  display:flex; gap:9px; align-items:baseline;
+  font-family:var(--serif); font-size:.86rem; line-height:1.32; color:var(--ink-2);
+  padding:4.5px 8px 4.5px 10px; border-left:2px solid transparent; border-radius:0 3px 3px 0;
+}
+.toc a .n{ font-family:var(--mono); font-size:.66rem; color:var(--ink-3); min-width:1.5em; text-align:right; flex:none; padding-top:.12em }
+.toc a:hover{ color:var(--ink); background:var(--bronze-tint); text-decoration:none }
+.toc a.active{ color:var(--ink); border-left-color:var(--bronze) }
+.toc a.active .n{ color:var(--bronze) }
+.toc .sep{ height:1px; background:var(--rule); margin:12px 8px }
+
+main{ padding:0 clamp(18px,4vw,58px) 8rem; min-width:0 }
+section{ scroll-margin-top:70px }
+p{ margin:0 0 1.05em; hanging-punctuation:first }
+main :is(p,li){ max-width:var(--measure) }
+strong{ font-weight:640 }
+em{ font-style:italic }
+
+.title{ padding:clamp(3rem,9vh,6rem) 0 2.4rem; border-bottom:1px solid var(--rule) }
+.eyebrow{ font-family:var(--mono); font-size:.72rem; letter-spacing:.32em; text-transform:uppercase; color:var(--bronze); margin:0 0 1.3rem }
+h1.name{
+  font-family:var(--serif); font-weight:600; font-size:clamp(3.4rem,11vw,6.2rem);
+  line-height:.94; letter-spacing:-.015em; margin:0; text-wrap:balance;
+}
+.subtitle{ font-family:var(--serif); font-size:clamp(1.15rem,3vw,1.5rem); color:var(--ink-2); margin:.7rem 0 0; font-style:italic; text-wrap:balance }
+.thesis{
+  font-family:var(--serif); font-size:clamp(1.35rem,3.4vw,1.9rem); line-height:1.32;
+  margin:2.2rem 0 0; max-width:33rem; text-wrap:balance; color:var(--ink);
+}
+.thesis b{ font-weight:600; color:var(--bronze); font-style:normal }
+.meta{ display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; margin:2.3rem 0 0; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; color:var(--ink-3); text-transform:uppercase }
+.meta .dot{ color:var(--bronze) }
+.colophon{ display:flex; align-items:center; gap:16px; margin:2.1rem 0 0 }
+.colophon .mark{ flex:none }
+.colophon .cx{ font-family:var(--mono); font-size:.7rem; line-height:1.6; color:var(--ink-3); letter-spacing:.04em }
+.colophon .cx b{ color:var(--ink-2); letter-spacing:.18em; text-transform:uppercase; font-weight:600 }
+
+h2.sec{ display:flex; align-items:baseline; gap:.7em; font-family:var(--serif); font-weight:600; font-size:clamp(1.5rem,3.6vw,2.05rem); line-height:1.14; letter-spacing:-.01em; margin:3.4rem 0 1.1rem; text-wrap:balance }
+h2.sec .num{ font-family:var(--mono); font-size:.8rem; font-weight:500; color:var(--bronze); letter-spacing:.02em; flex:none; padding-top:.15em; min-width:2ch }
+
+.abstract{ margin:2.6rem 0 0 }
+.abstract .lbl{ font-family:var(--mono); font-size:.68rem; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin:0 0 .9rem }
+.abstract p{ font-size:1.06rem; line-height:1.6; color:var(--ink-2); max-width:var(--measure) }
+
+blockquote.epigraph{ margin:1.6rem 0; padding:.2rem 0 .2rem 1.4rem; border-left:3px solid var(--bronze); color:var(--ink-2); font-style:italic; max-width:var(--measure) }
+blockquote.epigraph p{ margin:0 }
+
+.term{ border-bottom:1px dotted var(--bronze); cursor:help; color:inherit; position:relative }
+.term:focus-visible{ outline:2px solid var(--bronze); outline-offset:2px }
+.term::after{
+  content:attr(data-def); position:absolute; left:50%; bottom:calc(100% + 10px); transform:translateX(-50%) translateY(4px);
+  width:max-content; max-width:280px; background:var(--paper-2); color:var(--ink-2);
+  border:1px solid var(--rule-2); border-radius:7px; padding:9px 12px;
+  font-family:var(--serif); font-style:normal; font-size:.82rem; line-height:1.42; letter-spacing:0;
+  box-shadow:0 8px 30px -12px rgba(0,0,0,.35); opacity:0; visibility:hidden; transition:opacity .16s ease, transform .16s ease;
+  z-index:40; pointer-events:none; text-align:left; hyphens:none;
+}
+.term::before{ content:""; position:absolute; left:50%; bottom:calc(100% + 4px); transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--rule-2); opacity:0; visibility:hidden; transition:opacity .16s ease; z-index:41 }
+.term:hover::after,.term:focus-visible::after{ opacity:1; visibility:visible; transform:translateX(-50%) translateY(0) }
+.term:hover::before,.term:focus-visible::before{ opacity:1; visibility:visible }
+@media (prefers-reduced-motion: reduce){ .term::after{transition:none} }
+
+.keystone{
+  margin:2rem 0; padding:1.3rem 1.5rem; background:var(--paper-2);
+  border:1px solid var(--rule); border-left:3px solid var(--bronze); border-radius:0 8px 8px 0;
+}
+.keystone .lbl{ font-family:var(--mono); font-size:.64rem; letter-spacing:.24em; text-transform:uppercase; color:var(--bronze); margin:0 0 .55rem }
+.keystone p{ margin:0; font-size:1.02rem; line-height:1.55; color:var(--ink-2) }
+
+figure{ margin:2.2rem 0; padding:0 }
+figure svg{ display:block; width:100%; height:auto; max-width:100% }
+figcaption{ font-family:var(--mono); font-size:.68rem; letter-spacing:.04em; color:var(--ink-3); margin-top:.85rem; text-align:center; line-height:1.5 }
+.fig-frame{ border:1px solid var(--rule); border-radius:10px; padding:1.6rem 1.4rem 1.2rem; background:var(--paper-2); overflow-x:auto }
+
+.refs h2{ margin-bottom:1.4rem }
+.reflist{ display:grid; gap:1.1rem }
+.refrow{ display:grid; gap:.2rem }
+.refrow .theme{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--bronze) }
+.refrow .src{ font-size:.92rem; line-height:1.5; color:var(--ink-2) }
+
+footer{ border-top:1px solid var(--rule); margin-top:4rem; padding:2.4rem clamp(18px,4vw,58px) 4rem }
+footer .line{ font-family:var(--mono); font-size:.72rem; letter-spacing:.05em; color:var(--ink-3); line-height:1.9 }
+footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-2); margin-top:1.2rem }
+
+@media (max-width: 940px) and (orientation:portrait){
+  #tocToggle{ display:inline-flex }
+  .wrap{ grid-template-columns:minmax(0,var(--measure)); justify-content:center; padding-top:46px }
+  .toc{
+    position:fixed; top:46px; left:0; right:0; height:auto; max-height:70vh; z-index:45;
+    padding:20px clamp(16px,5vw,30px) 26px; background:var(--paper);
+    border-right:0; border-bottom:1px solid var(--rule); box-shadow:0 20px 40px -24px rgba(0,0,0,.4);
+    transform:translateY(-8px); opacity:0; visibility:hidden; transition:opacity .2s ease, transform .2s ease;
+  }
+  .toc.open{ opacity:1; visibility:visible; transform:none }
+  @media (prefers-reduced-motion: reduce){ .toc{transition:none} }
+  main{ padding-left:clamp(16px,5vw,30px); padding-right:clamp(16px,5vw,30px) }
+}
+@media (max-width: 520px) and (orientation:portrait){
+  body{ font-size:1.1rem }
+  :root{ --measure:100% }
+  h1.name{ font-size:3.1rem }
+  .meta{ font-size:.66rem }
+}
+
+@media print{
+  :root{ --paper:#fff; --paper-2:#fff; --ink:#111; --ink-2:#333; --ink-3:#555; --rule:#ccc; --bronze:#6a4a1c }
+  .topbar,#progress,.toc,#tocToggle{ display:none !important }
+  .wrap{ display:block; padding:0 }
+  main{ padding:0; max-width:none }
+  body{ font-size:11pt; line-height:1.4 }
+  h2.sec{ break-after:avoid }
+  figure,.keystone,blockquote{ break-inside:avoid }
+  a{ color:inherit }
+  .title{ padding-top:0 }
+}
+</style>
+<!--HOLD-START-->
+<style>
+/* preview figures: remap hardcoded inks to theme tokens */
+.fig-frame svg [fill="#1b1a16"]{ fill:var(--ink) }   .fig-frame svg [stroke="#1b1a16"]{ stroke:var(--ink) }
+.fig-frame svg [fill="#726c60"]{ fill:var(--ink-3) } .fig-frame svg [stroke="#726c60"]{ stroke:var(--ink-3) }
+.fig-frame svg [fill="#825f27"]{ fill:var(--bronze) }.fig-frame svg [stroke="#825f27"]{ stroke:var(--bronze) }
+</style>
+<!--HOLD-END-->
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <nav class="brand">
+    <a href="/">NOWN</a><span class="bdot">·</span><a href="nown-whitepaper.html" class="bcur" aria-current="page">Whitepaper</a><span class="bdot">·</span><a href="https://github.com/nownto/nown" rel="noopener">GitHub</a>
+  </nav>
+  <div class="tb-r">
+    <button class="btn" id="tocToggle" aria-expanded="false" aria-controls="toc" title="Contents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span class="blab">Contents</span>
+    </button>
+    <a class="btn" id="pdfBtn" href="nown-whitepaper.pdf" target="_blank" rel="noopener" title="Open the typeset PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>
+      <span class="blab">PDF</span>
+    </a>
+    <button class="btn" id="themeBtn" aria-label="Toggle color theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span class="blab" id="themeLbl">Dark</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <p class="lbl">Contents</p>
+    <ol>
+      <li><a href="#abstract"><span class="n">·</span> Abstract</a></li>
+      <li class="sepli"><span class="sep"></span></li>
+      <li><a href="#s1"><span class="n">1</span> The problem</a></li>
+      <li><a href="#s2"><span class="n">2</span> Karma</a></li>
+      <li><a href="#s3"><span class="n">3</span> The costly signal</a></li>
+      <li><a href="#s4"><span class="n">4</span> The price of time</a></li>
+      <li><a href="#s5"><span class="n">5</span> Escrow</a></li>
+      <li><a href="#s6"><span class="n">6</span> The quorum</a></li>
+      <li><a href="#s7"><span class="n">7</span> The case file</a></li>
+      <li><a href="#s8"><span class="n">8</span> Sortition</a></li>
+      <li><a href="#s9"><span class="n">9</span> The verdict</a></li>
+      <li><a href="#s10"><span class="n">10</span> The deadline</a></li>
+      <li><a href="#s11"><span class="n">11</span> Sovereignty</a></li>
+      <li><a href="#s12"><span class="n">12</span> Economics</a></li>
+      <li><a href="#s13"><span class="n">13</span> Sybil resistance</a></li>
+      <li><a href="#s14"><span class="n">14</span> Adoption</a></li>
+      <li><a href="#s15"><span class="n">15</span> Beyond disputes</a></li>
+      <li><a href="#s16"><span class="n">16</span> Limits</a></li>
+      <li><a href="#s17"><span class="n">17</span> Conclusion</a></li>
+      <li class="sepli"><span class="sep"></span></li>
+      <li><a href="#refs"><span class="n">·</span> References</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section class="title" id="top">
+      <p class="eyebrow">Whitepaper &middot; Draft v0.3</p>
+      <h1 class="name">Nown</h1>
+      <p class="subtitle">A peer-to-peer protocol for portable trust and merit-based arbitration.</p>
+      <p class="thesis">A way to trust a stranger and settle a dispute with <b>no single party to bribe, subpoena, or switch off</b>.</p>
+      <div class="meta">
+        <span>v0.4</span><span class="dot">·</span>
+        <span>Ownerless</span><span class="dot">·</span>
+        <span>No token</span><span class="dot">·</span>
+        <span>No company</span><span class="dot">·</span>
+        <span>Public domain · the Unlicense</span>
+      </div>
+      <div class="colophon">
+        <span class="mark" aria-hidden="true">
+          <svg width="86" height="52" viewBox="0 0 86 52" fill="none">
+            <g fill="var(--rule-2)">
+              <circle cx="6" cy="6" r="2.6"/><circle cx="22" cy="6" r="2.6"/><circle cx="38" cy="6" r="2.6"/><circle cx="54" cy="6" r="2.6"/><circle cx="70" cy="6" r="2.6"/><circle cx="80" cy="6" r="2.6"/>
+              <circle cx="6" cy="20" r="2.6"/><circle cx="22" cy="20" r="2.6"/><circle cx="38" cy="20" r="2.6"/><circle cx="54" cy="20" r="2.6"/><circle cx="70" cy="20" r="2.6"/><circle cx="80" cy="20" r="2.6"/>
+              <circle cx="6" cy="34" r="2.6"/><circle cx="22" cy="34" r="2.6"/><circle cx="38" cy="34" r="2.6"/><circle cx="54" cy="34" r="2.6"/><circle cx="70" cy="34" r="2.6"/><circle cx="80" cy="34" r="2.6"/>
+              <circle cx="6" cy="48" r="2.6"/><circle cx="22" cy="48" r="2.6"/><circle cx="38" cy="48" r="2.6"/><circle cx="54" cy="48" r="2.6"/><circle cx="70" cy="48" r="2.6"/><circle cx="80" cy="48" r="2.6"/>
+            </g>
+            <g fill="var(--bronze)">
+              <circle cx="22" cy="6" r="3"/><circle cx="70" cy="20" r="3"/><circle cx="6" cy="34" r="3"/><circle cx="38" cy="34" r="3"/><circle cx="54" cy="48" r="3"/>
+            </g>
+          </svg>
+        </span>
+        <span class="cx"><b>Nown</b></span>
+      </div>
+    </section>
+
+    <section class="abstract" id="abstract">
+      <p class="lbl">Abstract</p>
+      <p>Trade between strangers needs trust before the trade and judgment after it. Markets supply both through a trusted third party: a platform, an escrow agent, a rating bureau, a court. That party can be censored, bribed, subpoenaed, or shut down, and it owns the reputations and verdicts it issues. This protocol removes it from both functions. Reputation, called karma, is earned through costly action and carried between contexts. It proves baseline trustworthiness to any stranger: no introduction, no identity document, no platform. Disputes are decided by a quorum of high-karma accounts drawn at random, anonymous to the traders and to each other, judging only the evidence each side submits. The quorum is an oracle. It attests a verdict that a pre-signed escrow executes; it never holds the funds. Honest judgment is made the paying strategy by the structure of the reward, not by appeal to a higher authority, because there is none. There is no company, no token, and no owner. The protocol charges nothing and rules on the trade, never on the person. It cannot be proven in advance. Its worth is a market question, answered by adoption.</p>
+    </section>
+
+    <section id="s1">
+      <h2 class="sec"><span class="num">&sect;1</span> The problem</h2>
+      <p>Two strangers agree to trade. Each must decide whether the other will perform. If one defects, someone must decide who is owed what. Today a trusted third party makes both decisions.</p>
+      <p>Each such party is a single point of control. A platform censors, extracts rent, and dies by regulation. A named arbiter can be bribed, coerced, or subpoenaed, and carries the legal liability alone. A rating bureau owns your reputation and rents it back to you. A vote weighted by tokens sells influence to whoever buys the most. Reputation built on one platform stays there and vanishes with it.</p>
+      <p>Judgment is the function that has not been decentralized. Settlement of money became trustless once it was made objective and replicated. Judgment resisted, because a verdict is a preference with no sum to check it against. Here judgment stays subjective. The protocol makes honest judgment the paying strategy and removes each party that could be captured.</p>
+    </section>
+
+    <section id="s2">
+      <h2 class="sec"><span class="num">&sect;2</span> Karma</h2>
+      <p>Karma is a reputation a person earns and carries: one measure of demonstrated trustworthiness, readable at a glance without a name, location, or past. It does for trade between strangers what a credential does inside an institution. A degree says a stranger was taught to behave. Karma says a stranger has behaved.</p>
+      <p>Karma is the product; dispute resolution is one use of it. Actions move it up or down: a settled dealing, a vouch that holds, a case judged well add to it; a defection, a broken vouch, a careless verdict take it away. Its standing spends wherever trust is priced: buying, selling, borrowing, hiring, joining a community with an entry threshold. A platform that reads karma gains a user base expensive to fake and cheap to filter, with no central moderator. The reputation belongs to the person, not the platform, and travels when the person leaves.</p>
+      <p>Karma is held by no one. It is computed from a public record of signed events, as a balance is computed from a ledger. Two accounts praising each other in a closed loop earn nothing: the measure is trust flowing in from the rest of the graph, and an isolated ring has no inflow.</p>
+<!--HOLD-START-->
+<figure id="fig-karma-inflow">
+  <div class="fig-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" font-family="Menlo, Consolas, 'Courier New', monospace">
+  <defs>
+    <marker id="karma-inflow-ah-muted" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#726c60"/></marker>
+    <marker id="karma-inflow-ah-bronze" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#825f27"/></marker>
+    <marker id="karma-inflow-ah-small" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="4.5" refX="6" refY="2.25" orient="auto"><path d="M0,0 L6,2.25 L0,4.5 Z" fill="#726c60"/></marker>
+  </defs>
+
+  <text x="55" y="30" font-size="9" letter-spacing="1.5" fill="#726c60">A CLOSED RING</text>
+  <circle cx="105" cy="70" r="15" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <circle cx="205" cy="70" r="15" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <circle cx="205" cy="130" r="15" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <circle cx="105" cy="130" r="15" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <line x1="120" y1="70" x2="188" y2="70" stroke="#726c60" stroke-width="1.2" marker-end="url(#karma-inflow-ah-muted)"/>
+  <line x1="205" y1="85" x2="205" y2="113" stroke="#726c60" stroke-width="1.2" marker-end="url(#karma-inflow-ah-muted)"/>
+  <line x1="190" y1="130" x2="122" y2="130" stroke="#726c60" stroke-width="1.2" marker-end="url(#karma-inflow-ah-muted)"/>
+  <line x1="105" y1="115" x2="105" y2="87" stroke="#726c60" stroke-width="1.2" marker-end="url(#karma-inflow-ah-muted)"/>
+  <text x="155" y="165" font-size="9" fill="#726c60" text-anchor="middle">inflow 0, karma 0</text>
+
+  <text x="345" y="30" font-size="9" letter-spacing="1.5" fill="#726c60">INFLOW FROM THE WIDER GRAPH</text>
+  <circle cx="480" cy="100" r="17" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <text x="480" y="135" font-size="11" fill="#1b1a16" text-anchor="middle">account</text>
+
+  <circle cx="358" cy="51" r="3.5" fill="#726c60"/>
+  <circle cx="372" cy="51" r="3.5" fill="#726c60"/>
+  <circle cx="365" cy="62" r="3.5" fill="#726c60"/>
+  <circle cx="358" cy="143" r="3.5" fill="#726c60"/>
+  <circle cx="372" cy="143" r="3.5" fill="#726c60"/>
+  <circle cx="365" cy="154" r="3.5" fill="#726c60"/>
+  <circle cx="578" cy="51" r="3.5" fill="#726c60"/>
+  <circle cx="592" cy="51" r="3.5" fill="#726c60"/>
+  <circle cx="585" cy="62" r="3.5" fill="#726c60"/>
+
+  <line x1="376.2" y1="59.4" x2="461.4" y2="92.7" stroke="#825f27" stroke-width="2.4" marker-end="url(#karma-inflow-ah-bronze)"/>
+  <line x1="376.1" y1="142.2" x2="461.5" y2="107.5" stroke="#825f27" stroke-width="1.8" marker-end="url(#karma-inflow-ah-bronze)"/>
+  <line x1="574.0" y1="59.7" x2="498.4" y2="92.1" stroke="#825f27" stroke-width="1.4" marker-end="url(#karma-inflow-ah-bronze)"/>
+
+  <circle cx="578" cy="128" r="3.5" fill="#726c60"/>
+  <circle cx="590" cy="127" r="3.5" fill="#726c60"/>
+  <circle cx="583" cy="138" r="3.5" fill="#726c60"/>
+  <text x="585" y="151" font-size="9" fill="#726c60" text-anchor="middle">captured cluster</text>
+  <line x1="572.5" y1="128.5" x2="499.1" y2="105.9" stroke="#726c60" stroke-width="0.8" marker-end="url(#karma-inflow-ah-small)"/>
+  <text x="552.6" y="111.9" font-size="9" fill="#726c60" text-anchor="middle" transform="rotate(17.1 552.6 111.9)">arrives discounted</text>
+
+  <text x="480" y="168" font-size="9" fill="#726c60" text-anchor="middle">edge width follows the source's standing and independence</text>
+</svg></div>
+  <figcaption>Figure 1. Karma is the trust that flows in from the rest of the graph. A ring that certifies itself has no inflow and earns nothing.</figcaption>
+</figure>
+<!--HOLD-END-->
+      <p>Everyone must derive the same number, or the number is an opinion. Each event is signed by its actor, stamped against a public clock no participant controls, and appended to a log whose past cannot be rewritten. The weights that turn the log into karma are fixed by the protocol version, not by an administrator, so every client that replays the log derives the same standing for every account. Replaying the whole log is heavy, so anyone may post a bond and publish the totals as a signed summary. The summary is a convenience, never an authority. A client that recomputes any slice and finds a discrepancy proves the fault from the log itself; the publisher's bond is forfeited and the summary discarded. Disagreement is settled by arithmetic, not by standing.</p>
+      <p>How far an action moves karma is set by five factors, each a curve, not a fixed amount. The change scales with what the actor put at risk. Each further unit from the same source is worth less than the last, so no single stake or relationship can be repeated into dominance. The whole sits under a ceiling set by tenure, which no money lifts. A dealing with a fresh, independent party counts for more than another with a familiar one. Inflowing trust is weighted by the standing and independence of its source, so trust routed through a captured cluster arrives discounted. Standing earned broadly and slowly compounds. Volume bought quickly does not.</p>
+    </section>
+
+    <section id="s3">
+      <h2 class="sec"><span class="num">&sect;3</span> The costly signal</h2>
+      <p>A rating that costs nothing to give is worth nothing. Speech is nearly free, and a man may say one thing and do another. Action expends scarce time or capital and reveals, irreversibly, what the actor valued at the moment of choosing. What he paid for is who he is.</p>
+      <p>A choice that costs something is the only evidence of a preference. So karma moves only on paid-for acts. Completing a trade under bond, standing on a verdict, vouching for a stranger: each costs something the actor cannot recover, and each is worth recording. A profile description, a self-endorsement, a free rating: each is speech, and moves karma by nothing.</p>
+      <p>Giving karma costs the giver. A vouch stakes your own standing on another account; if that account is later judged a fraud, your stake is cut. A vouch is a demonstrated preference, priced in the one currency that cannot be printed: reputation that took real time to earn.</p>
+      <p>Endorsement is rationed. Each further vouch within a period costs sharply more than the last, so one sincere vouch is cheap and a hundred are not. A fraud is charged back along the edges that endorsed it, so a careless voucher pays for the account he certified.</p>
+    </section>
+
+    <section id="s4">
+      <h2 class="sec"><span class="num">&sect;4</span> The price of a signal is time</h2>
+      <p>If the only cost were money, the protocol would fall to whoever holds the most. Money is a poor measure of commitment for the same reason it is a poor measure of a man.</p>
+      <p>Time is the honest price. No one can buy more of it. A day costs the wealthiest attacker and the poorest honest user the same, and neither can purchase a longer past. Time cannot be run in parallel inside one identity: a computation that takes a year takes a year on one machine or a million, a fact that can be proven rather than assumed.</p>
+      <p>Karma is therefore bounded by tenure. Standing accrues only as real time passes with the account in good standing, measured against a public clock no participant controls. Money enters as one input, held at risk and with sharply diminishing effect: capital buys a fast start, never a commanding position. A wealthy attacker reaches the ceiling the buyable inputs allow within a day, then waits years under the same clock as everyone else. The remaining advantage is seniority, not wealth, a milder bias that dilutes as the network grows.</p>
+<!--HOLD-START-->
+<figure id="fig-tenure-ceiling">
+  <div class="fig-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img"><title>The ceiling is tenure</title><defs><marker id="tenure-ceiling-ah-tenure" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1b1a16"/></marker></defs><path d="M70,160 H610" fill="none" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#tenure-ceiling-ah-tenure)"/><path d="M70,160 V35" fill="none" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#tenure-ceiling-ah-tenure)"/><text x="78" y="32" fill="#726c60" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9">karma</text><text x="555" y="175" fill="#726c60" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9">account age</text><path d="M70,118 H330" fill="none" stroke="#726c60" stroke-width="1.2" stroke-dasharray="4 3"/><text x="76" y="112" fill="#726c60" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9">ceiling of buyable inputs</text><path d="M70,150 Q320,136 610,50" fill="none" stroke="#825f27" stroke-width="1.6"/><text x="400" y="72" text-anchor="middle" fill="#825f27" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="11">tenure ceiling</text><text x="400" y="84" text-anchor="middle" fill="#726c60" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9">no money lifts it</text><path d="M85,158 L92,121 L330,121 Q460,103 610,56" fill="none" stroke="#1b1a16" stroke-width="1.2"/><text x="215" y="104" fill="#1b1a16" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="11">wealthy attacker</text><text x="104" y="133" fill="#726c60" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9">a day one jump,<tspan x="104" dy="12">then years of waiting</tspan></text><path d="M70,158 C360,158 430,92 610,75" fill="none" stroke="#726c60" stroke-width="1.2"/><text x="430" y="122" fill="#726c60" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="11">honest account</text></svg></div>
+  <figcaption>Figure 2. Capital buys a fast start beneath a low ceiling. Only tenure lifts the ceiling, and no one buys a longer past.</figcaption>
+</figure>
+<!--HOLD-END-->
+    </section>
+
+    <section id="s5">
+      <h2 class="sec"><span class="num">&sect;5</span> Escrow</h2>
+      <p>A verdict must move funds or it is only an opinion. Handing the funds to whoever enforces the verdict restores a trusted party at the last step. The protocol splits the problem instead. Judging the dispute is subjective and left to the quorum. Checking that the quorum ran correctly is objective and left to arithmetic anyone can repeat.</p>
+      <p>Funds sit in a two-of-two output controlled by the buyer and the seller alone. It holds the price and both parties' deposits, and its outcomes are signed in advance. If both agree, at the start or on completion, they close it cooperatively and the quorum is never called. If the trade stalls and no dispute opens, a timeout returns the funds. Either party alone may open a dispute by a signed opening that consumes the escrow, so the timeout can no longer execute. A dispute may be opened only up to a fixed margin before the timeout matures, sized so a case opened at the last valid moment still concludes first; a later opening is void and the timeout stands. A dispute is not a freeze. The parties hold the only keys, and the cooperative close stays open until the verdict signs; most disagreements end when both sides face the cost of judgment. Settlement before the panel is drawn costs nothing more. After it, the pre-posted fee pays the work already begun: the parties may buy back their dispute, never the stewards' time. Failing agreement, the funds move by exactly one of the pre-signed verdict outcomes, buyer paid, seller paid, or funds returned, each completed only by the quorum's single signature over its verdict. Failing every verdict, a pre-signed default becomes valid after a generous delay, described with the deadline. Funds can wait. They cannot be imprisoned.</p>
+<!--HOLD-START-->
+<figure id="fig-escrow-exits">
+  <div class="fig-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="Menlo, Consolas, 'Courier New', monospace"><title>The escrow and its exits</title><defs><marker id="escrow-exits-ah" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1b1a16"/></marker></defs><rect x="250" y="105" width="160" height="55" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="330" y="126" font-size="11" fill="#1b1a16" text-anchor="middle">2-of-2 escrow</text><text x="330" y="146" font-size="9" fill="#726c60" text-anchor="middle">price + both deposits + fee</text><rect x="110" y="115" width="90" height="35" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="155" y="136" font-size="11" fill="#1b1a16" text-anchor="middle">buyer key</text><line x1="200" y1="132.5" x2="250" y2="132.5" stroke="#1b1a16" stroke-width="1.2"/><rect x="460" y="115" width="90" height="35" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="505" y="136" font-size="11" fill="#1b1a16" text-anchor="middle">seller key</text><line x1="410" y1="132.5" x2="460" y2="132.5" stroke="#1b1a16" stroke-width="1.2"/><text x="322" y="178" font-size="9" fill="#726c60" text-anchor="end">the traders are the only signers</text><rect x="110" y="25" width="170" height="35" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="195" y="46" font-size="11" fill="#1b1a16" text-anchor="middle">cooperative close</text><text x="195" y="73" font-size="9" fill="#726c60" text-anchor="middle">both sign, open until</text><text x="195" y="84" font-size="9" fill="#726c60" text-anchor="middle">the verdict signs</text><line x1="280" y1="105" x2="280" y2="64" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#escrow-exits-ah)"/><rect x="380" y="25" width="140" height="35" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="450" y="46" font-size="11" fill="#1b1a16" text-anchor="middle">timeout: refund</text><text x="450" y="73" font-size="9" fill="#726c60" text-anchor="middle">no dispute opened</text><line x1="390" y1="105" x2="390" y2="64" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#escrow-exits-ah)"/><rect x="550" y="80" width="85" height="35" fill="none" stroke="#1b1a16" stroke-width="1.2" stroke-dasharray="4 3" rx="2"/><text x="592.5" y="94" font-size="11" fill="#1b1a16" text-anchor="middle">long stop</text><text x="592.5" y="106" font-size="11" fill="#1b1a16" text-anchor="middle">default</text><text x="596" y="129" font-size="9" fill="#726c60" text-anchor="middle">generous delay,</text><text x="596" y="140" font-size="9" fill="#726c60" text-anchor="middle">no signer</text><line x1="410" y1="112" x2="543" y2="98" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#escrow-exits-ah)"/><line x1="330" y1="160" x2="330" y2="186" stroke="#1b1a16" stroke-width="1.2"/><text x="338" y="178" font-size="9" fill="#726c60" text-anchor="start">dispute opening consumes the escrow</text><line x1="330" y1="186" x2="176" y2="202" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#escrow-exits-ah)"/><line x1="330" y1="186" x2="315" y2="201" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#escrow-exits-ah)"/><line x1="330" y1="186" x2="454" y2="202" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#escrow-exits-ah)"/><rect x="120" y="205" width="110" height="35" fill="none" stroke="#1b1a16" stroke-width="1.2" stroke-dasharray="4 3" rx="2"/><text x="175" y="226" font-size="11" fill="#1b1a16" text-anchor="middle">buyer paid</text><rect x="260" y="205" width="110" height="35" fill="none" stroke="#1b1a16" stroke-width="1.2" stroke-dasharray="4 3" rx="2"/><text x="315" y="226" font-size="11" fill="#1b1a16" text-anchor="middle">seller paid</text><rect x="400" y="205" width="110" height="35" fill="none" stroke="#1b1a16" stroke-width="1.2" stroke-dasharray="4 3" rx="2"/><text x="455" y="226" font-size="11" fill="#1b1a16" text-anchor="middle">funds returned</text><rect x="540" y="195" width="90" height="35" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="585" y="216" font-size="11" fill="#1b1a16" text-anchor="middle">quorum</text><text x="585" y="245" font-size="9" fill="#726c60" text-anchor="middle">no key, no custody</text><path d="M540,222 L525,222 L525,246 L175,246 L175,241" fill="none" stroke="#825f27" stroke-width="1.2"/><line x1="315" y1="246" x2="315" y2="241" stroke="#825f27" stroke-width="1.2"/><line x1="455" y1="246" x2="455" y2="241" stroke="#825f27" stroke-width="1.2"/><circle cx="175" cy="240" r="2.5" fill="#825f27"/><circle cx="315" cy="240" r="2.5" fill="#825f27"/><circle cx="455" cy="240" r="2.5" fill="#825f27"/><text x="330" y="257" font-size="9" fill="#825f27" text-anchor="middle">one signature over the verdict</text></svg></div>
+  <figcaption>Figure 3. The traders hold the only keys. The quorum contributes one signature over its verdict and never touches the funds. Candidate replacement for the current Figure 1.</figcaption>
+</figure>
+<!--HOLD-END-->
+      <p>The quorum attests and never holds. It cannot take the funds, cannot freeze them, and owns no key to the escrow. The two traders are the only signers, so no third party has custody and no custodial liability arises.</p>
+      <p>A verdict can rule only on facts that reach the record. A forged image of a bank transfer, against a claim that nothing arrived, no one can judge. The protocol therefore handles disputes over facts that can be shown: proof of payment, delivery committed to a hash, a signed carrier receipt. Claims resting on a private, reversible rail wait for a proof that can be checked.</p>
+
+      <figure>
+        <div class="fig-frame">
+          <svg viewBox="0 0 720 300" role="img" aria-labelledby="figt figd">
+            <title id="figt">The three outcomes of a Nown escrow</title>
+            <desc id="figd">Funds held by the two traders resolve by cooperative close, timeout refund, or a dispute path in which the quorum's verdict signature completes one pre-signed outcome. The quorum attests but never holds the funds.</desc>
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker>
+              <marker id="arwb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--bronze)"/></marker>
+            </defs>
+            <rect x="14" y="112" width="176" height="76" rx="9" fill="var(--paper-3)" stroke="var(--bronze)" stroke-width="1.4"/>
+            <text x="102" y="142" text-anchor="middle" font-family="var(--mono)" font-size="12.5" fill="var(--ink)" letter-spacing="1">ESCROW</text>
+            <text x="102" y="161" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">held by the two</text>
+            <text x="102" y="175" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">traders alone</text>
+            <path d="M190 132 H250 V40 H300" stroke="var(--ink-3)" stroke-width="1.3" fill="none" marker-end="url(#arw)"/>
+            <path d="M190 150 H270 V150 H300" stroke="var(--ink-3)" stroke-width="1.3" fill="none" marker-end="url(#arw)"/>
+            <path d="M190 168 H250 V262 H300" stroke="var(--bronze)" stroke-width="1.5" fill="none" marker-end="url(#arwb)"/>
+            <rect x="300" y="18" width="196" height="46" rx="8" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
+            <text x="314" y="38" font-family="var(--mono)" font-size="11.5" fill="var(--ink)" letter-spacing=".5">COOPERATIVE CLOSE</text>
+            <text x="314" y="54" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">both agree &rarr; funds return</text>
+            <rect x="300" y="127" width="196" height="46" rx="8" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
+            <text x="314" y="147" font-family="var(--mono)" font-size="11.5" fill="var(--ink)" letter-spacing=".5">TIMEOUT REFUND</text>
+            <text x="314" y="163" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">no dispute &rarr; funds return</text>
+            <rect x="300" y="240" width="196" height="46" rx="8" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.2"/>
+            <text x="314" y="260" font-family="var(--mono)" font-size="11.5" fill="var(--ink)" letter-spacing=".5">DISPUTE</text>
+            <text x="314" y="276" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">quorum, at random (&sect;7&ndash;8)</text>
+            <path d="M496 263 H528" stroke="var(--bronze)" stroke-width="1.5" fill="none" marker-end="url(#arwb)"/>
+            <rect x="530" y="240" width="176" height="46" rx="8" fill="none" stroke="var(--bronze)" stroke-width="1.2"/>
+            <text x="618" y="258" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">verdict signature</text>
+            <text x="618" y="273" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">completes one outcome</text>
+            <path d="M618 240 V206 H360 V190" stroke="var(--bronze)" stroke-width="1.1" fill="none" stroke-dasharray="3 3" marker-end="url(#arwb)"/>
+            <text x="618" y="120" text-anchor="middle" font-family="var(--serif)" font-size="13" font-style="italic" fill="var(--ink-2)">the quorum attests,</text>
+            <text x="618" y="138" text-anchor="middle" font-family="var(--serif)" font-size="13" font-style="italic" fill="var(--ink-2)">never holds</text>
+          </svg>
+        </div>
+        <figcaption>Figure 1. A verdict that executes itself. The quorum emits one signature; it completes the matching outcome and no other. It cannot move funds to itself, and the timeout path always exists until a dispute is opened.</figcaption>
+      </figure>
+    </section>
+
+    <section id="s6">
+      <h2 class="sec"><span class="num">&sect;6</span> The quorum</h2>
+      <p>A dispute empanels a quorum: an odd number of accounts, called stewards, drawn from those above a karma threshold and several steps from both parties in the trust graph, so that no one who knows either trader can sit. Stewards are anonymous to the traders and to each other. They never speak. Each reads the same case file, the evidence and statements both sides submit, and votes alone.</p>
+      <p>These filters assume a populated graph. In a young network they can empty the pool: with few accounts above the threshold, everyone is near everyone. The protocol degrades openly. While the eligible set is small, the required distance from the parties relaxes on a schedule fixed in advance, and the bound on how much may sit in any escrow tightens in proportion. Both traders see which regime they trade under before they commit. As the graph grows, the filters return to full strength and the bound lifts. Weak protection disclosed is a price a young network can choose. Weak protection disguised would be a fraud by the protocol itself.</p>
+      <p>Within a case the quorum holds all the power. There is no judge to overrule it and no court of appeal. The absence is deliberate. Every arbitration system before this one ends at an authority that can be captured. The protocol puts in that place a crowd no one can find, bribe by name, or coordinate, and takes its verdict as final. Finality is itself the value: a dispute settled once, in days, is worth more than one litigated for years. An appeal path was considered and left out, because any right to reopen a case invites the patient and the rich to grind the poor into surrender.</p>
+      <p>Each side states its case and submits evidence under the sealed procedure of the next section, and the quorum decides on that record alone. Some people argue better than others. The protocol does not correct for this. It weighs the case as presented, as any reader of evidence must.</p>
+    </section>
+
+    <section id="s7">
+      <h2 class="sec"><span class="num">&sect;7</span> The case file</h2>
+      <p>A verdict is only as good as its record, so the record is built under one discipline: seal first, unveil second. Neither side composes its evidence with the other's in view.</p>
+      <p>When a dispute opens, a sealing window begins. Within it each side reduces every exhibit it will rely on to a fingerprint: a short value computed from the exhibit, the case, the submitting side, and a fresh random blind, which commits to the exhibit exactly and reveals nothing. The side publishes, signed on the public record, the ordered list of its fingerprints and their count, nothing more. The opponent learns only how many exhibits exist. Each fingerprint is bound to the case and to the side that sealed it, so neither side can adopt the other's fingerprints and ride on its unveiling. Sealing first removes the forger's chief advantage: a document invented to rebut an exhibit must be invented before the exhibit is seen, against a case still unknown.</p>
+      <p>When the sealing window closes, an unveiling window begins. Each side publishes every sealed exhibit in full, with its blind, onto the same record. An exhibit is admitted only if it opens its recorded fingerprint exactly. Unveiling is all or nothing: a side that unveils fewer exhibits than it sealed, or fails to open one, has its whole submission struck and is judged as if it had submitted nothing. There is no holding back a surprise after seeing the other hand, and waiting within the window buys nothing, since a side can unveil only what it sealed.</p>
+<!--HOLD-START-->
+<figure id="fig-seal-unveil">
+  <div class="fig-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" font-family="Menlo, Consolas, 'Courier New', monospace">
+  <defs>
+    <marker id="seal-unveil-ah-seal" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L7 3 L0 6 Z" fill="#1b1a16"/>
+    </marker>
+  </defs>
+
+  <text x="150" y="25" font-size="9" fill="#726c60" text-anchor="middle">SIDE A</text>
+  <text x="490" y="25" font-size="9" fill="#726c60" text-anchor="middle">SIDE B</text>
+
+  <path d="M295 122 L295 35 L345 35 L345 122 M345 138 L345 215 L295 215 L295 138" fill="none" stroke="#726c60" stroke-width="1.2"/>
+  <text x="320" y="180" font-size="9" fill="#726c60" text-anchor="middle" transform="rotate(-90 320 177)">public record</text>
+
+  <text x="25" y="50" font-size="9" fill="#1b1a16">SEALING WINDOW</text>
+
+  <rect x="140" y="60" width="20" height="14" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <rect x="140" y="82" width="20" height="14" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <rect x="140" y="104" width="20" height="14" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <text x="150" y="70.5" font-size="9" fill="#1b1a16" text-anchor="middle">#</text>
+  <text x="150" y="92.5" font-size="9" fill="#1b1a16" text-anchor="middle">#</text>
+  <text x="150" y="114.5" font-size="9" fill="#1b1a16" text-anchor="middle">#</text>
+  <line x1="166" y1="89" x2="290" y2="89" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#seal-unveil-ah-seal)"/>
+
+  <rect x="500" y="60" width="20" height="14" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <rect x="500" y="82" width="20" height="14" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <rect x="500" y="104" width="20" height="14" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <text x="510" y="70.5" font-size="9" fill="#1b1a16" text-anchor="middle">#</text>
+  <text x="510" y="92.5" font-size="9" fill="#1b1a16" text-anchor="middle">#</text>
+  <text x="510" y="114.5" font-size="9" fill="#1b1a16" text-anchor="middle">#</text>
+  <line x1="494" y1="89" x2="350" y2="89" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#seal-unveil-ah-seal)"/>
+
+  <text x="320" y="130" font-size="9" fill="#726c60" text-anchor="middle">the other side sees only the count</text>
+
+  <text x="25" y="150" font-size="9" fill="#1b1a16">UNVEILING WINDOW</text>
+
+  <rect x="95" y="160" width="44" height="26" rx="2" fill="#825f27" fill-opacity="0.08" stroke="#1b1a16" stroke-width="1.2"/>
+  <rect x="150" y="160" width="44" height="26" rx="2" fill="#825f27" fill-opacity="0.08" stroke="#1b1a16" stroke-width="1.2"/>
+  <rect x="205" y="160" width="44" height="26" rx="2" fill="#825f27" fill-opacity="0.08" stroke="#1b1a16" stroke-width="1.2"/>
+  <path d="M141 74 L117 160" fill="none" stroke="#825f27" stroke-width="1"/>
+  <path d="M160 89 L172 160" fill="none" stroke="#825f27" stroke-width="1"/>
+  <path d="M155 118 L227 160" fill="none" stroke="#825f27" stroke-width="1"/>
+  <path d="M112 173 L116 177 L123 168" fill="none" stroke="#825f27" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M167 173 L171 177 L178 168" fill="none" stroke="#825f27" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 173 L226 177 L233 168" fill="none" stroke="#825f27" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="172" y="202" font-size="9" fill="#825f27" text-anchor="middle">opens its fingerprint exactly</text>
+
+  <rect x="420" y="160" width="44" height="26" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <rect x="475" y="160" width="44" height="26" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <rect x="530" y="160" width="44" height="26" rx="2" fill="none" stroke="#726c60" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M414 154 L580 192 M580 154 L414 192" fill="none" stroke="#1b1a16" stroke-width="1.2"/>
+  <text x="490" y="207" font-size="9" fill="#1b1a16" text-anchor="middle">unveiled fewer than it sealed:</text>
+  <text x="490" y="218" font-size="9" fill="#1b1a16" text-anchor="middle">whole submission struck,</text>
+  <text x="490" y="229" font-size="9" fill="#1b1a16" text-anchor="middle">judged as if nothing submitted</text>
+</svg></div>
+  <figcaption>Figure 4. Each side seals its exhibits before seeing the other's. A side that unveils less than it sealed is struck whole.</figcaption>
+</figure>
+<!--HOLD-END-->
+      <p>Because the exhibits themselves enter the record, not merely their fingerprints, the case file is one public object. Whether a submission stands or is struck is a pure function of the record at the close of the window, so every observer reaches the same answer. Every steward reads the same file, and the verdict is signed over the file's own fingerprint, so the signature names exactly what was judged. A party cannot show one version to some stewards and another to others; there is only the record. What is unveiled stays public, so a party strips from its exhibits, before sealing, whatever it is not prepared to have read by anyone. Both parties know that price when the trade is formed.</p>
+      <p>Submissions are bounded: a fixed count of exhibits, a fixed size for each, a fixed total, and a written statement under a fixed length. The bound makes full publication cheap and denies the tactic of burying a panel under volume. What the bound cannot hold is probed, on a grave case, by the written questions the quorum may put to both parties, described with the verdict; the answers join the file under the same discipline, sealed then unveiled in full, within their own windows.</p>
+      <p>Silence carries defaults. A side that seals nothing, or fails to unveil, loses standing to contest. The panel judges the record that remains, and the remaining side must still carry its own claim: an unopposed claim is not thereby proven, and the unresolvable ballot stays open. If neither side produces a valid submission, the funds return, as in an abandoned trade. The quorum attests that outcome, and confirming that the record holds no valid submission asks arithmetic of it, not judgment.</p>
+      <p>The draw of the quorum opens only after the unveiling window closes. The file is complete and immutable before a single steward exists, so there is no panel to tailor a packet to and no steward to reach before the record is fixed. Each steward's client lays the exhibits before him in an order drawn from his own private selection, so a file built to steer its reader cannot count on the sequence in which it is read.</p>
+    </section>
+
+    <section id="s8">
+      <h2 class="sec"><span class="num">&sect;8</span> Sortition</h2>
+      <p>The quorum must be unpredictable before it is drawn and unknown after, or it can be bribed, threatened, or packed. Randomness from an outside committee would restore a trusted party, so the randomness is taken from the protocol's own activity.</p>
+      <p>Every account carries a seed that changes as it acts. Each action folds a committed trace of itself into the seed at the moment it happens, on an append-only log, so the trace cannot be altered or chosen after the fact. The seed is the account's irreversible history, reduced to entropy.</p>
+      <p>The order of events is fixed so that timing buys nothing. A dispute opens with a signed record on the log naming exactly one escrow. The first such record for an escrow is the only one that counts, and the mark under which the public clock receives it fixes the moment of opening. Eligibility is frozen there: the karma threshold, the distance from both traders in the trust graph, and the cluster caps are all evaluated on the ledger as it stood then. Nothing done afterward changes who can be drawn.</p>
+<!--HOLD-START-->
+<figure id="fig-dispute-order">
+  <div class="fig-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-label="One dispute, in order"><defs><marker id="dispute-order-ah" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3 L0,6 Z" fill="#1b1a16"/></marker></defs><line x1="40" y1="95" x2="620" y2="95" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#dispute-order-ah)"/><line x1="60" y1="47" x2="60" y2="107" stroke="#1b1a16" stroke-width="1.2"/><text x="60" y="40" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="11" fill="#1b1a16">dispute opens</text><text x="60" y="115" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">clock mark</text><text x="60" y="127" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">eligibility frozen</text><path d="M60,82 L60,76 L150,76 L150,82" fill="none" stroke="#1b1a16" stroke-width="1.2"/><text x="105" y="70" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">sealing window</text><path d="M150,67 L150,61 L240,61 L240,67" fill="none" stroke="#1b1a16" stroke-width="1.2"/><text x="195" y="55" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">unveiling window</text><path d="M240,82 L240,76 L320,76 L320,82" fill="none" stroke="#1b1a16" stroke-width="1.2"/><text x="282" y="70" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">entropy window</text><path d="M320,67 L320,61 L365,61 L365,67" fill="none" stroke="#726c60" stroke-width="1.2" stroke-dasharray="4 3"/><text x="343" y="55" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">bounded extensions</text><line x1="240" y1="35" x2="240" y2="145" stroke="#825f27" stroke-width="1.2" stroke-dasharray="4 3"/><text x="240" y="28" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="11" fill="#825f27">file fixed</text><text x="252" y="40" text-anchor="start" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">no steward exists yet</text><rect x="240" y="115" width="170" height="18" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><text x="418" y="122" text-anchor="start" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">delay function, runs</text><text x="418" y="132" text-anchor="start" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">longer than any extension</text><line x1="410" y1="91" x2="410" y2="99" stroke="#1b1a16" stroke-width="1.2"/><text x="410" y="84" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">draw</text><line x1="455" y1="91" x2="455" y2="99" stroke="#1b1a16" stroke-width="1.2"/><text x="455" y="106" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">seats claimed</text><line x1="500" y1="91" x2="500" y2="99" stroke="#1b1a16" stroke-width="1.2"/><text x="500" y="72" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">sealed ballots</text><line x1="540" y1="91" x2="540" y2="99" stroke="#1b1a16" stroke-width="1.2"/><text x="540" y="106" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">deadline</text><line x1="575" y1="91" x2="575" y2="99" stroke="#1b1a16" stroke-width="1.2"/><text x="575" y="84" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">verdict signs</text><path d="M575,100 L575,105 L610,105 L610,100" fill="none" stroke="#726c60" stroke-width="1.2"/><text x="592" y="116" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">review span</text><line x1="611" y1="91" x2="611" y2="99" stroke="#1b1a16" stroke-width="1.2"/><text x="611" y="68" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">settlement</text></svg></div>
+  <figcaption>Figure 5. The record is complete before the first steward is drawn. Every span that follows is fixed in advance and bounded.</figcaption>
+</figure>
+<!--HOLD-END-->
+      <p>The entropy for the draw is collected only after the case file has closed. A window of fixed span opens at that close, and the seeds of accounts that act inside it are combined into one value. The disputants' own actions are excluded. If too few independent clusters contribute, the window extends by fixed steps, a bounded number of times, and the draw then proceeds with what has arrived.</p>
+      <p>The combined value alone is not safe. The last account to act inside the window could try many actions and keep the one that steers the draw, and the party who opened the dispute could choose a quiet hour and supply the window's activity himself. So the combined value, joined with the opening record and the clock's mark upon it, is passed through a <span class="term" tabindex="0" data-def="A computation deliberately built so it takes a fixed amount of wall-clock time to run and an instant to verify, and cannot be sped up by running it on more machines at once.">delay function</span>: a computation that takes a fixed span of wall-clock time to run, an instant to check, and that no amount of parallel hardware can hurry. The clock's mark did not exist when the opening was chosen and is set by a process no participant controls, so even a party who supplies every action in the window commits each act before the input is complete. The delay runs longer than the window can extend, so no one, not even a machine started the moment the window opened, holds the output before it has closed. Its output is the seed for the draw.</p>
+      <p>Each eligible account then checks privately whether it was selected, by evaluating a <span class="term" tabindex="0" data-def="A function of the shared seed and the account's own secret key whose result the account can prove to others without revealing the key. It decides selection with no coordinator and no announced list.">verifiable function</span> of the seed under its own key. Selection proves itself and reveals nothing about the others. An account learns only that it was drawn, and can prove that fact without naming itself. The set that decides a case is a group of pseudonyms that exists for that case alone, unknown to the traders, to each other, and to the operators of any relay. There is no list to subpoena and no colleague to conspire with.</p>
+      <p>Anonymity of the drawn is only as strong as the messages that reach them. A case file addressed to its panel would name the panel to whoever carries the message, so nothing is ever addressed. The case is published once, to everyone, and every eligible account fetches every case, so fetching reveals nothing. Ballots and shares return through the same open channel, uniform in size and cadence, and accounts not drawn post traffic of the same shape, so sending reveals no more than fetching. A drawn steward acts under a key created for that case alone. The tie to the account behind it is never published. Pay, penalty, and standing settle later by proofs that name no seat, described with the verdict. The carriers of messages are assumed hostile. They can refuse to carry, and the protocol routes around refusal by using many. They can watch, and see only that everyone fetched and everyone spoke. There is no roster of any panel, held anywhere, at any moment.</p>
+      <p>No randomness of this kind is perfectly unbiasable, and this is not. The delay function rests on a bound on how fast the fastest hardware can run it. The draw can be skewed only by an actor who both dominates the activity in the window and holds a decisive speed advantage over everyone else. The design drives that margin small enough that skewing a draw costs more than winning the dispute it would decide. That is the standard the protocol holds, in place of a proof of the impossible.</p>
+      <p>Three further rules keep the draw clean. First, if a panel fails to fill, there is no second roll. The seed fixes, once, an order over every eligible account, and the panel is filled from the front of it. A drawn account takes its seat by acting under its case key within a fixed span. A seat never taken passes to the next account along the same fixed path, at no penalty, because a silence no one can tell from not being drawn cannot be priced. Commitment begins at the claim, and seats already taken do not move, so an absence shifts exactly one seat, to a successor settled in advance. Neither stalling nor engineered silence can shop for a friendlier panel. Second, a dispute may be opened only up to a fixed margin before the escrow's timeout matures, so the time a party can sit on a grievance, waiting for the eligible set to drift his way, is bounded by the life of the trade. Third, the share any single trust cluster can hold, of the eligible set and of the panel actually drawn, is capped, so a group that certifies itself cannot pack a quorum however large it grows.</p>
+    </section>
+
+    <section id="s9">
+      <h2 class="sec"><span class="num">&sect;9</span> The verdict</h2>
+      <p>The quorum does not find the truth. No crowd can, and the protocol makes no such claim. It aligns the reward with honest reporting, and lets the honest report win.</p>
+      <p>Only the stewards who land with the majority are paid. Those in the minority are not. A steward who votes without reading gambles against everyone who read, so the paying move is to read the evidence, judge it, and expect others who read to judge as he does. Payment for agreement, with a penalty for lazy or dishonest votes, makes honest attention the profitable strategy.</p>
+      <p>Plain majority reward has a known failure. A panel can measure agreement and nothing else, so it pays a good guess about the crowd as it pays a good judgment of the case, and a steward may vote for the obvious answer instead of weighing the evidence. The protocol prices this strategy out, and asks the steward nothing beyond his verdict. A steward serves a batch of cases and is scored across all of them: not for agreement alone, but for agreement above what his and the others' voting habits would produce by coincidence. A fixed answer, a coin, or any rule that ignores the evidence agrees only by coincidence and earns nothing over the batch. Reading is the only strategy that pays, whatever the others do, a guarantee that holds across many cases and never on a single one. A verdict also follows the steward who cast it. Later quorums can find it wrong at his expense, so the profitable vote is the one that survives the judgment of people not yet drawn, and no reading of today's crowd reveals what that is. Votes are sealed until all are cast, and there is no deliberation, so there is no channel to coordinate through and no shared error to amplify.</p>
+      <p>Two defenses hold the vote honest under pressure. Ballots are sealed, and only the counts ever open, never a single vote. And the panel grows with the stake, few stewards for a small claim and many for a large one, so the pay for reading always clears its cost and no large sum rests on a handful.</p>
+      <p>A seal requires an opener, and an opener is where a trusted party would hide. The protocol appoints none. The panel opens its own tally. When a quorum forms, its members jointly build a key for the case, each holding a fragment. The whole key never exists, so there is no holder to subpoena and no machine to tap. The same ceremony builds the key behind the verdict signature, so the seal adds no authority the verdict does not already require.</p>
+      <p>A ballot is the steward's answer, sealed under the joint key and signed under his key for the case. Sealed ballots add without opening: combined, they yield a sealed count for each answer, and each ballot carries a short proof, checkable by anyone and revealing nothing, that it holds one valid answer. When voting closes, anyone can form the sealed counts. The panel opens the counts and nothing else. Each member contributes its fragment of the opening with a proof that the fragment is honest, so a false fragment is caught at once and a withheld one names its owner, who pays by the same rule as a withheld share of the verdict signature. The counts become public. No single ballot ever does.</p>
+<!--HOLD-START-->
+<figure id="fig-sealed-tally">
+  <div class="fig-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240" font-family="Menlo, Consolas, 'Courier New', monospace"><title>Counts open, ballots never</title><defs><marker id="sealed-tally-ah" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#1b1a16"/></marker><marker id="sealed-tally-ahm" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#726c60"/></marker></defs><circle cx="311" cy="20" r="7" fill="none" stroke="#825f27" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M318 20L333 20M328 20L328 25M333 20L333 26" fill="none" stroke="#825f27" stroke-width="1.2" stroke-dasharray="4 3"/><text x="341" y="23" font-size="9" fill="#825f27">the whole key never exists</text><line x1="66" y1="45.5" x2="304" y2="28" stroke="#726c60" stroke-width="0.75" stroke-dasharray="4 3"/><line x1="181" y1="45.5" x2="308" y2="29" stroke="#726c60" stroke-width="0.75" stroke-dasharray="4 3"/><line x1="296" y1="45.5" x2="311" y2="30" stroke="#726c60" stroke-width="0.75" stroke-dasharray="4 3"/><line x1="411" y1="45.5" x2="316" y2="29" stroke="#726c60" stroke-width="0.75" stroke-dasharray="4 3"/><line x1="526" y1="45.5" x2="322" y2="28" stroke="#726c60" stroke-width="0.75" stroke-dasharray="4 3"/><rect x="55" y="45" width="70" height="30" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><path d="M61 55A5 5 0 0 1 71 55" fill="none" stroke="#1b1a16" stroke-width="1"/><text x="75" y="58" font-size="9" fill="#726c60">fragment</text><text x="94" y="70" font-size="11" fill="#1b1a16" text-anchor="middle">steward</text><rect x="170" y="45" width="70" height="30" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><path d="M176 55A5 5 0 0 1 186 55" fill="none" stroke="#1b1a16" stroke-width="1"/><text x="190" y="58" font-size="9" fill="#726c60">fragment</text><text x="209" y="70" font-size="11" fill="#1b1a16" text-anchor="middle">steward</text><rect x="285" y="45" width="70" height="30" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><path d="M291 55A5 5 0 0 1 301 55" fill="none" stroke="#1b1a16" stroke-width="1"/><text x="305" y="58" font-size="9" fill="#726c60">fragment</text><text x="324" y="70" font-size="11" fill="#1b1a16" text-anchor="middle">steward</text><rect x="400" y="45" width="70" height="30" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><path d="M406 55A5 5 0 0 1 416 55" fill="none" stroke="#1b1a16" stroke-width="1"/><text x="420" y="58" font-size="9" fill="#726c60">fragment</text><text x="439" y="70" font-size="11" fill="#1b1a16" text-anchor="middle">steward</text><rect x="515" y="45" width="70" height="30" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><path d="M521 55A5 5 0 0 1 531 55" fill="none" stroke="#1b1a16" stroke-width="1"/><text x="535" y="58" font-size="9" fill="#726c60">fragment</text><text x="554" y="70" font-size="11" fill="#1b1a16" text-anchor="middle">steward</text><line x1="90" y1="75" x2="90" y2="105" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sealed-tally-ah)"/><line x1="205" y1="75" x2="205" y2="105" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sealed-tally-ah)"/><line x1="320" y1="75" x2="320" y2="105" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sealed-tally-ah)"/><line x1="435" y1="75" x2="435" y2="105" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sealed-tally-ah)"/><line x1="550" y1="75" x2="550" y2="105" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sealed-tally-ah)"/><text x="250" y="88" font-size="9" fill="#726c60" text-anchor="middle">sealed ballots</text><text x="250" y="99" font-size="9" fill="#726c60" text-anchor="middle">with validity</text><text x="250" y="110" font-size="9" fill="#726c60" text-anchor="middle">proofs</text><rect x="77" y="105" width="26" height="20" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><circle cx="99" cy="105" r="2" fill="#1b1a16"/><rect x="192" y="105" width="26" height="20" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><circle cx="214" cy="105" r="2" fill="#1b1a16"/><rect x="307" y="105" width="26" height="20" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><circle cx="329" cy="105" r="2" fill="#1b1a16"/><rect x="422" y="105" width="26" height="20" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><circle cx="444" cy="105" r="2" fill="#1b1a16"/><rect x="537" y="105" width="26" height="20" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><circle cx="559" cy="105" r="2" fill="#1b1a16"/><line x1="90" y1="125" x2="245" y2="155" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sealed-tally-ah)"/><line x1="205" y1="125" x2="283" y2="155" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sealed-tally-ah)"/><line x1="320" y1="125" x2="320" y2="155" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sealed-tally-ah)"/><line x1="435" y1="125" x2="357" y2="155" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sealed-tally-ah)"/><line x1="550" y1="125" x2="395" y2="155" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sealed-tally-ah)"/><polyline points="66,56 66,150 230,156" fill="none" stroke="#1b1a16" stroke-width="0.75"/><polyline points="181,56 181,148 236,155" fill="none" stroke="#1b1a16" stroke-width="0.75"/><line x1="296" y1="56" x2="296" y2="155" stroke="#1b1a16" stroke-width="0.75"/><line x1="411" y1="56" x2="411" y2="155" stroke="#1b1a16" stroke-width="0.75"/><polyline points="526,56 526,140 405,155" fill="none" stroke="#1b1a16" stroke-width="0.75"/><text x="177" y="169" font-size="9" fill="#726c60" text-anchor="middle">opening shares</text><text x="177" y="180" font-size="9" fill="#726c60" text-anchor="middle">with honesty</text><text x="177" y="191" font-size="9" fill="#726c60" text-anchor="middle">proofs</text><rect x="230" y="155" width="185" height="35" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><text x="322" y="169" font-size="11" fill="#1b1a16" text-anchor="middle">sealed counts, added</text><text x="322" y="182" font-size="11" fill="#1b1a16" text-anchor="middle">without opening</text><line x1="415" y1="172" x2="450" y2="172" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sealed-tally-ah)"/><rect x="450" y="155" width="175" height="35" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><text x="537" y="169" font-size="11" fill="#1b1a16" text-anchor="middle">open counts: guilty,</text><text x="537" y="182" font-size="11" fill="#1b1a16" text-anchor="middle">not guilty, unresolvable</text><rect x="55" y="160" width="70" height="30" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><circle cx="90" cy="160" r="2" fill="#1b1a16"/><text x="90" y="203" font-size="9" fill="#726c60" text-anchor="middle">a single ballot</text><text x="90" y="214" font-size="9" fill="#726c60" text-anchor="middle">never opens</text><line x1="537" y1="190" x2="537" y2="202" stroke="#726c60" stroke-width="1.2" marker-end="url(#sealed-tally-ahm)"/><text x="537" y="212" font-size="9" fill="#726c60" text-anchor="middle">each majority seat</text><text x="537" y="223" font-size="9" fill="#726c60" text-anchor="middle">collects one share by a proof</text><text x="537" y="234" font-size="9" fill="#726c60" text-anchor="middle">that names no seat</text></svg></div>
+  <figcaption>Figure 6. Sealed ballots add without opening, and the panel opens only the counts. The whole key never exists, so there is no holder to compel.</figcaption>
+</figure>
+<!--HOLD-END-->
+      <p>A steward may replace its sealed ballot before the close, and the last cast is counted. Every ballot is sealed freshly, and stewards re-post at random moments as ordinary behavior, so a replacement that changes the vote and one that changes nothing look the same to any watcher of the record. A coerced steward complies under observation and defects in private, and nothing on the record betrays it. What the seal cannot survive is its owner. A steward who proves its sealed vote to a buyer, or hands over its key and secret, has sold the vote outright, a limit stated with the others at the close.</p>
+      <p>The seal rests on a stated bound. Members holding enough fragments could, together and off the record, open a single ballot as easily as a count. The number required is therefore a majority of the panel, so the coalition that could break the seal is the coalition that already writes the verdict, and it faces the same answer either way: error in unison is punished toward the whole of the stake, and a majority that completes the escrow signature against its own opened counts acts on the record and pays as a bloc. One arithmetic edge is stated plainly. A unanimous count reveals every vote by subtraction. No design conceals a panel that agrees completely, and a briber who buys unanimity to read ballots has bought the verdict at full price, in the open, under the heaviest penalty the protocol carries.</p>
+      <p>Scoring opens nothing further. Each sealed ballot is also a binding commitment, so once the counts are public every seat's score is fixed: a stated function of the hidden vote and the open totals, one rule for every seat. The steward collects from a fresh key tied to nothing it has used, by a proof checked against the public record and revealing nothing else: that it holds one of the case's sealed ballots, that the hidden vote sits with the majority, and a ticket, derived from the ballot's own secret, spendable once. Two claims from one seat collide on the ticket, and the proof names inside itself the key it pays, so no seat collects twice and no watcher can redirect a claim. A case pays each majority seat one equal share; the pool divides among the claims standing at the deadline, at most one per ballot, and an unclaimed share rolls forward. The record shows that some seat collected, never which. Claims travel the channel ballots travel, uniform in shape, each posted at a client-drawn random moment inside a stated window, so the hour of a claim names no one.</p>
+      <p>The batch's judgment rides on the bond, not the pay. The bond locked at seating is fixed by the panel's tier, the same for every seat, so nothing posted there measures the account behind it. It returns along one road: a proof of the same kind that the seat's agreement above coincidence, a sum of hidden votes against open totals, clears the stated bar. A claim that spans a steward's seats declares none of them: it ranges over every ballot settling in the window, shows how many seats it covers and nothing of where they sat, one ticket for each, so the crowd it hides in is the whole settlement. A clean seat proves and reclaims. A seat that erred cannot, and its bond lapses to the pool at the deadline. A slash is collected by silence, so paying one shows nothing, and escaping one requires a false proof. The price is named: a clean seat silent past the deadline loses its bond as a dirty one does, and against that stand a long window, a one-message claim, and any hand to deliver it. A verdict stays open to review for a stated span, and its scores settle only after it runs out. An overturn inside the span restates the totals, and settlement runs on them by the same proofs. Nothing in the recast shows where any steward stood; the overturned majority's loss lands as bonds that lapse, unattributed. What stays visible is the counts: each side's size is public, the unanimous edge stated above stands, and the hiding is as wide as the panel. A small panel is a small crowd to hide in, and the panel that grows with the stake grows the crowd with it.</p>
+      <p>The penalty for a wrong verdict rises with how many stewards err together on the same case. An isolated mistake costs little. A bloc that moves the same wrong way pays toward the whole of its stake, because strangers sworn to silence and drawn apart should not fail in unison, and when they do, coordination is the likeliest cause. Punishing correlated error hardest turns the profit of collusion negative before a bloc can form. It also frees the honest dissenter: voting a private doubt risks little, joining a bloc that errs risks much, so the doubt is voted rather than swallowed.</p>
+      <p>One case lies beyond any scoring and is stated plainly: evidence built so well that every steward is sincerely deceived. No reward rule detects a mistake everyone makes honestly. What stands against it is the ballot and the questioning described next, and the bound on how much may rest on any single verdict while the mechanism is young.</p>
+      <p>The ballot is guilty, not guilty, or unresolvable. The last returns the funds. It exists because the most common hard case is ambiguity, not deceit, and forcing a call would reward whoever engineered the ambiguity.</p>
+      <p>On a grave case, when a majority of the quorum calls for it and an added bond is posted, the stewards may put written questions both parties must answer, so a packet built to mislead can be probed. The quorum ranks its own questions with no moderator. Each steward spends a fixed budget of weight at a rising cost per question, so only what matters draws weight, and a question pressed by both sides of a divided quorum rises above the merely popular one. The few at the top go to the parties. The ordinary dispute carries no such round and stays cheap to settle.</p>
+      <p>A steward is judged in turn. A verdict is a recorded action, and later verdicts can bear on it. Standing follows by the same instrument. Clean service converts into karma by a proof over a wide span of settled cases, landing at stated epochs in coarse steps, so the record shows that the account served and how well, never where or when within the span. Overturned service converts to nothing and its bond lapses, and karma decays unless renewed, so a steward whose verdicts are repeatedly overturned is drawn less often, and one who serves well gains standing. No authority reviews the stewards. Their record reviews them, as every account's record governs its standing. This carries personal responsibility into the one role that decides other people's disputes, without appointing anyone to watch the watchers.</p>
+    </section>
+
+    <section id="s10">
+      <h2 class="sec"><span class="num">&sect;10</span> The deadline</h2>
+      <p>A court that can hang is a hostage taker. If a verdict could be withheld forever, the power to withhold would be worth money, and a party facing loss would pay for delay instead of judgment. Every dispute therefore ends, on a clock no participant can hurry, through one of four exits: the parties' own late agreement, a verdict, a tie read as unresolvable, or a default that needs no signer.</p>
+<!--HOLD-START-->
+<figure id="fig-four-exits">
+  <div class="fig-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="Menlo, Consolas, 'Courier New', monospace"><defs><marker id="four-exits-ah" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1b1a16"/></marker><marker id="four-exits-ah-muted" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#726c60"/></marker><marker id="four-exits-ah-bronze" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#825f27"/></marker></defs><text x="330" y="20" font-size="9" fill="#726c60" text-anchor="middle">one clock no participant can hurry</text><line x1="150" y1="28" x2="556" y2="28" stroke="#726c60" stroke-width="0.8" marker-end="url(#four-exits-ah-muted)"/><rect x="40" y="110" width="90" height="45" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="85" y="136" font-size="11" fill="#1b1a16" text-anchor="middle">dispute</text><line x1="130" y1="116" x2="205" y2="57" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#four-exits-ah)"/><line x1="130" y1="127" x2="205" y2="107" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#four-exits-ah)"/><line x1="130" y1="138" x2="205" y2="155" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#four-exits-ah)"/><line x1="130" y1="149" x2="205" y2="205" stroke="#825f27" stroke-width="1.2" marker-end="url(#four-exits-ah-bronze)"/><rect x="210" y="40" width="190" height="32" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="305" y="53" font-size="11" fill="#1b1a16" text-anchor="middle">late agreement:</text><text x="305" y="65" font-size="11" fill="#1b1a16" text-anchor="middle">cooperative close</text><rect x="210" y="90" width="190" height="32" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="305" y="110" font-size="11" fill="#1b1a16" text-anchor="middle">quorate panel: verdict</text><text x="305" y="132" font-size="9" fill="#726c60" text-anchor="middle">buyer paid, seller paid, or funds returned, one signature</text><rect x="210" y="140" width="190" height="32" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="305" y="160" font-size="11" fill="#1b1a16" text-anchor="middle">tie: unresolvable, refund</text><rect x="210" y="190" width="190" height="32" fill="#825f27" fill-opacity="0.08" stroke="#825f27" stroke-width="1.2" rx="2"/><text x="305" y="210" font-size="11" fill="#825f27" text-anchor="middle">two failed panels: default</text><text x="305" y="233" font-size="9" fill="#825f27" text-anchor="middle">generous delay, needs no signer</text><text x="487" y="168" font-size="9" fill="#726c60" text-anchor="middle">carrier receipt hash,</text><text x="487" y="178" font-size="9" fill="#726c60" text-anchor="middle">revealed handover secret</text><rect x="430" y="185" width="115" height="20" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="487.5" y="193.5" font-size="9" fill="#1b1a16" text-anchor="middle">milestone on the</text><text x="487.5" y="202.5" font-size="9" fill="#1b1a16" text-anchor="middle">record: its outcome</text><rect x="430" y="213" width="115" height="20" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="487.5" y="221.5" font-size="9" fill="#1b1a16" text-anchor="middle">nothing committed:</text><text x="487.5" y="230.5" font-size="9" fill="#1b1a16" text-anchor="middle">symmetric refund</text><line x1="423" y1="183" x2="423" y2="236" stroke="#1b1a16" stroke-width="0.8" marker-end="url(#four-exits-ah)"/><text x="487" y="246" font-size="9" fill="#726c60" text-anchor="middle">checked top down,</text><text x="487" y="256" font-size="9" fill="#726c60" text-anchor="middle">first supported rung wins</text><line x1="400" y1="56" x2="567" y2="113" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#four-exits-ah)"/><line x1="400" y1="106" x2="567" y2="129" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#four-exits-ah)"/><line x1="400" y1="156" x2="567" y2="145" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#four-exits-ah)"/><line x1="549" y1="209" x2="590" y2="164" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#four-exits-ah)"/><rect x="570" y="105" width="62" height="55" fill="none" stroke="#1b1a16" stroke-width="1.2" rx="2"/><text x="601" y="128" font-size="11" fill="#1b1a16" text-anchor="middle">funds</text><text x="601" y="141" font-size="11" fill="#1b1a16" text-anchor="middle">moved</text></svg></div>
+  <figcaption>Figure 7. Every path ends with the funds moved, and the last exit needs no signer. The default pays what the record committed before it refunds anyone.</figcaption>
+</figure>
+<!--HOLD-END-->
+      <p>The deadline is hybrid: it passes only when the public clock and the delay function have both run their stated course. The public clock beats with the work supplied to it. Adding work quickens it for a while, withdrawing work slows it, and both directions are priced far beyond any dispute the protocol will carry, since shifting the clock by a tenth means commanding a tenth of all the work in the world to gain hours in a week. The protocol does not lean on that price alone. The delay function cannot be hurried by adding machines, only by outrunning the fastest machine anyone holds, the same narrow margin the draw rests on, so the deadline cannot meaningfully be brought forward. It can be pushed back, by slowing the public clock, and slowing resolves nothing. It delays every path equally, including the attacker's own exit, and forfeits, for every day it runs, the income the withdrawn work would have earned.</p>
+      <p>Each panel tier publishes a quorate threshold, an odd number of ballots, and the draw seats more stewards than the threshold, so absences are expected and absorbed. If at least the threshold arrive sealed by the deadline, the panel is quorate and the answer with the most ballots is the verdict. A steward who took a seat and did not vote earns nothing and its bond lapses; a seat held silent is a seat denied to someone who would have judged. A tie at the top is not a stall. It is read as the verdict unresolvable, and the refund outcome is signed. A panel that reads one file and cannot lean either way is itself evidence of ambiguity, and ambiguity already has a verdict. No steward profits from engineering a tie: ballots are sealed, so a tie cannot be aimed at, and a tie pays no one.</p>
+      <p>The verdict moves funds through one signature assembled from the stewards' shares. The assembly is not deliberation. The shares travel as sealed arithmetic between pseudonyms that exist for the case alone, carry no room for argument, and reveal nothing before the tally; whatever narrow channel their timing could hide is an instance of the outside coordination already named among the limits. Every step of the tally and the signing either completes or names the members who withheld a share. A named withholder is excluded from the retry and pays, and the penalty rises steeply with how many withheld in the same round: one silence is likelier a failure, many together are likelier a plan. To block the signature outright, colluders must fill every seat of the margin the oversample leaves, seats assigned by a draw they could not predict, and every one of them is named and stripped together. Silence is not anonymous here. It is the one act the transcript attributes.</p>
+      <p>If a panel fails, too few ballots or a blocked signature, the failed seats are struck and the panel is refilled exactly once, along the same fixed order the seed set at the draw, under the same frozen eligibility, so a failed panel cannot be shopped for a better one. There is no third filling. If the second panel also fails, the funds move anyway. At escrow setup the parties pre-sign a ladder of long-stop outcomes that spend the disputed funds after a generous delay, with no quorum and no signer required at the time. The ladder is ordered by what the record objectively committed. If a milestone named at setup was met and committed to the record, a carrier's signed receipt matching its hash, a revealed handover secret, the outcome that milestone selects becomes valid first. Only where the record commits nothing does the last rung, a symmetric refund, become valid. The ordering matters. A bare refund default would pay the one party who wants deadlock: a buyer already holding the goods would keep the goods and take the money back. And because a trace can be manufactured around a hollow performance, the bound on any single verdict covers the best rung as well: forcing the default must cost more than the default can pay. The last rung rides the public clock alone, so its delay carries a margin of several times the longest case a dispute can run.</p>
+      <p>On a long-stop exit the pre-posted fees are burned, the stewards who failed pay, and neither trader gains or loses standing. Both sides lose time and the fee. The party who would profit from a standstill cannot cause one alone: it requires silencing enough stewards to close the oversample margin, stewards no one can identify before the draw, twice in succession, each silencer named and stripped. The default turns the worst failure from a permanent hostage into a bounded delay, and a hostage that must be released is not worth taking.</p>
+    </section>
+
+    <section id="s11">
+      <h2 class="sec"><span class="num">&sect;11</span> Sovereignty</h2>
+      <p>The protocol rules on the trade, not on the person. It decides who owes what under an agreement two parties entered freely. It does not decide whether the trade should have been made, whether it was legal, or whether either party is virtuous. Those belong to the individual, who bears the consequences.</p>
+      <p>This is the third commitment, beside karma and the quorum: sovereignty. No supervising authority sits in the protocol or above it. Rules hold because participants keep them, and hold only over what participants have agreed to, as a network keeps a rule its members chose to run.</p>
+      <p>Sovereignty extends to the reputation itself. Karma belongs to the account, and an account can be sold as a business or a brand is sold, carrying its standing with it. The protocol cannot verify who holds a key, and does not try. That a key's holder is unknowable is what keeps identity sovereign, the same property that lets money be held without permission. What the protocol can do is mark a sharp change in how an account behaves. It reports the change as evolution, not suspicion, because people do change, and it never claims to know whether the hands changed with the conduct. A recently transferred account carries a visible marker of the transfer, and nothing more.</p>
+      <p>A key can be lost or stolen. An account may retire its key by signing a successor with it, effective after a fixed public delay, and the history carries over. An account may also register, at creation or later, a hidden recovery key, published only as a commitment. If the working key is compromised, revealing the recovery key displaces it after the same delay, and the older commitment wins any contest between the two, so a thief cannot outrun a commitment made before the theft. The commitment itself is replaced only by a supersession signed with the recovery key, never the working key. An account therefore changes hands fully only when its recovery lineage does, and a buyer who does not demand that supersession has bought an account the seller can take back. A recovery, like a transfer, stamps the visible marker of a discontinuity. An account that loses every key is gone. No one can restore it, because anyone who could would be an authority over accounts, and the protocol has none. What remains is what every abandoned account has: a fresh start at zero.</p>
+      <p>One person may hold many accounts, unlinked, revealing only what a given dealing requires, because privacy is the power to selectively reveal oneself. And a person may abandon an account and begin again, at the low standing every new account starts from, carrying none of the old history, good or bad. A fresh start is real, and so is its cost.</p>
+    </section>
+
+    <section id="s12">
+      <h2 class="sec"><span class="num">&sect;12</span> Economics</h2>
+      <p>Both traders post their deposits and the dispute fee into the escrow when the trade is set, so opening a dispute costs no new money and a poor honest party is never priced out of defending itself. Deposits scale down with karma, an established account posts little and a fresh one much, and up with the amount in dispute, so a dishonest party risks capital in proportion to the prize. The cost of corrupting the verdict itself is governed separately, by the panel that grows with the stake.</p>
+      <p>Karma opens doors and never carries the money. Standing decides who may steward and how large a dealing an account may enter. The capital that makes fraud unprofitable is the fresh deposit posted for this trade, sized to it, and lost on it if the account defects. The reason is stated under sovereignty: an account can be sold, so a history proves what was done, never who now holds the key. Good conduct prices the deposit down, but the discount has a floor: however high the standing, the deposit never falls to where defection on this trade turns profitable. A reputation earns a cheaper entry, never a free one, and a bought reputation buys only the discount, because the stake that must be lost is posted fresh, by whoever holds the key today.</p>
+      <p>A rule that prices one dealing at a time has a hole: nothing yet bounds how many dealings a key may hold open at once. An established seller posts a thin deposit on each, so a patient fraud can open many dealings in one week, collect every payment that moves outside the escrow, deliver nothing, and abandon the account. The standing he forfeits was already spent in his plan. Karma would become a credit line with no limit, and years of good conduct the loan application.</p>
+      <p>The protocol therefore caps a key's total open exposure. Every dealing states, in its signed opening, the value its counterparty stands to lose if the key defaults and the escrow's own return path cannot cover it. The sum of that value across a key's unsettled dealings may not exceed a fixed multiple of a bond the key holds locked for the purpose. The bond is held as the escrow is held. The owner alone can reclaim it, only after a timeout that outlasts every dealing it backs, and each opening adds to it a pre-signed outcome, completed only by a verdict against the owner in that dealing, that pays the wronged counterparty. Deposits inside the key's open escrows do not count toward the bond: a deposit answers only to its own dealing, and one placed with a friendly counterparty is recovered by a quiet cooperative close after the exit. Only the bond is capital a verdict is sure to reach. The multiple is a protocol constant, the same for every key, and karma never raises it. Anyone who plans to disappear surrenders his standing anyway, so a limit that grew with standing would be secured by the one asset the defaulter has already written off. Only capital a verdict can seize changes the arithmetic of an exit.</p>
+<!--HOLD-START-->
+<figure id="fig-exposure-cap">
+  <div class="fig-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260"><defs><marker id="exposure-cap-ah" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#1b1a16"/></marker></defs><circle cx="320" cy="12" r="6" fill="none" stroke="#1b1a16" stroke-width="1.2"/><path d="M320 18 L320 30 M320 26 L325 26" fill="none" stroke="#1b1a16" stroke-width="1.2"/><text x="302" y="16" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="11" fill="#1b1a16">one key</text><line x1="313" y1="21" x2="258" y2="74" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#exposure-cap-ah)"/><line x1="327" y1="21" x2="352" y2="74" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#exposure-cap-ah)"/><rect x="250" y="80" width="110" height="22" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><rect x="250" y="102" width="110" height="22" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><rect x="250" y="124" width="110" height="22" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><rect x="250" y="146" width="110" height="22" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2"/><line x1="394" y1="93" x2="363" y2="88" stroke="#726c60" stroke-width="0.8"/><line x1="394" y1="103" x2="363" y2="133" stroke="#726c60" stroke-width="0.8"/><text x="474" y="96" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">counterparty value at risk,</text><text x="474" y="107" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">one bar per open dealing</text><line x1="80" y1="48" x2="460" y2="48" stroke="#1b1a16" stroke-width="1.2"/><text x="78" y="62" text-anchor="start" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">cap: a fixed multiple of the bond,</text><text x="78" y="73" text-anchor="start" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#1b1a16">karma never raises it</text><rect x="420" y="40" width="110" height="22" rx="2" fill="none" stroke="#1b1a16" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="426" y1="44" x2="524" y2="58" stroke="#1b1a16" stroke-width="1.2"/><line x1="426" y1="58" x2="524" y2="44" stroke="#1b1a16" stroke-width="1.2"/><text x="475" y="20" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">a breaching opening: the counterparty's</text><text x="475" y="31" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">client refuses to sign</text><rect x="60" y="164" width="140" height="48" rx="2" fill="#825f27" fill-opacity="0.08" stroke="#825f27" stroke-width="1.2"/><circle cx="130" cy="164" r="2.5" fill="#825f27"/><text x="130" y="192" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="11" fill="#825f27">bond</text><text x="130" y="227" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">reclaimable only after a timeout</text><text x="130" y="238" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">that outlasts every dealing</text><line x1="204" y1="178" x2="244" y2="152" stroke="#1b1a16" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#exposure-cap-ah)"/><line x1="204" y1="194" x2="244" y2="166" stroke="#1b1a16" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#exposure-cap-ah)"/><text x="340" y="200" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">pre-signed outcomes, completed</text><text x="340" y="211" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">only by a verdict against the owner</text><text x="400" y="254" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="9" fill="#726c60">deposits inside escrows answer only their own dealing and do not count toward the bond</text></svg></div>
+  <figcaption>Figure 8. What a key's counterparties stand to lose is capped at a fixed multiple of the bond a verdict can seize. Clients sum the public record and refuse an opening that breaches the cap.</figcaption>
+</figure>
+<!--HOLD-END-->
+      <p>The cap enforces itself. An opening counts against the cap from its position on the public record, and openings that land together take a fixed order every client derives the same way, so the sum at every position is checkable by anyone. Before funding a dealing or paying on an outside rail, a counterparty's client reads the record, sums the other key's open exposure, confirms the bond outlives the dealing, and refuses to sign an opening that would breach the cap. A breaching opening moves no karma and convenes no quorum, so no informed counterparty accepts one. An opening never funded releases its place after a short deadline stated in the opening itself, and settlement by any path removes a dealing from the sum. No authority polices the limit, as no authority polices a signature.</p>
+      <p>The cost falls on honest volume, and is accepted. A trader who wants more dealings open at once must lock more capital, not more history, as a merchant posts a reserve against his float. The cap buys a hard bound on the whole, not a promise to each victim. The bond is one sum, seized once, while every dealing keeps its own deposit, so a counterparty's certain recovery is its deposit, and the value at risk it co-signed remains its visible, accepted price. A key that defaults on everything at once takes at most the capped multiple of the capital it forfeits, once, at the price of the account. A fresh account cannot play the same hand, because it posts deposits near the full price and exposes almost nothing. The cap does not make such an exit worthless. It makes the take small, bounded, and bought with real capital burned, where before it was limited by nothing.</p>
+      <p>On resolution, the losing side's deposit and the lapsed bonds of the seats that erred pay the seats that judged with the outcome, through the same nameless claims. Attacking and losing burns the attacker's capital. The winner is made whole.</p>
+      <p>A verdict moves standing as it moves money. The losing side's karma is cut in proportion to the value, the cut is charged back to those who vouched for a party judged a fraud, and a party wrongly accused is restored what the accusation put at risk. A verdict of unresolvable has no loser, so it is paid differently: the dispute fees both sides posted at setup fund the panel in equal parts, and both deposits return with the funds. The fees are set so this pay clears the cost of reading and stays below the pay of a decided verdict, so the safe call never outpays the right one. Judging that a case cannot be judged is work, and unpaid work would force a call on every hard case.</p>
+      <p>The protocol takes nothing. Every fee flows to the people who did the work of judging. There is no issuer to pay, because there is none. The absence of an earning model is a requirement. Anyone who could profit from the court could sell it, and a court that can be sold is a court that will be. A fee-taking company is a standing target for a subpoena and a bribe. A token is judicial power for sale, and turns the court into the property of whoever buys the most. The protocol has neither, and is funded as shared infrastructure is funded, by grants and by the people who want it to exist. Neutrality is the product. An owner would be the flaw.</p>
+    </section>
+
+    <section id="s13">
+      <h2 class="sec"><span class="num">&sect;13</span> Sybil resistance</h2>
+      <p>The security of the protocol is the cost of faking karma. That cost must be real, and cheap neither to a patient attacker nor to a rich one.</p>
+      <p>Creating an account costs an irreversible sacrifice, uniform for everyone, so a thousand accounts cost a thousand times one and no volume discount exists. Karma is minted only by settled dealings with distinct counterparties, never by self-endorsement, so a ring trading with itself earns nothing. Standing accrues slowly, each further unit from the same source worth less than the last, and decays unless renewed by fresh conduct with distinct counterparties. A burst of early activity bleeds away. A ring cannot maintain itself at a trickle. No account can hoard standing before the network is populated. Weight flows in from the established graph, so an account is only as trusted as the independent accounts that vouch for it.</p>
+<!--HOLD-START-->
+<figure id="fig-sybil-decay">
+  <div class="fig-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" font-family="Menlo, Consolas, 'Courier New', monospace"><defs><marker id="sybil-decay-ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1b1a16"/></marker></defs><line x1="70" y1="140" x2="610" y2="140" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sybil-decay-ah)"/><line x1="70" y1="140" x2="70" y2="30" stroke="#1b1a16" stroke-width="1.2" marker-end="url(#sybil-decay-ah)"/><text x="78" y="28" font-size="9" fill="#726c60">karma</text><text x="585" y="155" font-size="9" fill="#726c60">time</text><path d="M75,135 C100,120 138,98 160,55" fill="none" stroke="#1b1a16" stroke-width="1.2"/><path d="M160,55 C185,100 245,121 430,128" fill="none" stroke="#825f27" stroke-width="1.6"/><text x="330" y="66" font-size="9" fill="#726c60" text-anchor="middle">a burst, not renewed, bleeds away</text><path d="M75,126 Q92,112 110,126.5 Q127,118 145,127.5 Q162,121 180,128.5 Q197,124 215,129.5 Q232,126 250,130.5 Q267,128 285,131 Q302,129.5 320,131.5 Q337,130.5 355,132 Q372,131.2 390,132.3 Q407,131.8 430,132.5" fill="none" stroke="#726c60" stroke-width="1.2"/><text x="250" y="151" font-size="9" fill="#726c60">a ring at a trickle, each repeat worth less than the last</text><path d="M75,135 C300,130 500,105 610,55" fill="none" stroke="#1b1a16" stroke-width="1.2"/><text x="606" y="35" font-size="9" fill="#1b1a16" text-anchor="end">fresh conduct with distinct</text><text x="606" y="46" font-size="9" fill="#1b1a16" text-anchor="end">counterparties compounds</text></svg></div>
+  <figcaption>Figure 9. Standing decays unless renewed by fresh conduct with distinct counterparties. A burst bleeds away, and a ring cannot hold its level at a trickle.</figcaption>
+</figure>
+<!--HOLD-END-->
+      <p>The hunt for fabricated accounts is itself a paid trade. Anyone may post a bond and accuse a cluster of coordinated fabrication, putting the accusation and its evidence to a quorum like any other question. If the quorum finds fabrication, the cluster's standing is burned, the stakes of those who vouched for it are charged back, and the accuser is paid from those stakes. If the accusation fails, the bond pays the accused. A failed accusation settles nothing forever: fresh evidence founds a fresh accusation under a larger bond, so a ring can neither wear down the honest cheaply nor buy absolution by staging a weak case against itself. A large ring must fear its own members most. The member who knows its shape is the best-paid witness against it. The bounty turns a conspiracy's size from strength into exposure.</p>
+      <p>One problem stays open and is stated plainly. Telling distinct persons apart without an identity document is unsolved at scale, and the defense against an attacker who can cheaply create real-seeming humans is only as strong as the best answer to that problem. The protocol raises the cost of an attack. It does not claim to make one impossible.</p>
+    </section>
+
+    <section id="s14">
+      <h2 class="sec"><span class="num">&sect;14</span> Adoption</h2>
+      <p>The protocol cannot be tested in a laboratory. Trust between strangers is a network good, worth little to the first user and much to the millionth, and no simulation produces the thing tested: a large population of real people with real reputations at stake. The protocol will be adopted gradually if it is useful, or not at all. Every protocol that replaced a trusted party with a network faced the same condition, and no engineering removes it.</p>
+      <p>The path is to earn karma inside systems that already exist. A marketplace, an exchange, or a community that adopts the protocol gives its users a reputation they can carry out, and gains a filter against fraud that no central moderator can match. Where a costly reputation graph already exists, the protocol can read it, so standing earned elsewhere seeds standing here and the first quorum is not conjured from nothing. Chronicle Network, an open, ownerless graph of costly signed reputation built by Luka Dover, is one such source and a companion to this work: it holds the standing, this protocol holds the judgment. One key participates in both, so a verdict here can be a marked event there, and a steward who judges well is credited on a graph wider than this one. Where Chronicle carries a person's standing, the cold start is borrowed rather than bootstrapped.</p>
+    </section>
+
+    <section id="s15">
+      <h2 class="sec"><span class="num">&sect;15</span> Beyond disputes</h2>
+      <p>The quorum is a general instrument. It can decide any question that needs an impartial answer and has evidence to decide on, not only who is owed money after a trade. A group can put a decision to it. A community can settle a rule with it. Any process that relies on a trusted counter, moderator, or authority can be handed to a crowd that cannot be found or bought.</p>
+      <p>A question outside trade has no losing deposit to pay the stewards, so it funds itself. Whoever poses it posts a bounty that becomes the reward, and each steward posts a bond of standing to take part. Many such questions have no outcome to check a vote against, so the stewards are scored on one another: each submits a sealed answer and a sealed forecast of how the others will answer. Both add without opening, as ballots do, and each forecast is proven well formed when cast, in the form the rule reads, so two totals are the rule's whole input. The panel opens those totals and nothing else, how the answers fell and how the forecasts expected them to fall, and the answer that beats its own expected support wins. Each seat's score follows from its hidden answer, its hidden forecast, and the open totals, collected and enforced by the same nameless claims and lapsing bonds as a verdict. No single answer or forecast ever opens. In trade, the batch of cases and the judgment of later quorums supply the standard a vote is measured against. A solitary question has neither, so it must carry its own standard, which the forecast supplies. A forecast averaged over a few stewards is noise, so a question scored this way convenes a wide panel or none, and the bounty must be priced to fund it. The panel is settled against itself, with no outside loser and no owner to subsidize it. Every such decision is recorded as an action, so the standing earned in trade is the standing staked in judgment, and one reputation follows a person across everything the protocol touches.</p>
+      <p>The furthest form of this is a binding collective decision that no one can quietly corrupt, at a cost of corruption far above the value of any single outcome. A vote fails where the count, the roll, or the authority can be captured. A verdict drawn from an unfindable, bonded, uncoordinated crowd removes each of those targets. Whether it replaces anything is for its users to decide. The protocol only makes it available.</p>
+    </section>
+
+    <section id="s16">
+      <h2 class="sec"><span class="num">&sect;16</span> Limits</h2>
+      <p>The protocol rests on reasoning about how people act, not on evidence that it works, and it keeps the two apart. It cannot be proven in advance, and a correlation in early data would not prove it either. What can be shown is where it must hold and where it cannot.</p>
+      <p>Four limits survive every part of the design and are named rather than buried. A signing key can be bribed, and no sealed ballot stops its owner from selling the vote or proving it to the buyer. What the sale cannot deliver is a score: a bought vote fails the batch's bar and forfeits the bond behind it. Stewards who find a channel outside the protocol can coordinate, and the reward for honest reporting weakens when they do; against this stands only that the stewards know nothing of each other, so coordinating means building a conspiracy among people the system keeps apart, against the very system their standing is worth something in. Telling distinct persons apart without an identity document is unsolved, and the defense against mass-produced identities is only as strong as the answer to that problem. And the final defense against an attacker who has bought the whole graph is that the graph is expensive to buy, not that it cannot be.</p>
+      <p>One defense stands behind the last limit. Karma is not an instrument an attacker can own. It is a computation over a public log under fixed weights. If a portion of the graph is shown to be captured, bought standing certifying bought standing, no one is obliged to keep computing it. Clients can adopt a rule that discounts the captured lineage and recompute every standing without it, in the open, from the same log. Such a recomputation is a new version of the fixed weights, published whole, so within any version everyone still derives one number; what forks is the choice of version, not the arithmetic inside it. Nothing is confiscated and nothing is voted on. Each user chooses which version to trust, as before. The attacker keeps his entries and loses his audience. This is a recourse of coordination, not of arithmetic, and the protocol claims no more for it. But it makes the prize for capturing the graph a graph whose readers have left, the cheapest kind of nothing an attacker can buy.</p>
+      <p>The protocol therefore does not claim to be unstoppable. It claims to be the first way to resolve disputes and carry reputation with no single party to bribe, subpoena, or switch off, and to make the cost of capturing it exceed the value it protects, for stakes kept within that bound while the network is young.</p>
+    </section>
+
+    <section id="s17">
+      <h2 class="sec"><span class="num">&sect;17</span> Conclusion</h2>
+      <p>Trade between strangers has rested on someone trusted to vouch and someone trusted to judge, and each such someone has been a point of failure. This protocol earns the vouch from costly action, draws the judgment from a crowd no one can find, holds the funds with the traders alone, and keeps no power for itself. The pieces are known: reputation from real conduct, selection at random, sealed votes, an oracle over an escrow, a clock no one owns. What has not been built is their assembly into a whole that no one owns and no one can capture. The result belongs to the public domain, to use, to build on, and to improve, without permission and without an owner, because a thing meant for everyone must be owned by no one.</p>
+    </section>
+
+    <section id="refs" class="refs">
+      <h2 class="sec"><span class="num">&sect;</span> References</h2>
+      <p>Prior art and grounding by theme. A full annotated list is maintained with the source.</p>
+      <div class="reflist">
+        <div class="refrow"><span class="theme">[1]</span><span class="src">J. R. Douceur. The Sybil Attack. 2002.</span></div>
+        <div class="refrow"><span class="theme">[2]</span><span class="src">S. D. Kamvar, M. T. Schlosser, H. Garcia-Molina. The EigenTrust Algorithm for Reputation Management in Peer-to-Peer Networks. 2003.</span></div>
+        <div class="refrow"><span class="theme">[3]</span><span class="src">A. Cheng, E. Friedman. Sybilproof Reputation Mechanisms. 2005.</span></div>
+        <div class="refrow"><span class="theme">[4]</span><span class="src">E. Friedman, P. Resnick. The Social Cost of Cheap Pseudonyms. 2001.</span></div>
+        <div class="refrow"><span class="theme">[5]</span><span class="src">S. Micali, M. Rabin, S. Vadhan. Verifiable Random Functions. 1999.</span></div>
+        <div class="refrow"><span class="theme">[6]</span><span class="src">D. Boneh, J. Bonneau, B. Bunz, B. Fisch. Verifiable Delay Functions. 2018.</span></div>
+        <div class="refrow"><span class="theme">[7]</span><span class="src">D. Prelec, H. S. Seung, J. McCoy. A Solution to the Single-Question Crowd Wisdom Problem. Nature, 2017.</span></div>
+        <div class="refrow"><span class="theme">[8]</span><span class="src">A. Dasgupta, A. Ghosh. Crowdsourced Judgement Elicitation with Endogenous Proficiency. 2013.</span></div>
+        <div class="refrow"><span class="theme">[9]</span><span class="src">V. Shnayder, A. Agarwal, R. Frongillo, D. C. Parkes. Informed Truthfulness in Multi-Task Peer Prediction. 2016.</span></div>
+        <div class="refrow"><span class="theme">[10]</span><span class="src">C. Komlo, I. Goldberg. FROST: Flexible Round-Optimized Schnorr Threshold Signatures. 2020.</span></div>
+        <div class="refrow"><span class="theme">[11]</span><span class="src">T. Dryja. Discreet Log Contracts. 2017.</span></div>
+        <div class="refrow"><span class="theme">[12]</span><span class="src">L. von Mises. Human Action. 1949.</span></div>
+        <div class="refrow"><span class="theme">[13]</span><span class="src">M. N. Rothbard. Toward a Reconstruction of Utility and Welfare Economics. 1956.</span></div>
+        <div class="refrow"><span class="theme">[14]</span><span class="src">E. Hughes. A Cypherpunk&rsquo;s Manifesto. 1993.</span></div>
+        <div class="refrow"><span class="theme">[15]</span><span class="src">Chronicle Network (L. Dover, Cartographers Guild): an open, ownerless graph of costly, signed reputation.</span></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p class="line">
+    Nown &nbsp;·&nbsp; a peer-to-peer protocol for portable trust and merit-based arbitration<br>
+    ownerless &nbsp;·&nbsp; no token &nbsp;·&nbsp; no company &nbsp;·&nbsp; a design and research draft, not running code<br>
+    released into the public domain under the Unlicense &nbsp;·&nbsp; no rights reserved &nbsp;·&nbsp; no owner
+  </p>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var themeBtn=document.getElementById('themeBtn'),
+      themeLbl=document.getElementById('themeLbl'),
+      themeIcon=document.getElementById('themeIcon');
+  var sun='M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4l1.4-1.4M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z';
+  var moon='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z';
+  function stored(){ try{ return localStorage.getItem('nown-theme'); }catch(e){ return null; } }
+  function systemDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  function apply(t){
+    root.setAttribute('data-theme', t);
+    var dark = t==='dark';
+    themeLbl.textContent = dark ? 'Light' : 'Dark';
+    themeIcon.querySelector('path').setAttribute('d', dark ? sun : moon);
+  }
+  apply(stored() || (systemDark() ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    apply(next);
+    try{ localStorage.setItem('nown-theme', next); }catch(e){}
+  });
+
+  var toc=document.getElementById('toc'), tocToggle=document.getElementById('tocToggle');
+  tocToggle.addEventListener('click', function(){
+    var open=toc.classList.toggle('open');
+    tocToggle.setAttribute('aria-expanded', open?'true':'false');
+  });
+  toc.addEventListener('click', function(e){
+    if(e.target.closest('a') && window.matchMedia('(max-width: 940px)').matches){
+      toc.classList.remove('open'); tocToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var bar=document.getElementById('progress');
+  function progress(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width = (max>0 ? (h.scrollTop/max)*100 : 0) + '%';
+  }
+  document.addEventListener('scroll', progress, {passive:true});
+  window.addEventListener('resize', progress); progress();
+
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var map={}; links.forEach(function(a){ var h=a.getAttribute('href'); if(h) map[h.slice(1)]=a; });
+  var sections=[].slice.call(document.querySelectorAll('main section[id]'));
+  var spy=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){ a.classList.remove('active'); });
+        var a=map[en.target.id]; if(a) a.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-20% 0px -70% 0px', threshold:0});
+  sections.forEach(function(s){ spy.observe(s); });
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id=a.getAttribute('href').slice(1); if(!id) return;
+    var el=document.getElementById(id); if(!el) return;
+    e.preventDefault();
+    var y = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 54);
+    window.scrollTo(0, y);
+    try{ history.replaceState(null,'','#'+id); }catch(err){}
+  });
+})();
+</script>
+</body>
+</html>

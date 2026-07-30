@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolv — A Peer-to-Peer Arbitration Protocol</title>
+<meta name="description" content="Resolv: an ownerless peer-to-peer arbitration protocol. Reputation from trade, disputes judged by a random anonymous bonded jury acting as a verdict oracle, escrow held only by the two traders. Bitcoin + nostr. No token, no company.">
+<style>
+/* ============ Resolv whitepaper — ink & minted bronze on laid paper ============ */
+:root{
+  --paper:#ece7dd; --paper-2:#f3efe6; --paper-3:#e3ddd0;
+  --ink:#1b1a16; --ink-2:#46423a; --ink-3:#726c60;
+  --rule:#d6cfc1; --rule-2:#c4bcac;
+  --bronze:#825f27; --bronze-2:#9c7635; --bronze-tint:rgba(130,95,39,.10);
+  --sel:rgba(130,95,39,.16);
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L","Sitka Text",Charter,Cambria,Georgia,serif;
+  --mono:"SFMono-Regular","SF Mono","JetBrains Mono","IBM Plex Mono",Menlo,"Roboto Mono",Consolas,"Liberation Mono",monospace;
+  --measure:38rem;
+  --dim:var(--ink-3); --mut:var(--ink-2);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#141308; --paper:#14130e; --paper-2:#1c1a13; --paper-3:#100f0b;
+    --ink:#e7e1d1; --ink-2:#b4ad9b; --ink-3:#867f6d;
+    --rule:#2b2820; --rule-2:#3a3427;
+    --bronze:#c79b50; --bronze-2:#dcb96f; --bronze-tint:rgba(199,155,80,.13);
+    --sel:rgba(199,155,80,.20);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#ece7dd; --paper-2:#f3efe6; --paper-3:#e3ddd0;
+  --ink:#1b1a16; --ink-2:#46423a; --ink-3:#726c60;
+  --rule:#d6cfc1; --rule-2:#c4bcac;
+  --bronze:#825f27; --bronze-2:#9c7635; --bronze-tint:rgba(130,95,39,.10); --sel:rgba(130,95,39,.16);
+}
+:root[data-theme="dark"]{
+  --paper:#14130e; --paper-2:#1c1a13; --paper-3:#100f0b;
+  --ink:#e7e1d1; --ink-2:#b4ad9b; --ink-3:#867f6d;
+  --rule:#2b2820; --rule-2:#3a3427;
+  --bronze:#c79b50; --bronze-2:#dcb96f; --bronze-tint:rgba(199,155,80,.13); --sel:rgba(199,155,80,.20);
+}
+
+*{box-sizing:border-box}
+html{ -webkit-text-size-adjust:100% }
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:1.19rem; line-height:1.62;
+  font-feature-settings:"kern" 1,"liga" 1,"onum" 1; text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{ background:var(--sel) }
+a{ color:var(--bronze); text-decoration:none; text-underline-offset:.14em; text-decoration-thickness:.045em }
+a:hover{ color:var(--bronze-2); text-decoration:underline }
+:focus-visible{ outline:2px solid var(--bronze); outline-offset:3px; border-radius:2px }
+
+/* ---------- progress + top bar ---------- */
+#progress{ position:fixed; inset:0 auto auto 0; height:2px; width:0; background:var(--bronze); z-index:60; transition:width .08s linear }
+@media (prefers-reduced-motion: reduce){ #progress{transition:none} }
+.topbar{
+  position:fixed; top:0; left:0; right:0; height:46px; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 clamp(14px,3vw,26px);
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter:saturate(1.1) blur(8px); -webkit-backdrop-filter:saturate(1.1) blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.brand{ font-family:var(--mono); font-size:.72rem; letter-spacing:.34em; text-transform:uppercase; color:var(--ink-2); white-space:nowrap }
+.brand b{ color:var(--ink); font-weight:600 }
+@media (max-width:620px){ .bsub{ display:none } }
+.tb-r{ display:flex; align-items:center; gap:6px }
+.btn{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-2); background:transparent; border:1px solid var(--rule-2); border-radius:999px;
+  padding:6px 11px; cursor:pointer; line-height:1; display:inline-flex; align-items:center; gap:7px;
+}
+.btn:hover{ color:var(--ink); border-color:var(--bronze) }
+.btn svg{ width:13px; height:13px; display:block }
+#tocToggle{ display:none }
+
+/* ---------- layout ---------- */
+.wrap{
+  display:grid; grid-template-columns:minmax(210px,244px) minmax(0,var(--measure));
+  justify-content:center; gap:0; padding:46px 0 0;
+}
+/* --- TOC gutter (arcreader "book cracked open" fold) --- */
+.toc{
+  position:sticky; top:46px; align-self:start; height:calc(100vh - 46px);
+  padding:44px 26px 40px 22px; overflow-y:auto;
+  border-right:1px solid var(--rule);
+  box-shadow:inset -13px 0 16px -15px color-mix(in srgb, var(--dim) 45%, transparent);
+  scrollbar-gutter:stable; scrollbar-width:thin; scrollbar-color:transparent transparent;
+}
+.toc:hover,.toc:focus-within{ scrollbar-color:color-mix(in srgb, var(--dim) 60%, transparent) transparent }
+.toc::-webkit-scrollbar{ width:12px; background:transparent }
+.toc::-webkit-scrollbar-track,.toc::-webkit-scrollbar-corner{ background:transparent; border:0 }
+.toc::-webkit-scrollbar-button{ width:0; height:0; display:none }
+.toc::-webkit-scrollbar-thumb{ background-color:transparent; background-clip:padding-box; border:3px solid transparent; border-radius:999px; min-height:40px }
+.toc:hover::-webkit-scrollbar-thumb,.toc:focus-within::-webkit-scrollbar-thumb{ background-color:color-mix(in srgb, var(--dim) 60%, transparent) }
+@media (hover:none){ .toc{ scrollbar-width:auto; scrollbar-color:auto } .toc::-webkit-scrollbar{ width:0 } }
+
+.toc .lbl{ font-family:var(--mono); font-size:.62rem; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin:0 0 14px }
+.toc ol{ list-style:none; margin:0; padding:0 }
+.toc li{ margin:0 }
+.toc a{
+  display:flex; gap:9px; align-items:baseline;
+  font-family:var(--serif); font-size:.86rem; line-height:1.32; color:var(--ink-2);
+  padding:4.5px 8px 4.5px 10px; border-left:2px solid transparent; border-radius:0 3px 3px 0;
+}
+.toc a .n{ font-family:var(--mono); font-size:.66rem; color:var(--ink-3); min-width:1.5em; text-align:right; flex:none; padding-top:.12em }
+.toc a:hover{ color:var(--ink); background:var(--bronze-tint); text-decoration:none }
+.toc a.active{ color:var(--ink); border-left-color:var(--bronze) }
+.toc a.active .n{ color:var(--bronze) }
+.toc .sep{ height:1px; background:var(--rule); margin:12px 8px }
+
+/* ---------- main column ---------- */
+main{ padding:0 clamp(18px,4vw,58px) 8rem; min-width:0 }
+section{ scroll-margin-top:70px }
+p{ margin:0 0 1.05em; hanging-punctuation:first }
+main :is(p,li){ max-width:var(--measure) }
+strong{ font-weight:640 }
+em{ font-style:italic }
+.small-caps{ font-variant:small-caps; letter-spacing:.03em }
+
+/* .rv retained as a hook only — content is always fully legible, no reveal animation */
+.rv{ opacity:1; transform:none }
+
+/* ---------- title page ---------- */
+.title{ padding:clamp(3rem,9vh,6rem) 0 2.4rem; border-bottom:1px solid var(--rule) }
+.eyebrow{ font-family:var(--mono); font-size:.72rem; letter-spacing:.32em; text-transform:uppercase; color:var(--bronze); margin:0 0 1.3rem }
+h1.name{
+  font-family:var(--serif); font-weight:600; font-size:clamp(3.4rem,11vw,6.2rem);
+  line-height:.94; letter-spacing:-.015em; margin:0; text-wrap:balance;
+}
+.subtitle{ font-family:var(--serif); font-size:clamp(1.15rem,3vw,1.5rem); color:var(--ink-2); margin:.7rem 0 0; font-style:italic; text-wrap:balance }
+.thesis{
+  font-family:var(--serif); font-size:clamp(1.35rem,3.4vw,1.9rem); line-height:1.32;
+  margin:2.2rem 0 0; max-width:32rem; text-wrap:balance; color:var(--ink);
+}
+.thesis b{ font-weight:600; color:var(--bronze); font-style:normal }
+.meta{ display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; margin:2.3rem 0 0; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; color:var(--ink-3); text-transform:uppercase }
+.meta .dot{ color:var(--bronze) }
+.colophon{ display:flex; align-items:center; gap:16px; margin:2.1rem 0 0 }
+.colophon .mark{ flex:none }
+.colophon .cx{ font-family:var(--mono); font-size:.7rem; line-height:1.6; color:var(--ink-3); letter-spacing:.04em }
+.colophon .cx b{ color:var(--ink-2); letter-spacing:.18em; text-transform:uppercase; font-weight:600 }
+
+/* ---------- section headings ---------- */
+h2.sec{ display:flex; align-items:baseline; gap:.7em; font-family:var(--serif); font-weight:600; font-size:clamp(1.5rem,3.6vw,2.05rem); line-height:1.14; letter-spacing:-.01em; margin:3.4rem 0 1.1rem; text-wrap:balance }
+h2.sec .num{ font-family:var(--mono); font-size:.8rem; font-weight:500; color:var(--bronze); letter-spacing:.02em; flex:none; padding-top:.15em; min-width:2ch }
+h2.plain{ font-family:var(--serif); font-weight:600; font-size:clamp(1.5rem,3.6vw,2.05rem); margin:3.4rem 0 1.1rem; text-wrap:balance }
+h2.plain .k{ font-family:var(--mono); font-size:.8rem; color:var(--bronze); letter-spacing:.14em; text-transform:uppercase; display:block; margin-bottom:.5rem; font-weight:500 }
+h3.sub{ font-family:var(--serif); font-weight:600; font-size:1.16rem; margin:2rem 0 .5rem; color:var(--ink) }
+.lede{ font-size:1.28rem; line-height:1.5; color:var(--ink-2) }
+
+/* abstract */
+.abstract{ margin:2.6rem 0 0; padding:0 0 0 0 }
+.abstract .lbl{ font-family:var(--mono); font-size:.68rem; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin:0 0 .9rem }
+.abstract p{ font-size:1.06rem; line-height:1.6; color:var(--ink-2); max-width:var(--measure) }
+
+/* origins block accent */
+.origins{ border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:2.4rem 0 1.5rem; margin-top:2.8rem }
+
+/* lists */
+ul.clean{ list-style:none; margin:0 0 1.2em; padding:0 }
+ul.clean > li{ position:relative; padding-left:1.35em; margin:0 0 .85em }
+ul.clean > li::before{ content:"—"; position:absolute; left:0; color:var(--bronze); font-family:var(--mono); font-size:.85em; top:.02em }
+ol.num{ margin:0 0 1.2em; padding-left:1.5em }
+ol.num li{ margin:0 0 .85em; padding-left:.3em }
+ol.num li::marker{ font-family:var(--mono); font-size:.82em; color:var(--bronze) }
+
+/* mono terms */
+.mono{ font-family:var(--mono); font-size:.9em; letter-spacing:-.01em }
+
+/* glossary term */
+.term{ border-bottom:1px dotted var(--bronze); cursor:help; color:inherit; position:relative }
+.term:focus-visible{ outline:2px solid var(--bronze); outline-offset:2px }
+.term::after{
+  content:attr(data-def); position:absolute; left:50%; bottom:calc(100% + 10px); transform:translateX(-50%) translateY(4px);
+  width:max-content; max-width:280px; background:var(--paper-2); color:var(--ink-2);
+  border:1px solid var(--rule-2); border-radius:7px; padding:9px 12px;
+  font-family:var(--serif); font-style:normal; font-size:.82rem; line-height:1.42; letter-spacing:0;
+  box-shadow:0 8px 30px -12px rgba(0,0,0,.35); opacity:0; visibility:hidden; transition:opacity .16s ease, transform .16s ease;
+  z-index:40; pointer-events:none; text-align:left; hyphens:none;
+}
+.term::before{ content:""; position:absolute; left:50%; bottom:calc(100% + 4px); transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--rule-2); opacity:0; visibility:hidden; transition:opacity .16s ease; z-index:41 }
+.term:hover::after,.term:focus-visible::after{ opacity:1; visibility:visible; transform:translateX(-50%) translateY(0) }
+.term:hover::before,.term:focus-visible::before{ opacity:1; visibility:visible }
+@media (prefers-reduced-motion: reduce){ .term::after{transition:none} }
+
+/* pull / keystone callout */
+.keystone{
+  margin:2rem 0; padding:1.3rem 1.5rem; background:var(--paper-2);
+  border:1px solid var(--rule); border-left:3px solid var(--bronze); border-radius:0 8px 8px 0;
+}
+.keystone .lbl{ font-family:var(--mono); font-size:.64rem; letter-spacing:.24em; text-transform:uppercase; color:var(--bronze); margin:0 0 .55rem }
+.keystone p{ margin:0; font-size:1.02rem; line-height:1.55; color:var(--ink-2) }
+.keystone p + p{ margin-top:.7rem }
+
+/* figure */
+figure{ margin:2.2rem 0; padding:0 }
+figure svg{ display:block; width:100%; height:auto; max-width:100% }
+figcaption{ font-family:var(--mono); font-size:.68rem; letter-spacing:.04em; color:var(--ink-3); margin-top:.85rem; text-align:center; line-height:1.5 }
+.fig-frame{ border:1px solid var(--rule); border-radius:10px; padding:1.6rem 1.4rem 1.2rem; background:var(--paper-2); overflow-x:auto }
+
+/* references */
+.refs h2{ margin-bottom:1.4rem }
+.reflist{ display:grid; gap:1.1rem }
+.refrow{ display:grid; grid-template-columns:minmax(0,1fr); gap:.2rem }
+.refrow .theme{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--bronze) }
+.refrow .src{ font-size:.92rem; line-height:1.5; color:var(--ink-2) }
+
+/* footer */
+footer{ border-top:1px solid var(--rule); margin-top:4rem; padding:2.4rem clamp(18px,4vw,58px) 4rem }
+footer .line{ font-family:var(--mono); font-size:.72rem; letter-spacing:.05em; color:var(--ink-3); line-height:1.9 }
+footer .docs{ display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; margin:1rem 0 1.4rem; font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em }
+footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-2); margin-top:1.2rem }
+
+/* ---------- responsive ---------- */
+@media (max-width: 940px){
+  #tocToggle{ display:inline-flex }
+  .wrap{ grid-template-columns:minmax(0,var(--measure)); justify-content:center; padding-top:46px }
+  .toc{
+    position:fixed; top:46px; left:0; right:0; height:auto; max-height:70vh; z-index:45;
+    padding:20px clamp(16px,5vw,30px) 26px; background:var(--paper);
+    border-right:0; border-bottom:1px solid var(--rule); box-shadow:0 20px 40px -24px rgba(0,0,0,.4);
+    transform:translateY(-8px); opacity:0; visibility:hidden; transition:opacity .2s ease, transform .2s ease;
+  }
+  .toc.open{ opacity:1; visibility:visible; transform:none }
+  @media (prefers-reduced-motion: reduce){ .toc{transition:none} }
+  main{ padding-left:clamp(16px,5vw,30px); padding-right:clamp(16px,5vw,30px) }
+}
+@media (max-width: 520px){
+  body{ font-size:1.1rem }
+  :root{ --measure:100% }
+  h1.name{ font-size:3.1rem }
+  .meta{ font-size:.66rem }
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{ --paper:#fff; --paper-2:#fff; --ink:#111; --ink-2:#333; --ink-3:#555; --rule:#ccc; --bronze:#6a4a1c }
+  .topbar,#progress,.toc,#tocToggle,footer .docs{ display:none !important }
+  .wrap{ display:block; padding:0 }
+  main{ padding:0; max-width:none }
+  body{ font-size:11pt; line-height:1.4 }
+  .rv{ opacity:1; transform:none }
+  h2.sec,h2.plain{ break-after:avoid }
+  figure,.keystone{ break-inside:avoid }
+  a{ color:inherit }
+  .title{ padding-top:0 }
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <span class="brand"><b>Resolv</b><span class="bsub"> &nbsp;·&nbsp; Arbitration Protocol</span></span>
+  <div class="tb-r">
+    <button class="btn" id="tocToggle" aria-expanded="false" aria-controls="toc">Contents</button>
+    <button class="btn" id="printBtn" title="Print or save as PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>
+      PDF
+    </button>
+    <button class="btn" id="themeBtn" aria-label="Toggle color theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span id="themeLbl">Dark</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <p class="lbl">Contents</p>
+    <ol>
+      <li><a href="#abstract"><span class="n">·</span> Abstract</a></li>
+      <li><a href="#origins"><span class="n">·</span> Origins</a></li>
+      <li class="sepli"><span class="sep"></span></li>
+      <li><a href="#s1"><span class="n">1</span> The problem</a></li>
+      <li><a href="#s2"><span class="n">2</span> What it is, and is not</a></li>
+      <li><a href="#s3"><span class="n">3</span> Overview of the design</a></li>
+      <li><a href="#s4"><span class="n">4</span> Identity and transport</a></li>
+      <li><a href="#s5"><span class="n">5</span> Karma</a></li>
+      <li><a href="#s6"><span class="n">6</span> Escrow without a custodian</a></li>
+      <li><a href="#s7"><span class="n">7</span> Sortition</a></li>
+      <li><a href="#s8"><span class="n">8</span> The verdict game</a></li>
+      <li><a href="#s9"><span class="n">9</span> Escalation &amp; backstop</a></li>
+      <li><a href="#s10"><span class="n">10</span> Economics</a></li>
+      <li><a href="#s11"><span class="n">11</span> What &ldquo;correct&rdquo; means</a></li>
+      <li><a href="#s12"><span class="n">12</span> Honest limits</a></li>
+      <li><a href="#s13"><span class="n">13</span> Bootstrapping</a></li>
+      <li><a href="#s14"><span class="n">14</span> Conclusion</a></li>
+      <li class="sepli"><span class="sep"></span></li>
+      <li><a href="#refs"><span class="n">·</span> References</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- ============ TITLE PAGE ============ -->
+    <section class="title" id="top">
+      <p class="eyebrow">Peer-to-Peer Arbitration Protocol</p>
+      <h1 class="name">Resolv</h1>
+      <p class="subtitle">Dispute resolution with no owner, no token, and no trusted third party.</p>
+      <p class="thesis">The first dispute-resolution system with <b>no single party to bribe, subpoena, or switch off</b>.</p>
+      <div class="meta">
+        <span>Draft v0.2</span><span class="dot">·</span>
+        <span>2026</span><span class="dot">·</span>
+        <span>Bitcoin + nostr</span><span class="dot">·</span>
+        <span>Ownerless</span><span class="dot">·</span>
+        <span>No token</span><span class="dot">·</span>
+        <span>No company</span>
+      </div>
+      <div class="colophon">
+        <span class="mark" aria-hidden="true">
+          <!-- sortition mark: a field of peers, a few drawn by lot -->
+          <svg width="86" height="52" viewBox="0 0 86 52" fill="none">
+            <g fill="var(--rule-2)">
+              <circle cx="6" cy="6" r="2.6"/><circle cx="22" cy="6" r="2.6"/><circle cx="38" cy="6" r="2.6"/><circle cx="54" cy="6" r="2.6"/><circle cx="70" cy="6" r="2.6"/><circle cx="80" cy="6" r="2.6"/>
+              <circle cx="6" cy="20" r="2.6"/><circle cx="22" cy="20" r="2.6"/><circle cx="38" cy="20" r="2.6"/><circle cx="54" cy="20" r="2.6"/><circle cx="70" cy="20" r="2.6"/><circle cx="80" cy="20" r="2.6"/>
+              <circle cx="6" cy="34" r="2.6"/><circle cx="22" cy="34" r="2.6"/><circle cx="38" cy="34" r="2.6"/><circle cx="54" cy="34" r="2.6"/><circle cx="70" cy="34" r="2.6"/><circle cx="80" cy="34" r="2.6"/>
+              <circle cx="6" cy="48" r="2.6"/><circle cx="22" cy="48" r="2.6"/><circle cx="38" cy="48" r="2.6"/><circle cx="54" cy="48" r="2.6"/><circle cx="70" cy="48" r="2.6"/><circle cx="80" cy="48" r="2.6"/>
+            </g>
+            <g fill="var(--bronze)">
+              <circle cx="22" cy="6" r="3"/><circle cx="70" cy="20" r="3"/><circle cx="6" cy="34" r="3"/><circle cx="38" cy="34" r="3"/><circle cx="54" cy="48" r="3"/>
+            </g>
+          </svg>
+        </span>
+        <span class="cx"><b>Konsensus</b><br>drawn by lot from the many &middot; answerable to no one</span>
+      </div>
+    </section>
+
+    <!-- ============ ABSTRACT ============ -->
+    <section class="abstract" id="abstract">
+      <p class="lbl">Abstract</p>
+      <p>Commerce between strangers requires a way to resolve disputes, and every online market answers it the same way: a trusted third party — a platform, an escrow company, a foundation, or a token-holding majority — acts as judge. The third party can censor, extort, be captured, be subpoenaed, or be switched off. Bitcoin removed the trusted third party from money by making validation objective and replicated; dispute resolution has resisted the same treatment because a verdict is subjective — there is no hash to check it against. Resolv is a protocol for resolving trade disputes with no owner, no token, and no privileged party. Reputation (<em>karma</em>) accrues from fee-backed, mutually-signed attestations after settled trades and serves only to <em>gate eligibility</em>. Disputes are decided by an anonymous jury sampled by public randomness from high-karma peers who post fresh bitcoin bonds sized to the amount in dispute; the jury acts as a threshold <em>oracle</em> that attests a verdict but never holds the money. Escrow is a 2-of-2 output between the two traders whose payout is completed by the jury&rsquo;s attestation, so no third party ever has custody or control. Honest voting is made the profitable strategy not by naive majority-reward — which the literature shows is a bribeable beauty contest — but by a composed mechanism: value-scaled panels, encrypted aggregate-only tallies, a &ldquo;surprisingly-popular&rdquo; truth-serum scoring rule, batch-scored diligence, an escalation ladder that taxes attackers rather than victims, and a mandatory <em>invalid</em> verdict for ambiguous cases. We do not claim the result is unstoppable. We claim it is the first dispute-resolution system with <strong>no single party to bribe, subpoena, or shut down</strong>, and that its capture cost can be driven above the value it secures — provided escrow amounts stay bounded while the mechanism is proven in simulation and in live low-stakes use.</p>
+    </section>
+
+    <!-- ============ ORIGINS ============ -->
+    <section class="origins rv" id="origins">
+      <h2 class="plain"><span class="k">Origins</span>A decade in the making</h2>
+      <p>The idea is not new. It was first presented in 2018, under the name Weconomy, to a room of engineers: a peer-to-peer marketplace with no company at its center, where reputation earned from honest trade decided who could be trusted, and disputes were judged by the community rather than by an employee of a platform. Three words on the whiteboard carried it — <em>karma</em>, <em>quorum</em>, <em>personal responsibility</em>. The same three carry it now.</p>
+      <p>The vision was there from the start. The rigor was not. The 2018 sketch pinged the highest-karma users, asked them to vote, and paid whoever landed with the majority. A known panel is a list of names to bribe, and a reward for matching the crowd teaches a juror to predict his neighbors instead of reading the evidence. Every hard question the room asked that day — what if the top holders collude, what stops everyone from seeing your trades, who pays the jurors and how much — went home unanswered.</p>
+      <p>The years since supplied the answers. The known panel became an anonymous jury drawn by public lot, hidden even from the two traders. Majority-reward became a truth-eliciting payoff that beats the majority precisely when the majority is wrong. Visible ballots became encrypted ones a briber cannot audit. A reputation straining to be a bank was cut back to a filter that decides one thing — who may be asked to judge — with the money that makes fraud unprofitable moved into fresh, per-trade bonds. <em>Karma</em>, <em>quorum</em>, and <em>personal responsibility</em> survived intact; everything load-bearing beneath them was rebuilt.</p>
+      <p>Ten years is a long time to spend learning what a design cannot promise. It is also why this one can name its own failure modes without flinching.</p>
+    </section>
+
+    <!-- ============ 1 ============ -->
+    <section id="s1" class="rv">
+      <h2 class="sec"><span class="num">§1</span> The problem: judgment requires trust</h2>
+      <p>Two strangers trade — bitcoin for fiat, money for goods, work for pay. If one defects, someone must decide who is owed what. Today that someone is always a trusted third party, and every category fails in a characteristic way:</p>
+      <ul class="clean">
+        <li><strong>Platforms</strong> (eBay, Binance P2P, PayPal, LocalBitcoins): fast and cheap, but they censor users and categories, extract rents, are jurisdiction-bound, and die by regulation. LocalBitcoins shut down in 2023 and was later fined &euro;500,000 by the Finnish regulator — the canonical argument against having a company at all.</li>
+        <li><strong>Escrow with a human arbiter</strong> (OpenBazaar moderators, Bisq&rsquo;s bonded arbitrator, Hodl Hodl / Peach admins, RoboSats coordinators, Mostro &ldquo;solvers&rdquo;): the arbiter is a named party who can be bribed, coerced, subpoenaed, or simply wrong, and who concentrates legal liability until they quit. This is the <em>one function nobody has decentralized</em> — every surviving P2P exchange still routes its final dispute to a single trusted human.</li>
+        <li><strong>Token-courts</strong> (Kleros, Aragon Court): jurors are anonymous stakers, but influence is <em>purchased</em> — whoever holds the most tokens is the court. Aragon&rsquo;s own court token secured it at ~$6M against a ~$125M organization, making the court twenty times cheaper to attack than the thing it protected; the court was merged away and shut down in 2024. Justice-by-plutocracy inherits every problem of plutocracy, and the highest-stakes Schelling-vote oracle ever run in production (UMA) was manipulated by whales through 2025-26 and <em>recentralized</em> to 37 whitelisted proposers.</li>
+      </ul>
+      <p>The failure is structural. An arbiter with a fixed identity or purchasable weight is a target: bribe it, sue it, regulate it, or <em>become</em> it. The trusted third party here is the judge, and Szabo&rsquo;s dictum holds — trusted third parties are security holes.</p>
+      <p>What Bitcoin did for the ledger has not been done for judgment because judgment is subjective. This paper&rsquo;s wager is narrower than &ldquo;truth on a blockchain&rdquo;: that subjective <em>finality with aligned incentives</em> can be manufactured from objective ingredients — random sampling, anonymity, bonds sized to the stake, and a truth-eliciting payoff — to a confidence high enough to secure bounded-value trades, the same way Bitcoin manufactures settlement finality out of probability rather than proof.</p>
+    </section>
+
+    <!-- ============ 2 ============ -->
+    <section id="s2" class="rv">
+      <h2 class="sec"><span class="num">§2</span> What this protocol is, and is not</h2>
+      <p><strong>Is:</strong> a set of open nostr event types and bitcoin scripts by which (a) reputation is earned from settled trades, (b) a dispute empanels a random anonymous bonded jury, (c) that jury outputs a single verdict <em>attestation</em>, and (d) that attestation completes a payout from an escrow held only by the two traders. No company, no token, no admin key.</p>
+      <p><strong>Is not:</strong> a general-purpose &ldquo;truth oracle,&rdquo; a replacement for state courts, or a claim that crowd voting discovers objective truth. The mechanism-design literature is explicit that no scheme guarantees honest voting when jurors can coordinate off-protocol; our goal is <em>defense-in-depth that raises the cost of capture above the value at stake</em>, not a proof of incorruptibility. Where a verdict must be enforceable in a real court (a large trade), the protocol supports wrapping the jury output inside a conventional arbitration clause naming a human arbitrator who adopts it — the only pattern with real-court precedent (Mexico, 2021).</p>
+    </section>
+
+    <!-- ============ 3 ============ -->
+    <section id="s3" class="rv">
+      <h2 class="sec"><span class="num">§3</span> Overview of the design</h2>
+      <p>Six mechanisms, each individually studied, composed into an ownerless whole:</p>
+      <ol class="num">
+        <li><strong>Karma</strong> (&sect;5) — non-transferable, fee-and-bond-backed reputation from mutual post-trade attestations. Its <em>only</em> job is to gate who may be sampled as a juror. It is deliberately weak, because reputation keys can be sold; it never carries economic security by itself.</li>
+        <li><strong>Escrow without a custodian</strong> (&sect;6) — funds sit in a 2-of-2 <span class="term" tabindex="0" data-def="A Bitcoin output type (Pay-to-Taproot) that lets a 2-of-2 multisignature look like an ordinary single-key spend, with hidden script paths for the dispute and timeout cases.">taproot</span> output between buyer and seller, with pre-signed contingent payouts (<span class="term" tabindex="0" data-def="Discreet Log Contract. Pre-signed Bitcoin transactions whose execution is unlocked by an external attestation (here, the jury's), using adaptor signatures — no on-chain smart-contract platform required.">DLC</span>/adaptor-signature style) that a jury verdict completes. No third party ever holds or controls the coins. This one choice fixes the cryptographic feasibility problem <em>and</em> the money-transmitter problem at once.</li>
+        <li><strong>Sortition</strong> (&sect;7) — juries are drawn from the eligible population by public, unbiasable randomness (<span class="term" tabindex="0" data-def="A public randomness beacon run by a ~15-organization threshold-BLS network (the League of Entropy), emitting a fresh unbiasable, verifiable random value roughly every 30 seconds.">drand</span>), self-checked by each juror against their own key so nobody — not even a relay — learns the panel.</li>
+        <li><strong>The verdict game</strong> (&sect;8) — bonded jurors vote by encrypted ballot; the tally is decrypted only in aggregate; scoring uses a &ldquo;surprisingly-popular&rdquo; truth serum plus batch-scored diligence, not naive majority-reward. Panel size scales with the amount in dispute. A mandatory <em>invalid</em> option refunds ambiguous cases.</li>
+        <li><strong>Escalation and backstop</strong> (&sect;9) — verdicts can be appealed into larger, more diligent panels; appeals are structured to cost <em>attackers</em> more than <em>victims</em>; the final backstop is a large one-juror-one-vote sortition panel, not a karma-weighted (wealth-weighted) vote.</li>
+        <li><strong>The economic loop</strong> (&sect;10) — both traders pre-post bonds and the dispute fee at escrow setup; losers and incoherent jurors fund coherent jurors; 100% of fees flow to the people doing the work, none to any issuer, because there is none.</li>
+      </ol>
+      <div class="keystone">
+        <p class="lbl">The keystone — #2</p>
+        <p>In the discarded v0 design a guardian federation <em>held</em> the escrow; the adversarial review showed that this reproduces Fedimint&rsquo;s custodial trust, is unslashable against liveness attacks, is defeated by Lightning HTLC timeouts on any multi-day dispute, and makes the guardians unlicensed money transmitters. Making the jury an <em>oracle</em> rather than a custodian dissolves all four problems together.</p>
+      </div>
+    </section>
+
+    <!-- ============ 4 ============ -->
+    <section id="s4" class="rv">
+      <h2 class="sec"><span class="num">§4</span> Identity and transport: nostr</h2>
+      <p>A participant is a nostr keypair. Offers, trades, attestations, dispute summonses, evidence, ballots, and verdicts are signed nostr events; public ones on ordinary relays, private ones gift-wrapped and routed over Tor. Nostr is chosen because it already solves censorship-resistant pub/sub with commodity, replaceable infrastructure; already hosts a P2P-trading ecosystem (Mostro, NIP-69 order books, NIP-99 listings) to bootstrap from; and its key-based identity is the exact substrate a web of trust needs. Relays store data; they hold no funds and grant no authority.</p>
+      <p>Following Mostro, each user keeps a <strong>persistent identity key</strong> (which accrues karma) and derives <strong>per-trade</strong> and <strong>per-case one-time keys</strong> (replay-protected by a monotonic index). Reputation and full anonymity are in genuine tension — karma requires a persistent key — so reputation accrual is opt-in, exactly as Mostro makes it.</p>
+      <p>The protocol is a pure <em>overlay</em>: it reuses NIP-69 (orders), NIP-99 (listings), and NIP-17/44/59 (private, metadata-hiding messages) unchanged, and adds new event kinds only for attestation, summons, evidence, ballot, and verdict.</p>
+    </section>
+
+    <!-- ============ 5 ============ -->
+    <section id="s5" class="rv">
+      <h2 class="sec"><span class="num">§5</span> Karma — an eligibility filter, not a bank</h2>
+      <p>After a trade whose settlement is provable (a Lightning preimage, an on-chain txid) and on which the protocol fee was paid, each party may attest to the other exactly once. Attestations are <strong>blind and simultaneously revealed</strong> — neither party sees the other&rsquo;s rating before committing — because bilateral visible feedback inflates to ~100% positive and carries no information (the eBay lesson).</p>
+      <p>Karma is computed deterministically from the public event log by any client, the way a wallet computes a balance. Four rules, each answering a specific attack the review surfaced:</p>
+      <ul class="clean">
+        <li><strong>Value-anchored, not fee-anchored.</strong> An attestation&rsquo;s weight derives from the <strong>bonded escrow value irrevocably placed at risk</strong> in the trade, not from a fee. (The v0 rule, weight = log(1+fee), was shown to <em>invert</em>: it maximized reward as the fee approached zero, subsidizing tiny-fee wash-farming. Anchoring to escrow value at risk prices wash trading like an entry fee — the LooksRare lesson that any volume-linked reward without irreducible per-interaction cost is farmed to &gt;90% fake.)</li>
+        <li><strong>Asymmetric and trust-anchored.</strong> Karma is <em>not</em> a global symmetric score — Cheng &amp; Friedman proved no symmetric reputation function is sybilproof. It is computed as flow from a vantage point (the counterparty&rsquo;s position and the personalized web-of-trust graph, EigenTrust/Advogato-style), scaled by counterparty diversity and by counterparties&rsquo; <em>independently</em> earned karma. A ring rating itself converges to zero because it has no inbound trust from the honest graph.</li>
+        <li><strong>Diversity-gated and decaying.</strong> Repeated attestations between the same pair, or within one graph cluster, saturate sharply; decay has a ~12-month half-life <em>offset only by newly-attested distant counterparties</em>, so incumbents cannot wash-maintain standing with cheap circular self-trades.</li>
+        <li><strong>Cluster-capped.</strong> No single web-of-trust cluster may exceed a bounded share of the eligibility set (spectral sybil-cluster detection), so a large ring cannot manufacture its own majority.</li>
+      </ul>
+      <p>Crucially, <strong>karma carries no economic security at decision time.</strong> A reputation key can always be sold off-protocol — &ldquo;non-transferable&rdquo; prevents on-protocol score transfer, not the sale of the whole identity — so the money that makes fraud unprofitable is never the karma; it is the fresh, per-trade <strong>bond</strong> (&sect;6, &sect;10). Karma decides only <em>who may be asked to judge</em>, and the maximum value a key may hold in <strong>open</strong> trades (aggregate, net of unsettled exposure, with velocity limits) is bounded by karma so that a bought or freshly-farmed key still cannot open a large one-shot position without risking commensurate fresh capital.</p>
+    </section>
+
+    <!-- ============ 6 ============ -->
+    <section id="s6" class="rv">
+      <h2 class="sec"><span class="num">§6</span> Escrow: a verdict that executes itself, held by no one</h2>
+      <p>A verdict must move coins or it is a suggestion; the trap is reintroducing a trusted executor at the final step. The protocol splits the problem along the line between what is subjective and what is objective:</p>
+      <ul class="clean">
+        <li><strong>Judging is subjective</strong> &rarr; done by the anonymous sampled jury (&sect;7-8).</li>
+        <li><strong>Checking that a jury protocol ran correctly is objective</strong> — the drand seed, the sortition proof, the ballot ciphertexts, the aggregate decryption, and the threshold signature are all mechanically verifiable, like validating a block.</li>
+      </ul>
+      <p>Escrow is therefore a <strong>2-of-2 <span class="term" tabindex="0" data-def="A two-round multisignature scheme for Schnorr/Taproot (BIP 327), production-ready and merged upstream, letting two parties jointly hold one key with no third signer.">MuSig2</span> taproot output between the buyer and the seller only</strong> (the Bisq pattern: no third party holds a key), funded with the principal plus both parties&rsquo; security deposits. Its spending paths are pre-signed at setup:</p>
+      <ol class="num">
+        <li><strong>Cooperative close</strong> — both sign; funds and deposits return; mutual attestations unlock. The jury is never consulted.</li>
+        <li><strong>Timeout refund</strong> — a CLTV script-path returns funds if the trade simply stalls, bounding worst-case griefing (the Bisq/Peach lesson that every survivor has an explicit default outcome and deadline).</li>
+        <li><strong>Dispute path</strong> — pre-signed <span class="term" tabindex="0" data-def="Contingent Execution Transactions: one pre-signed transaction per possible verdict, each locked by an adaptor signature that only the jury's verdict attestation can complete.">contingent execution transactions</span> (CETs), one per possible verdict {buyer wins, seller wins, invalid&rarr;refund}, each locked by an <strong>adaptor signature</strong> that can only be completed by the jury&rsquo;s verdict attestation. The jury publishes <strong>one</strong> <span class="term" tabindex="0" data-def="FROST is a standardized flexible threshold Schnorr signature (RFC 9591); ROAST wraps it so the signature reliably completes even if some jurors go offline or stall.">FROST+ROAST</span> threshold Schnorr signature over the verdict message; that signature completes exactly the matching CET and no other.</li>
+      </ol>
+
+      <figure class="rv">
+        <div class="fig-frame">
+          <svg viewBox="0 0 720 300" role="img" aria-labelledby="figtitle figdesc">
+            <title id="figtitle">The three spending paths of a Resolv escrow</title>
+            <desc id="figdesc">A 2-of-2 escrow between buyer and seller resolves by cooperative close, timeout refund, or a dispute path in which the jury's threshold signature completes a pre-signed contingent transaction. The jury attests but never holds the funds.</desc>
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/>
+              </marker>
+              <marker id="arwb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="var(--bronze)"/>
+              </marker>
+            </defs>
+            <!-- escrow node -->
+            <rect x="14" y="112" width="176" height="76" rx="9" fill="var(--paper-3)" stroke="var(--bronze)" stroke-width="1.4"/>
+            <text x="102" y="140" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)" letter-spacing="1">2-of-2 ESCROW</text>
+            <text x="102" y="160" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">buyer + seller</text>
+            <text x="102" y="174" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)">MuSig2 taproot</text>
+            <!-- connectors -->
+            <path d="M190 132 H250 V40 H300" stroke="var(--ink-3)" stroke-width="1.3" fill="none" marker-end="url(#arw)"/>
+            <path d="M190 150 H270 V150 H300" stroke="var(--ink-3)" stroke-width="1.3" fill="none" marker-end="url(#arw)"/>
+            <path d="M190 168 H250 V262 H300" stroke="var(--bronze)" stroke-width="1.5" fill="none" marker-end="url(#arwb)"/>
+            <!-- path 1 -->
+            <rect x="300" y="18" width="196" height="46" rx="8" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
+            <text x="314" y="38" font-family="var(--mono)" font-size="11.5" fill="var(--ink)" letter-spacing=".5">COOPERATIVE CLOSE</text>
+            <text x="314" y="54" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">both sign &rarr; funds return</text>
+            <!-- path 2 -->
+            <rect x="300" y="127" width="196" height="46" rx="8" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
+            <text x="314" y="147" font-family="var(--mono)" font-size="11.5" fill="var(--ink)" letter-spacing=".5">TIMEOUT REFUND</text>
+            <text x="314" y="163" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">CLTV &rarr; funds return</text>
+            <!-- path 3: dispute -->
+            <rect x="300" y="240" width="196" height="46" rx="8" fill="var(--bronze-tint)" stroke="var(--bronze)" stroke-width="1.2"/>
+            <text x="314" y="260" font-family="var(--mono)" font-size="11.5" fill="var(--ink)" letter-spacing=".5">DISPUTE</text>
+            <text x="314" y="276" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">anonymous jury (&sect;7&ndash;8)</text>
+            <!-- jury -> attestation -> CET -->
+            <path d="M496 263 H528" stroke="var(--bronze)" stroke-width="1.5" fill="none" marker-end="url(#arwb)"/>
+            <rect x="530" y="240" width="176" height="46" rx="8" fill="none" stroke="var(--bronze)" stroke-width="1.2"/>
+            <text x="618" y="258" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--ink)">FROST+ROAST sig</text>
+            <text x="618" y="273" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">completes one CET</text>
+            <!-- note -->
+            <path d="M618 240 V206 H360 V190" stroke="var(--bronze)" stroke-width="1.1" fill="none" stroke-dasharray="3 3" marker-end="url(#arwb)"/>
+            <text x="618" y="120" text-anchor="middle" font-family="var(--serif)" font-size="13" font-style="italic" fill="var(--ink-2)">the jury attests,</text>
+            <text x="618" y="138" text-anchor="middle" font-family="var(--serif)" font-size="13" font-style="italic" fill="var(--ink-2)">never custodies</text>
+          </svg>
+        </div>
+        <figcaption>Figure 1 &mdash; A verdict that executes itself. The jury emits one threshold signature; it completes the matching contingent transaction and no other. It cannot move funds to itself, and the timeout path always exists.</figcaption>
+      </figure>
+
+      <p>The jury thus <strong>attests, never custodies.</strong> It cannot move funds to itself, cannot freeze them (the timeout path always exists), and holds no shares of the escrow key. This is buildable on today&rsquo;s Bitcoin — MuSig2 is production-ready (merged upstream), FROST is standardized (RFC 9591) with audited implementations, ROAST guarantees the threshold signature completes even if some jurors stall, and adaptor-signature DLCs are mature in spec — with <strong>no dependency on a soft fork.</strong> If covenants (CTV/CSFS) activate, they become a v2 upgrade path for on-chain verdict verification, but nothing here waits on them.</p>
+      <p>Because no signer ever has &ldquo;total independent control&rdquo; of the funds, escrow signers fall outside the FinCEN money-transmitter definition and inside MiCA&rsquo;s fully-decentralized (Recital 22) safe harbor — the single largest legal exposure of the custodial v0 design simply disappears.</p>
+      <div class="keystone">
+        <p class="lbl">Scope constraint for v1</p>
+        <p>A jury cannot manufacture ground truth that is not on the wire. Reversible fiat-rail disputes (a photoshopped SEPA screenshot against &ldquo;nothing arrived&rdquo;) are unadjudicable by any anonymous panel. v1 therefore restricts disputes to <strong>cryptographically attestable facts</strong> — crypto-for-crypto swaps, Lightning-preimage proof of payment, digital goods with hash-committed delivery, and physical goods with a signed carrier-API delivery oracle. Fiat rails wait for open-banking or TLSNotary payment attestations.</p>
+      </div>
+    </section>
+
+    <!-- ============ 7 ============ -->
+    <section id="s7" class="rv">
+      <h2 class="sec"><span class="num">§7</span> Sortition: a jury nobody can find</h2>
+      <p><strong>Eligibility</strong> is a deterministic snapshot, taken at dispute open, of every key above a karma percentile with a minimum age, at least two web-of-trust hops from both litigants (your neighbors cannot judge you), and drawn from <em>disjoint</em> trust clusters so the panel is not one clique.</p>
+      <p><strong>Randomness</strong> comes from the <strong>drand</strong> beacon (a ~15-organization threshold-BLS public randomness source, unbiasable and verifiable, emitting every ~30 seconds) combined with a <strong>case identifier committed before the beacon round is known.</strong> This closes two grinding attacks the review found in the v0 &ldquo;future Bitcoin block hash&rdquo; design: a miner cannot withhold a block to bias selection (drand has no miner), and a summoner cannot grind the case-id offline against a known seed (the case-id is committed first). Appeal panels derive their seed <em>deterministically</em> from the original commitment plus the round number, so a losing party cannot pay to re-roll for a friendlier panel.</p>
+      <p><strong>Anonymity</strong> is achieved by <strong>self-selection, not invitation.</strong> The protocol publishes only the case; each eligible key locally checks a verifiable random function against its own secret key to learn <em>whether it was drawn</em> (Algorand-style cryptographic sortition). Nobody broadcasts a list of jurors, and — critically — there is no gift-wrapped invitation tagged to 101 recipient pubkeys for a relay to harvest (the deanonymization hole in v0). A juror who is drawn proves eligibility-and-selection with a <strong>zero-knowledge membership proof</strong> (&ldquo;I am <em>some</em> selected eligible member&rdquo;) that reveals neither which member nor links to the persistent karma key, then participates under fresh one-time keys over Tor. All eligible keys fetch every case&rsquo;s evidence packet as cover traffic, so relay-timing correlation cannot shrink the anonymity set.</p>
+      <p>The jury that decides a case is therefore a set of pseudonyms that exist only for that case, unknown to the litigants, to other jurors, and to relay operators. There is no list to subpoena, no colleagues to conspire with, and no one to bribe <em>by name</em>.</p>
+    </section>
+
+    <!-- ============ 8 ============ -->
+    <section id="s8" class="rv">
+      <h2 class="sec"><span class="num">§8</span> The verdict game: making honesty pay without a truth oracle</h2>
+      <p>This is where the discarded v0 design was weakest and where the mechanism-design literature is richest. Naive &ldquo;pay whoever matches the majority&rdquo; is a Keynesian beauty contest: on a small trade the per-juror reward is pennies against a full bond, so no rational juror reads the evidence, everyone votes to <em>predict the crowd</em> rather than judge the facts, and &ldquo;split&rdquo; becomes a focal cop-out that hands a scammer half of every disputed trade. Worse, slashing the minority actively punishes the juror who reads and correctly dissents, and the Condorcet theorem <em>reverses</em> when 101 jurors update on one adversarially-crafted evidence packet — adding jurors amplifies a shared error. The protocol replaces naive coherence with a composed scheme:</p>
+      <ul class="clean">
+        <li><strong>Value-scaled panels.</strong> Small claims are judged by small panels (odd, e.g. 5&ndash;7); larger amounts and appeals draw larger panels (the Athenian rule: bigger stakes, bigger jury). This keeps per-juror pay above the cost of actually reading the evidence — the arithmetic that makes 101 seats on a $300 trade impossible.</li>
+        <li><strong>Modest flat diligence pay, decoupled from the verdict</strong>, funded by the loser — so reading the evidence is compensated regardless of how the vote lands. The large upside/downside sits in the bond and the coherence bonus, not the base fee (the Athenian 3-obol principle: pay enough to serve, not enough to be worth targeting).</li>
+        <li><strong>Encrypted, aggregate-only ballots.</strong> Jurors submit ballots encrypted so that <strong>only the aggregate tally is ever decrypted</strong> (threshold decryption by the panel itself), with <span class="term" tabindex="0" data-def="Minimal Anti-Collusion Infrastructure: a scheme letting a voter invalidate any vote a briber tries to buy by silently re-casting with a key-change, so a bribe cannot be verified.">MACI</span>-style key-change so a juror who is bribed can silently overwrite their vote. No individual ballot is ever published. This is what defeats <strong>verdict-proof selling</strong> and the <strong>P+&epsilon; bribe</strong>: a briber cannot verify how any juror voted, so a conditional &ldquo;pay you iff you voted X&rdquo; contract has nothing to condition on. This is also the <strong>hardest, least-settled component</strong> — it requires distributing the decryption/coordinator role across prior-epoch jurors rather than trusting one coordinator, and it does not fix bribery of the <em>signup key itself</em>; the protocol states this residual openly rather than claiming p+&epsilon; is &ldquo;defended by appeals,&rdquo; which the review showed is false.</li>
+        <li><strong>A truth-serum second question.</strong> Each juror submits both a verdict <strong>and</strong> a prediction of how the panel will vote. Verdicts are aggregated by the <strong>&ldquo;surprisingly popular&rdquo; rule</strong> (choose the answer that beats its predicted popularity), which cuts error by 21&ndash;24% versus raw majority <em>precisely in the hard cases where the majority is wrong</em>, and jurors are scored by a <span class="term" tabindex="0" data-def="Robust Bayesian Truth Serum: a scoring rule that is strictly incentive-compatible for any panel of three or more, needs no known prior, and never pays negative — so honesty is the profitable report.">Robust Bayesian Truth Serum</span> rule — strictly incentive-compatible for any panel &ge;3, requiring no known prior, with payments never negative (compatible with bonds).</li>
+        <li><strong>Batch-scored diligence for dominant truthfulness.</strong> Jurors serve on a <em>batch</em> of cases per epoch and are scored across them by a determinant-mutual-information (DMI) rule, under which honest reporting beats any lazy or collusive strategy <em>regardless of what other jurors do</em> — the strongest available guarantee, and only obtainable across multiple tasks, not one.</li>
+        <li><strong>No deliberation.</strong> Jurors vote independently and secretly, exactly as the Athenian courts did — a deliberation channel would recreate correlated error and hand colluders a coordination channel that voids the peer-prediction guarantees.</li>
+        <li><strong>Ballot = {A, B, invalid}.</strong> &ldquo;Split&rdquo; is not a free option; genuine both-at-fault outcomes require an explicit evidence-anchored marker and are decided as a separate graded sub-question. <strong>Invalid</strong> (ambiguous / unadjudicable) refunds both parties and is the mandatory escape valve for the dominant real-world failure mode — ambiguity — that sank Augur and Polymarket markets far more often than bribery did.</li>
+        <li><strong>Adversarial evidence handling.</strong> Each party submits evidence blind; juror subsets receive different evidence orderings so manipulation is detectable; a clarifying-question round lets jurors put questions both parties must answer. A pure read-and-vote panel cannot beat an adversary who optimizes the evidence packet; structured cross-examination is what gives the jurors <em>independent</em> signal.</li>
+      </ul>
+    </section>
+
+    <!-- ============ 9 ============ -->
+    <section id="s9" class="rv">
+      <h2 class="sec"><span class="num">§9</span> Escalation and the social backstop</h2>
+      <p>Either litigant may appeal within a window, but appeals are structured so they cost the <em>attacker</em> more than the <em>victim</em> — the inverse of the v0 design, where doubling the jury did nothing to a zero-cost P+&epsilon; bribe while the 2&times; fee simply taxed the honest party. Three rules:</p>
+      <ol class="num">
+        <li>An appeal must <strong>allege a specific procedural or evidentiary defect and present new evidence</strong> — it is not a free re-roll of a noisy panel.</li>
+        <li>The <strong>loser of an appeal that merely confirms the prior verdict forfeits an escalating deposit to the appellee</strong>, so frivolous defensive appeals by a rich scammer are negative expected value.</li>
+        <li>Each successive panel is <strong>larger and more diligent</strong> (higher per-juror pay, drawn from higher-karma strata), so later rounds <em>dominate</em> earlier ones deterministically rather than randomizing around them.</li>
+      </ol>
+      <p>The final backstop, after the appeal ladder is exhausted, is a <strong>large one-juror-one-vote sortition panel with heavy diligence pay — explicitly not a karma-weighted vote.</strong> The v0 design ended in a karma-weighted referendum; the review showed that this is plutocratic and wash-buyable, that it funnels every hard case into exactly the vote an entrenched cartel controls, and that the same top cohort must not simultaneously be the jury pool <em>and</em> the court of last resort. Sortition at the backstop, with per-key weight caps and cluster detection, keeps the last resort from being a wealth auction.</p>
+      <p>Because there is no token, there is no Kleros-style &ldquo;fork out the attacker&rsquo;s stake&rdquo; as an ultimate defense. Our analog is <strong>social and client-side</strong>: a corrupted attestation lineage can be repudiated by clients and relays refusing to recognize it, the way the honest chain is chosen by the economic majority in a Bitcoin fork. This is a coordination mechanism, not a cryptographic guarantee, and the protocol says so.</p>
+    </section>
+
+    <!-- ============ 10 ============ -->
+    <section id="s10" class="rv">
+      <h2 class="sec"><span class="num">§10</span> Economics: who pays, who earns, and why there is no company</h2>
+      <ul class="clean">
+        <li>Both traders <strong>pre-post</strong> their security deposits <em>and</em> the dispute fee into escrow at trade setup — so <strong>raising a dispute costs no fresh capital</strong>, closing the v0 asymmetry that priced a poor honest victim out of summoning a jury against a rich scammer.</li>
+        <li><strong>Deposits scale with karma</strong>: a fresh key posts a large fraction (approaching 100% for young, high-velocity behavior); an established key posts a small one (~2%), converging toward centralized-escrow pricing for honest repeat users while keeping fraud expensive for newcomers. Deposits also scale with the disputed value so that <strong>the cost of corrupting a case always exceeds the profit from corrupting it</strong> — the discipline UMA lacked.</li>
+        <li>On resolution, the <strong>loser&rsquo;s deposit and the incoherent jurors&rsquo; bonds</strong> fund the coherent jurors&rsquo; rewards and diligence pay; the winner is made whole. Attacking and losing therefore <strong>burns attacker capital</strong>, one of the three legs (with unprovable ballots and the sortition backstop) that a P+&epsilon; attack must defeat simultaneously.</li>
+        <li><strong>100% of fees flow to jurors and escrow-signing support — zero to any issuer, because there is none.</strong> Development is grant-funded. Clients, relays, and interface providers may charge at the edge; the protocol itself stays unowned.</li>
+      </ul>
+      <div class="keystone">
+        <p class="lbl">Neutrality is the product</p>
+        <p>There is no earning model, and this is a design requirement, not an oversight. Any entity positioned to profit from the court is positioned to sell it: a fee-collecting company is a subpoena and bribe target (the LocalBitcoins/OpenBazaar lesson), and a token confers purchasable judicial power and collapses the design into the plutocracy that killed Aragon Court and recentralized UMA (the Kleros lesson). Bitcoin and nostr have no company for the same reason, and are funded the same way — grants and patrons (OpenSats&rsquo; Nostr Fund, Brink, HRF, Spiral; a single patron once bootstrapped nostr with a 14-BTC gift). <strong>An owner would be the bug.</strong></p>
+      </div>
+    </section>
+
+    <!-- ============ 11 ============ -->
+    <section id="s11" class="rv">
+      <h2 class="sec"><span class="num">§11</span> What &ldquo;correct&rdquo; means</h2>
+      <p>The protocol does not discover metaphysical truth, and neither do state courts. It manufactures <em>finality with aligned incentives</em>: a verdict that a random, anonymous sample of the most reputationally-invested peers — each betting fresh capital, unable to coordinate, scored by a rule that rewards the surprisingly-popular answer over the merely-popular one — converged on, reviewable up an escalation ladder, and ultimately answerable to a broad sortition of the community. Bitcoin&rsquo;s answer to &ldquo;what is the true ledger&rdquo; is &ldquo;the chain the honest majority of hashpower extends&rdquo;; Resolv&rsquo;s answer to &ldquo;who is right&rdquo; is &ldquo;the verdict the honest majority of a sampled, bonded, uncoordinated panel affirms under a truth-eliciting payoff.&rdquo; Both are probabilistic, economic definitions — and both are the strongest that exist without a king.</p>
+    </section>
+
+    <!-- ============ 12 ============ -->
+    <section id="s12" class="rv">
+      <h2 class="sec"><span class="num">§12</span> Honest limits</h2>
+      <p>Four risks survive every mitigation, and are stated here rather than buried:</p>
+      <ol class="num">
+        <li><strong>Bribery of a juror&rsquo;s signup key</strong> cannot be fully prevented even with encrypted ballots and key-change (MACI&rsquo;s own residual).</li>
+        <li><strong>Off-protocol coordination</strong> among anonymous jurors degrades the peer-prediction guarantees; the literature proves no mechanism has a dominant truthful equilibrium once agents can collude off-channel. Defense-in-depth raises the cost of this; it does not eliminate it.</li>
+        <li><strong>There is no empirical evidence</strong> that Schelling juries converge to truth at <em>high</em> stakes — the only high-stakes system tested failed and recentralized. The protocol therefore <strong>caps escrow value low and raises it only as accuracy is demonstrated</strong> in simulation and in live low-stakes operation.</li>
+        <li><strong>The social backstop is a coordination hope, not a proof.</strong> An adversary who has already out-bought the entire web of trust could in principle capture it — the attack reputation systems make maximally expensive, but not impossible.</li>
+      </ol>
+      <p>Accordingly, the protocol does <strong>not</strong> claim to be unstoppable. It claims to be the first dispute-resolution system with <strong>no single party to bribe, subpoena, or switch off</strong>, whose capture cost can be driven above the value it secures for bounded-value trades.</p>
+    </section>
+
+    <!-- ============ 13 ============ -->
+    <section id="s13" class="rv">
+      <h2 class="sec"><span class="num">§13</span> Bootstrapping and testing</h2>
+      <p>The cold-start deadlock (no trades &rarr; no karma &rarr; no jurors &rarr; no trades) is the same problem that emptied OpenBazaar, and it has an honest solution path rather than a magic one:</p>
+      <ol class="num">
+        <li><strong>Simulate first.</strong> Unlike Bitcoin, this mechanism is largely testable without users: agent-based simulation of karma dynamics and adversarial juror strategies (including reinforcement-learning attackers) across the parameter space, with a published no-profitable-attack exit criterion.</li>
+        <li><strong>Shadow-judge history.</strong> Replay already-resolved disputes donated by existing venues (Bisq, Mostro) and measure jury agreement with known-good outcomes before any money is at risk.</li>
+        <li><strong>Admit a bounded centralized genesis.</strong> A founder-operated set of genesis arbiters, with a <strong>published, block-height-triggered handoff</strong> to full sortition once the eligibility set passes a threshold (e.g. 500 karma-qualified keys), and external nostr web-of-trust / Bisq account-age imported as <em>capped</em> starter karma. Pretending the network self-ignites is theater; a transparent, time-boxed bootstrap with a hard handoff rule is honest.</li>
+        <li><strong>Embed, don&rsquo;t launch.</strong> Ship as the dispute layer <em>inside</em> an existing nostr exchange (Mostro-class), replacing its admin &ldquo;solver&rdquo; — real users, real karma seeds, and real disputes from day one.</li>
+        <li><strong>Bound and raise.</strong> Start with hard caps on trade size and dispute value, raise them only as karma mass and measured jury accuracy accumulate. Bitcoin ran the same curve from pizza to treasury asset.</li>
+      </ol>
+    </section>
+
+    <!-- ============ 14 ============ -->
+    <section id="s14" class="rv">
+      <h2 class="sec"><span class="num">§14</span> Conclusion</h2>
+      <p>We have described a court with no judge to bribe, no company to subpoena, no token to buy, and no switch to flip: reputation earned by provable trade that only decides <em>who may judge</em>; juries drawn by public randomness and hidden even from each other; verdicts forged by anonymous, bonded, uncoordinated panels under a payoff that rewards the truth over the crowd; executed by an escrow that no third party can touch; bounded by an escalation ladder that punishes attackers instead of victims; and grounded, at the last, in a broad sortition of the community rather than its wealthiest members. Every piece exists and is tested somewhere — nostr, personalized web-of-trust scoring, cryptographic sortition, FROST/ROAST, adaptor-signature DLCs, the Bayesian truth serum, drand, and sortition older than Athens&rsquo; stones. What has not existed is their honest composition into an ownerless whole, with its own failure modes named. The internet gave strangers a place to meet; Bitcoin gave them money that needs no banker; Resolv aims at the last missing institution — dispute resolution that needs no state — and is careful to promise only what the evidence supports.</p>
+    </section>
+
+    <!-- ============ REFERENCES ============ -->
+    <section id="refs" class="refs rv">
+      <h2 class="sec"><span class="num">§</span> References</h2>
+      <p>The full annotated source list with URLs (~90 primary sources across 11 areas) is maintained in the companion research digest. Anchor references by theme:</p>
+      <div class="reflist">
+        <div class="refrow"><span class="theme">Decentralized courts &amp; oracles</span><span class="src">Kleros yellowpaper &amp; docs; Aragon Court post-mortem (CoinDesk, repo archive 2024-25); SchellingCoin (Buterin 2014); Augur fork (2026); UMA / Polymarket failures (The Defiant / WSJ 2026); Reality.eth whitepaper.</span></div>
+        <div class="refrow"><span class="theme">Reputation &amp; sybil resistance</span><span class="src">Cheng &amp; Friedman (SIGCOMM 2005, impossibility); EigenTrust (Kamvar 2003); Advogato (Levien); SybilLimit (Yu 2008); Bitcoin-OTC &ldquo;Rise and Fall of Reputation&rdquo; (2020); Friedman-Resnick &ldquo;Cheap Pseudonyms&rdquo; (2001).</span></div>
+        <div class="refrow"><span class="theme">Collusion &amp; voting</span><span class="src">P+&epsilon; attack (2015); Dark DAOs (Daian, Kell, Miers, Juels 2018); On Collusion (Buterin 2019); MACI (PSE).</span></div>
+        <div class="refrow"><span class="theme">Mechanism design</span><span class="src">Condorcet jury theorems (SEP); Bayesian Truth Serum (Prelec, Science 2004); Robust BTS (Witkowski-Parkes 2012); Surprisingly Popular (Prelec-Seung-McCoy, Nature 2017); DMI / Correlated Agreement (Kong; Shnayder et al.); Athenian dikasteria; fair sortition (Flanigan et al., Nature 2021).</span></div>
+        <div class="refrow"><span class="theme">Bitcoin cryptography</span><span class="src">FROST RFC 9591; ROAST (Blockstream 2022); MuSig2 (BIP 327); DLC / adaptor-signature specs; drand / League of Entropy; CTV/CSFS status (Bitcoin Optech).</span></div>
+        <div class="refrow"><span class="theme">P2P escrow prior art</span><span class="src">Bisq docs; Mostro protocol; RoboSats; OpenBazaar (CMU FC&rsquo;20).</span></div>
+        <div class="refrow"><span class="theme">Legal</span><span class="src">FinCEN FIN-2019-G001; MiCA Reg. (EU) 2023/1114 Recital 22 &amp; Art. 3(1)(17); Kleros/Kluwer on the NY Convention &amp; the 2021 Mexico enforcement.</span></div>
+        <div class="refrow"><span class="theme">Funding</span><span class="src">OpenSats 2025 review; Brink 2023 report; HRF Bitcoin Development Fund.</span></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p class="line">Companion documents:</p>
+  <div class="docs">
+    <span>Research digest</span> <span>Threat model &mdash; 30 findings</span> <span>Development plan</span> <span>Naming</span> <span>Lineage &mdash; Weconomy &rarr; Resolv</span>
+  </div>
+  <p class="line">
+    Resolv &mdash; a peer-to-peer arbitration protocol &nbsp;·&nbsp; Bitcoin + nostr &nbsp;·&nbsp; ownerless &nbsp;·&nbsp; no token &nbsp;·&nbsp; no company &nbsp;·&nbsp; grant-funded<br>
+    Draft v0.2 &nbsp;·&nbsp; design &amp; research draft, not running code &nbsp;·&nbsp; promises only what the evidence supports
+  </p>
+  <p class="sig">Konsensus &nbsp;·&nbsp; drawn by lot from the many, answerable to no one</p>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  /* ---- theme ---- */
+  var themeBtn=document.getElementById('themeBtn'),
+      themeLbl=document.getElementById('themeLbl'),
+      themeIcon=document.getElementById('themeIcon');
+  var sun='M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4l1.4-1.4M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z';
+  var moon='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z';
+  function stored(){ try{ return localStorage.getItem('resolv-theme'); }catch(e){ return null; } }
+  function systemDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  function apply(t){
+    root.setAttribute('data-theme', t);
+    var dark = t==='dark';
+    themeLbl.textContent = dark ? 'Light' : 'Dark';
+    themeIcon.querySelector('path').setAttribute('d', dark ? sun : moon);
+  }
+  apply(stored() || (systemDark() ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    apply(next);
+    try{ localStorage.setItem('resolv-theme', next); }catch(e){}
+  });
+
+  /* ---- print ---- */
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  /* ---- mobile TOC ---- */
+  var toc=document.getElementById('toc'), tocToggle=document.getElementById('tocToggle');
+  tocToggle.addEventListener('click', function(){
+    var open=toc.classList.toggle('open');
+    tocToggle.setAttribute('aria-expanded', open?'true':'false');
+  });
+  toc.addEventListener('click', function(e){
+    if(e.target.closest('a') && window.matchMedia('(max-width: 940px)').matches){
+      toc.classList.remove('open'); tocToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---- reading progress ---- */
+  var bar=document.getElementById('progress');
+  function progress(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width = (max>0 ? (h.scrollTop/max)*100 : 0) + '%';
+  }
+  document.addEventListener('scroll', progress, {passive:true});
+  window.addEventListener('resize', progress); progress();
+
+  /* ---- scroll-spy ---- */
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var map={}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var sections=[].slice.call(document.querySelectorAll('main section[id]'));
+  var spy=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){ a.classList.remove('active'); });
+        var a=map[en.target.id]; if(a) a.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-20% 0px -70% 0px', threshold:0});
+  sections.forEach(function(s){ spy.observe(s); });
+
+  /* ---- reliable, header-aware anchor scroll (delegated, instant) ---- */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id=a.getAttribute('href').slice(1); if(!id) return;
+    var el=document.getElementById(id); if(!el) return;
+    e.preventDefault();
+    var y = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 54);
+    window.scrollTo(0, y);
+    try{ history.replaceState(null,'','#'+id); }catch(err){}
+  });
+})();
+</script>
+</body>
+</html>

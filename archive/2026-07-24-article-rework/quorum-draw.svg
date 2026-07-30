@@ -1,0 +1,114 @@
+<svg viewBox="0 0 680 360" role="img" aria-label="Five stewards drawn at random each post a bond and vote in secret; the majority verdict is final and the two forfeited bonds of the minority, plus the fee posted by the parties, pay the three stewards who matched." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <style>
+    .pool{ fill:var(--ink-3,#726c60) }
+    .seat{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:1.8 }
+    .bond{ fill:var(--bronze,#9c7635) }
+    .ballot{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.3 }
+    .flow{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.5 }
+    .pay{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:1.8 }
+    .arr{ fill:var(--ink-3,#726c60) }
+    .arrb{ fill:var(--bronze,#9c7635) }
+    .brk{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.2 }
+    .rule{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:0.8; opacity:0.45 }
+    .lbl{ font-family:var(--serif,Georgia,serif); font-size:18px; fill:var(--ink,#1b1a16) }
+    .ann{ font-family:var(--serif,Georgia,serif); font-size:16px; fill:var(--ink-3,#726c60); font-style:italic }
+    .cap{ font-family:var(--serif,Georgia,serif); font-size:17px; fill:var(--bronze,#9c7635) }
+    .kl{ font-family:var(--mono,monospace); font-size:18px; fill:var(--ink,#1b1a16) }
+    .klq{ font-family:var(--mono,monospace); font-size:18px; fill:var(--ink-3,#726c60) }
+  </style>
+
+  <!-- stage 1: the pool of eligible keys -->
+  <g class="pool">
+    <circle cx="34" cy="74" r="4"/><circle cx="62" cy="62" r="4"/><circle cx="88" cy="80" r="4"/>
+    <circle cx="30" cy="106" r="4"/><circle cx="58" cy="98" r="4"/><circle cx="86" cy="110" r="4"/>
+    <circle cx="40" cy="136" r="4"/><circle cx="68" cy="132" r="4"/><circle cx="92" cy="142" r="4"/>
+  </g>
+  <text class="lbl" x="58" y="166" text-anchor="middle">high-karma keys</text>
+
+  <!-- the draw -->
+  <text class="ann" x="146" y="98" text-anchor="middle">drawn at random,</text>
+  <path class="flow" d="M108,108 L182,108"/><polygon class="arr" points="190,108 180,103 180,113"/>
+  <text class="ann" x="146" y="126" text-anchor="middle">anonymous</text>
+
+  <!-- stage 2: five stewards, each with a bond and a sealed private ballot -->
+  <text class="lbl" x="275" y="24" text-anchor="middle">five stewards</text>
+
+  <circle class="seat" cx="210" cy="40" r="13"/>
+  <rect class="bond" x="230" y="33" width="14" height="14"/>
+  <text class="kl" x="252" y="45">B</text>
+  <rect class="ballot" x="272" y="29" width="66" height="22" rx="4"/>
+  <circle class="bond" cx="286" cy="40" r="4.5"/>
+  <text class="kl" x="310" y="45">A</text>
+
+  <circle class="seat" cx="210" cy="74" r="13"/>
+  <rect class="bond" x="230" y="67" width="14" height="14"/>
+  <text class="kl" x="252" y="79">B</text>
+  <rect class="ballot" x="272" y="63" width="66" height="22" rx="4"/>
+  <circle class="bond" cx="286" cy="74" r="4.5"/>
+  <text class="kl" x="310" y="79">A</text>
+
+  <circle class="seat" cx="210" cy="108" r="13"/>
+  <rect class="bond" x="230" y="101" width="14" height="14"/>
+  <text class="kl" x="252" y="113">B</text>
+  <rect class="ballot" x="272" y="97" width="66" height="22" rx="4"/>
+  <circle class="bond" cx="286" cy="108" r="4.5"/>
+  <text class="kl" x="310" y="113">A</text>
+
+  <circle class="seat" cx="210" cy="142" r="13"/>
+  <rect class="bond" x="230" y="135" width="14" height="14"/>
+  <text class="kl" x="252" y="147">B</text>
+  <rect class="ballot" x="272" y="131" width="66" height="22" rx="4"/>
+  <circle class="bond" cx="286" cy="142" r="4.5"/>
+  <text class="klq" x="310" y="147">B</text>
+
+  <circle class="seat" cx="210" cy="176" r="13"/>
+  <rect class="bond" x="230" y="169" width="14" height="14"/>
+  <text class="kl" x="252" y="181">B</text>
+  <rect class="ballot" x="272" y="165" width="66" height="22" rx="4"/>
+  <circle class="bond" cx="286" cy="176" r="4.5"/>
+  <text class="klq" x="310" y="181">B</text>
+
+  <!-- stage 3: the tally and the verdict -->
+  <path class="brk" d="M344,25 L350,25 L350,191 L344,191"/>
+  <path class="flow" d="M350,108 L402,108"/><polygon class="arr" points="410,108 400,103 400,113"/>
+  <text class="ann" x="422" y="92">tally</text>
+  <text class="kl" x="422" y="114">3 A / 2 B</text>
+  <path class="flow" d="M516,108 L548,108"/><polygon class="arr" points="556,108 546,103 546,113"/>
+  <text class="lbl" x="568" y="102">verdict: A</text>
+  <text class="ann" x="568" y="122">final</text>
+
+  <!-- what the ballot is -->
+  <text class="ann" x="340" y="212" text-anchor="middle">each privately selects one of the outcomes agreed before the dealing,</text>
+  <text class="ann" x="340" y="230" text-anchor="middle">before a block-time deadline</text>
+
+  <path class="rule" d="M20,250 L660,250"/>
+
+  <!-- settlement -->
+  <text class="ann" x="24" y="268">once the verdict is final</text>
+  <text class="lbl" x="24" y="288">the 2 who missed:</text>
+  <rect class="bond" x="30" y="300" width="16" height="16"/>
+  <text class="kl" x="52" y="313">B</text>
+  <rect class="bond" x="72" y="300" width="16" height="16"/>
+  <text class="kl" x="94" y="313">B</text>
+  <text class="ann" x="24" y="338">bonds forfeited</text>
+  <path class="pay" d="M120,308 L176,308"/><polygon class="arrb" points="184,308 174,303 174,313"/>
+
+  <path class="pay" d="M252,256 L252,280"/><polygon class="arrb" points="252,288 247,278 257,278"/>
+  <text class="ann" x="268" y="268">fee posted by the parties</text>
+
+  <rect class="ballot" x="184" y="288" width="136" height="48" rx="4"/>
+  <text class="lbl" x="252" y="308" text-anchor="middle">settlement pool</text>
+  <text class="kl" x="252" y="328" text-anchor="middle">2 x B + fee</text>
+
+  <path class="pay" d="M326,286 L358,286"/><polygon class="arrb" points="366,286 356,281 356,291"/>
+  <path class="pay" d="M326,308 L358,308"/><polygon class="arrb" points="366,308 356,303 356,313"/>
+  <path class="pay" d="M326,330 L358,330"/><polygon class="arrb" points="366,330 356,325 356,335"/>
+  <circle class="seat" cx="380" cy="286" r="9"/>
+  <circle class="seat" cx="380" cy="308" r="9"/>
+  <circle class="seat" cx="380" cy="330" r="9"/>
+  <path class="brk" d="M392,277 L398,277 L398,339 L392,339"/>
+  <text class="lbl" x="412" y="306">the 3 who matched:</text>
+  <text class="lbl" x="412" y="326">bond returned + prize</text>
+
+  <text class="cap" x="340" y="354" text-anchor="middle">the careless pay the careful; the protocol holds nothing</text>
+</svg>

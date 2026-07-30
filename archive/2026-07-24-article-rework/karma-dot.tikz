@@ -1,0 +1,39 @@
+\begin{tikzpicture}[>=Latex,font=\footnotesize]
+  % axes: karma against block time
+  \draw[muted,line width=0.8pt,->] (0,0) -- (0,3.77);
+  \draw[muted,line width=0.8pt,->] (0,0) -- (6.41,0);
+  \node[muted,font=\scriptsize,rotate=90] at (-0.55,1.60) {karma};
+  % the area the mean is taken over
+  \fill[bronze,opacity=0.12]
+    (0,0) -- (0.70,0) -- (0.70,1.58) -- (2.22,1.58) -- (2.22,2.64) -- (3.10,2.64)
+    -- (3.10,1.58) -- (4.93,1.58) -- (4.93,2.64) -- (5.49,2.64) -- (5.49,3.17)
+    -- (6.13,3.17) -- (6.13,0) -- cycle;
+  % the key's karma: a step that moves only at events
+  \draw[bronze,line width=1.1pt]
+    (0,0) -- (0.70,0) -- (0.70,1.58) -- (2.22,1.58) -- (2.22,2.64) -- (3.10,2.64)
+    -- (3.10,1.58) -- (4.93,1.58) -- (4.93,2.64) -- (5.49,2.64) -- (5.49,3.17) -- (6.13,3.17);
+  % what moved it
+  \node[ink,font=\scriptsize\ttfamily,anchor=south west] at (0.74,1.16) {$+$ success};
+  \node[ink,font=\scriptsize\ttfamily,anchor=south west] at (2.26,2.68) {$+$ success};
+  \node[ink,font=\scriptsize\ttfamily,anchor=south west] at (3.14,1.16) {$-$ failure};
+  \node[muted,font=\scriptsize\itshape] at (4.19,0.42) {no dealings};
+  % the score standing right now
+  \draw[muted,line width=0.5pt,dash pattern=on 1pt off 2pt] (0.07,3.17) -- (6.06,3.17);
+  \fill[ink] (6.13,3.17) circle (0.06);
+  \node[muted,font=\scriptsize,anchor=south west] at (0.14,3.23) {karma today};
+  % the mean height of the step: Karma DOT
+  \draw[bronze,line width=0.8pt,dash pattern=on 5pt off 4pt] (0,1.81) -- (6.41,1.81);
+  % the span the mean is divided by
+  \node[muted,font=\scriptsize,anchor=north west] at (0,-0.05) {first block};
+  \node[muted,font=\scriptsize,anchor=north east] at (6.13,-0.05) {now};
+  \draw[muted,decorate,decoration={brace,amplitude=5pt,mirror}] (0,-0.50) -- (6.13,-0.50);
+  \node[ink,anchor=north] at (3.06,-0.82) {blocks alive};
+  % the arithmetic
+  \node[bronze,anchor=west,font=\footnotesize\ttfamily] at (6.58,1.81) {Karma DOT};
+  \node[ink,anchor=west] at (6.58,1.09) {$=$};
+  \node[ink,anchor=south west] at (7.10,1.16) {shaded area};
+  \draw[ink,line width=0.6pt] (7.02,1.09) -- (9.20,1.09);
+  \node[ink,anchor=north west] at (7.10,1.02) {blocks alive};
+  \node[muted,font=\scriptsize,anchor=north west,align=left] at (6.58,0.42)
+    {idle blocks stay in the\\divisor, so quiet spans\\pull the average down};
+\end{tikzpicture}

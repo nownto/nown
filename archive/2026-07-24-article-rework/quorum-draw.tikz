@@ -1,0 +1,92 @@
+\begin{tikzpicture}[>=Latex,font=\footnotesize]
+  % stage 1: the pool of eligible keys
+  \fill[muted] (0.30,6.15) circle (0.07);
+  \fill[muted] (0.75,6.35) circle (0.07);
+  \fill[muted] (1.20,6.10) circle (0.07);
+  \fill[muted] (0.20,5.65) circle (0.07);
+  \fill[muted] (0.70,5.80) circle (0.07);
+  \fill[muted] (1.25,5.60) circle (0.07);
+  \fill[muted] (0.35,5.10) circle (0.07);
+  \fill[muted] (0.85,5.20) circle (0.07);
+  \fill[muted] (1.30,5.05) circle (0.07);
+  \node[ink] at (0.80,4.55) {high-karma keys};
+  % the draw
+  \node[muted,font=\scriptsize\itshape] at (2.60,5.95) {drawn at random,};
+  \draw[muted,line width=0.8pt,->] (1.80,5.60) -- (3.60,5.60);
+  \node[muted,font=\scriptsize\itshape] at (2.60,5.25) {anonymous};
+  % stage 2: five stewards, each with a bond and a sealed private ballot
+  \node[ink] at (4.85,6.90) {five stewards};
+  % seat 1, outcome A
+  \draw[bronze,line width=0.9pt] (3.95,6.30) circle (0.16);
+  \fill[bronze] (4.20,6.22) rectangle ++(0.16,0.16);
+  \node[ink,font=\footnotesize\ttfamily] at (4.53,6.30) {B};
+  \draw[muted,line width=0.6pt] (4.75,6.11) rectangle (5.75,6.49);
+  \fill[bronze] (4.95,6.30) circle (0.06);
+  \node[ink,font=\footnotesize\ttfamily] at (5.30,6.30) {A};
+  % seat 2, outcome A
+  \draw[bronze,line width=0.9pt] (3.95,5.75) circle (0.16);
+  \fill[bronze] (4.20,5.67) rectangle ++(0.16,0.16);
+  \node[ink,font=\footnotesize\ttfamily] at (4.53,5.75) {B};
+  \draw[muted,line width=0.6pt] (4.75,5.56) rectangle (5.75,5.94);
+  \fill[bronze] (4.95,5.75) circle (0.06);
+  \node[ink,font=\footnotesize\ttfamily] at (5.30,5.75) {A};
+  % seat 3, outcome A
+  \draw[bronze,line width=0.9pt] (3.95,5.20) circle (0.16);
+  \fill[bronze] (4.20,5.12) rectangle ++(0.16,0.16);
+  \node[ink,font=\footnotesize\ttfamily] at (4.53,5.20) {B};
+  \draw[muted,line width=0.6pt] (4.75,5.01) rectangle (5.75,5.39);
+  \fill[bronze] (4.95,5.20) circle (0.06);
+  \node[ink,font=\footnotesize\ttfamily] at (5.30,5.20) {A};
+  % seat 4, outcome B
+  \draw[bronze,line width=0.9pt] (3.95,4.65) circle (0.16);
+  \fill[bronze] (4.20,4.57) rectangle ++(0.16,0.16);
+  \node[ink,font=\footnotesize\ttfamily] at (4.53,4.65) {B};
+  \draw[muted,line width=0.6pt] (4.75,4.46) rectangle (5.75,4.84);
+  \fill[bronze] (4.95,4.65) circle (0.06);
+  \node[muted,font=\footnotesize\ttfamily] at (5.30,4.65) {B};
+  % seat 5, outcome B
+  \draw[bronze,line width=0.9pt] (3.95,4.10) circle (0.16);
+  \fill[bronze] (4.20,4.02) rectangle ++(0.16,0.16);
+  \node[ink,font=\footnotesize\ttfamily] at (4.53,4.10) {B};
+  \draw[muted,line width=0.6pt] (4.75,3.91) rectangle (5.75,4.29);
+  \fill[bronze] (4.95,4.10) circle (0.06);
+  \node[muted,font=\footnotesize\ttfamily] at (5.30,4.10) {B};
+  % stage 3: the tally and the verdict
+  \draw[muted,line width=0.6pt] (5.85,6.55) -- (5.95,6.55) -- (5.95,3.85) -- (5.85,3.85);
+  \draw[muted,line width=0.8pt,->] (5.95,5.20) -- (6.55,5.20);
+  \node[muted,font=\scriptsize\itshape,anchor=west] at (6.70,5.60) {tally};
+  \node[ink,font=\footnotesize\ttfamily,anchor=west] at (6.70,5.20) {3 A / 2 B};
+  \draw[muted,line width=0.8pt,->] (8.55,5.20) -- (9.15,5.20);
+  \node[ink,anchor=west] at (9.30,5.38) {verdict: A};
+  \node[muted,font=\scriptsize\itshape,anchor=west] at (9.30,5.02) {final};
+  % what the ballot is
+  \node[muted,font=\scriptsize\itshape] at (5.40,3.45)
+    {each privately selects one of the outcomes agreed before the dealing,};
+  \node[muted,font=\scriptsize\itshape] at (5.40,3.12) {before a block-time deadline};
+  \draw[muted,line width=0.3pt,opacity=0.5] (0.00,2.85) -- (11.00,2.85);
+  % settlement: the forfeited bonds and the fee pay the majority
+  \node[muted,font=\scriptsize\itshape,anchor=west] at (0.05,2.60) {once the verdict is final};
+  \node[ink,anchor=west] at (0.05,2.20) {the 2 who missed:};
+  \fill[bronze] (0.15,1.62) rectangle ++(0.20,0.20);
+  \node[ink,font=\footnotesize\ttfamily,anchor=west] at (0.45,1.72) {B};
+  \fill[bronze] (0.85,1.62) rectangle ++(0.20,0.20);
+  \node[ink,font=\footnotesize\ttfamily,anchor=west] at (1.15,1.72) {B};
+  \node[muted,font=\scriptsize\itshape,anchor=west] at (0.05,1.10) {bonds forfeited};
+  \draw[bronze,line width=0.9pt,->] (1.55,1.72) -- (2.85,1.72);
+  \draw[bronze,line width=0.9pt,->] (4.20,2.62) -- (4.20,2.32);
+  \node[muted,font=\scriptsize\itshape,anchor=west] at (4.35,2.60) {fee posted by the parties};
+  \draw[muted,line width=0.6pt] (2.95,1.15) rectangle (5.45,2.25);
+  \node[ink] at (4.20,1.92) {settlement pool};
+  \node[ink,font=\footnotesize\ttfamily] at (4.20,1.50) {2 x B + fee};
+  \draw[bronze,line width=0.9pt,->] (5.55,2.06) -- (6.15,2.06);
+  \draw[bronze,line width=0.9pt,->] (5.55,1.70) -- (6.15,1.70);
+  \draw[bronze,line width=0.9pt,->] (5.55,1.34) -- (6.15,1.34);
+  \draw[bronze,line width=0.9pt] (6.37,2.06) circle (0.15);
+  \draw[bronze,line width=0.9pt] (6.37,1.70) circle (0.15);
+  \draw[bronze,line width=0.9pt] (6.37,1.34) circle (0.15);
+  \draw[muted,line width=0.6pt] (6.60,2.23) -- (6.70,2.23) -- (6.70,1.17) -- (6.60,1.17);
+  \node[ink,anchor=west] at (6.90,1.90) {the 3 who matched:};
+  \node[ink,anchor=west] at (6.90,1.50) {bond returned + prize};
+  \node[bronze,font=\scriptsize] at (5.50,0.40)
+    {the careless pay the careful; the protocol holds nothing};
+\end{tikzpicture}

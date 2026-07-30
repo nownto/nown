@@ -1,0 +1,103 @@
+<svg viewBox="0 0 680 400" role="img" aria-label="A dealing locks both deposits in a 2-of-2 escrow with outcomes pre-signed; an oracle rules; the three possible results return the deposits or move them per the ruled outcome, add karma to each key ruled correct, and write a permanent mark and deduction on a key ruled incorrect." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <style>
+    .k{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.6 }
+    .kl{ font-family:var(--mono,monospace); font-size:15px; fill:var(--ink,#1b1a16); font-weight:600 }
+    .dl{ font-family:var(--mono,monospace); font-size:15px; fill:var(--ink,#1b1a16) }
+    .lbl{ font-family:var(--serif,Georgia,serif); font-size:15px; fill:var(--ink,#1b1a16) }
+    .ann{ font-family:var(--serif,Georgia,serif); font-size:13px; fill:var(--ink-3,#726c60); font-style:italic }
+    .note{ font-family:var(--serif,Georgia,serif); font-size:13px; fill:var(--ink,#1b1a16) }
+    .cap{ font-family:var(--serif,Georgia,serif); font-size:14px; fill:var(--bronze,#9c7635) }
+    .esc{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.3 }
+    .flow{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.5 }
+    .arr{ fill:var(--ink-3,#726c60) }
+    .pay{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:1.8 }
+    .arrb{ fill:var(--bronze,#9c7635) }
+    .b{ fill:var(--bronze,#9c7635) }
+    .m{ fill:var(--ink-3,#726c60) }
+    .up{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:2.4 }
+    .dn{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:2.4 }
+  </style>
+
+  <!-- phase titles -->
+  <text class="cap" x="92" y="26" text-anchor="middle">the dealing opens</text>
+  <text class="cap" x="262" y="26" text-anchor="middle">the oracle rules</text>
+  <text class="cap" x="505" y="26" text-anchor="middle">one of three results</text>
+
+  <!-- phase 1: keys A and B lock deposits in a 2-of-2 escrow -->
+  <circle class="k" cx="92" cy="64" r="17"/>
+  <text class="kl" x="92" y="69" text-anchor="middle">A</text>
+  <path class="flow" d="M92,83 L92,108"/><polygon class="arr" points="92,116 87,106 97,106"/>
+  <rect class="esc" x="22" y="122" width="140" height="74" rx="4"/>
+  <text class="lbl" x="92" y="142" text-anchor="middle">2-of-2 escrow</text>
+  <rect class="b" x="38" y="152" width="12" height="12"/>
+  <text class="dl" x="58" y="163">deposit A</text>
+  <rect class="b" x="38" y="172" width="12" height="12"/>
+  <text class="dl" x="58" y="183">deposit B</text>
+  <circle class="k" cx="92" cy="248" r="17"/>
+  <text class="kl" x="92" y="253" text-anchor="middle">B</text>
+  <path class="flow" d="M92,229 L92,208"/><polygon class="arr" points="92,200 87,210 97,210"/>
+  <text class="ann" x="92" y="290" text-anchor="middle">outcomes fixed and pre-signed;</text>
+  <text class="ann" x="92" y="308" text-anchor="middle">deposits locked</text>
+
+  <!-- phase 2: the oracle -->
+  <path class="flow" d="M162,159 L232,159"/><polygon class="arr" points="240,159 230,154 230,164"/>
+  <polygon class="k" points="262,139 282,159 262,179 242,159"/>
+  <text class="ann" x="262" y="64" text-anchor="middle">attestation, a reading of</text>
+  <text class="ann" x="262" y="82" text-anchor="middle">karma, or a quorum</text>
+
+  <!-- fan to the three results -->
+  <path class="flow" d="M262,139 L262,96 L314,96"/><polygon class="arr" points="322,96 312,91 312,101"/>
+  <path class="flow" d="M282,159 L296,159 L296,192 L314,192"/><polygon class="arr" points="322,192 312,187 312,197"/>
+  <path class="flow" d="M262,179 L262,288 L314,288"/><polygon class="arr" points="322,288 312,283 312,293"/>
+
+  <!-- result 1: A and B correct -->
+  <text class="lbl" x="340" y="90">A and B correct</text>
+  <text class="ann" x="340" y="112">deposits return</text>
+  <rect class="esc" x="508" y="82" width="32" height="28" rx="3"/>
+  <rect class="b" x="519" y="85" width="9" height="9"/>
+  <rect class="b" x="519" y="98" width="9" height="9"/>
+  <path class="pay" d="M544,90 L556,90"/><polygon class="arrb" points="564,90 554,85 554,95"/>
+  <path class="pay" d="M544,102 L556,102"/><polygon class="arrb" points="564,102 554,97 554,107"/>
+  <circle class="k" cx="584" cy="96" r="13"/>
+  <text class="kl" x="584" y="101" text-anchor="middle">A</text>
+  <path class="up" d="M604,105 L604,93"/><polygon class="b" points="604,85 598,95 610,95"/>
+  <circle class="k" cx="626" cy="96" r="13"/>
+  <text class="kl" x="626" y="101" text-anchor="middle">B</text>
+  <path class="up" d="M648,105 L648,93"/><polygon class="b" points="648,85 642,95 654,95"/>
+
+  <!-- result 2: A correct, B incorrect -->
+  <text class="lbl" x="340" y="186">A correct, B incorrect</text>
+  <text class="ann" x="340" y="206">deposits move per</text>
+  <text class="ann" x="340" y="222">the ruled outcome</text>
+  <rect class="esc" x="508" y="178" width="32" height="28" rx="3"/>
+  <rect class="b" x="519" y="181" width="9" height="9"/>
+  <rect class="b" x="519" y="194" width="9" height="9"/>
+  <path class="pay" d="M544,192 L556,192"/><polygon class="arrb" points="564,192 554,187 554,197"/>
+  <circle class="k" cx="584" cy="192" r="13"/>
+  <text class="kl" x="584" y="197" text-anchor="middle">A</text>
+  <path class="up" d="M604,201 L604,189"/><polygon class="b" points="604,181 598,191 610,191"/>
+  <circle class="k" cx="626" cy="192" r="13"/>
+  <text class="kl" x="626" y="197" text-anchor="middle">B</text>
+  <path class="dn" d="M648,183 L648,195"/><polygon class="m" points="648,203 642,193 654,193"/>
+  <text class="note" x="626" y="226" text-anchor="middle">permanent mark</text>
+
+  <!-- result 3: A incorrect, B correct -->
+  <text class="lbl" x="340" y="282">A incorrect, B correct</text>
+  <text class="ann" x="340" y="302">deposits move per</text>
+  <text class="ann" x="340" y="318">the ruled outcome</text>
+  <rect class="esc" x="508" y="274" width="32" height="28" rx="3"/>
+  <rect class="b" x="519" y="277" width="9" height="9"/>
+  <rect class="b" x="519" y="290" width="9" height="9"/>
+  <path class="pay" d="M544,288 L556,288"/><polygon class="arrb" points="564,288 554,283 554,293"/>
+  <circle class="k" cx="584" cy="288" r="13"/>
+  <text class="kl" x="584" y="293" text-anchor="middle">A</text>
+  <path class="dn" d="M604,279 L604,291"/><polygon class="m" points="604,299 598,289 610,289"/>
+  <text class="note" x="584" y="322" text-anchor="middle">permanent mark</text>
+  <circle class="k" cx="626" cy="288" r="13"/>
+  <text class="kl" x="626" y="293" text-anchor="middle">B</text>
+  <path class="up" d="M648,297 L648,285"/><polygon class="b" points="648,277 642,287 654,287"/>
+
+  <!-- the law of the record -->
+  <text class="ann" x="340" y="366" text-anchor="middle">karma is never escrowed: the record adds to a key ruled correct</text>
+  <text class="ann" x="340" y="384" text-anchor="middle">and deducts from a key ruled incorrect</text>
+</svg>

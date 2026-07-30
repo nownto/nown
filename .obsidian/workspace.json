@@ -1,0 +1,204 @@
+{
+  "main": {
+    "id": "8d75b7a069902066",
+    "type": "split",
+    "children": [
+      {
+        "id": "43673a28894ae3b1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "dc84180e8743b982",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "3d2c4c16d1a193f8",
+    "type": "split",
+    "children": [
+      {
+        "id": "04554eb2cad69c6a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ebac573103fc727c",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "8edc20d82dc21ee2",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "617b0dd90edc1bb7",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "3b351d7c2923dcb7",
+    "type": "split",
+    "children": [
+      {
+        "id": "18a0352fbae737a3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ea2ff0c0bba8bab6",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "166fc80a49129a94",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "10ec2cf64df8d1e3",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "d5c76c0f919665b5",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "07d2c0ca5ee94b9e",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "dc84180e8743b982",
+  "lastOpenFiles": [
+    "wiki/seal-slug.md",
+    "wiki/pulse-clock.md",
+    "wiki/voting.md",
+    "EDITORIAL-WP.md",
+    "figures/quorum-draw.svg.tmp.66823.16454269efbd",
+    "wiki/pretty-good-trust.md",
+    "wiki/application-layer.md",
+    "wiki/node.md",
+    "wiki/block-time.md",
+    "wiki/seal.md",
+    "wiki/oracle.md",
+    "wiki/dealing.md",
+    "wiki/karma-dot.md",
+    "wiki/the-record.md",
+    "wiki/key.md",
+    "wiki/nown.md",
+    "legacy/wiki-superseded/sealed-tally.md",
+    "legacy/wiki-superseded/nameless-settlement.md",
+    "legacy/wiki-superseded/long-stop-ladder.md",
+    "legacy/wiki-superseded/correlated-error-slashing.md",
+    "legacy/wiki-superseded",
+    "ARCHITECTURE.md"
+  ]
+}

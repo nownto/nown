@@ -1,0 +1,72 @@
+\begin{tikzpicture}[>=Latex,font=\footnotesize,
+  key/.style={draw=ink,text=ink,circle,line width=1pt,minimum size=0.5cm,inner sep=0pt,font=\footnotesize\ttfamily}]
+  % phase titles
+  \node[bronze] at (1.56,6.36) {the dealing opens};
+  \node[bronze] at (4.45,6.36) {the oracle rules};
+  \node[bronze] at (8.58,6.36) {one of three results};
+  % phase 1: keys A and B lock deposits in a 2-of-2 escrow
+  \node[key] at (1.56,5.71) {A};
+  \draw[muted,line width=0.8pt,->] (1.56,5.44) -- (1.56,4.80);
+  \draw[muted,line width=0.6pt] (0.37,3.47) rectangle (2.75,4.73);
+  \node[ink] at (1.56,4.45) {2-of-2 escrow};
+  \fill[bronze] (0.62,4.02) rectangle ++(0.20,0.20);
+  \node[ink,font=\footnotesize\ttfamily,anchor=west] at (0.95,4.12) {deposit A};
+  \fill[bronze] (0.62,3.68) rectangle ++(0.20,0.20);
+  \node[ink,font=\footnotesize\ttfamily,anchor=west] at (0.95,3.78) {deposit B};
+  \node[key] at (1.56,2.58) {B};
+  \draw[muted,line width=0.8pt,->] (1.56,2.85) -- (1.56,3.40);
+  \node[muted,font=\scriptsize\itshape] at (2.00,1.90) {outcomes fixed and pre-signed;};
+  \node[muted,font=\scriptsize\itshape] at (2.00,1.60) {deposits locked};
+  % phase 2: the oracle
+  \draw[muted,line width=0.8pt,->] (2.75,4.10) -- (4.12,4.10);
+  \node[draw=ink,line width=1pt,rectangle,rotate=45,minimum size=0.26cm,inner sep=0pt] at (4.45,4.10) {};
+  \node[muted,font=\scriptsize\itshape] at (4.10,5.71) {attestation, a reading of};
+  \node[muted,font=\scriptsize\itshape] at (4.10,5.41) {karma, or a quorum};
+  % fan to the three results
+  \draw[muted,line width=0.8pt,->] (4.45,4.28) -- (4.45,5.17) -- (5.42,5.17);
+  \draw[muted,line width=0.8pt,->] (4.63,4.10) -- (5.03,4.10) -- (5.03,3.54) -- (5.42,3.54);
+  \draw[muted,line width=0.8pt,->] (4.45,3.92) -- (4.45,1.90) -- (5.42,1.90);
+  % result 1: A and B correct
+  \node[ink,anchor=west] at (5.55,5.28) {A and B correct};
+  \node[muted,font=\scriptsize\itshape,anchor=west] at (5.55,4.90) {deposits return};
+  \draw[muted,line width=0.6pt] (8.64,4.93) rectangle (9.18,5.41);
+  \fill[bronze] (8.83,5.20) rectangle ++(0.16,0.16);
+  \fill[bronze] (8.83,4.98) rectangle ++(0.16,0.16);
+  \draw[bronze,line width=0.9pt,->] (9.25,5.27) -- (9.62,5.27);
+  \draw[bronze,line width=0.9pt,->] (9.25,5.07) -- (9.62,5.07);
+  \node[key] at (9.93,5.17) {A};
+  \draw[bronze,line width=1pt,->] (10.30,5.00) -- (10.30,5.36);
+  \node[key] at (10.70,5.17) {B};
+  \draw[bronze,line width=1pt,->] (11.07,5.00) -- (11.07,5.36);
+  % result 2: A correct, B incorrect
+  \node[ink,anchor=west] at (5.55,3.65) {A correct, B incorrect};
+  \node[muted,font=\scriptsize\itshape,anchor=west] at (5.55,3.30) {deposits move per};
+  \node[muted,font=\scriptsize\itshape,anchor=west] at (5.55,3.02) {the ruled outcome};
+  \draw[muted,line width=0.6pt] (8.64,3.30) rectangle (9.18,3.78);
+  \fill[bronze] (8.83,3.57) rectangle ++(0.16,0.16);
+  \fill[bronze] (8.83,3.35) rectangle ++(0.16,0.16);
+  \draw[bronze,line width=0.9pt,->] (9.25,3.54) -- (9.62,3.54);
+  \node[key] at (9.93,3.54) {A};
+  \draw[bronze,line width=1pt,->] (10.30,3.37) -- (10.30,3.73);
+  \node[key] at (10.70,3.54) {B};
+  \draw[muted,line width=1pt,->] (11.07,3.71) -- (11.07,3.35);
+  \node[ink,font=\scriptsize] at (10.70,3.00) {permanent mark};
+  % result 3: A incorrect, B correct
+  \node[ink,anchor=west] at (5.55,2.01) {A incorrect, B correct};
+  \node[muted,font=\scriptsize\itshape,anchor=west] at (5.55,1.66) {deposits move per};
+  \node[muted,font=\scriptsize\itshape,anchor=west] at (5.55,1.38) {the ruled outcome};
+  \draw[muted,line width=0.6pt] (8.64,1.66) rectangle (9.18,2.14);
+  \fill[bronze] (8.83,1.93) rectangle ++(0.16,0.16);
+  \fill[bronze] (8.83,1.71) rectangle ++(0.16,0.16);
+  \draw[bronze,line width=0.9pt,->] (9.25,1.90) -- (9.62,1.90);
+  \node[key] at (9.93,1.90) {A};
+  \draw[muted,line width=1pt,->] (10.30,2.07) -- (10.30,1.71);
+  \node[ink,font=\scriptsize] at (9.93,1.36) {permanent mark};
+  \node[key] at (10.70,1.90) {B};
+  \draw[bronze,line width=1pt,->] (11.07,1.73) -- (11.07,2.09);
+  % the law of the record
+  \node[muted,font=\scriptsize\itshape] at (5.78,0.55)
+    {karma is never escrowed: the record adds to a key ruled correct};
+  \node[muted,font=\scriptsize\itshape] at (5.78,0.25)
+    {and deducts from a key ruled incorrect};
+\end{tikzpicture}

@@ -1,0 +1,4 @@
+.DS_Store
+
+# per-session Claude worktrees (workspace worktree law 2026-07-30)
+.claude/worktrees/

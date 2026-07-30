@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nown &middot; the article</title>
+<link rel="canonical" href="https://nown.to/nown-article.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nown.to/nown-article.html">
+<meta property="og:title" content="Nown · whitepaper">
+<meta property="og:description" content="A peer-to-peer protocol for portable trust between strangers. Public domain (the Unlicense).">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nown.to/nown-og.png">
+<meta property="og:image:width" content="1956">
+<meta property="og:image:height" content="1016">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Nown: a protocol for portable trust between strangers. Karma is a reputation you build by dealing well and carry under a key no one can revoke, read from one public record that no company owns. Public domain (the Unlicense).">
+<style>
+/* ============ Nown whitepaper · ink and minted bronze on laid paper ============ */
+:root{
+  --paper:#ece7dd; --paper-2:#f3efe6; --paper-3:#e3ddd0;
+  --ink:#1b1a16; --ink-2:#46423a; --ink-3:#726c60;
+  --rule:#d6cfc1; --rule-2:#c4bcac;
+  --bronze:#825f27; --bronze-2:#9c7635; --bronze-tint:rgba(130,95,39,.10);
+  --sel:rgba(130,95,39,.16);
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L","Sitka Text",Charter,Cambria,Georgia,serif;
+  --mono:"SFMono-Regular","SF Mono","JetBrains Mono","IBM Plex Mono",Menlo,"Roboto Mono",Consolas,"Liberation Mono",monospace;
+  --measure:38rem;
+  --dim:var(--ink-3); --mut:var(--ink-2);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14130e; --paper-2:#1c1a13; --paper-3:#100f0b;
+    --ink:#e7e1d1; --ink-2:#b4ad9b; --ink-3:#867f6d;
+    --rule:#2b2820; --rule-2:#3a3427;
+    --bronze:#c79b50; --bronze-2:#dcb96f; --bronze-tint:rgba(199,155,80,.13);
+    --sel:rgba(199,155,80,.20);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#ece7dd; --paper-2:#f3efe6; --paper-3:#e3ddd0;
+  --ink:#1b1a16; --ink-2:#46423a; --ink-3:#726c60;
+  --rule:#d6cfc1; --rule-2:#c4bcac;
+  --bronze:#825f27; --bronze-2:#9c7635; --bronze-tint:rgba(130,95,39,.10); --sel:rgba(130,95,39,.16);
+}
+:root[data-theme="dark"]{
+  --paper:#14130e; --paper-2:#1c1a13; --paper-3:#100f0b;
+  --ink:#e7e1d1; --ink-2:#b4ad9b; --ink-3:#867f6d;
+  --rule:#2b2820; --rule-2:#3a3427;
+  --bronze:#c79b50; --bronze-2:#dcb96f; --bronze-tint:rgba(199,155,80,.13); --sel:rgba(199,155,80,.20);
+}
+
+/* ---- reader typography controls (features ported from the classic reader) ----
+   Driven by data-* attributes + --font-scale on :root, wired by the reader script,
+   persisted to localStorage. Furniture stays mono; only reading type responds. */
+:root{
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;
+  --font-scale:1;
+}
+:root[data-reader-font="sans"]{ --serif:var(--sans) }
+:root[data-reader-measure="narrow"]{ --measure:32rem }
+:root[data-reader-measure="wide"]{ --measure:46rem }
+:root[data-reader-justify="1"] main p{ text-align:justify; -webkit-hyphens:auto; hyphens:auto }
+
+*{box-sizing:border-box}
+html{ -webkit-text-size-adjust:100% }
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:calc(1.19rem * var(--font-scale,1)); line-height:1.62;
+  font-feature-settings:"kern" 1,"liga" 1,"onum" 1; text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{ background:var(--sel) }
+a{ color:var(--bronze); text-decoration:none; text-underline-offset:.14em; text-decoration-thickness:.045em }
+a:hover{ color:var(--bronze-2); text-decoration:underline }
+:focus-visible{ outline:2px solid var(--bronze); outline-offset:3px; border-radius:2px }
+
+#progress{ position:fixed; inset:0 auto auto 0; height:2px; width:0; background:var(--bronze); z-index:60; transition:width .08s linear }
+@media (prefers-reduced-motion: reduce){ #progress{transition:none} }
+.topbar{
+  position:fixed; top:0; left:0; right:0; height:46px; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 clamp(14px,3vw,26px);
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter:saturate(1.1) blur(8px); -webkit-backdrop-filter:saturate(1.1) blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.brand{ display:flex; align-items:center; gap:.55em; font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2); white-space:nowrap }
+.brand a{ color:var(--ink-2); text-decoration:none }
+.brand a:hover{ color:var(--ink) }
+.brand a.bcur{ color:var(--ink); font-weight:600 }
+.bdot{ opacity:.45 }
+@media (max-width:620px){
+  .btn .blab{ display:none }
+  .btn{ padding:7px 8px }
+  .tb-r{ gap:4px }
+  .brand{ font-size:.58rem; letter-spacing:.05em; gap:.3em }
+  /* the typeset PDF / print control is dropped on phones: the HTML is the mobile read.
+     keeps the topbar from crowding the NOWN / Whitepaper / Article / GitHub nav. */
+  #pdfBtn, #printBtn{ display:none }
+}
+@media (max-width:440px){
+  .brand{ font-size:.5rem; letter-spacing:.02em; gap:.22em }
+  .tb-r{ gap:3px }
+  .btn{ padding:6px 7px }
+}
+.tb-r{ display:flex; align-items:center; gap:6px }
+.btn{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-2); background:transparent; border:1px solid var(--rule-2); border-radius:999px;
+  padding:6px 11px; cursor:pointer; line-height:1; display:inline-flex; align-items:center; gap:7px; text-decoration:none;
+}
+.btn:hover{ color:var(--ink); border-color:var(--bronze); text-decoration:none }
+.btn svg{ width:13px; height:13px; display:block }
+#tocToggle{ display:none }
+
+.wrap{
+  display:grid; grid-template-columns:minmax(210px,244px) minmax(0,var(--measure));
+  justify-content:center; gap:0; padding:46px 0 0;
+}
+.toc{
+  position:sticky; top:46px; align-self:start; height:calc(100vh - 46px);
+  padding:44px 26px 40px 22px; overflow-y:auto;
+  border-right:1px solid var(--rule);
+  box-shadow:inset -13px 0 16px -15px color-mix(in srgb, var(--dim) 45%, transparent);
+  scrollbar-gutter:stable; scrollbar-width:thin; scrollbar-color:transparent transparent;
+}
+.toc:hover,.toc:focus-within{ scrollbar-color:color-mix(in srgb, var(--dim) 60%, transparent) transparent }
+.toc::-webkit-scrollbar{ width:12px; background:transparent }
+.toc::-webkit-scrollbar-track,.toc::-webkit-scrollbar-corner{ background:transparent; border:0 }
+.toc::-webkit-scrollbar-button{ width:0; height:0; display:none }
+.toc::-webkit-scrollbar-thumb{ background-color:transparent; background-clip:padding-box; border:3px solid transparent; border-radius:999px; min-height:40px }
+.toc:hover::-webkit-scrollbar-thumb,.toc:focus-within::-webkit-scrollbar-thumb{ background-color:color-mix(in srgb, var(--dim) 60%, transparent) }
+@media (hover:none){ .toc{ scrollbar-width:auto; scrollbar-color:auto } .toc::-webkit-scrollbar{ width:0 } }
+
+.toc .lbl{ font-family:var(--mono); font-size:.62rem; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin:0 0 14px }
+.toc ol{ list-style:none; margin:0; padding:0 }
+.toc li{ margin:0 }
+.toc a{
+  display:flex; gap:9px; align-items:baseline;
+  font-family:var(--serif); font-size:.86rem; line-height:1.32; color:var(--ink-2);
+  padding:4.5px 8px 4.5px 10px; border-left:2px solid transparent; border-radius:0 3px 3px 0;
+}
+.toc a .n{ font-family:var(--mono); font-size:.66rem; color:var(--ink-3); min-width:1.5em; text-align:right; flex:none; padding-top:.12em }
+.toc a:hover{ color:var(--ink); background:var(--bronze-tint); text-decoration:none }
+.toc a.active{ color:var(--ink); border-left-color:var(--bronze) }
+.toc a.active .n{ color:var(--bronze) }
+.toc .sep{ height:1px; background:var(--rule); margin:12px 8px }
+
+main{ padding:0 clamp(18px,4vw,58px) 8rem; min-width:0 }
+section{ scroll-margin-top:70px }
+p{ margin:0 0 1.05em; hanging-punctuation:first }
+main :is(p,li){ max-width:var(--measure) }
+strong{ font-weight:640 }
+em{ font-style:italic }
+
+.title{ padding:clamp(3rem,9vh,6rem) 0 2.4rem; border-bottom:1px solid var(--rule) }
+.eyebrow{ font-family:var(--mono); font-size:.72rem; letter-spacing:.32em; text-transform:uppercase; color:var(--bronze); margin:0 0 1.3rem }
+h1.name{
+  font-family:var(--serif); font-weight:600; font-size:clamp(3.4rem,11vw,6.2rem);
+  line-height:.94; letter-spacing:-.015em; margin:0; text-wrap:balance;
+}
+.subtitle{ font-family:var(--serif); font-size:clamp(1.15rem,3vw,1.5rem); color:var(--ink-2); margin:.7rem 0 0; font-style:italic; text-wrap:balance }
+.thesis{
+  font-family:var(--serif); font-size:clamp(1.35rem,3.4vw,1.9rem); line-height:1.32;
+  margin:2.2rem 0 0; max-width:33rem; text-wrap:balance; color:var(--ink);
+}
+.thesis b{ font-weight:600; color:var(--bronze); font-style:normal }
+.meta{ display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; margin:2.3rem 0 0; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; color:var(--ink-3); text-transform:uppercase }
+.meta .dot{ color:var(--bronze) }
+.colophon{ display:flex; align-items:center; gap:16px; margin:2.1rem 0 0 }
+.colophon .mark{ flex:none }
+.colophon .cx{ font-family:var(--mono); font-size:.7rem; line-height:1.6; color:var(--ink-3); letter-spacing:.04em }
+.colophon .cx b{ color:var(--ink-2); letter-spacing:.18em; text-transform:uppercase; font-weight:600 }
+
+h2.sec{ display:flex; align-items:baseline; gap:.7em; font-family:var(--serif); font-weight:600; font-size:clamp(1.5rem,3.6vw,2.05rem); line-height:1.14; letter-spacing:-.01em; margin:3.4rem 0 1.1rem; text-wrap:balance }
+h2.sec .num{ font-family:var(--mono); font-size:.8rem; font-weight:500; color:var(--bronze); letter-spacing:.02em; flex:none; padding-top:.15em; min-width:2ch }
+
+.abstract{ margin:2.6rem 0 0 }
+.abstract .lbl{ font-family:var(--mono); font-size:.68rem; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin:0 0 .9rem }
+.abstract p{ font-size:calc(1.06rem * var(--font-scale,1)); line-height:1.6; color:var(--ink-2); max-width:var(--measure) }
+
+blockquote.epigraph{ margin:1.6rem 0; padding:.2rem 0 .2rem 1.4rem; border-left:3px solid var(--bronze); color:var(--ink-2); font-style:italic; max-width:var(--measure) }
+blockquote.epigraph p{ margin:0 }
+
+.term{ border-bottom:1px dotted var(--bronze); cursor:help; color:inherit; position:relative }
+.term:focus-visible{ outline:2px solid var(--bronze); outline-offset:2px }
+.term::after{
+  content:attr(data-def); position:absolute; left:50%; bottom:calc(100% + 10px); transform:translateX(-50%) translateY(4px);
+  width:max-content; max-width:280px; background:var(--paper-2); color:var(--ink-2);
+  border:1px solid var(--rule-2); border-radius:7px; padding:9px 12px;
+  font-family:var(--serif); font-style:normal; font-size:.82rem; line-height:1.42; letter-spacing:0;
+  box-shadow:0 8px 30px -12px rgba(0,0,0,.35); opacity:0; visibility:hidden; transition:opacity .16s ease, transform .16s ease;
+  z-index:40; pointer-events:none; text-align:left; hyphens:none;
+}
+.term::before{ content:""; position:absolute; left:50%; bottom:calc(100% + 4px); transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--rule-2); opacity:0; visibility:hidden; transition:opacity .16s ease; z-index:41 }
+.term:hover::after,.term:focus-visible::after{ opacity:1; visibility:visible; transform:translateX(-50%) translateY(0) }
+.term:hover::before,.term:focus-visible::before{ opacity:1; visibility:visible }
+@media (prefers-reduced-motion: reduce){ .term::after{transition:none} }
+
+.keystone{
+  margin:2rem 0; padding:1.3rem 1.5rem; background:var(--paper-2);
+  border:1px solid var(--rule); border-left:3px solid var(--bronze); border-radius:0 8px 8px 0;
+}
+.keystone .lbl{ font-family:var(--mono); font-size:.64rem; letter-spacing:.24em; text-transform:uppercase; color:var(--bronze); margin:0 0 .55rem }
+.keystone p{ margin:0; font-size:calc(1.02rem * var(--font-scale,1)); line-height:1.55; color:var(--ink-2) }
+
+figure{ margin:2.2rem 0; padding:0 }
+figure svg{ display:block; width:100%; height:auto; max-width:100% }
+figcaption{ font-family:var(--mono); font-size:.68rem; letter-spacing:.04em; color:var(--ink-3); margin-top:.85rem; text-align:center; line-height:1.5 }
+.fig-frame{ border:1px solid var(--rule); border-radius:10px; padding:1.6rem 1.4rem 1.2rem; background:var(--paper-2); overflow-x:auto }
+
+.refs h2{ margin-bottom:1.4rem }
+.reflist{ display:grid; gap:1.1rem }
+.refrow{ display:grid; gap:.2rem }
+.refrow .theme{ font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--bronze) }
+.refrow .src{ font-size:calc(.92rem * var(--font-scale,1)); line-height:1.5; color:var(--ink-2) }
+
+footer{ border-top:1px solid var(--rule); margin-top:4rem; padding:2.4rem clamp(18px,4vw,58px) 4rem; text-align:center }
+footer .line{ font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; color:var(--ink-3); line-height:1.9 }
+footer a{ color:var(--ink-3); text-decoration:none }
+footer a:hover{ color:var(--ink) }
+footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-2); margin-top:1.2rem }
+
+@media (max-width: 940px){
+  #tocToggle{ display:inline-flex }
+  .wrap{ grid-template-columns:minmax(0,var(--measure)); justify-content:center; padding-top:46px }
+  .toc{
+    position:fixed; top:46px; left:0; right:0; height:auto; max-height:70vh; z-index:45;
+    padding:20px clamp(16px,5vw,30px) 26px; background:var(--paper);
+    border-right:0; border-bottom:1px solid var(--rule); box-shadow:0 20px 40px -24px rgba(0,0,0,.4);
+    transform:translateY(-8px); opacity:0; visibility:hidden; transition:opacity .2s ease, transform .2s ease;
+  }
+  .toc.open{ opacity:1; visibility:visible; transform:none }
+  @media (prefers-reduced-motion: reduce){ .toc{transition:none} }
+  main{ padding-left:clamp(16px,5vw,30px); padding-right:clamp(16px,5vw,30px) }
+}
+@media (max-width: 520px){
+  body{ font-size:calc(1.1rem * var(--font-scale,1)) }
+  :root,:root[data-reader-measure]{ --measure:100% }
+  h1.name{ font-size:3.1rem }
+  .meta{ font-size:.66rem }
+}
+
+/* ---- Aa reading-settings popover (Nown-styled, opened from the topbar) ---- */
+#rdPop{
+  position:fixed; top:52px; right:clamp(14px,3vw,26px); z-index:55;
+  width:min(300px, calc(100vw - 24px));
+  background:var(--paper-2); border:1px solid var(--rule-2); border-radius:12px;
+  padding:14px 15px 15px;
+  box-shadow:0 18px 48px -18px color-mix(in srgb, var(--ink) 55%, transparent);
+}
+#rdPop[hidden]{ display:none }
+.rdrow{ display:flex; align-items:center; gap:10px; margin:0 0 11px }
+.rdrow:last-child{ margin-bottom:0 }
+.rdlbl{ flex:none; width:3.6rem; font-family:var(--mono); font-size:.6rem; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-3) }
+.rdgrp{ display:flex; gap:5px; flex-wrap:wrap; flex:1 }
+.rdb{
+  font-family:var(--mono); font-size:.64rem; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-2); background:var(--paper); border:1px solid var(--rule-2); border-radius:7px;
+  padding:6px 9px; cursor:pointer; line-height:1; min-width:34px; text-align:center;
+}
+.rdb:hover{ color:var(--ink); border-color:var(--bronze) }
+.rdb.on{ color:var(--bronze); border-color:var(--bronze); font-weight:600 }
+.rdb:focus-visible{ outline:2px solid var(--bronze); outline-offset:2px }
+#rdSize{ min-width:3.4em; font-variant-numeric:tabular-nums }
+
+@media print{
+  :root{ --paper:#fff; --paper-2:#fff; --ink:#111; --ink-2:#333; --ink-3:#555; --rule:#ccc; --bronze:#6a4a1c }
+  .topbar,#progress,.toc,#tocToggle,#rdPop{ display:none !important }
+  .wrap{ display:block; padding:0 }
+  main{ padding:0; max-width:none }
+  body{ font-size:11pt; line-height:1.4 }
+  h2.sec{ break-after:avoid }
+  figure,.keystone,blockquote{ break-inside:avoid }
+  a{ color:inherit }
+  .title{ padding-top:0 }
+}
+@media (max-width:560px){ .brand{font-size:.55rem;letter-spacing:.04em;white-space:nowrap;overflow-x:auto} .brand .bdot{margin:0 .3em} }
+.math{ font-family:var(--mono); text-align:center; font-size:1rem; color:var(--ink); margin:1.1rem auto; letter-spacing:.02em }
+.subsec{ font-family:var(--serif); font-weight:600; font-size:1.16rem; color:var(--ink); margin:2.1rem 0 .3rem; letter-spacing:-.01em }
+.wpfig{ margin:2rem 0; }
+.carousel{ display:grid; grid-auto-flow:column; grid-auto-columns:min(330px,82%); gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; padding:.4rem .2rem 1.1rem; margin:1.6rem 0; scrollbar-width:thin; scrollbar-color:transparent transparent }
+.carousel:hover,.carousel:focus-within{ scrollbar-color:color-mix(in srgb,var(--rule-2) 60%,transparent) transparent }
+.carousel::-webkit-scrollbar{ height:10px; background:transparent }
+.carousel::-webkit-scrollbar-thumb{ background-color:transparent; background-clip:padding-box; border:3px solid transparent; border-radius:999px }
+.carousel:hover::-webkit-scrollbar-thumb{ background-color:color-mix(in srgb,var(--rule-2) 60%,transparent) }
+.card{ scroll-snap-align:start; border:1px solid var(--rule); border-radius:10px; background:var(--paper-2); padding:1.15rem 1.25rem; display:flex; flex-direction:column; gap:.45rem }
+.card h3{ font-family:var(--serif); font-size:1.06rem; font-weight:600; margin:0; color:var(--ink); letter-spacing:-.01em }
+.card p{ font-size:.92rem; line-height:1.52; color:var(--ink-2); margin:0; text-wrap:pretty }
+.wpfig .fig-frame svg{ display:block; width:100%; height:auto; max-width:560px; margin:0 auto }
+details.explore{ margin:1.6rem 0 0; border-top:1px solid var(--rule) }
+details.explore>summary{ cursor:pointer; list-style:none; display:flex; align-items:center; gap:.6rem; padding:.9rem .1rem; font-family:var(--mono); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--bronze); -webkit-tap-highlight-color:transparent }
+details.explore>summary::-webkit-details-marker{ display:none }
+details.explore>summary::after{ content:''; width:.46rem; height:.46rem; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-15%); transition:transform .2s ease }
+details.explore[open]>summary::after{ transform:rotate(225deg) translateY(-15%) }
+details.explore>.explore-body{ padding:.1rem 0 .5rem }
+</style>
+<style>
+/* preview figures: remap hardcoded inks to theme tokens */
+.fig-frame svg [fill="#1b1a16"], .lbimg svg [fill="#1b1a16"]{ fill:var(--ink) }   .fig-frame svg [stroke="#1b1a16"], .lbimg svg [stroke="#1b1a16"]{ stroke:var(--ink) }
+.fig-frame svg [fill="#726c60"], .lbimg svg [fill="#726c60"]{ fill:var(--ink-3) } .fig-frame svg [stroke="#726c60"], .lbimg svg [stroke="#726c60"]{ stroke:var(--ink-3) }
+.fig-frame svg [fill="#825f27"], .lbimg svg [fill="#825f27"]{ fill:var(--bronze) }.fig-frame svg [stroke="#825f27"], .lbimg svg [stroke="#825f27"]{ stroke:var(--bronze) }
+.fnw{position:relative;display:inline}.fnterm{font:inherit;color:inherit;background:none;border:0;padding:0 .04em;margin:0;cursor:pointer;border-radius:.16em;transition:background .1s ease}.fnterm .fnnum{font:600 .6em var(--mono,monospace);color:var(--bronze,#9c7635);vertical-align:super;line-height:0;margin-left:.04em;letter-spacing:0}.fnterm:hover,.fnw.on .fnterm{background:var(--sel,rgba(130,95,39,.22))}.fnterm:hover .fnnum,.fnw.on .fnterm .fnnum{color:var(--bronze-2,#dcb96f)}.fnterm:focus-visible{outline:2px solid var(--bronze,#9c7635);outline-offset:1px}
+.fnpop{display:none}.fnpop.on{display:block;position:fixed;z-index:200;width:min(23rem,86vw);max-height:42vh;overflow-y:auto;font:400 .86rem/1.55 var(--serif,Georgia,serif);text-align:left;letter-spacing:0;color:var(--ink);background:var(--paper-2,#f3efe6);border:1px solid var(--rule-2,#c4bcac);border-radius:.6rem;padding:.7rem .85rem;box-shadow:0 14px 40px rgba(0,0,0,.30)}
+.refcite{ font-size:.82em; text-decoration:none; white-space:nowrap; vertical-align:baseline }
+.refcite:hover{ text-decoration:underline }
+.wpfig{ margin:2rem 0 }
+.wpfig .fig-frame svg{ display:block; width:100%; height:auto; max-width:none; margin:0 auto }
+.wpfig .fig-frame{ cursor:zoom-in; position:relative }
+.wpfig .fig-frame::after{ content:"enlarge"; position:absolute; right:.7rem; top:.55rem; font-family:var(--mono);
+  font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); opacity:0; transition:opacity .16s }
+.wpfig .fig-frame:hover::after{ opacity:.75 }
+@media (hover:none){ .wpfig .fig-frame::after{ opacity:.55 } }
+#lightbox{ position:fixed; inset:0; z-index:200; display:none; flex-direction:column; background:var(--paper) }
+#lightbox.on{ display:flex }
+#lightbox .lbbar{ display:flex; align-items:center; gap:.5rem; padding:.7rem .9rem; border-bottom:1px solid var(--rule) }
+#lightbox .lbbar .lbcap{ flex:1; min-width:0; font-family:var(--serif); font-size:.9rem; color:var(--ink-2);
+  margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#lightbox .lbbar button{ background:none; border:1px solid var(--rule-2); color:var(--ink-2); border-radius:999px;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; min-width:44px; height:40px; padding:0 .8rem;
+  cursor:pointer; flex:none }
+#lightbox .lbbar button:hover{ color:var(--ink); border-color:var(--bronze) }
+#lightbox .lbbar button:focus-visible{ outline:2px solid var(--bronze); outline-offset:1px }
+#lightbox .lbstage{ flex:1; position:relative; overflow:hidden; touch-action:none; cursor:grab;
+  display:flex; align-items:center; justify-content:center }
+#lightbox .lbstage.drag{ cursor:grabbing }
+#lightbox .lbimg{ flex:none; will-change:transform }
+#lightbox .lbimg svg{ display:block; width:100%; height:100% }
+#lightbox .lbhint{ font-family:var(--mono); font-size:.58rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-3); text-align:center; padding:.5rem 0 .7rem; margin:0 }
+
+/* closing block + endnotes */
+.closing{ margin:3.2rem 0 0; padding-top:2rem; border-top:1px solid var(--rule) }
+.closing .exit-links{ font-family:var(--mono); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; margin-top:1.4rem }
+.notes{ margin:2.4rem 0 0 }
+.endnotes summary{ font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-2); cursor:pointer; padding:.7rem 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  list-style:none }
+.endnotes summary::-webkit-details-marker{ display:none }
+.endnotes summary::before{ content:"+ "; color:var(--bronze) }
+.endnotes[open] summary::before{ content:"- " }
+.endnotes summary .cnt{ color:var(--ink-3) }
+.endnotes summary:hover{ color:var(--ink) }
+.enlist{ margin:1.2rem 0 0; padding-left:1.6em; color:var(--ink-2); font-size:.96rem; line-height:1.6 }
+.enlist li{ margin:.55rem 0; text-wrap:pretty }
+
+/* --- embedded simulations --- */
+
+#simulations .math{ display:none }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <nav class="brand">
+    <a href="/">NOWN</a><span class="bdot">·</span><a href="nown-whitepaper.html">Whitepaper</a><span class="bdot">·</span><a href="nown-article.html" class="bcur" aria-current="page">Article</a><span class="bdot">·</span><a href="https://github.com/nownto/nown" target="_blank" rel="noopener noreferrer">GitHub</a><span class="bdot">·</span><a href="what-is-nown.html">What is Nown?</a>
+  </nav>
+  <div class="tb-r">
+    <button class="btn" id="tocToggle" aria-expanded="false" aria-controls="toc" title="Contents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span class="blab">Contents</span>
+    </button>
+    <button class="btn" id="rdMenu" aria-haspopup="true" aria-expanded="false" aria-controls="rdPop" title="Reading settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.3"/><circle cx="8" cy="17" r="2.3"/></svg>
+      <span class="blab">Aa</span>
+    </button>
+    <a class="btn" id="pdfBtn" href="nown-article.pdf" target="_blank" rel="noopener" title="Open the typeset PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>
+      <span class="blab">PDF</span>
+    </a>
+    <button class="btn" id="themeBtn" aria-label="Toggle color theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span class="blab" id="themeLbl">Dark</span>
+    </button>
+  </div>
+</header>
+
+<div id="rdPop" hidden role="group" aria-label="Reading settings">
+  <div class="rdrow">
+    <span class="rdlbl">Size</span>
+    <div class="rdgrp">
+      <button class="rdb" id="rdMinus" type="button" aria-label="Smaller text">A&minus;</button>
+      <button class="rdb" id="rdSize" type="button" aria-label="Reset text size" title="Reset text size">100%</button>
+      <button class="rdb" id="rdPlus" type="button" aria-label="Larger text">A+</button>
+    </div>
+  </div>
+  <div class="rdrow">
+    <span class="rdlbl">Width</span>
+    <div class="rdgrp" id="rdWidth">
+      <button class="rdb" type="button" data-rd-measure="narrow" aria-label="Narrow column">Narrow</button>
+      <button class="rdb" type="button" data-rd-measure="default" aria-label="Default column">Default</button>
+      <button class="rdb" type="button" data-rd-measure="wide" aria-label="Wide column">Wide</button>
+    </div>
+  </div>
+  <div class="rdrow">
+    <span class="rdlbl">Font</span>
+    <div class="rdgrp" id="rdFont">
+      <button class="rdb" type="button" data-rd-font="serif" aria-label="Serif reading font">Serif</button>
+      <button class="rdb" type="button" data-rd-font="sans" aria-label="Sans-serif reading font">Sans</button>
+    </div>
+  </div>
+  <div class="rdrow">
+    <span class="rdlbl">Align</span>
+    <div class="rdgrp" id="rdJustify">
+      <button class="rdb" type="button" data-rd-justify="0" aria-label="Ragged right">Ragged</button>
+      <button class="rdb" type="button" data-rd-justify="1" aria-label="Justified">Justified</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <p class="lbl">Contents</p>
+    <ol>
+      <li><a href="#abstract"><span class="n">&middot;</span> Abstract</a></li>
+      <li class="sepli"><span class="sep"></span></li>
+      <li><a href="#s1"><span class="n">1</span> Trust between strangers</a></li>
+      <li><a href="#s2"><span class="n">2</span> Pretty Good Trust</a></li>
+      <li><a href="#s3"><span class="n">3</span> Keys</a></li>
+      <li><a href="#s4"><span class="n">4</span> The record</a></li>
+      <li><a href="#s5"><span class="n">5</span> Karma</a></li>
+      <li><a href="#s6"><span class="n">6</span> Dealings</a></li>
+      <li><a href="#s7"><span class="n">7</span> Oracles</a></li>
+      <li><a href="#s8"><span class="n">8</span> Quorum</a></li>
+      <li><a href="#s9"><span class="n">9</span> Seals</a></li>
+      <li><a href="#s10"><span class="n">10</span> Block time</a></li>
+      <li><a href="#s11"><span class="n">11</span> Nodes</a></li>
+      <li><a href="#s12"><span class="n">12</span> The application layer</a></li>
+      <li class="sepli"><span class="sep"></span></li>
+      <li><a href="#notes"><span class="n">&middot;</span> Notes</a></li>
+      <li><a href="#refs"><span class="n">&middot;</span> References</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section class="title" id="top">
+      <p class="eyebrow">Article &middot; v0.1</p>
+      <h1 class="name">Nown</h1>
+      <p class="thesis">Collaborative <b>research</b> paper.</p>
+      <p style="margin-top:1.4rem"><a href="nown-whitepaper.html">New here? Start with the whitepaper &rsaquo;</a></p>
+    </section>
+
+    <section class="abstract" id="abstract">
+      <p class="lbl">Abstract</p>
+      <p>Nown is a protocol for trust between strangers. A person acts under a key, and everything that key has done is written once to one public record, held by independent nodes, ordered by block time, editable by no one. From that record each reader computes the key&rsquo;s karma, its score. Karma is minted only when two keys deal and the dealing is ruled correct, each key&rsquo;s gain bounded by the standing the other put at risk. A key ruled incorrect takes a permanent mark and a karma deduction, and so does any key that vouched for it. What decides which happened is an oracle the parties fix before they deal: their own attestation, or a panel of bonded strangers whose majority is final, paid from the loser&rsquo;s stake, with the forfeited bonds of stewards who missed a bonus to those who matched. A key also carries seals, signed marks others have attached to it. Nothing in the protocol takes custody of money or bonds.</p>
+    </section>
+
+    <section id="s1">
+      <h2 class="sec"><span class="num">&sect;1</span> Trust between strangers</h2>
+      <p>Trust between strangers has always run through a keeper of records: a guild, a court, a bank, a platform. Nown writes every dealing to one public record instead, so a stranger&rsquo;s history is readable by anyone and the cost of a broken word lands on the man who broke it.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>The parts of our economy that still run on personal trust, a trade between neighbors, a supplier a firm has used for twenty years, run on it well. The record is memory, the enforcement is the loss of future business, and both sit with the two people who bear the risk. The mechanism is sound. Its limit is reach.</p>
+      <p>The arrangements that extended that reach put a keeper in the middle. A guild vouched for its members, a court held the parties to their bond, a bank stood behind a draft, a platform holds a seller&rsquo;s ratings. Each supplies the missing history, and each owns it. The keeper can be bribed, coerced, or shut down; the standing built under him lives on his servers, under his rules, and ends when he does. His service has a price, and everyone who needs a stranger&rsquo;s history pays it.</p>
+      <p>What one public record changes is who bears the cost of a broken word, and who can see it. Every action carries consequences, monetary, reputational, or otherwise, whether the actor watches them land or not. A keeper shows a stranger only the consequences it pays him to show. The record shows them all, to anyone who cares to look, at no charge and at no one&rsquo;s discretion.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="s2">
+      <h2 class="sec"><span class="num">&sect;2</span> Pretty Good Trust</h2>
+      <p>Perfect trust is not on offer anywhere, at any price. What Nown supplies is <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">pretty good trust<sup class="fnnum">1</sup></button><span class="fnpop" role="note">Pretty good trust, by descent from pretty good privacy: usable, decentralized, computed by each reader, sufficient for people to act on, and never perfect.</span></span>: enough to act on, computed by each reader for himself, owned by no one.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>Phil Zimmermann faced the same limit when he built <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">PGP,<sup class="fnnum">2</sup></button><span class="fnpop" role="note">Pretty Good Privacy, Phil Zimmermann&rsquo;s 1991 email-encryption software. Its web of trust let each user judge a key&rsquo;s authenticity from signatures collected from other people, with no central authority, on a good-enough rather than perfect standard.</span></span> and answered it the same way: no central authority granting a key&rsquo;s authenticity, and no promise of perfection. Every user judged for himself, from signatures he had collected, whether a key was good enough to rely on, in what Zimmermann called a "decentralized fault-tolerant web of <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">confidence."<sup class="fnnum">3</sup></button><span class="fnpop" role="note">Zimmermann, PGP User&rsquo;s Guide, Volume I, 1994.</span></span> It was never perfect. It was pretty good, and pretty good was usable where perfect was not available.</p>
+      <p>Human action runs on the same standard. PGP proved the shape, and karma asks more of it: signing that a key belongs to a person is a narrow, nearly binary fact, while conduct across dealings is graded and never finished. What Nown takes from Zimmermann is the standard: decentralized, reader-computed, plainly imperfect.</p>
+      <p>Judgment is why the protocol runs no test for fraud. Whether a dealing was real, whether a party lied, whether an exchange was worth what either side claims, are matters of judgment, and the protocol has no place to stand to make one. It records outcomes and makes them permanent. The judging stays where it has always been, with the person deciding whom to deal with, who now reads a record instead of a rumor.</p>
+      <p>The openness is symmetric. Your competitors, your critics, and your enemies hold keys and build standing exactly as you do, and their records are as readable as yours. A protocol that screened them would need someone to do the screening, and that someone is the keeper again.</p>
+      <p>A record that showed only successes would be a brochure, and would be read as one. The record carries a man&rsquo;s failures beside his wins, which is what makes it the record of a real person: fallible, particular, and readable enough to act on.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="s3">
+      <h2 class="sec"><span class="num">&sect;3</span> Keys</h2>
+      <p>In Nown a person acts as a key. The public half is the account others know him by, the private half proves the key is his, and neither says who he is. A key is property, kept or sold, and worth nothing until it deals.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>How many <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">keys<sup class="fnnum">4</sup></button><span class="fnpop" role="note">A keypair: two matched numbers. The private one is a secret only its holder knows, used to sign; the public one is shared and lets anyone check those signatures. Holding the private key is owning everything the key carries, its history and its standing.</span></span> a person holds is his own business, and the economics do the limiting. Each key starts from nothing and builds its own standing from its own dealings, so a crowd of keys is a crowd of separate lives to live. Most people will want a few: a public key, a private one, perhaps a working key for business and a quiet one for dealings they would rather keep apart. Past those, another key buys little. A double life stays possible and, as in the flesh, costly to keep.</p>
+      <p>The same economics screen the machines. A real history is dear to build, so keys spun up to flood or to fake stand out against a graph of genuine human dealing, and any application can filter them out without the protocol banning anyone.</p>
+      <p>A sale moves everything, because holding the private half is holding the history and the standing alike. A business that has dealt well for years can be sold with the key that carries its record, and the buyer steps into a going concern. Nothing announces the change of hands unless someone writes it, so the network reads new ownership the only way it reads anything: from conduct. An inherited history carries a buyer exactly as far as his own dealing sustains it, since idle time thins a density no matter whose it is.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="s4">
+      <h2 class="sec"><span class="num">&sect;4</span> The record</h2>
+      <p>The record is one, public, and permanent. Everything a key ever did is written once, never edited and never erased, and independent nodes hold and verify every copy.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>Permanence is the property everything else leans on. A history that could be trimmed would be trimmed by exactly the people whose history matters most, and a reader who knows a record can be edited learns nothing from reading it. The cost is real and paid deliberately: a man&rsquo;s failures stay legible as long as his successes do. That is the price of a record anyone will believe, and it is why a key that has dealt for years carries something a fresh key cannot buy.</p>
+      <p>The record also keeps no secrets. A key cannot prove one fact about itself while hiding the rest, because there is no rest hidden: every dealing it closed, every ruling against it, every seal it accepted sits there in the open. A browser may filter the view and show a reader only the slice he asked for. Nothing filters the record.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="s5">
+      <h2 class="sec"><span class="num">&sect;5</span> Karma</h2>
+      <p><span class="fnw"><button type="button" class="fnterm" aria-expanded="false">Karma<sup class="fnnum">5</sup></button><span class="fnpop" role="note">The score a key accumulates on the record: every outcome ruled correct adds to it, every one ruled incorrect deducts from it, and anyone can compute it from the public history. The word is borrowed from the idea that a person&rsquo;s actions accumulate into what he is.</span></span> is the score a key&rsquo;s record adds up to. Every reader computes it from the record for himself, and a fresh key computes to zero.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>No balance of karma exists anywhere, on the key or in the network. There is only the record of what a key did and a figure each reader computes from it under rules everyone shares, so two readers running the same rules reach the same number, and there is no balance anywhere for anyone to freeze or seize. The record carries the total a key has accumulated; any reading past that, a density, a filter, a rank, is the application layer&rsquo;s to compute.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="s6">
+      <h2 class="sec"><span class="num">&sect;6</span> Dealings</h2>
+      <p>A dealing is any exchange two keys put standing behind, and everything about it is agreed before it begins: what it can resolve to, who rules it, and when a panel may be called. Winning mints karma bounded by what the other side risked. Losing writes a permanent mark.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>The mint reads standing because standing is the one quantity it can read. Worth is subjective: the same exchange is precious to one man and trifling to another, and even a price in money is only what these two agreed, never a yardstick that ranks their dealing against anyone else&rsquo;s. So no figure of worth enters the mint. What enters is what each key put at risk, and each side&rsquo;s gain is bounded by the standing the other staked.</p>
+      <p>The rate is fixed in the protocol, one rate per kind of dealing, expressed in percentages rather than amounts. If clients could name the number, anyone could print karma by declaring dealings; percentages of staked standing leave nothing to name and no magnitude to invent.</p>
+      <p>The bound is the sybil defense. Two empty keys dealing only with each other stake nothing and mint exactly nothing, and a thousand of them mint a thousand zeros, so a farm of fresh keys mints itself no standing. A newcomer climbs by dealing with someone who already carries standing and puts a measure of it at risk on him.</p>
+      <p>The moment of the quorum is a setup term, and it divides dealings into two working shapes. A dealing between opposed interests, a trade, a job, a contract, calls its panel only if the parties come to disagree; most such dealings close on attestation and no panel ever forms. A certification calls its panel at creation, because ratification is the point. Like any dealing it fixes exactly two outcomes, both agreed before it opens, and the panel picks one of them: affirm, and the seal is affixed with both keys correct; or deny, and no seal lands while the issuer of a false claim takes the mark. The panel never reaches for a third answer, because there is none to reach for. If the call goes unanswered no panel seats at all, and the dealing lapses to its pre-signed timeout path, unresolved. A lapse is the absence of a ruling, not a ruling, so the polar law holds.</p>
+      <figure class="wpfig">
+        <div class="fig-frame"><svg viewBox="0 0 440 620" role="img" aria-label="A dealing without money. At setup it fixes two outcomes, the oracle, and the quorum's moment. Parties only: both attest and both are correct, or on disagreement a quorum picks one of the two, one correct and one incorrect. A quorum from the start, for a certification: the panel picks one of the two, either affirm with the seal affixed and both correct, or deny with no seal and the issuer marked. If no one answers the call the dealing lapses, unresolved, with no seal." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <style>
+    .k{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.8 }
+    .kl{ font-family:var(--mono,monospace); font-size:17px; fill:var(--ink,#1b1a16); font-weight:600 }
+    .kls{ font-family:var(--mono,monospace); font-size:15px; fill:var(--ink,#1b1a16); font-weight:600 }
+    .lbl{ font-family:var(--serif,Georgia,serif); font-size:16px; fill:var(--ink,#1b1a16) }
+    .lbs{ font-family:var(--serif,Georgia,serif); font-size:15px; fill:var(--ink,#1b1a16) }
+    .ann{ font-family:var(--serif,Georgia,serif); font-size:14px; fill:var(--ink-3,#726c60); font-style:italic }
+    .brz{ font-family:var(--serif,Georgia,serif); font-size:15px; fill:var(--bronze,#9c7635) }
+    .flow{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.6 }
+    .arr{ fill:var(--ink-3,#726c60) }
+    .rule{ stroke:var(--rule,#d8d2c4); stroke-width:1 }
+    .up{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:2.6 }
+    .b{ fill:var(--bronze,#9c7635) }
+    .dn{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:2.6 }
+    .m{ fill:var(--ink-3,#726c60) }
+    .dash{ stroke:var(--ink-3,#726c60); stroke-width:2.4 }
+  </style>
+
+  <text class="ann" x="220" y="26" text-anchor="middle">every record is permanent</text>
+
+  <!-- the dealing -->
+  <circle class="k" cx="160" cy="74" r="18"/>
+  <text class="kl" x="160" y="80" text-anchor="middle">A</text>
+  <circle class="k" cx="280" cy="74" r="18"/>
+  <text class="kl" x="280" y="80" text-anchor="middle">B</text>
+  <path class="flow" d="M181,74 L259,74"/>
+  <text class="lbl" x="220" y="118" text-anchor="middle">a dealing, standing at risk</text>
+  <text class="ann" x="220" y="143" text-anchor="middle">two outcomes, the oracle, and the quorum's moment, fixed at setup</text>
+
+  <!-- two modes -->
+  <path class="flow" d="M220,155 L220,169 L115,169 L115,187"/><polygon class="arr" points="115,195 109,183 121,183"/>
+  <path class="flow" d="M220,169 L325,169 L325,187"/><polygon class="arr" points="325,195 319,183 331,183"/>
+
+  <text class="lbs" x="115" y="221" text-anchor="middle">parties only</text>
+  <text class="lbs" x="325" y="221" text-anchor="middle">a quorum from the start</text>
+
+  <line class="rule" x1="220" y1="239" x2="220" y2="556"/>
+
+  <!-- left: parties only -->
+  <text class="lbs" x="115" y="261" text-anchor="middle">both attest</text>
+  <circle class="k" cx="83" cy="295" r="14"/>
+  <text class="kls" x="83" y="300" text-anchor="middle">A</text>
+  <path class="up" d="M104,303 L104,289"/><polygon class="b" points="104,280 97,292 111,292"/>
+  <circle class="k" cx="145" cy="295" r="14"/>
+  <text class="kls" x="145" y="300" text-anchor="middle">B</text>
+  <path class="up" d="M166,303 L166,289"/><polygon class="b" points="166,280 159,292 173,292"/>
+
+  <text class="lbs" x="115" y="360" text-anchor="middle">or a quorum picks</text>
+  <text class="lbs" x="115" y="382" text-anchor="middle">one of the two:</text>
+  <text class="lbs" x="115" y="412" text-anchor="middle">one correct,</text>
+  <text class="lbs" x="115" y="434" text-anchor="middle">one incorrect</text>
+  <circle class="k" cx="83" cy="472" r="14"/>
+  <text class="kls" x="83" y="477" text-anchor="middle">A</text>
+  <path class="up" d="M104,480 L104,466"/><polygon class="b" points="104,457 97,469 111,469"/>
+  <circle class="k" cx="145" cy="472" r="14"/>
+  <text class="kls" x="145" y="477" text-anchor="middle">B</text>
+  <path class="dn" d="M166,464 L166,478"/><polygon class="m" points="166,487 159,475 173,475"/>
+
+  <!-- right: a quorum from the start (certification) -->
+  <text class="lbs" x="325" y="261" text-anchor="middle">the panel picks one:</text>
+  <text class="brz" x="325" y="290" text-anchor="middle">affirm &#8212; seal affixed</text>
+  <circle class="k" cx="293" cy="324" r="14"/>
+  <text class="kls" x="293" y="329" text-anchor="middle">A</text>
+  <path class="up" d="M314,332 L314,318"/><polygon class="b" points="314,309 307,321 321,321"/>
+  <circle class="k" cx="355" cy="324" r="14"/>
+  <text class="kls" x="355" y="329" text-anchor="middle">B</text>
+  <path class="up" d="M376,332 L376,318"/><polygon class="b" points="376,309 369,321 383,321"/>
+
+  <text class="brz" x="325" y="392" text-anchor="middle">deny &#8212; no seal</text>
+  <text class="ann" x="325" y="414" text-anchor="middle">the false claim is marked</text>
+  <circle class="k" cx="293" cy="452" r="14"/>
+  <text class="kls" x="293" y="457" text-anchor="middle">A</text>
+  <path class="dn" d="M314,444 L314,458"/><polygon class="m" points="314,467 307,455 321,455"/>
+  <circle class="k" cx="355" cy="452" r="14"/>
+  <text class="kls" x="355" y="457" text-anchor="middle">B</text>
+  <line class="dash" x1="369" y1="452" x2="383" y2="452"/>
+
+  <!-- lapse, full width -->
+  <line class="rule" x1="30" y1="520" x2="410" y2="520"/>
+  <text class="ann" x="220" y="546" text-anchor="middle">no one answers the call: the dealing lapses,</text>
+  <text class="ann" x="220" y="564" text-anchor="middle">unresolved, no seal, no mark on anyone</text>
+
+  <text class="ann" x="220" y="600" text-anchor="middle">up: karma added &#183; down: a mark and a deduction</text>
+</svg></div>
+        <figcaption>A dealing without money. Fixed at setup: the outcomes, the oracle, and whether a quorum is called at once to ratify or only on a dispute.</figcaption>
+      </figure>
+      <p>The bound has a priced edge. A proven key can stake standing onto its own fresh keys and manufacture a second reputation out of its first. Nown does not forbid it, because keys are property and a forbidden version would simply be sold instead. What it produces is a history whose standing all flows from one source, and the record shows that source to any reader who looks: a mono-source history reads the way a young company with a single investor reads. Whether such lending inflates the supply faster than real dealing grows it is a question for simulation, and it is open.</p>
+      <p>Vouching is disciplined by the same risk that feeds the mint. A key that vouched for one ruled incorrect takes a deduction beside it, so a high key has reason to vouch only where it expects performance, and its willingness to deal is worth something precisely because it is not given away. A bare assertion that another key is reliable stakes nothing and moves nothing; there is no endorsement layer to buy.</p>
+      <p>Circles are how people deal, and the mint lets them. A company deals within itself constantly; a family, a guild, a town are the same shape. A circle that has earned standing mints genuinely on its internal dealings, because real standing is at risk inside it, while a ring of empty keys mints nothing however busily it deals. And every circle grows fastest at its edge, where the outside world brings standing of its own to risk, so the record simply shows a tight circle for what it is: deep inside, thin at the border, weighed by each reader as he likes.</p>
+      <div class="carousel" id="car-problems-mint" tabindex="0">
+        <article class="card">
+          <h3>The genesis</h3>
+          <p>The mint is bounded by standing already at risk, so at the network&rsquo;s first tick, when no key holds any, nothing can move: the problem is how to launch. The candidate is a genesis beacon, declared openly in the record&rsquo;s first entries: a node that grants each new key one small karma injection and shuts itself down for good once block time and network action pass a stated saturation. Open: the injection&rsquo;s size and schedule, the saturation test, and the math that leaves the earliest keys no advantage over those who come after. <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on this problem.</a></p>
+        </article>
+        <article class="card">
+          <h3>The mint&rsquo;s rates</h3>
+          <p>One rate per kind of dealing, in percentages, fixed in the protocol. Open: the percentages themselves, and how the supply grows with real dealing without cheapening what earlier dealing earned, with the mono-source lending bound as part of the same simulation. <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on this problem.</a></p>
+        </article>
+      </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="s7">
+      <h2 class="sec"><span class="num">&sect;7</span> Oracles</h2>
+      <p>Every dealing ends the way its <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">oracle<sup class="fnnum">6</sup></button><span class="fnpop" role="note">An agreed source that settles a question a system cannot settle for itself, the way an oracle in antiquity was consulted for an answer taken as final. Here: the parties&rsquo; own attestation, or a quorum.</span></span> says it ended. The oracle is the parties agreeing, or a quorum ruling, and no court sits above either.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>Attestation settles the dealing that goes right, and it is two parties agreeing that it did. A context that reads silence as success treats the deadline as the objection window: an unobjected dealing is an agreed one, and a seller who delivered is not held hostage by a satisfied buyer too lazy to sign. A context that wants stricter reading demands both signatures. Either way the rule sits on the record beside the outcome, so no reader guesses what a success meant. A trade that goes right needs no judge.</p>
+      <p>The <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">quorum<sup class="fnnum">7</sup></button><span class="fnpop" role="note">Originally the least number of members a body needs present for its decision to count; by extension, the panel itself. Here, the panel of strangers called to rule one case by majority.</span></span> is the oracle for everything the parties cannot settle alone: the dispute one of them raises, and the fact a certification asks it to ratify from the start.</p>
+      <p>Whatever the oracle rules is the only truth the record carries. This is narrower than justice, deliberately. The parties may play a deal with charm, cunning, or hard bargaining; the protocol passes no judgment on how a man plays, and a deal one side rigged can still be ruled correct by the counterparty who accepted it or the quorum that read the evidence. No higher court sits above the oracle, so the ruling stands. What the protocol does is make losing cost: a permanent mark, the deposits moved, a deduction for every key that vouched wrong. Price losing high enough and correct dealing is the paying move on its own.</p>
+      <p>One corner case leaves the network entirely. A use that needs an oracle someone owns, a court, a registry, an exchange, cannot run on the record, because a corruptible source would dilute the trust the record exists to hold. It runs, if enough people need it, as a fork: a separate network with its own rules, its own record, and its own web of trust, where an old bureaucracy&rsquo;s rulings can be given a portable, permanent home without its weaknesses touching the record everyone else reads.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="s8">
+      <h2 class="sec"><span class="num">&sect;8</span> Quorum</h2>
+      <p>A quorum is a panel of high-karma strangers called at random for one case, each free to answer or decline. No one can find it, every seat is bonded, every ballot is secret, and the majority is final. The loser&rsquo;s stake pays the panel.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>The panel exists to stay invisible. It is called at random from keys of high standing, for one case, and dissolves when the case ends; nothing about its members is visible to the parties, to each other, or to anyone relaying the traffic. The call publishes nothing about who it reaches, no steward has to answer it, and no one chooses the panel, so there is no member list to buy and no seat to hand out. A <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">steward<sup class="fnnum">8</sup></button><span class="fnpop" role="note">One who keeps a duty in trust for others and answers for it without owning what he keeps. Here, a member of a quorum, called to rule a single case and paid for ruling it with care.</span></span> who could be found could be bought, threatened, or flattered, and a panel that could be found is a court with extra steps.</p>
+      <p>Each steward reads the same fixed case file and, in private, picks between the outcomes the parties signed before they dealt. The panel invents nothing and reaches for no third answer. The quorum is a guessing game whose focal point is the evidence: each steward is answering what he believes most other careful readers of the same file will conclude. On clear evidence, strangers who cannot coordinate converge on the reading the file best supports, because that is the only answer each can expect the others to reach.</p>
+      <p>Only the count is ever published. A vote that could be proven afterward is a vote that could be bought beforehand, so each ballot is unprovable, and a briber is left with nothing to verify and a thug with no one to blame.</p>
+      <p>The settlement runs on plain arithmetic. A panel of n stewards each posts the same bond b, and the parties&rsquo; fee f sits with the case. When the count closes, m have matched the majority: each of the other n minus m forfeits his bond into the pool, and each of the m takes his own bond back plus an equal share of the fee and of the pool. The fee is the wage and the pool is a bonus on top, largest exactly when care is scarcest, since every miss feeds it. A silent seat forfeits exactly as a wrong one does, so there is no free option in sitting and not reading.</p>
+      <p>The fee is a protocol-fixed percentage of the stake at risk, its value the same for every case, carved from the loser&rsquo;s deposit under every pre-signed disputed outcome, which is implementable exactly because each outcome already knows who lost under it. A mutual close pays no fee. Because the fee scales with the case, a small dispute may call and find no one willing, and that consequence is accepted: cheap cheating will often go unjudged, and the record still writes the dealing unresolved for the next counterparty to read.</p>
+      <p>A dispute opens when a panel exists, not the moment a party wants it. The call goes out carrying the case preview: its class, the kind of dealing in dispute; its weight band, how much is at stake, given in bands rather than the exact figure; the size of the evidence; and the terms of a seat, never a party. Prospecting stewards commit bonds against it, the dispute opens when the minimum has answered, the case file closes, and the deadline starts. A call that lapses unanswered resolves the dealing by its pre-signed timeout path, and the record writes it unresolved: neither success nor failure for either key. Whether the parties of a lapsed call should be able to mark each other, each taking a deduction of his own to write a grievance the other cannot erase, is under discussion: it would give small dealings teeth, and it would hand every sore loser a knife.</p>
+      <figure class="wpfig">
+        <div class="fig-frame"><svg viewBox="0 0 680 300" role="img" aria-label="A quorum arbitration on the block-time axis with its exits: the dealing opens and may close mutually with no panel; on disagreement the call goes out and may lapse into the timeout path, unresolved; a seated panel runs the evidence window to the close block, secret ballots land by the deadline, and settlement follows the majority." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <style>
+    .box{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.2 }
+    .exit{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1; stroke-dasharray:3 4 }
+    .num{ font-family:var(--mono,monospace); font-size:12px; fill:var(--bronze,#9c7635) }
+    .lbl{ font-family:var(--serif,Georgia,serif); font-size:15px; fill:var(--ink,#1b1a16) }
+    .xlbl{ font-family:var(--serif,Georgia,serif); font-size:14px; fill:var(--ink-3,#726c60); font-style:italic }
+    .axis{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.6 }
+    .arr{ fill:var(--ink-3,#726c60) }
+    .ax{ font-family:var(--serif,Georgia,serif); font-size:16px; fill:var(--ink-3,#726c60); font-style:italic }
+    .tick{ font-family:var(--serif,Georgia,serif); font-size:15px; fill:var(--bronze,#9c7635); font-style:italic }
+    .drop{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1; stroke-dasharray:2 4 }
+  </style>
+
+  <!-- exits above the path -->
+  <rect class="exit" x="30" y="16" width="188" height="48" rx="10"/>
+  <text class="xlbl" x="124" y="36" text-anchor="middle">parties agree:</text>
+  <text class="xlbl" x="124" y="54" text-anchor="middle">mutual close, no panel</text>
+  <path class="drop" d="M72,96 L72,66"/><polygon class="arr" points="72,64 66,74 78,74"/>
+
+  <rect class="exit" x="240" y="16" width="180" height="48" rx="10"/>
+  <text class="xlbl" x="330" y="36" text-anchor="middle">call unanswered:</text>
+  <text class="xlbl" x="330" y="54" text-anchor="middle">timeout, unresolved</text>
+  <path class="drop" d="M282,96 L282,66"/><polygon class="arr" points="282,64 276,74 288,74"/>
+
+  <!-- six stages -->
+  <rect class="box" x="22" y="96" width="100" height="64" rx="5"/>
+  <text class="num" x="31" y="113">1</text>
+  <text class="lbl" x="72" y="141" text-anchor="middle" font-size="14">dealing opens</text>
+
+  <polygon class="arr" points="129,128 121,124 121,132"/>
+  <rect class="box" x="127" y="96" width="100" height="64" rx="5"/>
+  <text class="num" x="136" y="113">2</text>
+  <text class="lbl" x="177" y="141" text-anchor="middle" font-size="14">disagreement</text>
+
+  <polygon class="arr" points="234,128 226,124 226,132"/>
+  <rect class="box" x="232" y="96" width="100" height="64" rx="5"/>
+  <text class="num" x="241" y="113">3</text>
+  <text class="lbl" x="282" y="141" text-anchor="middle">the call</text>
+
+  <polygon class="arr" points="339,128 331,124 331,132"/>
+  <rect class="box" x="337" y="96" width="100" height="64" rx="5"/>
+  <text class="num" x="346" y="113">4</text>
+  <text class="lbl" x="387" y="134" text-anchor="middle">evidence</text>
+  <text class="lbl" x="387" y="152" text-anchor="middle">window</text>
+
+  <polygon class="arr" points="444,128 436,124 436,132"/>
+  <rect class="box" x="442" y="96" width="100" height="64" rx="5"/>
+  <text class="num" x="451" y="113">5</text>
+  <text class="lbl" x="492" y="134" text-anchor="middle">secret</text>
+  <text class="lbl" x="492" y="152" text-anchor="middle">ballots</text>
+
+  <polygon class="arr" points="554,128 546,124 546,132"/>
+  <rect class="box" x="547" y="96" width="100" height="64" rx="5"/>
+  <text class="num" x="556" y="113">6</text>
+  <text class="lbl" x="597" y="141" text-anchor="middle">settlement</text>
+
+  <!-- the axis, block time at its beginning -->
+  <text class="ax" x="24" y="236">block time</text>
+  <path class="axis" d="M24,256 L640,256"/><polygon class="arr" points="650,256 638,250 638,262"/>
+
+  <path class="drop" d="M437,160 L437,250"/>
+  <path class="axis" d="M437,250 L437,262"/>
+  <text class="tick" x="437" y="286" text-anchor="middle">close block</text>
+
+  <path class="drop" d="M542,160 L542,250"/>
+  <path class="axis" d="M542,250 L542,262"/>
+  <text class="tick" x="542" y="286" text-anchor="middle">deadline</text>
+</svg></div>
+        <figcaption>A quorum arbitration, opening to settlement, counted in blocks.</figcaption>
+      </figure>
+      <p>Money is arranged before the dealing, never after. The escrow commits at funding to every way it can end: the mutual close, and one pre-signed path per outcome the quorum may choose between. A funded output cannot gain new conditions, so opening a dispute rewrites nothing; the verdict&rsquo;s only power is to complete exactly one path already written. Nown owns no escrow: the protocol supplies the verdict, and any escrow service may implement it as its resolver.</p>
+      <figure class="wpfig">
+        <div class="fig-frame"><svg viewBox="0 0 420 640" role="img" aria-label="A dealing that carries money: both keys fund a two-of-two escrow with every outcome pre-signed, attestation or a quorum rules, and one of three outcomes follows: both correct with deposits returned, or one key correct and the other incorrect with deposits moved along the ruled path. Karma is added to a key ruled correct; a mark and a deduction are written against a key ruled incorrect." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <style>
+    .k{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.8 }
+    .kl{ font-family:var(--mono,monospace); font-size:17px; fill:var(--ink,#1b1a16); font-weight:600 }
+    .dl{ font-family:var(--mono,monospace); font-size:15px; fill:var(--ink,#1b1a16) }
+    .lbl{ font-family:var(--serif,Georgia,serif); font-size:16px; fill:var(--ink,#1b1a16) }
+    .ann{ font-family:var(--serif,Georgia,serif); font-size:15px; fill:var(--ink-3,#726c60); font-style:italic }
+    .esc{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.4 }
+    .flow{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.6 }
+    .arr{ fill:var(--ink-3,#726c60) }
+    .rule{ stroke:var(--rule,#d8d2c4); stroke-width:1 }
+    .up{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:2.6 }
+    .b{ fill:var(--bronze,#9c7635) }
+    .dn{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:2.6 }
+    .m{ fill:var(--ink-3,#726c60) }
+  </style>
+
+  <text class="ann" x="210" y="28" text-anchor="middle">every record is permanent</text>
+
+  <!-- funding -->
+  <circle class="k" cx="80" cy="86" r="20"/>
+  <text class="kl" x="80" y="92" text-anchor="middle">A</text>
+  <circle class="k" cx="340" cy="86" r="20"/>
+  <text class="kl" x="340" y="92" text-anchor="middle">B</text>
+  <path class="flow" d="M96,101 L140,126"/><polygon class="arr" points="148,131 135,129 141,118"/>
+  <path class="flow" d="M324,101 L280,126"/><polygon class="arr" points="272,131 279,118 285,129"/>
+  <rect class="esc" x="130" y="118" width="160" height="84" rx="5"/>
+  <text class="lbl" x="210" y="144" text-anchor="middle">2-of-2 escrow</text>
+  <rect class="b" x="150" y="156" width="13" height="13"/>
+  <text class="dl" x="172" y="168">deposit A</text>
+  <rect class="b" x="150" y="178" width="13" height="13"/>
+  <text class="dl" x="172" y="190">deposit B</text>
+  <text class="ann" x="210" y="228" text-anchor="middle">outcomes fixed and pre-signed at funding</text>
+
+  <!-- the oracle -->
+  <path class="flow" d="M210,242 L210,268"/><polygon class="arr" points="210,278 204,266 216,266"/>
+  <polygon class="k" points="210,284 232,306 210,328 188,306"/>
+  <text class="ann" x="210" y="358" text-anchor="middle">attestation or a quorum</text>
+
+  <!-- one of three rulings -->
+  <path class="flow" d="M210,370 L210,392"/><polygon class="arr" points="210,402 204,390 216,390"/>
+
+  <line class="rule" x1="30" y1="414" x2="390" y2="414"/>
+  <text class="lbl" x="30" y="444">A and B correct</text>
+  <text class="ann" x="30" y="466">deposits return to both</text>
+  <circle class="k" cx="300" cy="446" r="15"/>
+  <text class="kl" x="300" y="452" text-anchor="middle">A</text>
+  <path class="up" d="M322,454 L322,440"/><polygon class="b" points="322,431 315,443 329,443"/>
+  <circle class="k" cx="356" cy="446" r="15"/>
+  <text class="kl" x="356" y="452" text-anchor="middle">B</text>
+  <path class="up" d="M378,454 L378,440"/><polygon class="b" points="378,431 371,443 385,443"/>
+
+  <line class="rule" x1="30" y1="488" x2="390" y2="488"/>
+  <text class="lbl" x="30" y="518">A correct, B incorrect</text>
+  <text class="ann" x="30" y="540">deposits move by the ruled path</text>
+  <circle class="k" cx="300" cy="520" r="15"/>
+  <text class="kl" x="300" y="526" text-anchor="middle">A</text>
+  <path class="up" d="M322,528 L322,514"/><polygon class="b" points="322,505 315,517 329,517"/>
+  <circle class="k" cx="356" cy="520" r="15"/>
+  <text class="kl" x="356" y="526" text-anchor="middle">B</text>
+  <path class="dn" d="M378,512 L378,526"/><polygon class="m" points="378,535 371,523 385,523"/>
+
+  <line class="rule" x1="30" y1="562" x2="390" y2="562"/>
+  <text class="lbl" x="30" y="592">A incorrect, B correct</text>
+  <text class="ann" x="30" y="614">deposits move by the ruled path</text>
+  <circle class="k" cx="300" cy="594" r="15"/>
+  <text class="kl" x="300" y="600" text-anchor="middle">A</text>
+  <path class="dn" d="M322,586 L322,600"/><polygon class="m" points="322,609 315,597 329,597"/>
+  <circle class="k" cx="356" cy="594" r="15"/>
+  <text class="kl" x="356" y="600" text-anchor="middle">B</text>
+  <path class="up" d="M378,602 L378,588"/><polygon class="b" points="378,579 371,591 385,591"/>
+</svg></div>
+        <figcaption>A dealing that carries money: deposits locked in a two-of-two escrow with every outcome pre-signed, ruled by attestation or a quorum, settled along the ruled path.</figcaption>
+      </figure>
+      <p>A seat is taken without an attributable act at any step. The eligibility roster&rsquo;s public keys form a ring, and a ring <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">signature<sup class="fnnum">9</sup></button><span class="fnpop" role="note">A ring signature is a signature produced with one private key out of a named set of public keys, verifiable against the whole set. It proves that some member of the set signed, and gives the verifier no way to tell which member. Invented for leaking a secret credibly without identifying the leaker; used here so a steward can prove he answered the call without ever being named.</span></span> proves that some member of the roster signed while giving the verifier no way to tell which, so the panel stays hidden inside the crowd it was called from. Registration is a ring-signed message carrying a fresh one-time payout key and a nullifier derived from the steward&rsquo;s key and this case alone: the same key registering twice produces the same nullifier and is refused, and registrations across cases cannot be linked. The ballot is cast the same way. At the deadline an even count drops the first ballot registered, so the panel is always odd and the verdict always resolves; a case that cannot seat its minimum, derived from the weight of what is arbitrated, widens the call rather than lowering the bar.</p>
+      <p>Then each steward&rsquo;s client is its own oracle. It reads the public verdict; if the ballot matched, it sweeps the bond and the winnings through the one-time key, and if it did not, there is nothing it can do, because the bond&rsquo;s only remaining path leads to the winners. The seat itself is a dealing: service dealt, bond staked on the reading, the verdict its oracle, karma minted for a match and bounded by the bond, a permanent mark for a miss. One kind of interaction carries the whole protocol, and judging a case is an instance of it, not an exception.</p>
+      <p>Capture is beaten by size, never detected. An attacker cannot find the panel, so all he can corrupt is the pool it is called from, and a random majority is only likely once he owns a majority share of that pool. The pool is the network, so the price of capture grows with the network, and a case that stalls for want of answers is met by calling more seats.</p>
+      <figure class="wpfig">
+        <div class="fig-frame"><svg viewBox="0 0 680 360" role="img" aria-label="As the network grows, the quorum grows and the cost to swing a verdict climbs out of reach." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <style>
+    .axis{ stroke:var(--ink-3,#726c60); stroke-width:1.3 }
+    .cost{ fill:none; stroke:var(--ink,#1b1a16); stroke-width:2.6 }
+    .quor{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:2.4 }
+    .lbl{ font-family:var(--serif,Georgia,serif); font-size:16px; font-style:italic }
+    .ax{ font-family:var(--serif,Georgia,serif); font-size:16px; fill:var(--ink-3,#726c60) }
+    .dot{ fill:var(--ink,#1b1a16) }
+  </style>
+
+  <!-- axes -->
+  <line class="axis" x1="70" y1="52" x2="70" y2="300"/>
+  <line class="axis" x1="70" y1="300" x2="628" y2="300"/>
+  <polygon class="dot" points="70,44 66,54 74,54"/>
+  <polygon class="dot" points="636,300 626,296 626,304"/>
+  <text x="350" y="336" class="ax" text-anchor="middle">network size (keys) &#8594;</text>
+  <text x="40" y="180" class="ax" transform="rotate(-90 40 180)" text-anchor="middle">&#8594; larger</text>
+
+  <!-- cost to swing a verdict: super-linear -->
+  <path class="cost" d="M70,288 C300,282 470,214 620,72"/>
+  <text x="612" y="66" class="lbl" fill="var(--ink,#1b1a16)" text-anchor="end">cost to swing a verdict</text>
+
+  <!-- quorum size: gentle rise -->
+  <path class="quor" d="M70,272 C210,238 400,214 620,198"/>
+  <text x="612" y="216" class="lbl" fill="var(--bronze,#9c7635)" text-anchor="end">quorum seats</text>
+</svg></div>
+        <figcaption>The panel grows with the network, and the cost of buying a majority of it grows faster.</figcaption>
+      </figure>
+      <div class="carousel" id="car-problems-quorum" tabindex="0">
+        <article class="card">
+          <h3>Panel size</h3>
+          <p>The random call prices out capture, so the panel must grow with the network, and it must also grow with the weight of what is arbitrated: a heavier case demands a larger minimum. Open: both functions, the growth limit, and how a filtered specialist call scales up as its eligibility narrows the crowd. <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on this problem.</a></p>
+        </article>
+        <article class="card">
+          <h3>The bond and the fee</h3>
+          <p>The fee is a percentage of the stake, paid by the loser, so the reward scales with the case and a small dispute may find no panel. The bond must cost enough that silence hurts exactly as error does. Open: the cut, the bond priced against the cost of careful reading, the deposit margin above the fee, and whether the parties of a lapsed call may mark each other at a deduction of their own. <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on this problem.</a></p>
+        </article>
+        <article class="card">
+          <h3>Funding a bond unlinkably</h3>
+          <p>A steward is never identifiable, in any context, yet his bond must be funded from somewhere, and a funding source links a key to a case. Open: breaking that link without a custodian and without weakening the bond&rsquo;s precommitted paths. <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on this problem.</a></p>
+        </article>
+        <article class="card">
+          <h3>The case preview</h3>
+          <p>A prospecting steward decides on class, weight band, evidence size, and terms. The preview must inform the decision and fingerprint no party. Open: the exact fields, and the proof that they do not leak. <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on this problem.</a></p>
+        </article>
+        <article class="card">
+          <h3>Settling on an outside rail</h3>
+          <p>A funded output cannot gain conditions, so every path is pre-signed and the rail is asked to verify a secret rather than a verdict. Open: the <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">adaptor<sup class="fnnum">10</sup></button><span class="fnpop" role="note">An adaptor signature is a signature locked to a hidden value: it is finished only when that value is supplied, and publishing the finished signature reveals the value to anyone watching. It lets one pre-signed payment path be unlocked by a secret the quorum makes reconstructable, so the rail settles on the secret and never sees the verdict.</span></span> details per rail, fee handling, the timeout path, and the anonymous-ballot scheme that turns a majority of hidden ballots into exactly one reconstructable secret. <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on this problem.</a></p>
+        </article>
+      </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="s9">
+      <h2 class="sec"><span class="num">&sect;9</span> Seals</h2>
+      <p>A seal is what someone else certified about a key: a credential, a membership, an ownership. Whoever grants one answers for it with his own standing.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>A man who wants to prove he knows a field studies under a working expert instead of paying a university for a certificate. The teaching is a dealing: the master is paid, and at the end he fixes a seal to the student&rsquo;s key under his own, at his own risk, since a seal on a student who cannot do the work costs him exactly what a failed dealing costs a voucher. Years later an employer reads on the key that a prominent name in the field put his standing behind this man. A credential becomes a chain of people who answered for it, readable end to end.</p>
+      <p>Where no single signer can carry the fact, a quorum ratifies it. Two people marry and want it on a record that outlives any registry; a translator swears his translation is faithful; the certification is opened as a dealing that calls its panel at creation, the panel reads the evidence and affirms by majority, and the seal is written like any other outcome. The record holds the fact, and the standing of whoever certified it answers for it, with no office holding the paper and no notary holding the stamp.</p>
+      <p>A seal is one small fixed-shape entry, and the shape is all the protocol constrains. It names its subject and its issuer, a key or the case that ratified it; it carries the tick of issuance and a term, permanent or expiring; a short label, the slug, raw bytes the protocol caps and normalizes but never interprets; a thirty-two-byte hash committing to whatever document the seal is about; and the standing the issuer put at risk, under his signature or the quorum&rsquo;s threshold artifact.<a class="refcite" href="#ref4">[4]</a> The document itself never touches the record: it stays with its holder, and anyone shown it verifies it against the hash. Sealed facts are private by default and provable on demand. And no seal lands without the subject&rsquo;s countersignature, so no key is branded with a mark it never agreed to carry: negative history enters the record through failed dealings alone.</p>
+      <p>A seal meant to lapse carries its ending inside it. At sealing, both parties also sign a timed dealing that, at a stated block, appends a voiding mark aimed at the seal, so a reader who finds the pair, the seal and its voiding, reads it as a term that has run. Nothing is deleted; the seal and its expiry both stand on the record forever, and a client shows the two together.</p>
+      <figure class="wpfig">
+        <div class="fig-frame"><svg viewBox="0 0 680 356" role="img" aria-label="Two paths to a seal: a key issues one and stakes its standing on it, or a quorum ratifies one by majority, and both write the same signed entry naming type, subject, term and issuer to the record." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <style>
+    .k{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.6 }
+    .kl{ font-family:var(--mono,monospace); font-size:18px; fill:var(--ink,#1b1a16); font-weight:600 }
+    .lbl{ font-family:var(--serif,Georgia,serif); font-size:18px; fill:var(--ink,#1b1a16) }
+    .sm{ font-family:var(--serif,Georgia,serif); font-size:16px; fill:var(--ink-3,#726c60) }
+    .fld{ font-family:var(--mono,monospace); font-size:17px; fill:var(--ink,#1b1a16) }
+    .fldh{ font-family:var(--mono,monospace); font-size:17px; fill:var(--bronze,#9c7635); font-weight:600 }
+    .box{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:1.6 }
+    .slab{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.4 }
+    .flow{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.5 }
+    .up{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:2.2 }
+    .good{ fill:var(--bronze,#9c7635) }
+    .grey{ fill:var(--ink-3,#726c60) }
+    .rule{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1; stroke-dasharray:3 4 }
+    .em{ font-style:italic }
+  </style>
+
+  <!-- faint divider between the two paths a seal can take -->
+  <path class="rule" d="M340,26 L340,296"/>
+
+  <!-- ================= LEFT: issued by a key ================= -->
+  <text class="lbl em" x="18" y="30">issued by a key</text>
+
+  <circle class="k" cx="52" cy="74" r="20"/>
+  <text class="kl" x="52" y="79" text-anchor="middle">E</text>
+
+  <path class="up" d="M52,96 L52,126"/><polygon class="good" points="52,132 47,122 57,122"/>
+  <text class="sm em" x="72" y="112">stakes standing on it</text>
+
+  <rect class="box" x="22" y="132" width="222" height="118" rx="7"/>
+  <text class="fldh" x="36" y="152">seal</text>
+  <text class="fld" x="36" y="174">type: certification</text>
+  <text class="fld" x="36" y="191">subject: key S</text>
+  <text class="fld" x="36" y="208">term: permanent</text>
+  <text class="fld" x="36" y="225">issuer: key E</text>
+  <text class="fld" x="36" y="242">signature: E</text>
+
+  <path class="up" d="M246,172 L266,172"/><polygon class="good" points="272,172 262,167 262,177"/>
+  <circle class="k" cx="292" cy="172" r="20"/>
+  <text class="kl" x="292" y="177" text-anchor="middle">S</text>
+
+  <text class="sm" x="18" y="266">a false seal costs the</text>
+  <text class="sm" x="18" y="283">issuer what a failed</text>
+  <text class="sm" x="18" y="300">dealing costs a voucher</text>
+
+  <path class="flow" d="M211,250 L211,300"/><polygon class="grey" points="211,306 206,296 216,296"/>
+  <text class="sm" x="223" y="274">written to</text>
+  <text class="sm" x="223" y="291">the record</text>
+
+  <!-- ================= RIGHT: ratified by a quorum ================= -->
+  <text class="lbl em" x="356" y="30">ratified by a quorum</text>
+
+  <circle class="k" cx="378" cy="50" r="12"/>
+  <circle class="k" cx="378" cy="80" r="12"/>
+  <circle class="k" cx="378" cy="110" r="12"/>
+
+  <path class="flow" d="M391,50 L430,74"/>
+  <path class="flow" d="M391,80 L430,80"/>
+  <path class="flow" d="M391,110 L430,86"/>
+
+  <text class="lbl" x="442" y="86">majority</text>
+  <text class="sm" x="442" y="106">the verdict</text>
+
+  <path class="up" d="M524,80 L552,80 L552,126"/><polygon class="good" points="552,132 547,122 557,122"/>
+
+  <rect class="box" x="356" y="132" width="230" height="118" rx="7"/>
+  <text class="fldh" x="370" y="152">seal</text>
+  <text class="fld" x="370" y="174">type: marriage</text>
+  <text class="fld" x="370" y="191">subject: keys A and B</text>
+  <text class="fld" x="370" y="208">term: permanent</text>
+  <text class="fld" x="370" y="225">issuer: quorum verdict</text>
+  <text class="fld" x="370" y="242">signature: threshold</text>
+
+  <path class="up" d="M588,166 L608,166"/><polygon class="good" points="614,166 604,161 604,171"/>
+  <path class="up" d="M588,228 L608,228"/><polygon class="good" points="614,228 604,223 604,233"/>
+  <circle class="k" cx="630" cy="166" r="18"/>
+  <text class="kl" x="630" y="171" text-anchor="middle">A</text>
+  <circle class="k" cx="630" cy="228" r="18"/>
+  <text class="kl" x="630" y="233" text-anchor="middle">B</text>
+
+  <text class="sm" x="356" y="266">three anonymous stewards,</text>
+  <text class="sm" x="356" y="283">each bonded separately;</text>
+  <text class="sm" x="356" y="300">forfeit pays the majority</text>
+
+  <path class="flow" d="M568,250 L568,300"/><polygon class="grey" points="568,306 563,296 573,296"/>
+  <text class="sm" x="580" y="274">written to</text>
+  <text class="sm" x="580" y="291">the record</text>
+
+  <!-- ================= the record ================= -->
+  <rect class="slab" x="18" y="308" width="644" height="38" rx="6"/>
+  <text class="lbl" x="34" y="333">the record</text>
+  <text class="sm em" x="393" y="333">append-only, ordered by block time</text>
+</svg></div>
+        <figcaption>A seal is one signed entry naming type, subject, term and issuer. A key issues it, or a quorum ratifies it.</figcaption>
+      </figure>
+      <p>Taxonomy is emergent, because a taxonomy needs a maintainer and a maintainer is a keeper. An expert sealing welders writes "welder"; other issuers adopt the slug because filters select on it, and it becomes a standard by being used. A slug is not ownable and carries no weight of its own: a seal reading "surgeon" from a key with no standing moves nothing, so the meaning of a slug at any moment is the standing of the issuers who have used it. A karma filter over a slug is a professional directory that no one runs.</p>
+      <p>Nothing caps seals, on either side. The granting side is priced by risk: a sealer answers with standing for every mark he signs, and a school that certifies a class has put its name at risk one graduate at a time. The receiving side is priced by weight: a seal adds to a key only what its issuer&rsquo;s standing says it adds, so marks from unknowns add nothing however many a key collects. A cap would be a policy doing an incentive&rsquo;s work. What remains open is the reading: how an application weighs many marks from few issuers, and how slug conventions converge as issuers multiply.</p>
+      <p>Ownership is a seal, and a company is a key. Someone with authority to bind the firm signs a key into being; from then on that key is the firm&rsquo;s reputation, and its dealings build history exactly as a person&rsquo;s do. Who owns the firm rides on the key as a quorum-ratified seal; to sell the business is to hand over the key and re-seal its ownership to the buyer, so the chain of owners reads end to end. A share is the same idea divided: a cap table is a set of fractional ownership seals, and a sale of shares is a re-sealing. A dispute over who owns what goes where every dispute goes.</p>
+      <div class="carousel" id="car-problems-seals" tabindex="0">
+        <article class="card">
+          <h3>Sealing a company</h3>
+          <p>A firm&rsquo;s key is its reputation and its ownership a ratified seal, so transfer is re-sealing and a cap table is a set of fractional seals. Open: the firm-to-key binding, fractional sealing and re-sealing on a sale, and how an ownership dispute is called and ruled. <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on this problem.</a></p>
+        </article>
+        <article class="card">
+          <h3>Reading the seals</h3>
+          <p>A seal weighs what its issuer&rsquo;s standing weighs, and no cap exists on granting or holding. Open: how an application weighs many marks from few issuers, how slug conventions converge and split, and whether accumulation needs any price beyond the weight a reader assigns. <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on this problem.</a></p>
+        </article>
+      </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="s10">
+      <h2 class="sec"><span class="num">&sect;10</span> Block time</h2>
+      <p>Nown counts time <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">in blocks.<sup class="fnnum">11</sup></button><span class="fnpop" role="note">Block time is a decentralized measure of time defined by globally verified proof of work rather than any clock, government, or trusted authority.</span></span> The measure is kept by proof of work rather than by any clock, government, or authority, and every reader reads it the same.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>A record ordered in time needs a clock nobody owns, because a clock any party could pause, hurry, or serve differently to different readers would put that party&rsquo;s hand directly on every key&rsquo;s history. What the protocol asks of it is thin: a public, ordered, permanent tick, no more. Precision belongs to clients.</p>
+      <p>Every clock with those properties today belongs to a network Nown does not govern. Borrowing one works from day one, and it makes the protocol a dependent: a tick produced by people who owe the record nothing, under incentives that are not its own. The problem is to replace that dependence with a native ability. Nown needs a way to keep time from its own activity: a clock that is decentralized, checkable by every reader, and no other network&rsquo;s to lend or to stop.</p>
+      <p>The candidate under work is the pulse clock. The record already produces an ordered sequence, the roots its nodes commit, and the tick is simply the next root. Two properties make the sequence a clock. A <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">verifiable delay function<sup class="fnnum">12</sup></button><span class="fnpop" role="note">A verifiable delay function is a computation that takes a set amount of sequential work to perform, cannot be sped up by running it on more machines, and produces a proof that anyone can check in an instant. It turns elapsed time into something provable without asking a clock anyone owns.</span></span> between one root and the next puts a floor of real, sequential time under every tick, so a year cannot be manufactured in an afternoon. And each tick is weighted by the standing put at risk in the dealings it carries, so the clock cannot be driven: spam from empty keys carries no standing and moves nothing, and a heavy key that churns dealings to hurry the clock pays standing to do it and decays with everyone else. Slowing the clock takes the whole network going quiet, and when the whole network is quiet, in an outage or a war, a slowed clock is the correct reading: a network holding its breath is not aging its keys.</p>
+      <p>Adoption asks for no leap. From the first day the native clock is specified and runs in shadow: its ticks are computed and recorded beside a borrowed proof-of-work tick that stays authoritative meanwhile. Activation turns on the pulse&rsquo;s breadth, the count of distinct keys putting standing at risk in a tick, each key counted only up to a cap so that breadth means many keys and not one large one. When that breadth holds above a threshold for a set span, every node reads the same switchover from the record itself; ages carry over one for one, and only the production rule changes. The switch is one-way, the borrowed clock stays as a passive checkpoint, and like every rule in open software it is the community&rsquo;s to revise.</p>
+        <article class="card">
+          <h3>The pulse clock</h3>
+          <p>Karma is measured against time, and every qualifying clock today belongs to an outside network; the problem is a native way to keep time from the protocol&rsquo;s own activity. The pulse clock is the candidate. Open: the exact pulse function, the saturation threshold and span, the delay function&rsquo;s calibration and its hardware-advantage bound, and the interaction with the nodes that commit the roots. <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on this problem.</a></p>
+        </article>
+        </div>
+      </details>
+    </section>
+
+    <section id="s11">
+      <h2 class="sec"><span class="num">&sect;11</span> Nodes</h2>
+      <p>The record outlives any single machine because many machines keep it. Each node holds a full copy, serves it, and can be checked against every other.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>At intervals the network commits a fingerprint of the whole record to a tick, and any copy can be checked against it, so a machine that quietly altered the past fails a check anyone can run. Checkability is solved arithmetic. Persistence is not.</p>
+      <p>A record no one is paid to keep has no one bound to keep it. Money solved this for itself by minting coin for the machines that guard it; Nown mints no coin and moves no money, so what pays a machine to hold the whole record and serve it for years is unsolved. It is an incentive problem, not a storage problem: disks are cheap, and reasons are not.</p>
+      <p>The candidate under discussion pays in the one thing the protocol mints. Node service becomes a dealing: a node pledges to hold the whole record, proves on challenge that it still has every part, checkable against the committed fingerprint, and earns standing for faithful service exactly as a key earns it by dealing well, taking a deduction if it goes dark. A receipt mechanism, borrowed with credit from Dover&rsquo;s Chronicle, would make each acceptance a checkable promise: a node that accepts an event returns a signed receipt naming the root it will commit under, inclusion is checkable against that root, and a dishonored receipt is proof. Beside the proving nodes, every client holding a small shard of the record would add a breadth no single loss can dent. None of this is settled, and the bet under it, that standing alone is wage enough for a storage network, is unproven.</p>
+        <article class="card">
+          <h3>Keeping the record</h3>
+          <p>The record must stay whole and served with no company behind it and no coin to pay its keepers. The candidate makes node service a dealing paid in standing, with proof-of-holding as its oracle and receipts making every acceptance checkable. Open: the incentive itself, the proof and its frequency, the shard a client carries, and whether standing alone can pay for a storage network at all. <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on this problem.</a></p>
+        </article>
+        </div>
+      </details>
+    </section>
+
+    <section id="s12">
+      <h2 class="sec"><span class="num">&sect;12</span> The application layer</h2>
+      <p>Everything a user ever touches is an application: the browser that renders a record, the filter that ranks keys, the metric that turns a history into one number. Applications read and interpret. The record and the karma stay one beneath them all.</p>
+      <details class="explore">
+        <summary>Dive deeper</summary>
+        <div class="explore-body">
+      <p>A Nown browser is a client that reads the one record and shows a user the slice he asks for. One weights recent dealing and forgets fast; another rewards long steady histories; a hiring application reads only the dealings that bear on work; a lender reads only debts paid. None can lie about what a key did, because the record beneath them is one, and every filter is client-side: the strictest browser and the laxest compute the same karma from the same history.</p>
+      <figure class="wpfig">
+        <div class="fig-frame"><svg viewBox="0 0 680 360" role="img" aria-label="The same fifteen keys plotted by Karma DOT against karma, cut two different ways by two applications that read one public record." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <style>
+    .ax{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.4 }
+    .crit{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:2.2 }
+    .critb{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.8; stroke-dasharray:7 4.5 }
+    .zone{ fill:var(--bronze,#9c7635); opacity:.10; stroke:none }
+    .in{ fill:var(--bronze,#9c7635); stroke:none }
+    .out{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.7 }
+    .rec{ fill:var(--bronze,#9c7635); fill-opacity:.07; stroke:var(--ink-2,#46423a); stroke-width:1.6 }
+    .flow{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.5 }
+    .arr{ fill:var(--ink-3,#726c60) }
+    .lbl{ font-family:var(--serif,Georgia,serif); font-size:18px; fill:var(--ink,#1b1a16) }
+    .axl{ font-family:var(--serif,Georgia,serif); font-size:18px; fill:var(--ink-2,#46423a) }
+    .note{ font-family:var(--serif,Georgia,serif); font-size:16px; fill:var(--ink-3,#726c60); font-style:italic }
+  </style>
+
+  <!-- the region the hiring app reads in -->
+  <path class="zone" d="M175,30 C205,105 265,150 500,162 L500,30 Z"/>
+
+  <!-- the two figures any application reads off the record -->
+  <path class="ax" d="M110,30 L110,214 L505,214"/>
+  <text class="axl" x="94" y="122" text-anchor="middle" transform="rotate(-90 94 122)">karma (score on the record)</text>
+  <text class="axl" x="307" y="236" text-anchor="middle">Karma DOT (score divided by the key's lifetime)</text>
+
+  <!-- the same fifteen keys, plotted once -->
+  <circle class="in" cx="222" cy="60" r="5.5"/>
+  <circle class="in" cx="255" cy="48" r="5.5"/>
+  <circle class="in" cx="292" cy="86" r="5.5"/>
+  <circle class="in" cx="340" cy="62" r="5.5"/>
+  <circle class="in" cx="398" cy="100" r="5.5"/>
+  <circle class="in" cx="440" cy="142" r="5.5"/>
+  <circle class="in" cx="482" cy="140" r="5.5"/>
+  <circle class="out" cx="126" cy="66" r="5.5"/>
+  <circle class="out" cx="152" cy="80" r="5.5"/>
+  <circle class="out" cx="166" cy="166" r="5.5"/>
+  <circle class="out" cx="206" cy="196" r="5.5"/>
+  <circle class="out" cx="256" cy="166" r="5.5"/>
+  <circle class="out" cx="306" cy="186" r="5.5"/>
+  <circle class="out" cx="368" cy="192" r="5.5"/>
+  <circle class="out" cx="452" cy="188" r="5.5"/>
+
+  <!-- criteria boundary one: the hiring app trades DOT against the total -->
+  <path class="crit" d="M175,30 C205,105 265,150 500,162 L532,163"/>
+  <!-- criteria boundary two: the lender holds a floor on the total -->
+  <path class="critb" d="M112,86 C240,124 350,134 500,128 L532,127"/>
+
+  <!-- key to the marks -->
+  <circle class="in" cx="524" cy="44" r="5.5"/>
+  <text class="lbl" x="540" y="49">read in</text>
+  <circle class="out" cx="524" cy="74" r="5.5"/>
+  <text class="lbl" x="540" y="79">not read</text>
+  <text class="lbl" x="540" y="133">a lender</text>
+  <text class="lbl" x="540" y="167">a hiring app</text>
+
+  <!-- one record underneath both readings -->
+  <path class="flow" d="M250,284 L250,258"/><polygon class="arr" points="250,250 245,260 255,260"/>
+  <path class="flow" d="M360,284 L360,258"/><polygon class="arr" points="360,250 355,260 365,260"/>
+  <rect class="rec" x="110" y="284" width="395" height="38" rx="6"/>
+  <text class="lbl" x="307" y="308" text-anchor="middle">one public record</text>
+  <text class="note" x="307" y="344" text-anchor="middle">both compute the same karma from it; only the criteria differ</text>
+</svg></div>
+        <figcaption>Two applications cut the same keys by different criteria. The record beneath them, and the karma, are one.</figcaption>
+      </figure>
+      <p><span class="fnw"><button type="button" class="fnterm" aria-expanded="false">Karma DOT<sup class="fnnum">13</sup></button><span class="fnpop" role="note">Delta over time. A key&rsquo;s karma divided by the time it has been alive, giving the density of good dealing it has sustained rather than the total it has amassed. An application-layer metric, computed from the record like any other reading.</span></span> is the worked example of an application metric, and its arithmetic is one division: a key&rsquo;s score divided by the blocks it has been alive. A fifty-year-old of poor judgment and a sharp twenty-year-old have both lived every one of their years; what parts them is what they did with them. DOT reads a key the same way, weighing what it packed into its time rather than how long the time has run.</p>
+      <figure class="wpfig">
+        <div class="fig-frame"><svg viewBox="0 0 680 320" role="img" aria-label="Karma DOT as the slope of the line from the origin to a key's score today. A key's karma is a step that rises on successes and falls on a failure, reaching its score today. Karma DOT is that score divided by the blocks the key has been alive, which is the slope of the straight line from the first block to now. Idle blocks extend the span without raising the score, so the line flattens and the density falls." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <style>
+    .ax{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1 }
+    .axl{ font-family:var(--serif,Georgia,serif); font-size:15px; fill:var(--ink-3,#726c60); font-style:italic }
+    .step{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:2 }
+    .ev{ font-family:var(--mono,monospace); font-size:14px; fill:var(--ink,#1b1a16) }
+    .idle{ font-family:var(--serif,Georgia,serif); font-size:14px; fill:var(--ink-3,#726c60); font-style:italic }
+    .chord{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.6; stroke-dasharray:6 4 }
+    .today{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1; stroke-dasharray:2 3 }
+    .lbl{ font-family:var(--serif,Georgia,serif); font-size:15px; fill:var(--ink,#1b1a16) }
+    .dot{ font-family:var(--mono,monospace); font-size:16px; fill:var(--bronze,#9c7635); font-weight:600 }
+    .brace{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1 }
+  </style>
+
+  <!-- axes -->
+  <path class="ax" d="M60,250 L60,46"/><polygon points="60,40 56,50 64,50" fill="var(--ink-3,#726c60)"/>
+  <path class="ax" d="M60,250 L498,250"/><polygon points="504,250 494,246 494,254" fill="var(--ink-3,#726c60)"/>
+  <text class="axl" x="30" y="150" transform="rotate(-90 30 150)" text-anchor="middle">karma</text>
+
+  <!-- the chord from the origin to today: its slope is Karma DOT -->
+  <path class="chord" d="M60,250 L465,78"/>
+
+  <!-- karma as a step: rises on success, falls on failure -->
+  <path class="step" d="M60,250 L106,250 L106,164 L206,164 L206,107 L265,107 L265,164 L386,164 L386,107 L423,107 L423,78 L465,78"/>
+  <circle cx="465" cy="78" r="4.5" fill="var(--ink,#1b1a16)"/>
+
+  <!-- events -->
+  <text class="ev" x="110" y="150">+ success</text>
+  <text class="ev" x="210" y="98">+ success</text>
+  <text class="ev" x="269" y="185">&#8722; failure</text>
+  <text class="idle" x="415" y="185" text-anchor="middle">idle</text>
+
+  <!-- karma today -->
+  <path class="today" d="M64,78 L465,78"/>
+  <text class="lbl" x="66" y="70">karma today</text>
+
+  <!-- blocks alive brace -->
+  <path class="brace" d="M60,264 q0,7 7,7 L259,271 q7,0 7,7 q0,-7 7,-7 L458,271 q7,0 7,-7"/>
+  <text class="axl" x="262" y="296" text-anchor="middle">blocks alive</text>
+
+  <!-- the arithmetic, to the right -->
+  <text class="dot" x="524" y="120">Karma DOT</text>
+  <line x1="524" y1="140" x2="662" y2="140" stroke="var(--ink,#1b1a16)" stroke-width="1"/>
+  <text class="lbl" x="530" y="132">karma today</text>
+  <text class="lbl" x="530" y="160">blocks alive</text>
+  <text class="idle" x="524" y="196">the slope of the</text>
+  <text class="idle" x="524" y="214">line from the</text>
+  <text class="idle" x="524" y="232">first block to now:</text>
+  <text class="idle" x="524" y="256">idle blocks widen</text>
+  <text class="idle" x="524" y="274">the span and</text>
+  <text class="idle" x="524" y="292">flatten it</text>
+</svg></div>
+        <figcaption>Karma DOT, an application-layer metric: a key&rsquo;s score today divided by the blocks it has been alive.</figcaption>
+      </figure>
+      <p>Two consequences follow from the division. Climbing is quick: a burst of good dealing lifts a young key&rsquo;s density fast, while the denominator is still small. Holding is slow: the denominator never stops growing, so only fresh dealing keeps the density from sagging, the way a business keeps its place only by continuing to serve. Idle time bleeds: every idle block adds nothing to the score and one more to the divisor, so a key held in reserve thins for every block it waits, and generating a key early buys no seniority.</p>
+      <p>Read together, the total and the density answer different questions. A top total on an average density is the proven veteran: enormous lifetime volume at a low current tempo. A high density on a modest total is the sprinter: dense recent dealing, unproven at scale. A lender sizing an exposure reads the total, because a ceiling on risk is a ceiling on demonstrated volume; a hirer judging present competence reads the density; and the pair together tells the retired institution from the hot newcomer, which is why an application keeps both in view and lets the reader weigh them.</p>
+      <p>A gate is the application layer&rsquo;s own resolver, and it is an oracle only in a figurative sense. A context fixes the standing a use demands, and any key whose record clears the bar is read in: a role filled, access granted, a match made. Nothing is ruled, nothing is put at risk, and nothing touches the record; the gate reads and acts, and it resolves the moment it reads. A dealing that pays money out on a reading alone, a giveaway triggered at a stated standing, is possible and rare, and it is an application construct end to end.</p>
+      <p>One shape of problem recurs wherever strangers meet: a stranger must be trusted, misjudging him is costly, and the only party who can vouch for him is a silo that owns his reputation and can be gamed or bought. An employer reads a resume the applicant wrote and calls references the applicant chose, and one federal case uncovered thousands of purchased nursing diplomas, a third of whose buyers passed the licensing exam regardless.<a class="refcite" href="#ref12">[12]</a> A buyer reads star ratings the platform owns and the seller can buy, and fake reviews are reckoned to sway on the order of a hundred and fifty billion dollars of spending a year.<a class="refcite" href="#ref13">[13]</a> A lender prices a stranger&rsquo;s promise against a bureau that is central, gameable, and blank for tens of millions.<a class="refcite" href="#ref15">[15]</a> Half of internet traffic is machines,<a class="refcite" href="#ref14">[14]</a> and the day-old identities behind romance scams took billions in a year.<a class="refcite" href="#ref16">[16]</a> Each is the same shape, and a karma browser answers them the same way: it issues no badge and grants no credential; it lets whoever must decide read an unerasable history, filtered to what he cares about.</p>
+      <p>An employer describes the standing a role demands: this much, in dealings of this kind, held this steadily. The browser finds the keys that clear it, and a candidate proves he is one by signing a fresh message with his private key; the signature beside the public record is proof of eligibility with no resume, no reference, and no school. The signature and the bar together are the gate the hiring context resolves on: no panel is called, and nothing is ruled.</p>
+      <p>A record of past conduct says nothing about a first dealing, so a genuine newcomer starts indistinguishable from a fresh fake. Cost and permanence raise the price of faking a history without making it impossible. The record is blind to harm nobody reports, and to the man who was reliable until the moment he was not. And a permanent public record of one&rsquo;s dealings is a thing to handle with care, which is why a person holds more than one key and shows a dealing only the standing it needs. Karma is built for dealings that repeat between strangers, where conduct adds up and the next counterparty reads it. A one-time deal, a private fact, a claim to be checked rather than a person to be trusted: for those, an application reads something else.</p>
+      <p>Each of these is the same protocol read through different criteria, and no one&rsquo;s permission is needed to build any of them.</p>
+      <div class="carousel" id="car-uses" tabindex="0">
+        <article class="card">
+          <h3>A dispute, settled</h3>
+          <p>Two strangers fund an escrow that commits, at funding, to every way it can end: the mutual close, and the outcomes a quorum may choose between. If the deal goes right they close together and no one else ever looks. If it goes wrong, the panel picks one of the outcomes they already fixed, the money moves along it, and both records carry the result. The money is never in anyone&rsquo;s hands but theirs.</p>
+        </article>
+        <article class="card">
+          <h3>A worker, hired</h3>
+          <p>An employer names the standing a role needs; the keys that clear the bar prove it with a single signature. Hiring becomes reading a record rather than trusting a document, with no resume, no reference, and no school in the middle.</p>
+        </article>
+        <article class="card">
+          <h3>A degree, replaced</h3>
+          <p>A student learns under a working expert, who seals the skill to the student&rsquo;s key under his own name and at his own standing. The seal is worth what the expert&rsquo;s word is worth, and a false one costs him. No university, no registrar: a credential becomes a chain of people who answered for it.</p>
+        </article>
+        <article class="card">
+          <h3>A fact, notarized</h3>
+          <p>Two people marry and want it on a record that outlives any registry. A translator swears a translation is faithful. A quorum reads the evidence, ratifies by majority, and the seal is written. Anyone can read both the fact and the standing behind it, with no office holding the paper and no notary holding the stamp.</p>
+        </article>
+        <article class="card">
+          <h3>A loan, priced</h3>
+          <p>A lender prices a stranger with no bureau standing in the middle, reading the borrower&rsquo;s own record of debts paid. No thin file leaves him blind, and no new account buries a history the lender would want to see.</p>
+        </article>
+        <article class="card">
+          <h3>A market, without ratings</h3>
+          <p>A marketplace reads the record instead of keeping stars. A seller&rsquo;s history follows him from every platform he ever sold on, and opening a new account resets nothing. The platform competes on its filter, not on the reputation it holds hostage.</p>
+        </article>
+        <article class="card">
+          <h3>A firm, sold with its key</h3>
+          <p>A company&rsquo;s key carries its history, and its ownership is a quorum-ratified seal on that key. Selling the business is handing over the key and re-sealing to the buyer, so the chain of owners reads end to end, and proving who owns a firm is reading the last seal.</p>
+        </article>
+        <article class="card">
+          <h3>A specialist panel</h3>
+          <p>A context writes slug eligibility into its pre-agreed terms, so a dispute over a weld calls stewards sealed as welders. The filter narrows the crowd a panel hides in, so the panel grows to match, and the base call stays unfiltered beneath it.</p>
+        </article>
+        <article class="card">
+          <h3>A human, told from a machine</h3>
+          <p>Years of real dealing are dear to fake and cheap to read. An application that wants accountable humans filters for keys whose history costs more to build than pretending pays. The protocol prices pretending and bans no one.</p>
+        </article>
+      </div>
+      <p>Dover&rsquo;s Chronicle<a class="refcite" href="#ref11">[11]</a> is a protocol for costly public orientation on the web: a participant publishes a signed judgment toward or away from any subject, priced by provable sacrifice, and nodes batch the events, commit them, and publish the record for anyone to read. Chronicle records what people paid to say; Nown records what happened between people. The two are layers, impression and consequence, and they meet without either bending. The cheapest integration is a naming convention: a Nown key, even a single dealing or verdict, can be a Chronicle subject, so a key carries two independent axes, what it did and what many paid to say about it, and an application reads both without touching either protocol.</p>
+      <p>Value flows the other way as well. Chronicle&rsquo;s reputation algorithms weigh opinion by the standing of whoever paid to voice it, and opinion is all they have to weigh; Nown&rsquo;s ruled outcomes are ground truth those algorithms can anchor to. A subject Chronicle shows as contested is a fact in want of a ruling, and a called panel is built for exactly that. The boundary holds by design: Chronicle permits unilateral judgment about anyone, priced in sacrifice; Nown admits no mark without a dealing or a countersignature.</p>
+      <p>A protocol proves itself in a client, and the smallest useful one is a draft under work, non-normative from its first line: the record and the rules of reading are the only things clients must share. It does eight things.</p>
+      <ul>
+        <li>Holds keys: generates keypairs, any number, and keeps the private halves where only their holder can reach them.</li>
+        <li>Verifies what it reads: syncs the committed roots, checks the record against them, and carries a shard of it if the storage design settles on one.</li>
+        <li>Reads any key: computes karma and the metrics over it, Karma DOT first, and shows the history, the seals, and the voiding pairs, for any public key it is given.</li>
+        <li>Opens and joins dealings: writes a context&rsquo;s terms, the outcomes, the oracle, the quorum&rsquo;s moment, the deadlines, the deposits, and steps into one under its holder&rsquo;s key.</li>
+        <li>Attests: signs a closing, and applies the context&rsquo;s silence rule when the window runs out.</li>
+        <li>Disputes: invokes the quorum path, posts evidence inside the window, and settles automatically on the verdict, since the ruling is public and the paths are pre-signed.</li>
+        <li>Sits as a steward: watches the calls, shows the preview, takes a seat anonymously, casts the ballot, and sweeps the bond and the fee share when the verdict lands, all without exposing its holder in any context.</li>
+        <li>Seals: issues a seal with the countersignature flow, accepts or declines one, and displays what others carry.</li>
+      </ul>
+        </div>
+      </details>
+    </section>
+
+    <section id="closing" class="closing">
+      <p>Trust between strangers is built from three parts: a history, a way to read it, and a price for breaking a word. Every keeper that has supplied them, guild, court, bank, platform, owned the history it kept, and owning the history made it the judge of everyone in it. Nown supplies the same parts and no keeper: a record held by everyone, a score any reader computes, a verdict strangers reach and no one overturns, a price paid in standing that was earned at risk and is lost the same way. A man who deals well under it carries his good name in his own pocket, to any market, under any name or none. His word is worth exactly what his record says it is.</p>
+      <p class="exit-links"><a href="nown-whitepaper.html">Read the protocol in the whitepaper.</a> · <a href="https://github.com/nownto/nown/issues" target="_blank" rel="noopener noreferrer">Work on the open problems on GitHub.</a></p>
+    </section>
+
+    <section id="notes" class="notes">
+      <details class="endnotes">
+        <summary>Notes <span class="cnt">13</span></summary>
+        <ol class="enlist">
+          <li id="en1">Pretty good trust, by descent from pretty good privacy: usable, decentralized, computed by each reader, sufficient for people to act on, and never perfect.</li>
+          <li id="en2">Pretty Good Privacy, Phil Zimmermann&rsquo;s 1991 email-encryption software. Its web of trust let each user judge a key&rsquo;s authenticity from signatures collected from other people, with no central authority, on a good-enough rather than perfect standard.</li>
+          <li id="en3">Zimmermann, PGP User&rsquo;s Guide, Volume I, 1994.</li>
+          <li id="en4">A keypair: two matched numbers. The private one is a secret only its holder knows, used to sign; the public one is shared and lets anyone check those signatures. Holding the private key is owning everything the key carries, its history and its standing.</li>
+          <li id="en5">The score a key accumulates on the record: every outcome ruled correct adds to it, every one ruled incorrect deducts from it, and anyone can compute it from the public history. The word is borrowed from the idea that a person&rsquo;s actions accumulate into what he is.</li>
+          <li id="en6">An agreed source that settles a question a system cannot settle for itself, the way an oracle in antiquity was consulted for an answer taken as final. Here: the parties&rsquo; own attestation, or a quorum.</li>
+          <li id="en7">Originally the least number of members a body needs present for its decision to count; by extension, the panel itself. Here, the panel of strangers called to rule one case by majority.</li>
+          <li id="en8">One who keeps a duty in trust for others and answers for it without owning what he keeps. Here, a member of a quorum, called to rule a single case and paid for ruling it with care.</li>
+          <li id="en9">A ring signature is a signature produced with one private key out of a named set of public keys, verifiable against the whole set. It proves that some member of the set signed, and gives the verifier no way to tell which member. Invented for leaking a secret credibly without identifying the leaker; used here so a steward can prove he answered the call without ever being named.</li>
+          <li id="en10">An adaptor signature is a signature locked to a hidden value: it is finished only when that value is supplied, and publishing the finished signature reveals the value to anyone watching. It lets one pre-signed payment path be unlocked by a secret the quorum makes reconstructable, so the rail settles on the secret and never sees the verdict.</li>
+          <li id="en11">Block time is a decentralized measure of time defined by globally verified proof of work rather than any clock, government, or trusted authority.</li>
+          <li id="en12">A verifiable delay function is a computation that takes a set amount of sequential work to perform, cannot be sped up by running it on more machines, and produces a proof that anyone can check in an instant. It turns elapsed time into something provable without asking a clock anyone owns.</li>
+          <li id="en13">Delta over time. A key&rsquo;s karma divided by the time it has been alive, giving the density of good dealing it has sustained rather than the total it has amassed. An application-layer metric, computed from the record like any other reading.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="refs" class="refs">
+      <h2 class="sec"><span class="num">&sect;</span> References</h2>
+      <div class="reflist">
+        <div class="refrow" id="ref1"><span class="theme">[1]</span><span class="src">J. R. Douceur. The Sybil Attack. IPTPS, 2002.</span></div>
+        <div class="refrow" id="ref2"><span class="theme">[2]</span><span class="src">E. J. Friedman, P. Resnick. The Social Cost of Cheap Pseudonyms. Journal of Economics and Management Strategy, 2001.</span></div>
+        <div class="refrow" id="ref3"><span class="theme">[3]</span><span class="src">S. Micali, M. O. Rabin, S. P. Vadhan. Verifiable Random Functions. FOCS, 1999.</span></div>
+        <div class="refrow" id="ref4"><span class="theme">[4]</span><span class="src">C. Komlo, I. Goldberg. FROST: Flexible Round-Optimized Schnorr Threshold Signatures. SAC, 2020.</span></div>
+        <div class="refrow" id="ref5"><span class="theme">[5]</span><span class="src">D. Boneh, J. Bonneau, B. Bunz, B. Fisch. Verifiable Delay Functions. CRYPTO, 2018.</span></div>
+        <div class="refrow" id="ref6"><span class="theme">[6]</span><span class="src">T. Dryja. Discreet Log Contracts. MIT Digital Currency Initiative (manuscript), 2017.</span></div>
+        <div class="refrow" id="ref7"><span class="theme">[7]</span><span class="src">P. R. Zimmermann. PGP User&rsquo;s Guide, Volume I: Essential Topics. Version 2.6.2. Phil&rsquo;s Pretty Good Software, 1994.</span></div>
+        <div class="refrow" id="ref8"><span class="theme">[8]</span><span class="src">P. Zimmermann, J. Callas. The Evolution of PGP&rsquo;s Web of Trust. In Beautiful Security, O&rsquo;Reilly Media, 2009.</span></div>
+        <div class="refrow" id="ref9"><span class="theme">[9]</span><span class="src">J. Callas, L. Donnerhacke, H. Finney, D. Shaw, R. Thayer. OpenPGP Message Format. RFC 4880. IETF, 2007.</span></div>
+        <div class="refrow" id="ref10"><span class="theme">[10]</span><span class="src">E. Hughes. A Cypherpunk&rsquo;s Manifesto. 1993 (essay, activism.net).</span></div>
+        <div class="refrow" id="ref11"><span class="theme">[11]</span><span class="src">L. Dover. Chronicle: An Open Protocol for Public Trust and Accountability on the Web. Cartographers Guild, https://chronicle-network.org (accessed 2026). Related work.</span></div>
+        <div class="refrow" id="ref12"><span class="theme">[12]</span><span class="src">U.S. Department of Justice. Operation Nightingale: fraudulent nursing diploma scheme (7,600 diplomas/transcripts). USAO Southern District of Florida, 2023.</span></div>
+        <div class="refrow" id="ref13"><span class="theme">[13]</span><span class="src">World Economic Forum. Fake online reviews are a $152 billion problem. 2021.</span></div>
+        <div class="refrow" id="ref14"><span class="theme">[14]</span><span class="src">Imperva. 2024 Bad Bot Report (bots 49.6% of internet traffic in 2023). 2024.</span></div>
+        <div class="refrow" id="ref15"><span class="theme">[15]</span><span class="src">Consumer Financial Protection Bureau. Data Point: Credit Invisibles (26M credit-invisible, ~45M unscorable). 2015.</span></div>
+        <div class="refrow" id="ref16"><span class="theme">[16]</span><span class="src">Federal Bureau of Investigation, IC3. 2024 Internet Crime Report ($16.6B losses; $5.8B relationship-investment fraud). 2025.</span></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p class="line"><a href="https://unlicense.org" target="_blank" rel="noopener noreferrer">PUBLIC DOMAIN</a> &nbsp;·&nbsp; <a href="https://github.com/nownto/nown" target="_blank" rel="noopener noreferrer">OPEN PROTOCOL</a> &nbsp;·&nbsp; <a href="mailto:hello@nown.to">NO COMPANY</a></p>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var themeBtn=document.getElementById('themeBtn'),
+      themeLbl=document.getElementById('themeLbl'),
+      themeIcon=document.getElementById('themeIcon');
+  var sun='M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4l1.4-1.4M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z';
+  var moon='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z';
+  function stored(){ try{ return localStorage.getItem('nown-theme'); }catch(e){ return null; } }
+  function systemDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  function apply(t){
+    root.setAttribute('data-theme', t);
+    var dark = t==='dark';
+    themeLbl.textContent = dark ? 'Light' : 'Dark';
+    themeIcon.querySelector('path').setAttribute('d', dark ? sun : moon);
+  }
+  apply(stored() || (systemDark() ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    apply(next);
+    try{ localStorage.setItem('nown-theme', next); }catch(e){}
+  });
+
+  var toc=document.getElementById('toc'), tocToggle=document.getElementById('tocToggle');
+  tocToggle.addEventListener('click', function(){
+    var open=toc.classList.toggle('open');
+    tocToggle.setAttribute('aria-expanded', open?'true':'false');
+  });
+  toc.addEventListener('click', function(e){
+    if(e.target.closest('a') && window.matchMedia('(max-width: 940px)').matches){
+      toc.classList.remove('open'); tocToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var bar=document.getElementById('progress');
+  function progress(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width = (max>0 ? (h.scrollTop/max)*100 : 0) + '%';
+  }
+  document.addEventListener('scroll', progress, {passive:true});
+  window.addEventListener('resize', progress); progress();
+
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var map={}; links.forEach(function(a){ var h=a.getAttribute('href'); if(h) map[h.slice(1)]=a; });
+  var sections=[].slice.call(document.querySelectorAll('main section[id]'));
+  var spy=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){ a.classList.remove('active'); });
+        var a=map[en.target.id]; if(a) a.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-20% 0px -70% 0px', threshold:0});
+  sections.forEach(function(s){ spy.observe(s); });
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id=a.getAttribute('href').slice(1); if(!id) return;
+    var el=document.getElementById(id); if(!el) return;
+    e.preventDefault();
+    var y = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 54);
+    window.scrollTo(0, y);
+    try{ history.replaceState(null,'','#'+id); }catch(err){}
+  });
+})();
+</script>
+<script>
+/* Nown reader controls: text size, column width, reading face, alignment, print.
+   Features ported from the classic reader; each control flips a :root data-*
+   attribute or --font-scale that the paper CSS consumes, and persists the choice
+   to localStorage (guarded for private-mode). Furniture stays mono throughout. */
+(function(){
+  var root=document.documentElement;
+  function lget(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lset(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function ldel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+  var SMIN=0.8, SMAX=1.5, STEP=0.1;
+  var sizeVal=document.getElementById('rdSize');
+
+  function curScale(){ var s=parseFloat(root.style.getPropertyValue('--font-scale')); return (s>=SMIN&&s<=SMAX)?s:1; }
+  function paintSize(){ if(sizeVal) sizeVal.textContent=Math.round(curScale()*100)+'%'; }
+  function setScale(s){
+    s=Math.max(SMIN, Math.min(SMAX, Math.round(s*100)/100));
+    if(s===1){ root.style.removeProperty('--font-scale'); ldel('nown-font-scale'); }
+    else { root.style.setProperty('--font-scale', String(s)); lset('nown-font-scale', String(s)); }
+    paintSize();
+  }
+
+  function paintGroup(id, attr, val){
+    var g=document.getElementById(id); if(!g) return;
+    [].forEach.call(g.getElementsByClassName('rdb'), function(b){
+      b.classList.toggle('on', b.getAttribute(attr)===val);
+    });
+  }
+  function paintMeasure(){ paintGroup('rdWidth','data-rd-measure', root.getAttribute('data-reader-measure')||'default'); }
+  function paintFont(){ paintGroup('rdFont','data-rd-font', root.getAttribute('data-reader-font')==='sans'?'sans':'serif'); }
+  function paintJustify(){ paintGroup('rdJustify','data-rd-justify', root.getAttribute('data-reader-justify')==='1'?'1':'0'); }
+
+  function setMeasure(m){
+    if(!m||m==='default'){ root.removeAttribute('data-reader-measure'); ldel('nown-measure'); }
+    else { root.setAttribute('data-reader-measure', m); lset('nown-measure', m); }
+    paintMeasure();
+  }
+  function setFont(f){
+    if(f==='sans'){ root.setAttribute('data-reader-font','sans'); lset('nown-font','sans'); }
+    else { root.removeAttribute('data-reader-font'); ldel('nown-font'); }
+    paintFont();
+  }
+  function setJustify(j){
+    j = j==='1' ? '1' : '0';
+    root.setAttribute('data-reader-justify', j); lset('nown-justify', j);
+    paintJustify();
+  }
+
+  /* apply stored preferences */
+  var v;
+  v=parseFloat(lget('nown-font-scale')); if(v>=SMIN&&v<=SMAX&&v!==1) root.style.setProperty('--font-scale', String(v));
+  v=lget('nown-measure'); if(v==='narrow'||v==='wide') root.setAttribute('data-reader-measure', v);
+  v=lget('nown-font'); if(v==='sans') root.setAttribute('data-reader-font','sans');
+  v=lget('nown-justify'); if(v==='1'||v==='0') root.setAttribute('data-reader-justify', v);
+
+  /* wire size */
+  var minus=document.getElementById('rdMinus'), plus=document.getElementById('rdPlus');
+  if(minus) minus.addEventListener('click', function(){ setScale(curScale()-STEP); });
+  if(plus) plus.addEventListener('click', function(){ setScale(curScale()+STEP); });
+  if(sizeVal) sizeVal.addEventListener('click', function(){ setScale(1); });
+
+  /* wire the segmented groups */
+  var W=document.getElementById('rdWidth');   if(W) W.addEventListener('click', function(e){ var b=e.target.closest('.rdb'); if(b) setMeasure(b.getAttribute('data-rd-measure')); });
+  var F=document.getElementById('rdFont');    if(F) F.addEventListener('click', function(e){ var b=e.target.closest('.rdb'); if(b) setFont(b.getAttribute('data-rd-font')); });
+  var J=document.getElementById('rdJustify'); if(J) J.addEventListener('click', function(e){ var b=e.target.closest('.rdb'); if(b) setJustify(b.getAttribute('data-rd-justify')); });
+
+  /* popover open / close (click-away + Escape) */
+  var menu=document.getElementById('rdMenu'), pop=document.getElementById('rdPop');
+  function openPop(o){ if(!pop||!menu) return; pop.hidden=!o; menu.setAttribute('aria-expanded', o?'true':'false'); }
+  if(menu&&pop){
+    menu.addEventListener('click', function(e){ e.stopPropagation(); openPop(pop.hidden); });
+    document.addEventListener('click', function(e){ if(!pop.hidden && !pop.contains(e.target) && !menu.contains(e.target)) openPop(false); });
+    document.addEventListener('keydown', function(e){ if((e.key==='Escape'||e.key==='Esc') && !pop.hidden){ openPop(false); menu.focus(); } });
+  }
+
+  /* print (article: window.print(); the whitepaper keeps its typeset-PDF link) */
+  var pb=document.getElementById('printBtn'); if(pb) pb.addEventListener('click', function(){ window.print(); });
+
+  paintSize(); paintMeasure(); paintFont(); paintJustify();
+})();
+</script>
+<script>(function(){var cur=null;function close(){if(cur){cur.p.classList.remove('on');cur.w.classList.remove('on');cur.b.setAttribute('aria-expanded','false');cur=null;}}function place(b,p){p.classList.add('on');var r=b.getBoundingClientRect(),pw=p.offsetWidth,ph=p.offsetHeight,m=8,vw=window.innerWidth,vh=window.innerHeight,left=Math.min(Math.max(m,r.left),vw-pw-m),top;if(r.bottom+ph+6<=vh){top=r.bottom+6;}else if(r.top-ph-6>=m){top=r.top-ph-6;}else{top=Math.max(m,vh-ph-m);}p.style.left=left+'px';p.style.top=top+'px';}document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.fnterm'):null;if(b){e.preventDefault();var w=b.closest('.fnw'),p=w.querySelector('.fnpop');if(cur&&cur.p===p){close();return;}close();w.classList.add('on');b.setAttribute('aria-expanded','true');place(b,p);cur={p:p,w:w,b:b};return;}if(cur&&!e.target.closest('.fnpop'))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});window.addEventListener('resize',close);window.addEventListener('scroll',close,true);})();</script>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <div class="lbbar">
+    <p class="lbcap" id="lbcap"></p>
+    <button id="lbout" type="button" aria-label="Zoom out" title="Zoom out">&minus;</button>
+    <button id="lbin2" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+    <button id="lbreset" type="button" aria-label="Reset zoom" title="Reset zoom">100%</button>
+    <button id="lbclose" type="button" aria-label="Close" title="Close (Esc)">close</button>
+  </div>
+  <div class="lbstage" id="lbstage"><div class="lbimg" id="lbfig"></div></div>
+  <p class="lbhint" id="lbhint">drag to pan &middot; pinch, scroll, or double-tap to zoom</p>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lightbox'), stage=document.getElementById('lbstage'),
+      img=document.getElementById('lbfig'), cap=document.getElementById('lbcap'),
+      bC=document.getElementById('lbclose'), bI=document.getElementById('lbin2'),
+      bO=document.getElementById('lbout'), bR=document.getElementById('lbreset');
+  var s=1, tx=0, ty=0, W0=0, H0=0, ar=1, last=null;
+
+  function fit(){
+    var r=stage.getBoundingClientRect(), pad=28;
+    W0=Math.min(r.width-pad, (r.height-pad)*ar);
+    H0=W0/ar;
+    img.style.width=W0+'px'; img.style.height=H0+'px';
+    apply();
+  }
+  function clampPan(){
+    var r=stage.getBoundingClientRect();
+    var mx=Math.max(0,(W0*s-r.width)/2)+r.width*0.25, my=Math.max(0,(H0*s-r.height)/2)+r.height*0.25;
+    tx=Math.max(-mx,Math.min(mx,tx)); ty=Math.max(-my,Math.min(my,ty));
+  }
+  function apply(){
+    clampPan();
+    img.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';
+    bR.textContent=Math.round(s*100)+'%';
+  }
+  function zoomAt(f,cx,cy){
+    var r=stage.getBoundingClientRect();
+    var px=(cx===undefined? r.width/2 : cx-r.left)-r.width/2,
+        py=(cy===undefined? r.height/2 : cy-r.top)-r.height/2;
+    var ns=Math.max(1,Math.min(8,s*f)); f=ns/s;
+    tx=px-(px-tx)*f; ty=py-(py-ty)*f; s=ns;
+    if(s===1){ tx=0; ty=0; }
+    apply();
+  }
+  function open(frame){
+    var svg=frame.querySelector('svg'); if(!svg) return;
+    var vb=(svg.getAttribute('viewBox')||'0 0 4 3').split(/\s+/);
+    ar=(parseFloat(vb[2])||4)/(parseFloat(vb[3])||3);
+    img.innerHTML=''; img.appendChild(svg.cloneNode(true));
+    var fc=frame.parentNode.querySelector('figcaption');
+    cap.textContent=fc?fc.textContent:'';
+    s=1; tx=0; ty=0;
+    lb.classList.add('on'); document.documentElement.style.overflow='hidden';
+    fit(); bC.focus();
+  }
+  function close(){
+    lb.classList.remove('on'); img.innerHTML='';
+    document.documentElement.style.overflow='';
+  }
+
+  document.addEventListener('click', function(e){
+    var frame=e.target.closest && e.target.closest('.wpfig .fig-frame');
+    if(frame && !lb.classList.contains('on')){ open(frame); }
+  });
+  bC.addEventListener('click', close);
+  bI.addEventListener('click', function(){ zoomAt(1.45); });
+  bO.addEventListener('click', function(){ zoomAt(1/1.45); });
+  bR.addEventListener('click', function(){ s=1; tx=0; ty=0; apply(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&lb.classList.contains('on')) close(); });
+  window.addEventListener('resize', function(){ if(lb.classList.contains('on')) fit(); });
+
+  stage.addEventListener('wheel', function(e){
+    e.preventDefault();
+    zoomAt(Math.exp(-e.deltaY*0.0016), e.clientX, e.clientY);
+  }, {passive:false});
+  stage.addEventListener('dblclick', function(e){
+    e.preventDefault();
+    if(s>1.05){ s=1; tx=0; ty=0; apply(); } else zoomAt(2.6, e.clientX, e.clientY);
+  });
+
+  /* pointers: one pans, two pinch; a short unmoved tap on the backdrop at 100% closes */
+  var pts=new Map(), pinch0=0, pinchS=1, downX=0, downY=0, moved=false, lastTap=0;
+  stage.addEventListener('pointerdown', function(e){
+    stage.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===1){ downX=e.clientX; downY=e.clientY; moved=false; stage.classList.add('drag'); }
+    if(pts.size===2){
+      var a=[...pts.values()]; pinch0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y); pinchS=s;
+    }
+  });
+  stage.addEventListener('pointermove', function(e){
+    if(!pts.has(e.pointerId)) return;
+    var p=pts.get(e.pointerId);
+    if(pts.size===1){
+      var dx=e.clientX-p.x, dy=e.clientY-p.y;
+      if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>8) moved=true;
+      if(s>1){ tx+=dx; ty+=dy; apply(); }
+    }
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){
+      var a=[...pts.values()];
+      var d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+      if(pinch0>0){
+        var cx=(a[0].x+a[1].x)/2, cy=(a[0].y+a[1].y)/2;
+        var target=Math.max(1,Math.min(8,pinchS*d/pinch0));
+        zoomAt(target/s, cx, cy);
+      }
+      moved=true;
+    }
+  });
+  function up(e){
+    pts.delete(e.pointerId);
+    if(pts.size<2) pinch0=0;
+    if(pts.size===0){
+      stage.classList.remove('drag');
+      if(!moved && e.pointerType==='touch'){
+        var now=Date.now();
+        if(now-lastTap<320){ /* double-tap */
+          if(s>1.05){ s=1; tx=0; ty=0; apply(); } else zoomAt(2.6, e.clientX, e.clientY);
+          lastTap=0; return;
+        }
+        lastTap=now;
+      }
+      if(!moved && s===1 && e.target===stage && e.pointerType!=='touch') close();
+    }
+  }
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+})();
+</script>
+<script>
+
+</script>
+</body>
+</html>
