@@ -140,9 +140,9 @@ one obvious example use and the origin of the idea, never the definition.
 default unit being **Karma DOT** (delta over time). The span of time is real and counts in the figure;
 what counts for nothing is seniority by itself. A key that has existed for years and done little is worth
 little; a dumb fifty-year-old and a smart twenty-year-old. Conduct over the span is everything. Karma is
-**computed by every reader from the record**, not a balance stored on or controlled by the key. It
-is **added** to a key by an amount fixed from the counterparty's karma, and it is **minted** for
-new legitimate users so the network is not locked to first-movers (see §2, the mint). Impossible to buy
+**computed by every reader from the record**, not a balance stored on or controlled by the key. **Karma
+is not fractionable**: a dealing writes one mark, in one direction or the other, and a key's karma is the
+sum of its marks (§0; aligned 2026-10-05, old text in `legacy/drift-fixes-2026-10-05/`). Impossible to buy
 outright, readable by anyone, owned by no platform, held under a key that is yours to keep or sell. You are
 judged by your **merits, not your certificates; by peers, not gatekeepers**. NOWN = "known to": what are
 you known to do, what are you known for, what work do you stand behind.
@@ -362,8 +362,8 @@ correlated-error, or vote-changing machinery) · **collusion is made infeasible 
 quorum size and entropy scale with network size, and a stalled count is answered by a larger quorum ·
 **density-of-conduct karma (Karma DOT), computed by each reader from the record, measured against
 blocktime**; the base protocol fixes the default DOT metrics and any browser filters as it likes ·
-**karma is minted for new legitimate users** (sybil/DDoS-resistant, low inflation) and **flows** from real
-dealings; **no vouch object at all** (2026-07-28: karma moves on a ruling between the two keys, and nothing else moves it) ·
+**a mark is a mark** (karma is not fractionable, no limit in either direction) and **a key at zero
+confers nothing** (§0); **no vouch object at all** (2026-07-28: karma moves on a ruling between the two keys, and nothing else moves it) ·
 **authenticity of a dealing is not policed** (it is subjective); faking is made too expensive, never
 detected · **clustering / inside-dealing is natural and allowed**, not an attack · a **trusted or outside
 oracle is forbidden on the main net** and lives only in a fork · **one protocol, many client-side views**;
@@ -424,9 +424,10 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
   deadline; an opening published before the deadline voids the seat and forfeits the bond, and a seat that
   never opens has stayed silent. The outcome most of the OPENED ballots chose is the verdict; the panel is
   odd, and an even count sets ONE BALLOT ASIDE AT RANDOM, drawn by the same function that chose the panel.
-  The steward's CLIENT then reads the verdict as its oracle: it sweeps his bond plus a FIXED bounty from
-  the fee if he matched, and otherwise the bond takes its other path to the party who posted the fee. Both
-  payees are known when the bond is posted, so no covenant is needed, and NOTHING is signed at settlement:
+  The steward's CLIENT then reads the verdict as its oracle. A steward who matches it takes his bond back,
+  a bounty out of the fee, and a share of the bonds forfeited by the seats that missed; one who misses, or
+  stays silent, forfeits his bond to the seats that matched (2026-07-30.b). He signs one paying path per
+  possible count of matching seats when he accepts, and NOTHING is signed at settlement:
   each seat's dealing with the panel closes on its own (§0 Quorums (9) and (12)). No share-publishing and
   no attributable act at any step. OPEN: funding the bond without linking its source.
 - **The call, then the dispute (Niko, 2026-07-23, revised 2026-07-26).** A dispute is not open when a party
@@ -474,7 +475,8 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
   mark down** on the other, written once, at the close;
   money along the precommitted path. Seals untouched, except an ownership case writes the new ownership
   seal and marks the old superseded. Stewards: the seat IS a dealing (§4) and it settles in money
-  alone: bond back plus a fixed bounty for a match, bond to the party who posted the fee for a miss or a silence. Nothing is
+  alone: for a match, the bond back, a bounty out of the fee, and a share of the bonds forfeited by the
+  seats that missed; for a miss or a silence, the bond forfeited to the seats that matched. Nothing is
   written to the steward's key (2026-07-26).
 - **The seal entry (RETIRED SCHEMA, REPLACED 2026-07-28 by Niko: "at this point it's just free text").**
   The protocol constrains three things and no more: the field is **short**, both parties **consented**, and
@@ -638,7 +640,19 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    applications converge on a shared vocabulary for reading a tally, and what an interface shows a person
    who has never seen one.
 
+14. **Two keys looping (REOPENED 2026-10-05 as an article candidate, on Niko's word; §6.1b closed it
+   on 2026-07-28).** Two keys that carry karma can mark each other up without limit at no cost, and the
+   record holds no pair. Candidate, not law: a **pair tag** on each mark, derived from the secret the two
+   keys share (Diffie-Hellman), a different tag per side so the two marks never match, proven by the
+   mark's own proof to come from the real counterparty. Applications then see repetition and weigh it;
+   nobody learns the counterparty. It adds one field to a mark. OPEN: the privacy cost of the repeat
+   count, the derivation and proof, and rings of many keys (one tag per member, so they read as varied).
+   [[OPEN-PROBLEMS]] "Two keys looping" · [[pair-tag]] · [[review-2026-10-05]].
+
 ## 7. Decision log (newest first)
+
+**From 2026-10-05 new decisions are logged in [[DECISIONS]] at the repository root.** The entries below
+stay here as the record up to 2026-07-30.
 
 - **2026-07-30.b (Niko restores his own settlement rule; the licensing swept)** — Two rulings.
   **(1) A FORFEITED BOND GOES TO THE SEATS THAT MATCHED.** Niko: *"steward bond forfeit goes to the

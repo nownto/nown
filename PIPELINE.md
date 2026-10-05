@@ -284,6 +284,28 @@ forever: date, reason, archive path, wikilinks). Governed by [[ARCHITECTURE]] §
 
 ## ACTIVE
 
+- **Pair tag** (2026-10-05 →) — candidate for two keys looping, written into [[ARTICLE]] §6 + card +
+  [[OPEN-PROBLEMS]] on Niko's word. Not law; rings stay open. [[pair-tag]]
+- **Fix A: the receipt, and trust read from the reader's side** (2026-10-05 →) — the public tally is set by
+  its holder (two keys with karma mark each other up without limit, free); readers credit only marks that
+  trace to keys they trust, shown by private receipts or a proof over them. Awaiting Niko's ruling.
+  [[review-2026-10-05]] §1 · [[zero-key-rule]] · [[mark]]
+- **Fix B: draw stewards by money locked before the call** (2026-10-05 →) — eligibility on the tally lets
+  an attacker choose his share p. Awaiting ruling. [[review-2026-10-05]] §2 · [[quorum]] · [[sortition]]
+- **Fixes C+D: the closing rule and ballots as attestations** (2026-10-05 →) — per-key nullifiers, first
+  valid close wins, timeout valid only after the deadline; ballots as oracle attestations, payouts on a
+  majority of seats, forfeits split per seat. Awaiting ruling. [[review-2026-10-05]] §3 · [[steward]]
+- **"Bribing a panel" card** (2026-10-05 →) — P+ε is missing from [[OPEN-PROBLEMS]]. [[review-2026-10-05]] §4
+- **Handing the protocol over** (2026-10-05 →) — Niko's direction, logged in [[DECISIONS]]: repo split,
+  public rationale log, SPEC.md, issues, simulator, public voice file, credit. [[review-2026-10-05]] §6
+
+## PAST — retired 2026-10-05 (zero-loss: stale ACTIVE rows, each superseded)
+
+Moved from ACTIVE verbatim. Reasons: the launch push shipped (v0.1 live, `ebfc295`, 2026-07-30); the
+2026-07-20 review findings were written against the burn-conservation and karma-flow models, both retired;
+the parameter list names mechanisms that no longer exist (decay constant, exposure-cap multiple, ladder
+delays) after 2026-07-29 "a mark is a mark".
+
 - **Niko review + push of the launch build** (2026-07-20 →) — WP + article + site ALL reworked to
   the new karma-flow model, register clean, verify GREEN ([[CHANGELOG]] 2026-07-20.f). Launch = WP +
   article + site together as **v0.1**. Awaiting Niko: eyeball + push (remove the old GitHub edits,

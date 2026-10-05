@@ -64,7 +64,7 @@ layer. "What Nown is for" is not a section either; `what-is-nown.html` is that p
   **"Dive deeper"** disclosure (EXPLORE marker) carrying that section's reasoning, uses, and
   open-problem cards; the cards live with their sections rather than in a section of their own.
   **A card's "Work on this problem" link goes to its own section of [[OPEN-PROBLEMS]]** at the repo root
-  (`blob/main/OPEN-PROBLEMS.md#the-genesis` and so on, fourteen cards, fourteen sections as of 2026-07-30), never to a GitHub
+  (`blob/main/OPEN-PROBLEMS.md#the-genesis` and so on, fifteen cards, fifteen sections as of 2026-10-05), never to a GitHub
   issue tracker (changed 2026-07-26: an issues link pointed at an empty tracker on day one, and the file
   ships with the payload, so the links resolve with nothing else done). If issues are opened later they
   are cross-linked from OPEN-PROBLEMS.md and the paper does not change again.
@@ -236,6 +236,9 @@ Hard rules: animate transform/opacity only, NEVER gate content behind opacity:0;
 - **Vault:** this directory doubles as the Obsidian vault (open folder as vault). Conventions per FSP vault-librarian: wikilinks everywhere, one node per concept in `wiki/`, CHANGELOG = ship log, TODO ☀️ START HERE = session state, zero-loss (nothing deleted; superseded → `legacy/`).
 
 ## 6. Decision log (newest first)
+
+**From 2026-10-05 new decisions are logged in [[DECISIONS]] at the repository root.** The entries below
+stay here as the record up to 2026-07-30.
 
 - **2026-07-30 (the corpus rebuilt to the karma-keep model):** §0 of the law was rewritten on 2026-07-29;
   everything downstream caught up today. [[ARTICLE]] rebuilt to the whitepaper's 13 sections (the old §8

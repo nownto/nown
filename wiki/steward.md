@@ -1,44 +1,43 @@
-> **Reconciled 2026-07-26 to the current protocol (second pass).** Current shape: a steward posts a separate, case-bound bond to take a seat, commits a ballot for one of the pre-agreed outcomes and reveals it after the deadline, takes the bond back plus a fixed bounty for matching the majority, and forfeits the bond to the parties for missing it or staying silent. He knows how many sit beside him, because the count is public; he never knows who they are. The settlement is signed by a majority of the registered one-time keys, so his cooperation is needed only when he matched. The seat settles in money and writes nothing to his key. See [[quorum]].
+> **Aligned 2026-10-05 to [[ARCHITECTURE]] §0 and the 2026-07-30.b ruling.** The 2026-07-26 text (forfeits
+> to the parties, a majority signing the settlement) is kept whole at
+> `legacy/drift-fixes-2026-10-05/steward.md`. Every sentence below about the seat is §0's wording.
 
 ---
 
 # Steward
 
-A [[quorum]] member: one of the strangers called to judge a single case. He serves under a case-scoped
-pseudonym, reads the evidence in the [[case-file]], and answers in private which of the two outcomes the
-dealing fixed the case falls to. The answer most of them give is the verdict. His ballot is committed
-before the deadline and revealed after it, so no one can read a running count and copy it, and no ballot
-is attributable to him afterward. There is no vote to buy and no voter to punish. No later panel reviews
-the ruling; it is final over funds and record.
+A [[quorum]] member: one of the strangers called to judge a single case. Each steward reads the evidence
+and privately picks one of the pre-agreed outcomes, casting his ballot as a commitment and opening it after
+the deadline. A ballot is a 1/0 input, not a record object. **The verdict is the outcome most of the opened
+ballots chose**; a silent seat is not a vote for anything. No later panel reviews the ruling; it is final.
 
-**He knows the size of his panel and not one of its members.** Seats are taken in the open, so the count
-is public as they fill ([[quorum]]); who holds them is what stays hidden, and it is the hidden half that
-does the work. A steward who cannot tell which keys sit beside him cannot coordinate with them, and an
-attacker who cannot find them cannot buy them, whatever the number on the record says.
+**He knows the size of his panel and not one of its members.** Panel size is public, deliberately, for now
+([[quorum]]); who holds the seats is what stays hidden. **A steward is never identifiable, in any context**,
+and nothing about a seat is ever written to his key.
 
-The seat is a [[dealing]] like any other. He opens it by posting the bond, knowing both endings, and it
-settles in **money alone**: bond back plus a fixed bounty for matching the majority, bond forfeited to the
-parties for a miss or a silence. A seated steward has n blocks to answer or forfeit, counted from the
-moment the panel fills.
+**Signing is seating.** A steward signs every possible outcome of his own dealing on accepting, and the
+stewards sign the oracle side together. The signature slot stays open only until the quorum is full;
+whoever has not signed by then is left out. Nothing is signed at settlement.
 
-**His cooperation is not what settles it.The majority that produced the verdict is
-therefore exactly the set that signs the settlement. A steward who matched signs and takes his bond and
-his bounty. One who missed forfeits his bond to the party who posted the fee and his seat closes; he is never asked to
-sign, and his silence cannot hold the money up.
+**The quorum is a cooperative** (Niko, 2026-07-28). The oracle side is the 100% aggregate of all stewards,
+and that one side makes a dealing with **each steward separately**, so every steward deals with a part of
+himself, one share in the total size of the quorum, as a member deals with the cooperative he belongs to.
+There are as many dealings as there are seats.
+
+**What the seat pays** (Niko, 2026-07-30). A steward who matches the verdict takes his bond back, a
+**bounty** out of the fee, and **a share of the bonds forfeited by the seats that missed**; one who misses,
+or stays silent, **forfeits his bond to the seats that matched**. Both the verdict and the count of
+matching seats are public once the choices open, so a steward signs **one paying path per possible count
+of matching seats** when he accepts and the case selects one. The bond and the bounty are an escrow on the
+settlement rail; **the protocol holds nothing**.
 
 **Nothing is written to his key** (Niko, 2026-07-26). Crediting karma to a steward would name him as a
 panel member, which the anonymity rule forbids. A key that wants its stewarding known affixes a steward
 [[seal]], which names no case. This is [[consent-and-consequence]] applied to the seat.
 
-He is paid enough to cover the cost of reading with care, and he earns by answering with the majority,
-because strangers apart from one another, reading the same file, land on what the evidence shows. The
-verdict itself writes to the parties: karma added to the key ruled correct, a permanent mark and a
-deduction on the key ruled incorrect.
+Open edges, not law: how the paying path is selected on a rail that cannot read the verdict, and how a
+bond is funded without linking its source. See [[review-2026-10-05]] and [[OPEN-PROBLEMS]].
 
-Supersedes the old sealed-ballot / batch-score / correlated-error version (cut 2026-07-21, [[GUARDRAILS]]). **The quorum is a cooperative** (Niko, 2026-07-28). The oracle is all stewards together, and that one side
-makes a dealing with EACH steward separately, so every steward deals with a part of himself, one share in
-the total size of the quorum, as a member deals with the cooperative he belongs to. There are as many
-dealings as there are seats; each has its two outcomes fixed when its steward bonds, and each resolves on
-its own against the same verdict. There is no joint pot, no threshold, and nothing signed at settlement.
+Supersedes the old sealed-ballot / batch-score / correlated-error version (cut 2026-07-21, [[GUARDRAILS]]).
 
-Related: [[quorum]] · [[sortition]] · [[voting]] · [[deadline]] · [[case-file]] · [[consent-and-consequence]] · [[karma-flow]] · [[GUARDRAILS]] · [[SPEC]] · [[MASTER-DESIGN]]
+Related: [[quorum]] · [[sortition]] · [[voting]] · [[deadline]] · [[case-file]] · [[consent-and-consequence]] · [[mark]] · [[GUARDRAILS]] · [[MASTER-DESIGN]]

@@ -2,6 +2,43 @@
 
 Research project: portable reputation for sovereign individuals (dispute resolution is one use). Started 2026-07-14.
 
+## 2026-10-05.b — 🚀 DEPLOYED `7b7648e` — the pair tag written into the article as a candidate
+
+Niko asked whether a hash could show that one key does most of its dealing with another, so applications
+weigh it lower. A hash of the signature changes every time and a hash of the counterparty's key names
+him; a tag derived from the secret the two keys share does the job and names no one. Written as a
+candidate, never law: ARTICLE §6 new subsection "Seeing repetition" and card "Two keys looping" (the
+section's two cards now a carousel), reference 15 (Diffie and Hellman, 1976, verified), OPEN-PROBLEMS new
+section, ARCHITECTURE §6.14, `wiki/pair-tag.md`. Counts fourteen to fifteen in the article, README and
+MASTER-DESIGN. Article HTML and PDF rebuilt and copied to `public/`.
+
+**Live: `7b7648e` on `nownto/nown` main. Rollback: `ebfc295`.** Niko: *"ship it"*. Pushed from a fresh clone
+carrying exactly seven files (ARTICLE.md, OPEN-PROBLEMS.md, README.md, the article HTML and PDF and their
+`public/` copies); the vigilant gate ran on that diff: verify GREEN standing alone, 15 cards to 15
+sections with no broken anchor, PDF metadata Title and Anonymous only. Cloudflare Workers Builds served
+it about 60 s after the push. Verified on prod: `/`, `/what-is-nown`, `/nown-whitepaper`, `/nown-article`
+and all three PDFs return 200; the live article carries "Seeing repetition"; `OPEN-PROBLEMS.md` on main
+carries "Two keys looping".
+
+## 2026-10-05 — 📋 Review: the protocol read from its own axioms, and the hand-over planned (docs only, nothing deployed)
+
+Niko asked for a critical read of the whole folder and a plan to outsource protocol work; the site stays
+his. Filed at `archive/2026-10-05-review/review-2026-10-05.md`. The governing result: under §0, two keys
+that carry karma can mark each other up without limit at no cost, so the tally is set by its holder and
+the quorum's karma bar with it. Fixes A–D proposed (receipts read per reader; draw by locked money; a
+closing rule with per-key nullifiers; ballots as DLC attestations with a majority of seats). All await his
+ruling; none is law.
+
+- **New `DECISIONS.md`**, the one decision log from today (global rule, 2026-10-02). Pointers added to
+  ARCHITECTURE §7 and MASTER-DESIGN §6; their entries stay where they are, uncopied.
+- **Five stale passages aligned to rulings already made**: ARCHITECTURE §1 and §4 (the dead amount rule),
+  §5b twice and `wiki/steward.md` (forfeits to the fee poster, reversed 2026-07-30.b). Old text whole at
+  `legacy/drift-fixes-2026-10-05/`.
+- **Queues cleaned**: TODO.md's nine dated resume blocks moved verbatim to `TODO-ARCHIVE-2026-07.md`;
+  PIPELINE's three stale ACTIVE rows moved to PAST with reasons; five new ACTIVE rows for the proposals.
+- GitHub checked: `nownto/nown` public, 0 stars, 0 forks, no outside issues or PRs.
+- verify.sh GREEN. Not committed, not pushed.
+
 ## 2026-07-30.c — 🚀 DEPLOYED `ebfc295` — the social card lands, and the article opens with an invitation
 
 **Live: `ebfc295`. Rollback: `a595bda`.** Three of Niko's items, shipped together.
