@@ -288,18 +288,38 @@ forever: date, reason, archive path, wikilinks). Governed by [[ARCHITECTURE]] §
   is read from each reader's own dealings". Next: draft §0 wording, show it in chat for his edit, then propagate to
   every surface. Nothing ships until his word. [[redesign-2026-10-06]] · [[DECISIONS]]
 - **Receipts as the core reading** (2026-10-05 →) — was an article candidate for rings; under the adopted rulings it
-  becomes the reading itself. The local §6 candidate text needs reworking. [[receipt]]
+  becomes the reading itself. 2026-10-12: designated showing and the fingerprint id are in (Niko); the §6 text still
+  frames it as a candidate until the §0 rework. [[receipt]] · [[designated-showing]]
 - **Panel "high karma" read from both parties' own dealings** (2026-10-06 →) — the consequence of the adopted
   reading for §0 "strangers of high karma"; awaiting Niko's confirmation. [[quorum]] · [[steward]]
 - **The closing rule and the seat payout** (2026-10-05 →) — local article candidates, broken as written (F2–F4,
-  F17–F18); must be reworked under §0 "The vote" (majority of opened ballots stands) before any ship.
-  [[closing-rule]] · [[seat-payout]]
+  F17–F18); must be reworked under §0 "The vote" (majority of opened ballots stands) before any ship. Same
+  rework: rogue-key safety for the oracle-side aggregate key (MuSig) and the sealed envelope for seat points,
+  from the Juraj pass. [[closing-rule]] · [[seat-payout]] · [[juraj-routstr-2026-10-12]]
 - **Pair tag** (2026-10-05 →) — LIVE article candidate; F24 shows it indexes a key's counterparty graph for any later
   holder of its private half; recommended for retirement, awaiting Niko. [[pair-tag]]
 - **"Bribing a panel" card** (2026-10-05 →) — P+ε is missing from [[OPEN-PROBLEMS]]. [[review-2026-10-05]] §4
 - **Handing the protocol over** (2026-10-05 →) — Niko's direction, logged in [[DECISIONS]]; merging rule decided
-  2026-10-06. Still to build: repo split, public rationale log, SPEC.md, issues, simulator, public voice file.
-  [[review-2026-10-05]] §6
+  2026-10-06. Still to build: repo split, public rationale log, SPEC.md (with a who-learns-what table per flow,
+  after Bednar, 2026-10-12), issues, simulator, public voice file. [[review-2026-10-05]] §6
+
+## DONE (2026-10-12 — the Juraj pass: three picks written locally, not shipped)
+
+- **Designated showing** — a receipt is shown through a proof made for one key; a copy proves nothing. ARTICLE §6,
+  card, OPEN-PROBLEMS, ARCHITECTURE §6.15, refs 18 to 22. [[designated-showing]] · [[receipt]]
+- **Relayed exhibit** — the reference client fetches a web page through the counterparty, who signs what passed
+  through him. ARTICLE §13, refs 19 and 23. [[relayed-exhibit]] · [[case-file]]
+- **Who-learns-what table** — planned for SPEC.md (TODO item 7). [[juraj-routstr-2026-10-12]]
+
+## PAST — retired 2026-10-12 (zero-loss; reasons in [[DECISIONS]], full list in [[juraj-routstr-2026-10-12]])
+
+- **Use card "A broker, chosen"** (2026-10-12) — dropped: adds nothing; a client with no persistent key credits no
+  receipt.
+- **"The posted fee is a reservation"** (2026-10-12) — killed: Nown has the shape since 2026-07-28.b; credit would
+  misattribute.
+- **Ten red-team kills** (2026-10-12) — zkTLS gate, server oracle, aborts on the record, 2PC tallies, designated
+  proofs in record entries, a mint for bonds, routstr-confidential for the case file, set-intersection machinery,
+  broker staking or vouching, the reservation and abandon fee.
 
 ## PAST — retired 2026-10-06 (zero-loss)
 

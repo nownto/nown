@@ -2,6 +2,30 @@
 
 Research project: portable reputation for sovereign individuals (dispute resolution is one use). Started 2026-07-14.
 
+## 2026-10-12 — 🔐 Juraj Bednar's routstr-confidential: three picks, credited (local, not deployed)
+
+- Niko linked Juraj Bednar's post and article ("Seven magic tricks inside one AI request", 12 Oct 2026) and asked
+  for ways it complements Nown, credited, suggested before anything ships. Workflow `wf_048217fe-825` (36 agents)
+  read the article, the paper (commit aeef996) and the programmer's guide: 13 ideas, five merged candidates, four
+  survived law, crypto, credit and red-team refuters; a critic ranked them. Niko picked all three proposals.
+- **Designated showing** (receipt candidate): ARTICLE §6 "Reading from the reader's side" rewritten in seven
+  paragraphs with its card; OPEN-PROBLEMS "Rings of keys"; ARCHITECTURE §6.15; `wiki/receipt.md`; new
+  `wiki/designated-showing.md`. A copy of a shown receipt proves nothing; a fingerprint of fresh values from both
+  keys names the dealing (replacing the mark binding); the proof over receipts is computed with the reader;
+  "pumped" is gone.
+- **Relayed exhibit** (reference client): ARTICLE §13 "Attests" and "Disputes"; new `wiki/relayed-exhibit.md`.
+  `wiki/case-file.md` gains a banner: its record-hosted file is the 2026-07-26 model; §0 "The evidence" rules.
+- **Spec note**: TODO item 7, a who-learns-what table per flow, after Bednar's guide Fig. 7.10.
+- References 18 to 23: Bednar (article, paper), Jakobsson, Sako and Impagliazzo 1996, Steinfeld et al. 2003,
+  Huang, Katz and Evans 2012, Smidt 2013. Article HTML and PDF rebuilt (26pp), `public/` synced, verify GREEN.
+- Final check `wf_2c5772f0-7e8` (voice, law, facts): no law breaks; every quote and reference matches its
+  source. Eight small fixes applied (a conditional "where only the reader holds that private half"; "each side
+  entering its receipts hidden" on every surface; wiki citations and one overclaim on nginx).
+- Housekeeping: the 2026-10-06 local state committed as `2fa8937` (a stale `.git/index.lock` from 2026-10-11
+  removed); the workflow result filed at `archive/2026-10-12-juraj-routstr/`; TODO START HERE replaced, the
+  2026-10-06 block moved verbatim to `TODO-ARCHIVE-2026-10.md`; PIPELINE rows updated, drops in PAST.
+- Deploy state: live is still `7b7648e`. Everything since `366cc97` is local.
+
 ## 2026-10-06.c — 📋 Wrapup (session "NOWN"): two rulings adopted, two proposals rejected, nothing deployed
 
 - Niko adopted **"the record holds only consequences"** and **"trust is read from each reader's own dealings"**;

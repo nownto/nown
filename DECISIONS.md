@@ -8,6 +8,39 @@ ops). They are not copied here. From 2026-10-05 this file is the one log.
 
 ---
 
+- **2026-10-12 · Niko · Designated showing joins the receipt candidate.** A key shows a receipt through a proof
+  made for one key (a designated verifier proof), so a copy the reader passes on proves nothing; a receipt names
+  its dealing by a fingerprint of fresh values both keys give at opening, which replaces "the mark commits to the
+  receipt" (void since marks up left the record); the proof over receipts is computed with the reader, each side
+  entering its receipts hidden; "pumped" leaves the text. Why: a plain signature lets the first reader
+  hand the receipt on, so "shows to whom it chooses" (2026-10-06) held for one showing only. Source: his answer
+  *"Add as candidate (Recommended)"* to "Add 'receipts shown to one reader' to the article as a candidate?".
+  Written: ARTICLE §6 "Reading from the reader's side" + card, OPEN-PROBLEMS "Rings of keys", ARCHITECTURE §6.15,
+  [[receipt]], [[designated-showing]], references 18 to 22. Credit: Juraj Bednar (article 12 Oct 2026; paper,
+  commit aeef996), Jakobsson, Sako and Impagliazzo 1996, Steinfeld et al. 2003, Huang, Katz and Evans 2012.
+  Extends the 2026-10-06 receipt entry; candidate only. [[juraj-routstr-2026-10-12]]
+- **2026-10-12 · Niko · The reference client relays a web page through the counterparty.** Where the fact a
+  dealing turns on sits on a web server (a bank transfer), one side fetches the page through the other, who checks
+  the server's certificate, signs what passed through him, and reads the page with the key handed over; in a
+  dispute it goes in the evidence package. Application layer, an optional exhibit judged like any other (Q10).
+  Source: his answer *"Add (Recommended)"*. Written: ARTICLE §13 "Attests" and "Disputes", references 19 and 23,
+  [[relayed-exhibit]]. Credit: Dan Smidt (TLSNotary, 2013), Juraj Bednar's paper.
+- **2026-10-12 · Niko · SPEC.md gives each flow a table of what each party learns at each step.** After Bednar's
+  programmer's guide Fig. 7.10, credited. Source: his answer *"Add to plan (Recommended)"*. Written: TODO open
+  item 7.
+- **2026-10-12 · assistant · Dropped from the Juraj pass, with reasons.** (1) The use card "A broker, chosen":
+  adds nothing, since a client paying bearer ecash with no persistent key has no dealings to credit a receipt
+  with. (2) "The posted fee is a reservation": Nown has it since 2026-07-28.b, and crediting Bednar would
+  misattribute. (3) Ten red-team kills, each against a named law (zkTLS as an evidence gate, a web server as
+  oracle, aborts on the record, 2PC tallies, designated-verifier proofs in record entries, a mint for bonds,
+  routstr-confidential to fetch the case file, set-intersection machinery, staking or vouching for a broker, the
+  reservation and abandon fee). Deferred to the seat-payout rework (TODO item 5): rogue-key safety for the
+  oracle-side aggregate key (MuSig, ePrint 2018/068) and the sealed envelope for seat points. Full list:
+  [[juraj-routstr-2026-10-12]].
+- **2026-10-12 · assistant (housekeeping) · The 2026-10-06 local state committed as `2fa8937`.** Local
+  snapshot only; nothing shipped. A stale `.git/index.lock` from 2026-10-11 (0 bytes, no git process) was
+  removed first.
+
 - **2026-10-06 · Niko · The record holds only consequences.** A panel's ruling against a key goes on the record;
   good dealings are receipts the key carries and shows to whom it chooses. Source: his answer "Only consequences"
   to the redesign question. Reverses §0 "every dealing writes one mark" for marks up. Wording of §0 to be drafted

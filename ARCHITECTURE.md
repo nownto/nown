@@ -649,12 +649,16 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    count, the derivation and proof, and rings of many keys (one tag per member, so they read as varied).
    [[OPEN-PROBLEMS]] "Two keys looping" · [[pair-tag]] · [[review-2026-10-05]].
 
-15. **Rings of keys (NEW 2026-10-06, article candidate on Niko's word).** A score that reads the same
-   for every reader can be pumped by keys built to pump it (Cheng and Friedman, 2005). Candidate, not law:
-   a **receipt** both sides sign at close and keep, never published, bound to the mark inside its proof;
-   a key shows receipts, or a proof over them, to the reader deciding, who credits only marks that trace
-   to keys he trusts. OPEN: receipt contents, the no-name proof, path length, and whether the zero rule
-   then moves from the record to the reader (which would dissolve the genesis). [[receipt]].
+15. **Rings of keys (NEW 2026-10-06, article candidate on Niko's word; designated showing added 2026-10-12).**
+   Keys made for the purpose can raise any score that treats every key alike (Cheng and Friedman, 2005).
+   Candidate, not law: a **receipt** both sides sign at close and keep, never published, named by a
+   fingerprint of fresh values both keys give at opening. A key shows it through a proof made for one key
+   (a designated verifier proof: Jakobsson, Sako, Impagliazzo 1996; Steinfeld et al. 2003), so a copy the
+   reader passes on proves nothing, or shows a proof over its receipts computed with the reader, each side
+   entering its receipts hidden. A reader credits a receipt only if his own dealings reach the key
+   that signed it (Niko, 2026-10-06). OPEN: receipt contents, the no-name proof's construction and what a
+   reader learns by choosing his inputs, reader keys that others co-hold, path length. Credit: Juraj Bednar
+   (receipt versus proof, the two-sided session id, no reuse of inputs). [[receipt]] · [[designated-showing]].
 16. **One close per dealing (NEW 2026-10-06, article candidate).** The record cannot know a verdict
    exists, so a loser could publish the timeout first. Candidate: a **nullifier** per key per dealing
    inside each mark; first valid mark stands; timeout valid only after the deadline; ballot deadline

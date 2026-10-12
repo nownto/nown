@@ -44,20 +44,32 @@ read as varied as a real history.
 
 ## Rings of keys
 
-Many keys dealing among themselves spread their marks over many pair tags and read as a varied history.
-Every score the record supports reads the same for every reader, and such a score can be pumped by keys
-built to pump it; a score read along paths from the reader's own position is harder to manipulate (Cheng
-and Friedman, 2005).
+Many keys can deal among themselves and hold receipts from one another. Every score the record supports
+reads the same for every reader, and keys made for the purpose can raise any score that treats every key
+alike; a score computed by flow along paths from the reader's own position can be sybilproof (Cheng and
+Friedman, 2005). A reader credits a receipt only if his own dealings reach the key that signed it.
 
 The candidate is a receipt. When a dealing closes, both keys sign the terms it was held to, the ruling,
-and the two keys; each side keeps a copy and neither is published. The mark commits to the receipt inside
-its proof. A key shows its receipts to the reader who is deciding, or a proof that so many of its marks
-came from keys the reader already trusts, without saying which, and the reader credits only what traces
-back to keys he trusts. Whether a receipt may be shown is a term the two keys agree at opening.
+and the two keys; each side keeps a copy and neither is published. A receipt names its dealing by a
+fingerprint of fresh values both keys give at opening, so two dealings on identical terms leave two
+different receipts. Anyone can check a signature, so a reader handed a receipt can hand it on. A key
+therefore shows a receipt through a proof made for one key (a designated verifier proof; Jakobsson, Sako
+and Impagliazzo, 1996): after the reader signs a fresh challenge with his key, the holder proves he has
+the counterparty's signature, or knows the private half of the reader's key. The reader knows the holder
+has the signature, and a copy he passes on proves nothing, since he could have made it himself. Any
+holder of a signature can make such a proof without the signer (Steinfeld, Bull, Wang and Pieprzyk,
+2003). In Juraj Bednar's confidential mode for Routstr, a receipt is the node's signed statement, and the
+proofs convince only the other party to the session (Bednar, 2026).
 
-**Open:** what a receipt holds and how it binds to its mark; the proof that names no counterparty; how far
-a reader's trust should travel along paths; and whether the zero rule could then move from the record to
-the reader, which would leave the genesis nothing to solve.
+A key can also show a proof that so many of its receipts came from keys the reader's own dealings reach,
+without saying which. That proof needs both sides' counterparties, so the two compute it together, each
+entering its receipts hidden. The same receipts go into every reading, so the computation must keep both
+inputs hidden through an abort and after it ends (Huang, Katz and Evans, 2012; Bednar, 2026). Whether a
+receipt may be shown is a term the two keys agree at opening.
+
+**Open:** what a receipt holds; a construction for the proof that names no counterparty, and what a reader
+learns from it by choosing what he enters; readers whose keys others hold with them, jointly or in hardware
+they trust; and how far a reader's trust should travel along paths.
 
 ## One close per dealing
 

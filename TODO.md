@@ -1,94 +1,39 @@
 # TODO — Nown
 
-## ☀️ START HERE — 2026-10-06 (end of the session "NOWN": protocol worked through; two rulings adopted; nothing ships)
+## ☀️ START HERE — 2026-10-12 (session "NOWN": Juraj Bednar's routstr-confidential mapped; three picks written locally; nothing ships)
 
 <summary>
-**NEXT ACTION FIRST:** draft the new §0 wording for Niko's two adopted rulings (§0 "The Record", "Karma", "The sybil
-bound", "The karma entry") and SHOW IT IN CHAT, short, for his edit, before it lands anywhere. That was the last offer
-("Go?"), unanswered when he called /wrapup. Then propagate per the single-source rule (ARCHITECTURE §0 → WHITEPAPER
-→ ARTICLE → what-is-nown → OPEN-PROBLEMS → wiki → renders). **Nothing ships until Niko says so.**
+**NEXT ACTION FIRST (unchanged since 2026-10-06):** draft the new §0 wording for Niko's two adopted rulings (§0 "The
+Record", "Karma", "The sybil bound", "The karma entry") and SHOW IT IN CHAT, short, for his edit, before it lands
+anywhere. Then propagate (ARCHITECTURE §0 → WHITEPAPER → ARTICLE → what-is-nown → OPEN-PROBLEMS → wiki → renders).
+**Nothing ships until Niko says so.**
 
-**How to talk to Niko (his corrections this session, exact):** *"i also told you to use /i-have-adhd because i don't
-have time for long messages so i didnt read anything else"* · *"don't ask me to hunt files. just open them in my
-browser"* · *"what review? i told you not to hide homework in random files. talk to me using /i-have-adhd or not at
-all"* · *"KARMA CANNOT BE FUCKING PUMPED: read the prortocol and stop saying retarded shit like this"* · *"read the
-fucking protocol before saying anything more"*. So: ADHD format always, very short; everything he must read goes in
-chat, never "see file X"; decisions go to him as AskUserQuestion clicks; open files in his browser yourself
-(`open -a "Google Chrome" "<file-uri>#:~:text=<heading>"` worked, and Chrome expands the collapsed "Dive deeper"
-panel); never put a premise in a question that contradicts his model or a ruling made in the same batch; never call
-repeat dealing "pumping" (per §6.1b every mark comes from a dealing the parties fixed, repetition is dealing, reading
-patterns is the application's job).
+**How to talk to Niko (exact):** *"I WILL NOT READ A SINGLE MD FILE EVER. so only use /i-have-adhd and report here in
+chat and only actionables"* (2026-10-07) · *"don't ask me to hunt files. just open them in my browser"* · *"KARMA
+CANNOT BE FUCKING PUMPED: read the prortocol and stop saying retarded shit like this"* · *"read the fucking protocol
+before saying anything more"*. So: ADHD format, very short; decisions as AskUserQuestion clicks with the exact text in
+the preview (worked 2026-10-12: three clicks, all accepted); open files in his browser yourself; never put a premise
+in a question that contradicts his model; never call repeat dealing "pumping". Fuller notes of 2026-10-06:
+`TODO-ARCHIVE-2026-10.md`.
 
-**Session story.**
-1. 2026-10-05 Niko: *"Please read through the whole nown folder and critically assess teh whole protocol. itäs a
-   concept so lots of tings not yet figured out. the goal is to have a brainstorm session with you to help me move
-   forward with the protocol and solve some of the issues. i want to attract other people to star working on the
-   open github version ot the website, or rather the wp, the blog and the short intro. the website development
-   should stay with me for now, but the protocol development should be completely outsourced."* Logged in
-   DECISIONS.md. "The blog" was read as the research paper (never confirmed).
-2. A first review was filed (`archive/2026-10-05-review/review-2026-10-05.md`); Niko rejected the long report.
-   Housekeeping that landed: DECISIONS.md created (the one decision log from 2026-10-05; pointers in ARCHITECTURE §7
-   and MASTER-DESIGN §6), five stale law passages aligned to his own rulings (old text in
-   `legacy/drift-fixes-2026-10-05/`), TODO's nine July blocks moved to `TODO-ARCHIVE-2026-07.md`, PIPELINE's stale
-   ACTIVE rows moved to PAST.
-3. Niko: *"i believe we have addressed the issue of two keys dealing with each other"*, then *"so we could use the
-   hash of the signature to see if the same key has been making most of the tx with another and weight them lower on
-   the application side?"* Answer: a hash of the signature changes every time; a per-pair tag from the two keys'
-   shared (Diffie-Hellman) secret, one per side, proven inside the mark, shows repetition without naming anyone;
-   rings of many keys stay open. Niko: *"yes, add it as a possible solution in the aricle where we explore the open
-   problems and suggest solutions before nailing them down and taking to whitepaper"*. Written (ARTICLE §6 "Seeing
-   repetition" + card "Two keys looping", OPEN-PROBLEMS section, ARCHITECTURE §6.14, `wiki/pair-tag.md`, reference 15
-   Diffie and Hellman 1976). Niko: *"yes thatäs perfect, ship it"*. **SHIPPED `7b7648e`** on `nownto/nown` main
-   (rollback `ebfc295`); Cloudflare Workers Builds served it ~60 s after the push. Niko: *"did you push through
-   github? need to have that one be the exact source of the site"* → verified: all 9 served files are byte-identical
-   to GitHub main's `public/`. Vault snapshot commit `366cc97` (the vault has no remote).
-4. Round-1 rulings (AskUserQuestion, 2026-10-06): **who merges** = Niko until two outside contributors have had work
-   merged, then them, ethos filter fixed (`CONTRIBUTING.md` "Who merges", LOCAL); **receipts** = article candidate;
-   **closing rule + seat payout** = article candidates; **zero rule = "Not zero"** (a key below zero can confer;
-   supersedes his 2026-07-29 "positive karma" words; article §5 and three wiki notes aligned). Written LOCALLY into
-   ARTICLE §6 "One close per dealing", "Reading from the reader's side", §8 "What the rail can check", three cards,
-   three OPEN-PROBLEMS sections (18 cards = 18 sections), ARCHITECTURE §6.15–17, `wiki/receipt.md`,
-   `closing-rule.md`, `seat-payout.md`, refs 16 (Cheng and Friedman 2005) and 17 (DLC MultiOracle); article §8
-   lapsed-call sentence aligned (both keys take a mark up). Renders rebuilt (25pp). **NOT SHIPPED.**
-5. Niko (with /effort max, ultracode on): *"before we ship anything anymore, i would like you to thoroughly spend
-   time on this and work though the protocol. work out the core issue it is solving from first principles, then come
-   up with elegat ways to fix the shortcomings."* Stage 1 workflow `wf_1ba23bfe-a79` (65 agents): four independent
-   first-principles derivations (praxeology, information economics, security theory, working institutions), eight
-   finders, merge, adversarial verification → **35 shortcomings survived in narrowed form, 0 refuted**. All four
-   lenses converged: *keep the facts global, compute the trust locally* (Niko's own 2026-07-23 line: Nown "EXTENDS
-   the personal mechanism of trust to stranger scale"). Findings that matter for what exists: F2–F4 break the local
-   closing-rule candidate; F17–F18 break the local seat-payout (DLC) candidate; **F24: the LIVE pair tag lets anyone
-   who ever holds a key's private half list its counterparties** (retire it); **F16: LIVE WP §8 presents the steward
-   settlement ("one paying path per count", "nobody signs anything afterward") as built, and it cannot be built on a
-   rail without covenants**; F5: money does not follow a verdict when every escrow path pays only the two traders
-   (proved); F6: conditional (P+ε) bribery is priced, never prevented. Stage 2 `wf_d911e2f8-6d3` hit the weekly agent
-   limit (*"resets Oct 11 at 7am (Atlantic/Madeira)"*): only the minimal-patch design came back (18 objects added).
-   The orchestrator synthesized **"consent shows, consequence is written"**. Everything is filed in
-   `archive/2026-10-06-redesign/` (redesign-2026-10-06.md, stage1 digests and JSON, the minimal-patch JSON).
-6. Round-2 rulings (2026-10-06):
-   - **ADOPTED: the record holds only consequences.** A panel's ruling against a key (a mark down) goes on the
-     record; good dealings are receipts the key carries and shows to whom it chooses. Seals were not in the question:
-     they stay on the record as now.
-   - **ADOPTED: trust is read from each reader's own dealings.** A reader credits a receipt only if his own dealings
-     reach the key that signed it; the zero rule moves from the record to the reader; no genesis beacon.
-   - **REJECTED: stewards drawn by locked money (tickets).** *"KARMA CANNOT BE FUCKING PUMPED"*. Stewards stay
-     "strangers of high karma" (§0). My stated consequence, NOT yet confirmed by Niko: high karma is read from both
-     parties' own dealings.
-   - **WITHDRAWN: the verdict question** (majority of all seats). *"read the fucking protocol before saying anything
-     more"*. §0 "The vote" stands: majority of opened ballots, random drop on an even count. Raise it again only with
-     his own text quoted and a fix that keeps his rule.
-   All logged in DECISIONS.md; the redesign doc carries the status.
+**This session (2026-10-12).** Niko: *"investigate this post and article by juraj and think of ways it cold
+complement nown /goal integrate and credit where relevant, suggest before deploying. i confirm all changes. keep it
+short"*. Workflow `wf_048217fe-825` (36 agents) left four survivors; he picked all three proposals: designated
+showing (receipt candidate), the relayed exhibit (reference client), a who-learns-what table for SPEC.md. Written
+locally with references 18 to 23; article rebuilt (26pp); verify GREEN. Record: [[juraj-routstr-2026-10-12]] and
+DECISIONS 2026-10-12.
 
-**Where things stand.** Live: `7b7648e` (v0.1 + pair-tag candidate). Local and unshipped: CONTRIBUTING "Who
-merges", the three 2026-10-06 article candidates (two of them known broken: rework before any ship), "not zero",
-the lapsed-call fix, eighteen cards. `./verify.sh` **GREEN** (2026-10-06 wrapup). Local edits after `366cc97` are
-uncommitted. Git note: three files under `archive/2026-07-30-github-history-pre-reset/nown-mirror.git/` read as
-modified only because iCloud evicted them; stage files by name, never `git add -A`.
+**Where things stand.** Live: `7b7648e` (2026-10-05). Local commits on top of `366cc97`: `2fa8937` (the 2026-10-06
+state) and the 2026-10-12 commit on top of it (`git log -2`); the vault has no remote. Unshipped: CONTRIBUTING "Who merges", the three
+2026-10-06 article candidates (closing rule and seat payout broken as written), "not zero", the lapsed-call fix,
+today's three picks. Git note: three files under `archive/2026-07-30-github-history-pre-reset/nown-mirror.git/` read
+as modified only because iCloud evicted them; stage files by name, never `git add -A`.
 
 **Open, in order.**
 1. Draft §0 wording for the two adopted rulings; show it in chat; land it only on his edit; then propagate.
 2. Confirm with Niko (one click): panel "high karma" = read from both parties' own dealings.
-3. Rework the local article under the new direction: the receipt becomes the core reading; the closing-rule and
+3. Rework the local article under the new direction: the receipt becomes the core reading (designated showing and
+   the fingerprint id are in since 2026-10-12; the §6 text still calls it a candidate); the closing-rule and
    seat-payout candidates are broken as written (F2–F4, F17–F18) and must not ship.
 4. Remaining rulings (redesign §6 items 5–10), one click each: steward anonymity wording under compulsion (erasure);
    the papers stop saying money follows the ruled path (escrow options as consented terms); deadlines stay in block
@@ -97,9 +42,13 @@ modified only because iCloud evicted them; stage files by name, never `git add -
    limit" F6, "enforced by consequence" F5).
 5. Seat payout under his verdict rule stays unbuildable on the rail (F16); find a construction that keeps
    "majority of opened ballots", or state it open in the papers.
+   Same rework: rogue-key safety for the oracle-side aggregate key (a plain sum lets the last seat pick his key to
+   cancel the others; MuSig, ePrint 2018/068; Bednar's "sealed envelope"), and the sealed envelope for seat points.
 6. Add the "Bribing a panel" card (P+ε, Buterin 2015) to OPEN-PROBLEMS and article §8.
 7. Hand-over plan (2026-10-05 review §6): repo split (merge ≠ deploy), public rationale log, SPEC.md in technical
    register, one GitHub issue per open problem, a small simulator, a public voice file, credit by name.
+   SPEC.md gives each flow (dealing, dispute, seat, reading) a table of what each party learns at each step,
+   after Juraj Bednar's programmer's guide Fig. 7.10, credited (Niko, 2026-10-12).
 8. Close PR #4 and branch `cloudflare/workers-autoconfig` (stale pre-reset branch, 55 files differ; remote write,
    Niko's word first).
 9. Optional after Oct 11: resume `wf_d911e2f8-6d3` (the four unrun designs, judges, red team) if Niko wants the

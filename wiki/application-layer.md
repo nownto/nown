@@ -9,4 +9,4 @@ counterparty, an employer screening keys, a notary certifying a fact, two trader
 of them are the same protocol read differently. Filters, thresholds, and rankings belong here and nowhere
 else. What a browser shows is never what the record holds.
 
-Neighbors: [[the-record]] · [[karma]] · [[karma-dot]] · [[social-fork]]
+Neighbors: [[the-record]] · [[karma]] · [[karma-dot]] · [[social-fork]] · [[designated-showing]] · [[relayed-exhibit]]
