@@ -8,6 +8,12 @@ ops). They are not copied here. From 2026-10-05 this file is the one log.
 
 ---
 
+- **2026-10-12 · Niko · A seat settles in money alone and yields no receipt.** A quorum seat is a dealing
+  (ARCHITECTURE §4), so the receipt rule would hand every steward a receipt for sitting, which would credit and
+  name him. Why: it follows from "The seat pays money, never karma" (GUARDRAILS, 2026-07-26) and "A steward is
+  never identifiable, in any context" (§0); found by the final law check of the Juraj pass. Source: his answer
+  *"Add it (Recommended)"*. Written: ARTICLE §6 "Reading from the reader's side", OPEN-PROBLEMS "Rings of keys",
+  ARCHITECTURE §6.15, [[receipt]].
 - **2026-10-12 · Niko · Designated showing joins the receipt candidate.** A key shows a receipt through a proof
   made for one key (a designated verifier proof), so a copy the reader passes on proves nothing; a receipt names
   its dealing by a fingerprint of fresh values both keys give at opening, which replaces "the mark commits to the

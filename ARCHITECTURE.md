@@ -656,8 +656,9 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    (a designated verifier proof: Jakobsson, Sako, Impagliazzo 1996; Steinfeld et al. 2003), so a copy the
    reader passes on proves nothing, or shows a proof over its receipts computed with the reader, each side
    entering its receipts hidden. A reader credits a receipt only if his own dealings reach the key
-   that signed it (Niko, 2026-10-06). OPEN: receipt contents, the no-name proof's construction and what a
-   reader learns by choosing his inputs, reader keys that others co-hold, path length. Credit: Juraj Bednar
+   that signed it (Niko, 2026-10-06). A seat settles in money alone and yields no receipt (Niko, 2026-10-12;
+   a seat is a dealing, and "the seat pays money, never karma"). OPEN: receipt contents, the no-name proof's
+   construction and what a reader learns by choosing his inputs, reader keys that others co-hold, path length. Credit: Juraj Bednar
    (receipt versus proof, the two-sided session id, no reuse of inputs). [[receipt]] · [[designated-showing]].
 16. **One close per dealing (NEW 2026-10-06, article candidate).** The record cannot know a verdict
    exists, so a loser could publish the timeout first. Candidate: a **nullifier** per key per dealing

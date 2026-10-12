@@ -160,7 +160,7 @@ It reaches two keys and stops there. A ring of many keys spreads its marks acros
 
 Every score the record supports reads the same for every reader. Cheng and Friedman proved that keys made for the purpose can raise any score that treats every key alike, and that a score computed by flow along paths from the reader's own position can be sybilproof.[cite:16]
 
-The candidate turns the reading around without opening the record. When a dealing closes, both keys sign a receipt: the terms it was held to, the ruling, and the two keys. Each side keeps a copy, and neither is ever published. A receipt names its dealing by a fingerprint of fresh values both keys give when the dealing opens, so two dealings on identical terms leave two different receipts.
+The candidate turns the reading around without opening the record. When a dealing closes, both keys sign a receipt: the terms it was held to, the ruling, and the two keys. Each side keeps a copy, and neither is ever published. A seat settles in money alone and yields no receipt. A receipt names its dealing by a fingerprint of fresh values both keys give when the dealing opens, so two dealings on identical terms leave two different receipts.
 
 A key that wants to be read shows its receipts to the reader who is deciding, or a proof over them: that so many came from keys the reader's own dealings reach, without saying which. A reader credits a receipt only if his own dealings reach the key that signed it. A ring that has only dealt with itself traces to no one the reader knows, and reads as zero to him at any size.
 

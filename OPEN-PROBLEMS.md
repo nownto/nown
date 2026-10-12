@@ -50,9 +50,10 @@ alike; a score computed by flow along paths from the reader's own position can b
 Friedman, 2005). A reader credits a receipt only if his own dealings reach the key that signed it.
 
 The candidate is a receipt. When a dealing closes, both keys sign the terms it was held to, the ruling,
-and the two keys; each side keeps a copy and neither is published. A receipt names its dealing by a
-fingerprint of fresh values both keys give at opening, so two dealings on identical terms leave two
-different receipts. Anyone can check a signature, so a reader handed a receipt can hand it on. A key
+and the two keys; each side keeps a copy and neither is published. A seat settles in money alone and
+yields no receipt. A receipt names its dealing by a fingerprint of fresh values both keys give at
+opening, so two dealings on identical terms leave two different receipts. Anyone can check a signature,
+so a reader handed a receipt can hand it on. A key
 therefore shows a receipt through a proof made for one key (a designated verifier proof; Jakobsson, Sako
 and Impagliazzo, 1996): after the reader signs a fresh challenge with his key, the holder proves he has
 the counterparty's signature, or knows the private half of the reader's key. The reader knows the holder

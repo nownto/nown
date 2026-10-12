@@ -21,6 +21,9 @@ Research project: portable reputation for sovereign individuals (dispute resolut
 - Final check `wf_2c5772f0-7e8` (voice, law, facts): no law breaks; every quote and reference matches its
   source. Eight small fixes applied (a conditional "where only the reader holds that private half"; "each side
   entering its receipts hidden" on every surface; wiki citations and one overclaim on nginx).
+- **Seats yield no receipt** (Niko, one click): "A seat settles in money alone and yields no receipt" added to
+  ARTICLE §6, OPEN-PROBLEMS, ARCHITECTURE §6.15 and `wiki/receipt.md`. It follows from "the seat pays money,
+  never karma" and "a steward is never identifiable".
 - Housekeeping: the 2026-10-06 local state committed as `2fa8937` (a stale `.git/index.lock` from 2026-10-11
   removed); the workflow result filed at `archive/2026-10-12-juraj-routstr/`; TODO START HERE replaced, the
   2026-10-06 block moved verbatim to `TODO-ARCHIVE-2026-10.md`; PIPELINE rows updated, drops in PAST.

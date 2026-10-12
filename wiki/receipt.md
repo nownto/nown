@@ -18,6 +18,8 @@ different receipts.
 - Or it shows a proof that so many of its receipts came from keys the reader's own dealings reach, without
   saying which, computed together with the reader, each side entering its receipts hidden.
 - A ring that dealt only with itself reads as zero to the reader at any size.
+- A seat settles in money alone and yields no receipt (Niko, 2026-10-12): a seat is a dealing, and a seat
+  receipt would credit and name the [[steward]] ([[GUARDRAILS]]: "The seat pays money, never karma").
 - Showing a receipt shows the counterparty, so whether it may be shown is a term agreed at opening.
 
 **Open.** What a receipt holds; a construction for the no-name proof and what a reader learns from it by
