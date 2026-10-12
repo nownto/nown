@@ -16,7 +16,7 @@ score, which priced a dealing by who was in it; the zero rule keeps the sybil de
 pricing, because [[karma]] is not fractionable and a mark is a mark.
 
 **What it asks of the cryptography is two bits.** A mark is valid on a proof that a counterparty
-co-signed: a different key from the one being marked, and one whose karma is above zero. The proof carries
+co-signed: a different key from the one being marked, and one whose karma is not zero. The proof carries
 those two facts and nothing more, so the record never learns who the counterparty was.
 
 **A newcomer climbs by dealing with someone who already carries karma**, which is how a first reputation

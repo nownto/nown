@@ -284,20 +284,32 @@ forever: date, reason, archive path, wikilinks). Governed by [[ARCHITECTURE]] §
 
 ## ACTIVE
 
-- **Pair tag** (2026-10-05 →) — candidate for two keys looping, written into [[ARTICLE]] §6 + card +
-  [[OPEN-PROBLEMS]] on Niko's word. Not law; rings stay open. [[pair-tag]]
-- **Fix A: the receipt, and trust read from the reader's side** (2026-10-05 →) — the public tally is set by
-  its holder (two keys with karma mark each other up without limit, free); readers credit only marks that
-  trace to keys they trust, shown by private receipts or a proof over them. Awaiting Niko's ruling.
-  [[review-2026-10-05]] §1 · [[zero-key-rule]] · [[mark]]
-- **Fix B: draw stewards by money locked before the call** (2026-10-05 →) — eligibility on the tally lets
-  an attacker choose his share p. Awaiting ruling. [[review-2026-10-05]] §2 · [[quorum]] · [[sortition]]
-- **Fixes C+D: the closing rule and ballots as attestations** (2026-10-05 →) — per-key nullifiers, first
-  valid close wins, timeout valid only after the deadline; ballots as oracle attestations, payouts on a
-  majority of seats, forfeits split per seat. Awaiting ruling. [[review-2026-10-05]] §3 · [[steward]]
+- **The two adopted rulings into §0** (2026-10-06 →) — Niko adopted "the record holds only consequences" and "trust
+  is read from each reader's own dealings". Next: draft §0 wording, show it in chat for his edit, then propagate to
+  every surface. Nothing ships until his word. [[redesign-2026-10-06]] · [[DECISIONS]]
+- **Receipts as the core reading** (2026-10-05 →) — was an article candidate for rings; under the adopted rulings it
+  becomes the reading itself. The local §6 candidate text needs reworking. [[receipt]]
+- **Panel "high karma" read from both parties' own dealings** (2026-10-06 →) — the consequence of the adopted
+  reading for §0 "strangers of high karma"; awaiting Niko's confirmation. [[quorum]] · [[steward]]
+- **The closing rule and the seat payout** (2026-10-05 →) — local article candidates, broken as written (F2–F4,
+  F17–F18); must be reworked under §0 "The vote" (majority of opened ballots stands) before any ship.
+  [[closing-rule]] · [[seat-payout]]
+- **Pair tag** (2026-10-05 →) — LIVE article candidate; F24 shows it indexes a key's counterparty graph for any later
+  holder of its private half; recommended for retirement, awaiting Niko. [[pair-tag]]
 - **"Bribing a panel" card** (2026-10-05 →) — P+ε is missing from [[OPEN-PROBLEMS]]. [[review-2026-10-05]] §4
-- **Handing the protocol over** (2026-10-05 →) — Niko's direction, logged in [[DECISIONS]]: repo split,
-  public rationale log, SPEC.md, issues, simulator, public voice file, credit. [[review-2026-10-05]] §6
+- **Handing the protocol over** (2026-10-05 →) — Niko's direction, logged in [[DECISIONS]]; merging rule decided
+  2026-10-06. Still to build: repo split, public rationale log, SPEC.md, issues, simulator, public voice file.
+  [[review-2026-10-05]] §6
+
+## PAST — retired 2026-10-06 (zero-loss)
+
+- **Draw stewards by money locked before the call / tickets** (2026-10-05 → 2026-10-06) — REJECTED by Niko:
+  *"KARMA CANNOT BE FUCKING PUMPED: read the prortocol and stop saying retarded shit like this"*. Stewards stay
+  "strangers of high karma". Design kept in `archive/2026-10-06-redesign/stage2-minimal-patch-design.json`.
+- **Verdict = more than half of all seats** (2026-10-06) — WITHDRAWN on Niko's *"read the fucking protocol before
+  saying anything more"*. §0 "The vote" stands. [[DECISIONS]]
+- **Redesign rows as first written** (2026-10-06) — "panels drawn from locked money; verdict = majority of seats"
+  superseded by the rulings above.
 
 ## PAST — retired 2026-10-05 (zero-loss: stale ACTIVE rows, each superseded)
 

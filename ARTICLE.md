@@ -6,7 +6,7 @@ Released into the public domain (the Unlicense).
 
 The whitepaper carries the protocol: what Nown is, and enough of it to build from. This is the other half, and it is unfinished on purpose. Every section here takes the corresponding section of the whitepaper and opens it, giving the reasoning under the mechanism, the economics it has to survive, the objections it answers by construction, and the dead ends already ruled out so nobody spends a week rediscovering one.
 
-Fifteen problems in it are genuinely unsolved. They are stated in the section they belong to, in full, with the candidate answer where one exists and the exact reason it is not yet enough. A key at zero confers nothing, which is the sybil bound, and it leaves the genesis open: at the first block every key is at zero, so nothing can move. The quorum's whole security rests on enough strangers volunteering to read a case. No coin pays the nodes that keep the record. Each of those carries a card, and each card links to its own section of the open problems file in the repository.
+Eighteen problems in it are genuinely unsolved. They are stated in the section they belong to, in full, with the candidate answer where one exists and the exact reason it is not yet enough. A key at zero confers nothing, which is the sybil bound, and it leaves the genesis open: at the first block every key is at zero, so nothing can move. The quorum's whole security rests on enough strangers volunteering to read a case. No coin pays the nodes that keep the record. Each of those carries a card, and each card links to its own section of the open problems file in the repository.
 
 Nown is ownerless. There is no company, no token, no owner, and no admin key, so there is nothing to join and nobody to ask. What there is, is a protocol that works better the more people attack it and a list of the places it is thinnest. Take one.
 
@@ -86,7 +86,7 @@ The scale runs both ways without limit. A key whose downward marks outnumber its
 
 **A key at zero confers nothing.** It can receive a mark from a counterparty who already carries karma, and it can give none. Two keys at zero dealing only with each other therefore write nothing to either, however often they deal, and a thousand of them write a thousand nothings.[cite:1] That single rule is what prices the oldest attack on any reputation system: identities are cheap, so a protocol that let cheap identities confer standing on each other would be printing it for free.[cite:2] A newcomer climbs by dealing with someone who already carries karma, which is how a first reputation has always been built.
 
-The rule needs one thing from the cryptography, and it is a small thing. A mark is valid on a proof that a counterparty co-signed the dealing: a different key from the one being marked, and one whose karma is above zero. The proof carries those two bits and nothing more, so the record learns that a valid counterparty existed and never learns who he was. Everything the design wants from the sybil bound is bought with two bits and no names.
+The rule needs one thing from the cryptography, and it is a small thing. A mark is valid on a proof that a counterparty co-signed the dealing: a different key from the one being marked, and one whose karma is not zero. The proof carries those two bits and nothing more, so the record learns that a valid counterparty existed and never learns who he was. Everything the design wants from the sybil bound is bought with two bits and no names.
 
 ### Naming the two directions
 
@@ -120,6 +120,16 @@ The writing is one touch. A dealing stays open while it runs and lands its marks
 
 FIGURE karma-flow-plain :: A dealing without money. Fixed at setup: the outcomes, the oracle, and whether a quorum is called at once to ratify or only on a dispute.
 
+### One close per dealing
+
+The record holds nothing about a dealing, so it cannot know that a verdict was reached. Read literally, a dealing a quorum ruled against one key can still be closed by that key publishing the timeout, up for both, before the winner writes the ruling. A record can confirm that something was signed. It cannot confirm that something was not, except by a deadline that passed with nothing valid arriving before it.
+
+The candidate makes the close a race the right side always wins. Each mark carries a nullifier, a value derived from the dealing and the key it marks, which reveals neither and matches nothing on the other key's mark. The record accepts one mark per nullifier, and the first valid one stands. A mark from a verdict is valid from the verdict on. A mark from the timeout is valid only once the deadline has passed, and a quorum's ballot deadline falls inside the dealing's own, so the side the verdict favors always has a window in which to write first. The two marks of one dealing go in as two entries, at whatever blocks their writers choose, so the pair never shows.
+
+The same proof sets what each mark needs. A mark up needs a counterparty whose karma is not zero. A mark down needs the co-signed dealing and the ruling and nothing about the counterparty, so a key dealing with a stranger at zero still carries the full downside of its own failure.
+
+The nullifier rides inside the mark, so the record still holds marks and seals.
+
 ### The proven side gets nothing
 
 A key at zero confers nothing, so a man with a long record gains no karma by dealing with a beginner, and he still carries the full downside if it goes wrong. He does it for the trade. Karma is the residue of commerce rather than its motive, and a design that paid people to onboard strangers would be paying for exactly the dealings that are cheapest to fake.
@@ -146,9 +156,23 @@ The tag adds one field to a mark and nothing else to the record. What it gives u
 
 It reaches two keys and stops there. A ring of many keys spreads its marks across as many tags and reads as varied as a real history.
 
+### Reading from the reader's side
+
+Every score the record supports reads the same for every reader, and a score that reads the same for everyone can be pumped by keys built to pump it. Cheng and Friedman showed this for reputation systems in general: a score computed alike for everyone can be manipulated by identities made for the purpose, while a score read along paths from the reader's own position is harder to manipulate.[cite:16] A ring of keys dealing among themselves is the first case exactly.
+
+The candidate turns the reading around without opening the record. When a dealing closes, both keys sign a receipt: the terms it was held to, the ruling, and the two keys. Each side keeps a copy, and neither is ever published. The mark the dealing writes commits to the receipt inside its proof, so a receipt shows which mark it produced and cannot be shown for a second one.
+
+A key that wants to be read shows its receipts to the reader who is deciding, or a proof over them: that so many of its marks came from keys the reader already trusts, without saying which. The reader credits what traces back to his own dealings and to the keys he trusts, and nothing else. A ring that has only dealt with itself traces to no one the reader knows, and reads as zero to him at any size. The public tally stays what it is, the floor every reader sees alike.
+
+A receipt names both keys, so showing one shows the counterparty. Whether a receipt may be shown is a term the two keys agree when the dealing opens, and the proof that names no one needs no such term.
+
 CAROUSEL-START problems-dealings
 
 CARD :: Two keys looping :: Two keys that carry karma can mark each other up as often as they deal, at no cost to either, and the record holds no pair to read. The candidate is a pair tag: each mark carries a tag only its two keys can compute, a different one for each side, proven to come from the real counterparty, so an application sees how much of a history came from one source without learning whose it was. Open: whether the repeat count it reveals costs more privacy than it buys, the exact derivation and the proof it adds to a mark, and rings of many keys, which spread their marks across as many tags. [Work on this problem.](https://github.com/nownto/nown/blob/main/OPEN-PROBLEMS.md#two-keys-looping)
+
+CARD :: Rings of keys :: Many keys dealing among themselves spread their marks over many tags and read as a varied history, and any score that reads the same for every reader can be pumped this way. The candidate is a receipt each side keeps from every dealing, shown or proven to the reader who is deciding, so a reader credits only marks that trace back to keys he already trusts. Open: what a receipt holds and how it binds to its mark, the proof that names no counterparty, how far a reader's trust should travel along paths, and whether the zero rule could then move from the record to the reader, which would leave the genesis nothing to solve. [Work on this problem.](https://github.com/nownto/nown/blob/main/OPEN-PROBLEMS.md#rings-of-keys)
+
+CARD :: One close per dealing :: The record holds nothing about a dealing, so a key a verdict went against could publish the timeout, up for both, before the winner writes the ruling. The candidate is a nullifier on every mark, one per key per dealing and matching nothing on the other key, with the first valid mark standing, the timeout valid only after the deadline, and the ballot deadline inside the dealing's. Open: how the nullifier is derived, the proof each kind of mark carries, and how long the window between a verdict and the deadline has to be. [Work on this problem.](https://github.com/nownto/nown/blob/main/OPEN-PROBLEMS.md#one-close-per-dealing)
 
 CARD :: The genesis :: A key at zero confers nothing, so at the network's first block, when every key is at zero, nothing can move: the problem is how to launch. The candidate is a genesis beacon, declared openly in the record's first entries: a node that grants each new key one small injection and shuts itself down for good once block time and network action pass a stated saturation. Open: the injection's size and schedule, the saturation test, how a per-key injection is rationed when a person may open unlimited keys, and the math that leaves the earliest keys no advantage over those who come after. [Work on this problem.](https://github.com/nownto/nown/blob/main/OPEN-PROBLEMS.md#the-genesis)
 
@@ -210,9 +234,19 @@ The members together are the firm, and each member deals with the firm he belong
 
 Money moves on a settlement rail rather than on the record, with the stewards on one side and the oracle aggregate on the other. Neither the protocol nor the quorum ever holds it. What the rail is asked for is what every rail worth settling on already has: an output with fixed paths, committed when it is funded, and a public fact that selects between them.
 
-For a steward's bond that fact is his own opening. The paying path unlocks against an opening committed to the outcome the verdict named; the forfeiting path opens after a delay. A steward who matched holds an opening that fits, and takes his money on his own signature alone. A steward who missed holds an opening that fits nothing, the delay runs out, and the other path is taken without him. A hash lock and a timeout, and going quiet buys him nothing except the delay he was going to lose anyway.
+For a steward's bond that fact has to be the verdict. The paying path must open for a steward whose choice the verdict named, and the forfeiting path after a delay for everyone else, so going quiet buys him nothing except the delay he was going to lose anyway. How a rail that cannot read the verdict tells the two apart is open.
 
 What he takes is his bond, a bounty out of the fee, and a share of the bonds the missing seats forfeited. That last part is what makes the amount depend on something nobody knows at seating, and the answer is that the amount depends on one number: how many seats matched. Both the verdict and that count are public once the choices open, and the panel is a fixed set by then, so the whole space of endings is small and knowable in advance. A steward signs one paying path per possible count of matching seats at the moment he accepts, and the count the case produces selects one of them. A nine-seat panel is nine paths. Nothing is invented afterward, and nothing waits on anyone.
+
+### What the rail can check
+
+A rail checks signatures. It can confirm that a steward's opening matches the commitment he made, and it cannot confirm that the opening matched the verdict, because the verdict is a count over openings the rail never sees together. A path locked to a steward's own commitment opens for a steward who lost as readily as for one who won.
+
+The candidate makes each ballot something a rail can count. At seating a steward commits to his choice the way an oracle does in a discreet log contract:[cite:6] he publishes a point, and his opening after the deadline is a signature on the outcome he chose. Every paying path of a seat is locked to the sum of the points of a majority that includes that seat, on one outcome, which is how the contract specification handles several oracles at once.[cite:17] A majority on the losing side does not exist to be summed, so a steward who missed holds an opening that fits no paying path. Nothing is signed at settlement, and each seat stays its own dealing with the panel.
+
+What a rail can count is presence. It counts openings that exist and never seats that stayed silent, and a claimant can leave out the openings that hurt him. So the rule a rail can enforce, for the payout and therefore for the verdict, is a majority of seats: more than half the panel opening on one outcome. Under it an odd panel cannot split, and no seat needs dropping. The forfeits meet the same limit. A share that depends on how many matched lets the first claimant show fewer matchers than there were and take more, while a fixed split checks seat by seat: each bond is divided at seating into one piece per other seat, and a piece pays its seat if that seat matched.
+
+The paths grow with the panel. A seat needs one for each majority it can belong to, a hundred and sixty-three on a panel of nine and about six hundred thousand on a panel of twenty-one, so panels much past fifteen need another construction.
 
 ### Reading and ruling
 
@@ -256,7 +290,7 @@ The share p is a share of the keys that answer, rather than of the keys that qua
 
 FIGURE quorum-scaling :: The panel grows with the network, and the cost of holding a majority of the keys that answer grows faster.
 
-One consequence is accepted openly. Because the fee is posted by the party who opens a dealing and must clear a competent reader's evening, a small dispute may call and find no one willing. The deadline then passes and the dealing closes as correct for both, so nothing is left hanging and no one is marked. That is a cost the design accepts and states: a party who cheated on a stake too small to be worth judging keeps a clean record on that dealing, which is close to how justice has always priced itself. Whether the parties of a lapsed call should be able to mark each other, each taking a mark down of his own to write a grievance the other cannot erase, is under discussion: it would give small dealings teeth, and it would hand every sore loser a knife.
+One consequence is accepted openly. Because the fee is posted by the party who opens a dealing and must clear a competent reader's evening, a small dispute may call and find no one willing. The deadline then passes and the dealing closes as correct for both, so nothing is left hanging and both keys take a mark up. That is a cost the design accepts and states: a party who cheated on a stake too small to be worth judging takes a mark up on that dealing like his counterparty, which is close to how justice has always priced itself. Whether the parties of a lapsed call should be able to mark each other, each taking a mark down of his own to write a grievance the other cannot erase, is under discussion: it would give small dealings teeth, and it would hand every sore loser a knife.
 
 CAROUSEL-START problems-quorum
 
@@ -271,6 +305,8 @@ CARD :: Storing the evidence :: The evidence reaches the panel as an encrypted p
 CARD :: Murky evidence :: The convergence argument holds where the evidence is the obvious thing for strangers to coordinate on, and weakens as a file gets murkier. Open: how to price panel size against the readability of a case without asking anyone to judge readability, and what the design should concede about cases that are genuinely close. [Work on this problem.](https://github.com/nownto/nown/blob/main/OPEN-PROBLEMS.md#murky-evidence)
 
 CARD :: Funding a bond unlinkably :: A steward is never identifiable, in any context, yet his bond must be funded from somewhere, and a funding source links a key to a case. Open: breaking that link without a custodian and without weakening the bond's precommitted paths. [Work on this problem.](https://github.com/nownto/nown/blob/main/OPEN-PROBLEMS.md#funding-a-bond-unlinkably)
+
+CARD :: Paying the seat on the rail :: A rail checks signatures and cannot read a verdict, so a path locked to a steward's own commitment opens for a steward who lost as readily as for one who won. The candidate makes each ballot an oracle attestation and locks each paying path to a majority of attestations that includes the seat, which makes the rule a rail can enforce a majority of seats and the forfeits a fixed split per seat. Open: whether the verdict moves to a majority of seats with the payout, what silence should cost when no outcome reaches a majority, and a construction for panels past fifteen. [Work on this problem.](https://github.com/nownto/nown/blob/main/OPEN-PROBLEMS.md#paying-the-seat-on-the-rail)
 
 CAROUSEL-END
 
@@ -460,6 +496,8 @@ Trust between strangers is built from three parts: a history, a way to read it, 
 13. Consumer Financial Protection Bureau. Technical correction and update to the CFPB's credit invisibles estimate (December 2020: 7.0M consumers with no credit record, 25.3M with an unscored record). 2025.
 14. Federal Bureau of Investigation, IC3. 2024 Internet Crime Report ($16.6B total reported losses; $672,009,052 Confidence/Romance). 2025.
 15. W. Diffie, M. E. Hellman. New Directions in Cryptography. IEEE Transactions on Information Theory, 1976.
+16. A. Cheng, E. Friedman. Sybilproof Reputation Mechanisms. ACM SIGCOMM Workshop on Economics of Peer-to-Peer Systems (P2PECON), 2005.
+17. Discreet Log Contract Specification, MultiOracle.md. https://github.com/discreetlogcontracts/dlcspecs (accessed 2026).
 
 [^key]: A keypair: two matched numbers. The private one is a secret only its holder knows, used to sign; the public one is shared and lets anyone check those signatures. Holding the private key is owning everything the key carries, its history and its karma.
 [^pgp]: Pretty Good Privacy, Phil Zimmermann's 1991 email-encryption software. Its web of trust let each user judge a key's authenticity from signatures collected from other people, with no central authority, on a good-enough rather than perfect standard.

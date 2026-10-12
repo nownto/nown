@@ -50,8 +50,8 @@ Karma is not printed and not a hoard. It moves only when an event is recorded to
 
 To gain karma a key needs another key to **deal** with it, and the dealing to be ruled correct.
 
-- **Ruled correct**, the record writes **one mark up** on the key, provided its counterparty carries karma
-  above zero ([[zero-key-rule]]).
+- **Ruled correct**, the record writes **one mark up** on the key, provided its counterparty's karma is
+  not zero ([[zero-key-rule]]).
 - **Ruled incorrect**, the key takes **one mark down**. No third key is touched (2026-07-28: vouching
   retired), and there is no floor: a key with more marks down than up carries a score below zero.
 
@@ -81,13 +81,13 @@ holds marks and seals, so there is no pair to look at, and reading a pattern is 
 ## 6. ZK-provable variables
 
 The mark itself carries a proof about the counterparty: **a different key from the one being marked, whose
-karma is above zero**, and nothing more, so the record never learns who he was. Beyond that, a key proves
+karma is not zero**, and nothing more, so the record never learns who he was. Beyond that, a key proves
 to a reader, without revealing its history:
 - **Score under a ruleset.** "My karma under ruleset R, at time T, is at least X."
 - **Oracle outcome.** "The oracle ruled the dealing correct (or incorrect)."
 - **Selective disclosure.** Reveal only the figure a reader needs, nothing else.
 
 *(2026-07-30: the per-event "counterparty karma band" variable is dead with the band. The counterparty
-proof is one bit: karma above zero.)*
+proof is one bit: karma not zero.)*
 
 Related: [[karma]] · [[mark]] · [[zero-key-rule]] · [[karma-dot]] · [[dealing]] · [[oracle]] · [[quorum]] · [[no-endorsement]] · [[consent-and-consequence]] · [[sovereignty]] · [[SPEC]] · [[ARCHITECTURE]] · [[TODO]]

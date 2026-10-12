@@ -21,7 +21,7 @@ his own judging with his own standard, which is where judging belongs. Never wri
 so the record grows by two entries per dealing however long the dealing took.
 
 **A mark is valid on a proof** that a counterparty co-signed: a different key from the one being marked,
-and one whose karma is above zero ([[zero-key-rule]]). The proof carries those two bits and nothing more,
+and one whose karma is not zero ([[zero-key-rule]]). The proof carries those two bits and nothing more,
 so the record learns that a valid counterparty existed and never learns who he was.
 
 OPEN, at the application layer ([[ARCHITECTURE]] §6.13, [[OPEN-PROBLEMS]] "Reading the tally"): whether

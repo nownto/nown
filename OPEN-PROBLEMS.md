@@ -42,6 +42,38 @@ learning who the counterparty was.
 and the proof it adds to a mark; and rings of many keys, which spread their marks across as many tags and
 read as varied as a real history.
 
+## Rings of keys
+
+Many keys dealing among themselves spread their marks over many pair tags and read as a varied history.
+Every score the record supports reads the same for every reader, and such a score can be pumped by keys
+built to pump it; a score read along paths from the reader's own position is harder to manipulate (Cheng
+and Friedman, 2005).
+
+The candidate is a receipt. When a dealing closes, both keys sign the terms it was held to, the ruling,
+and the two keys; each side keeps a copy and neither is published. The mark commits to the receipt inside
+its proof. A key shows its receipts to the reader who is deciding, or a proof that so many of its marks
+came from keys the reader already trusts, without saying which, and the reader credits only what traces
+back to keys he trusts. Whether a receipt may be shown is a term the two keys agree at opening.
+
+**Open:** what a receipt holds and how it binds to its mark; the proof that names no counterparty; how far
+a reader's trust should travel along paths; and whether the zero rule could then move from the record to
+the reader, which would leave the genesis nothing to solve.
+
+## One close per dealing
+
+The record holds nothing about a dealing, so it cannot know that a verdict was reached, and a key the
+verdict went against could publish the timeout, up for both, before the winner writes the ruling.
+
+The candidate is a nullifier on every mark, derived from the dealing and the key it marks, revealing
+neither and matching nothing on the other key's mark. The record accepts one mark per nullifier and the
+first valid one stands. A verdict mark is valid from the verdict on, a timeout mark only after the
+deadline, and the ballot deadline falls inside the dealing's, so the winner always has a window to write
+first. A mark up needs a counterparty whose karma is not zero; a mark down needs the co-signed dealing and
+the ruling.
+
+**Open:** how the nullifier is derived; the proof each kind of mark carries; and how long the window
+between a verdict and the deadline has to be.
+
 ## The genesis
 
 A key at zero confers nothing, so at the network's first block, when every key is at zero, nothing can
@@ -115,6 +147,22 @@ A steward is never identifiable, in any context, yet his bond has to be funded f
 funding source links a key to a case.
 
 **Open:** breaking that link without a custodian and without weakening the bond's precommitted paths.
+
+## Paying the seat on the rail
+
+A rail checks signatures and cannot read a verdict. A paying path locked to a steward's own commitment
+opens for a steward who lost as readily as for one who won.
+
+The candidate makes each ballot an oracle attestation, as in a discreet log contract: a point published at
+seating, a signature on the chosen outcome after the deadline. Each paying path of a seat is locked to the
+sum of the points of a majority that includes that seat, on one outcome, the way the contract
+specification handles several oracles. A rail counts openings that exist and never seats that stayed
+silent, so the rule it can enforce is a majority of seats, and the forfeits a fixed split per seat rather
+than a share that depends on how many matched.
+
+**Open:** whether the verdict moves to a majority of seats with the payout; what silence should cost when
+no outcome reaches a majority; and a construction for panels past fifteen, where the paths per seat run to
+the hundreds of thousands.
 
 ## What a seal carries
 

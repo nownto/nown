@@ -64,7 +64,7 @@ layer. "What Nown is for" is not a section either; `what-is-nown.html` is that p
   **"Dive deeper"** disclosure (EXPLORE marker) carrying that section's reasoning, uses, and
   open-problem cards; the cards live with their sections rather than in a section of their own.
   **A card's "Work on this problem" link goes to its own section of [[OPEN-PROBLEMS]]** at the repo root
-  (`blob/main/OPEN-PROBLEMS.md#the-genesis` and so on, fifteen cards, fifteen sections as of 2026-10-05), never to a GitHub
+  (`blob/main/OPEN-PROBLEMS.md#the-genesis` and so on, eighteen cards, eighteen sections as of 2026-10-06), never to a GitHub
   issue tracker (changed 2026-07-26: an issues link pointed at an empty tracker on day one, and the file
   ships with the payload, so the links resolve with nothing else done). If issues are opened later they
   are cross-linked from OPEN-PROBLEMS.md and the paper does not change again.

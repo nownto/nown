@@ -28,6 +28,11 @@ Every PR is triaged against a fixed rubric, and a human approves every merge:
 One rule catches most of what gets declined: **the record holds karma marks and seals, and nothing
 else.** Before proposing a rule, check whether the protocol can see the thing the rule depends on.
 
+## Who merges
+
+For now the maintainer reviews and merges every pull request. Once two outside contributors have each
+had work merged, merging passes to them. The ethos filter above stays fixed whoever holds it.
+
 ## Licensing of contributions
 
 By contributing you agree your contribution is released the same way the project is: into the **public

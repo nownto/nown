@@ -35,7 +35,7 @@ settlement rail; **the protocol holds nothing**.
 panel member, which the anonymity rule forbids. A key that wants its stewarding known affixes a steward
 [[seal]], which names no case. This is [[consent-and-consequence]] applied to the seat.
 
-Open edges, not law: how the paying path is selected on a rail that cannot read the verdict, and how a
+Open edges, not law: how the paying path is selected on a rail that cannot read the verdict ([[seat-payout]]), and how a
 bond is funded without linking its source. See [[review-2026-10-05]] and [[OPEN-PROBLEMS]].
 
 Supersedes the old sealed-ballot / batch-score / correlated-error version (cut 2026-07-21, [[GUARDRAILS]]).

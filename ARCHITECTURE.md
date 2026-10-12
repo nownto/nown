@@ -649,6 +649,24 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    count, the derivation and proof, and rings of many keys (one tag per member, so they read as varied).
    [[OPEN-PROBLEMS]] "Two keys looping" · [[pair-tag]] · [[review-2026-10-05]].
 
+15. **Rings of keys (NEW 2026-10-06, article candidate on Niko's word).** A score that reads the same
+   for every reader can be pumped by keys built to pump it (Cheng and Friedman, 2005). Candidate, not law:
+   a **receipt** both sides sign at close and keep, never published, bound to the mark inside its proof;
+   a key shows receipts, or a proof over them, to the reader deciding, who credits only marks that trace
+   to keys he trusts. OPEN: receipt contents, the no-name proof, path length, and whether the zero rule
+   then moves from the record to the reader (which would dissolve the genesis). [[receipt]].
+16. **One close per dealing (NEW 2026-10-06, article candidate).** The record cannot know a verdict
+   exists, so a loser could publish the timeout first. Candidate: a **nullifier** per key per dealing
+   inside each mark; first valid mark stands; timeout valid only after the deadline; ballot deadline
+   inside the dealing's. A mark up needs a counterparty not at zero; a mark down needs only the dealing
+   and the ruling. OPEN: derivation, proofs, window length. [[closing-rule]].
+17. **Paying the seat on the rail (NEW 2026-10-06, article candidate).** A hash lock on a steward's own
+   commitment pays a steward who lost. Candidate: ballots as DLC oracle attestations, each paying path
+   locked to a majority of attestations including the seat; the rail can then enforce a **majority of
+   seats** (not of opened ballots) and a **fixed split per seat** (not count-paths). Would reverse
+   2026-07-27 (1)(2) and 2026-07-30.b if adopted. OPEN: verdict rule, price of silence, panels past
+   fifteen. [[seat-payout]].
+
 ## 7. Decision log (newest first)
 
 **From 2026-10-05 new decisions are logged in [[DECISIONS]] at the repository root.** The entries below

@@ -2,6 +2,42 @@
 
 Research project: portable reputation for sovereign individuals (dispute resolution is one use). Started 2026-07-14.
 
+## 2026-10-06.c — 📋 Wrapup (session "NOWN"): two rulings adopted, two proposals rejected, nothing deployed
+
+- Niko adopted **"the record holds only consequences"** and **"trust is read from each reader's own dealings"**;
+  rejected the locked-money steward draw (*"KARMA CANNOT BE FUCKING PUMPED"*); withdrew the verdict question
+  (*"read the fucking protocol before saying anything more"*). All in DECISIONS.md; redesign doc status updated;
+  PIPELINE ACTIVE rebuilt, the two rejected rows moved to PAST.
+- TODO START HERE replaced with the session summary; the previous block moved verbatim to `TODO-ARCHIVE-2026-10.md`.
+- Deploy state: live is still `7b7648e` (shipped 2026-10-05). ⏳ LOCAL, NOT DEPLOYED: CONTRIBUTING "Who merges",
+  the three 2026-10-06 article candidates (two broken as written), "not zero", the lapsed-call fix. Uncommitted
+  since `366cc97`.
+- verify.sh at wrap: **GREEN**.
+
+## 2026-10-06.b — 🔬 The protocol worked through from first principles (research only, nothing deployed)
+
+Niko held all shipping and ordered a first-principles pass. Stage 1 (65 agents): four independent derivations of the
+core problem, eight finders, merge, adversarial verification; 35 shortcomings survived in narrowed form. Two of them
+break the 2026-10-06 candidates (closing rule F2-F4, seat payout F17-F18), one the live pair tag (F24), one the live
+WP §8 (F16). Stage 2 was cut short by the weekly agent limit after one complete design (the minimal patch); the
+orchestrator judged and synthesized the leaner design "consent shows, consequence is written". Everything filed at
+`archive/2026-10-06-redesign/`. Awaiting rulings; nothing on the live site changed.
+
+## 2026-10-06 — 📝 Niko's four rulings: three candidates written into the article, the zero rule aligned (local, not deployed)
+
+Asked in chat, answered by Niko (DECISIONS.md, four entries). **Who merges:** Niko until two outside
+contributors have had work merged, then them; `CONTRIBUTING.md` gains "Who merges". **Receipts** (rings of
+keys), **the closing rule** (one close per dealing) and **the seat payout** (what the rail can check) go
+into ARTICLE §6 and §8 as candidates, each with a card and an OPEN-PROBLEMS section, ARCHITECTURE
+§6.15–17, and a wiki note (`receipt`, `closing-rule`, `seat-payout`). The article's hash-lock paragraph
+claimed a steward who missed "holds an opening that fits nothing", which a hash lock on his own
+commitment does not deliver; it now states the requirement and calls the mechanism open. **Zero rule:**
+"not zero" (Niko); article §5 and three wiki notes said "above zero" and are aligned. References 16
+(Cheng and Friedman, 2005) and 17 (DLC MultiOracle). Eighteen cards, eighteen sections, every anchor
+resolves. Also aligned to §0: article §8 said a lapsed call leaves "no one marked" and the cheater "a clean
+record"; under the timeout rule both keys take a mark up, and the sentence now says so. Article HTML and
+PDF rebuilt (25pp), `public/` synced, verify GREEN.
+
 ## 2026-10-05.b — 🚀 DEPLOYED `7b7648e` — the pair tag written into the article as a candidate
 
 Niko asked whether a hash could show that one key does most of its dealing with another, so applications
