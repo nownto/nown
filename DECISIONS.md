@@ -8,6 +8,52 @@ ops). They are not copied here. From 2026-10-05 this file is the one log.
 
 ---
 
+- **2026-10-13 · Niko · The pair tag retires.** It rode on marks up, which left the record under §0 as amended the
+  same day, and a receipt shown to a reader names the key that signed it, so the reader sees repetition himself.
+  ARTICLE "Seeing repetition" and the card "Two keys looping" (with its OPEN-PROBLEMS section and ARCHITECTURE §6.14)
+  move whole to legacy. "Rings of keys" gains, under Open: whether a proof that names no counterparty should show how
+  many different keys signed the receipts it counts. "Circles" keeps his rule: repetition is dealing, and reading it
+  is the application's job. Source: his answer *"Retire it (Recommended)"* to "The pair tag rides on marks up, which
+  just left the record. A receipt shown to a reader already names who signed it, so he sees repetition himself.
+  Retire the pair tag?". Reverses 2026-10-05 "The pair tag goes into the article as a candidate answer to two keys
+  looping" (below); closes redesign item 9 (the pair-tag part of TODO item 4). [[pair-tag]]
+- **2026-10-13 · assistant (alignment, following Niko's 2026-10-06 ruling 2) · The genesis open problem retires.**
+  His ruling 2 says "no genesis beacon", on a question that read "Your own key is your genesis, so no launch beacon is
+  needed". The zero rule left the record and reach starts from each reader's own dealings, so nothing has to be
+  injected at launch and the problem the card states ("at the network's first block, when every key is at zero,
+  nothing can move") no longer arises. The card, its OPEN-PROBLEMS section and ARCHITECTURE §6.1 move whole to legacy.
+  With the pair tag, the open problems go from nineteen to seventeen. Niko was told in the pair-tag click: "the
+  genesis also retires under your Oct 6 ruling".
+- **2026-10-13 · Niko · §0 now carries the two 2026-10-06 rulings, written on four clicks.** The record holds marks
+  down and seals; a ruling against a key lands as one mark down; a ruling for a key leaves it a receipt, signed by a
+  counterparty who is not that key, which the key carries and shows to whom it chooses. Karma is computed by every
+  reader from his own dealings, the receipts shown to him, and the record: every receipt a reader credits counts one
+  up, every mark down counts one down for every reader. The sybil bound: a reader credits a receipt only if his own
+  dealings reach the key that signed it, and a key his dealings do not reach confers nothing. Five lines that the
+  rulings made untrue were fixed: the karma entry (the counterparty is not the marked key; a mark down also proves
+  the dealing was ruled against that key), Dealings ("up for both"), Quorums (his 2026-10-12 sentence "A seat settles
+  in money alone and yields no receipt" is now law), Seals (a seal's karma reaches a reader as the receipt its
+  dealing leaves, signed by the issuer), Application layer (the same karma for the same reader from the same record
+  and receipts). Source, his four answers: *"Land as shown (Recommended)"* (Record, Karma, Sybil bound); *"Fix as
+  shown (Recommended)"* (the five lines); *"Yes, any ruling (Recommended)"* to "Does a loss both sides attest write
+  a mark down too?", so a mark down reads the same whoever ruled and "not its oracle" stays true; *"Both parties
+  (Recommended)"* to "Whose reading sets the panel bar?", so Quorums reads "strangers of high karma as both parties
+  read it".
+  - Reverses §0 "a dealing writes one mark" for marks up, and 2026-07-29 (3) as a record rule; retires the
+    2026-07-24 beacon candidate. Supersedes 2026-10-06 "Not zero" (below): marks up left the record, and reach
+    replaces the zero test. Narrows 2026-07-28 "karma moves on a ruling between the two keys, and nothing else moves
+    it" to what is written, since a reader's own dealings change what he credits. Narrows 2026-07-30 (3): a key no
+    longer tests the panel bar against its own record. Reads his logged words "A panel's ruling against a key" as any
+    ruling against a key, on his click. The voiding mark of a timed seal (2026-07-23 (4)) is read as part of its seal
+    until seal expiry is ruled (redesign item 8).
+  - Open, carried to §6 and OPEN-PROBLEMS: how far reach travels; how a mark down proves its panel qualified; one
+    close per dealing (a key a ruling went against also showing that dealing's timeout receipt; two marks down from
+    one dealing); how a steward proves both parties' readings without being named and without either party at the
+    call; how many keys qualify once reach is fixed.
+  - Assistant edit before the click: "A key they do not reach" became "A key his dealings do not reach" (the pronoun
+    was ambiguous). Drafted by workflow `wf_1c250222-7c4` (three drafters, three judges, a synthesis, three
+    refuters). Old text whole at `legacy/ARCHITECTURE-section0-pre-2026-10-13.md`. Closes TODO items 1 and 2.
+    [[redesign-2026-10-06]]
 - **2026-10-13 · Niko · The papers stop saying the ruling moves the money.** The ruling writes the marks. In the
   reference two-of-two escrow the deposits, and the loser's reimbursement of the fee, follow the ruled path once
   both traders sign it, and the timeout path when either does not; a refusal writes no further mark, because the

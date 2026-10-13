@@ -3,9 +3,10 @@
 ## ☀️ START HERE — 2026-10-13 (session "NOWN": Juraj pass, then a protocol scan; eight fixes on four clicks written locally; nothing ships)
 
 <summary>
-**NEXT ACTION FIRST (unchanged since 2026-10-06):** draft the new §0 wording for Niko's two adopted rulings (§0 "The
-Record", "Karma", "The sybil bound", "The karma entry") and SHOW IT IN CHAT, short, for his edit, before it lands
-anywhere. Then propagate (ARCHITECTURE §0 → WHITEPAPER → ARTICLE → what-is-nown → OPEN-PROBLEMS → wiki → renders).
+**NEXT ACTION FIRST:** §0 was amended on 2026-10-13 on Niko's four clicks, and the pair tag retired on a fifth
+(DECISIONS 2026-10-13). Propagate it to every surface: ARCHITECTURE §1 to §6, GUARDRAILS §2, VOICE_NOWN §6,
+MASTER-DESIGN, README, WHITEPAPER, ARTICLE, OPEN-PROBLEMS (genesis and two keys looping retire: seventeen problems),
+what-is-nown, wiki, figures, then the renders and `./verify.sh`. Workflow running 2026-10-13; if it died, resume it.
 **Nothing ships until Niko says so.**
 
 **How to talk to Niko (exact):** *"I WILL NOT READ A SINGLE MD FILE EVER. so only use /i-have-adhd and report here in
@@ -36,16 +37,14 @@ eight fixes. Git note: three files under `archive/2026-07-30-github-history-pre-
 as modified only because iCloud evicted them; stage files by name, never `git add -A`.
 
 **Open, in order.**
-1. Draft §0 wording for the two adopted rulings; show it in chat; land it only on his edit; then propagate.
-2. Confirm with Niko (one click): panel "high karma" = read from both parties' own dealings.
 3. Rework the local article under the new direction: the receipt becomes the core reading (designated showing and
    the fingerprint id are in since 2026-10-12; the §6 text still calls it a candidate); the closing-rule and
    seat-payout candidates are broken as written (F2–F4, F17–F18) and must not ship.
 4. Remaining rulings (redesign §6 items 5–10), one click each: steward anonymity wording under compulsion (erasure);
    escrow options as consented terms (ruling 6, second half); deadlines stay in block
-   time (pulse time only a reading); a seal names its issuer and carries its expiry (voiding mark retired); retire
-   the live pair tag (recommended; its text was corrected locally on 2026-10-13); fix live text that presents open work as built (WP §8 settlement F16, with the fee's payout to
-   the panel).
+   time (pulse time only a reading); a seal names its issuer and carries its expiry (voiding mark retired); fix live
+   text that presents open work as built (WP §8 settlement F16, with the fee's payout to the panel). (The pair tag
+   retired on 2026-10-13.)
 5. Seat payout under his verdict rule stays unbuildable on the rail (F16); find a construction that keeps
    "majority of opened ballots", or state it open in the papers.
    Same rework: rogue-key safety for the oracle-side aggregate key (a plain sum lets the last seat pick his key to
