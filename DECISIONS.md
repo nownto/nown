@@ -8,6 +8,10 @@ ops). They are not copied here. From 2026-10-05 this file is the one log.
 
 ---
 
+- **2026-10-13 · assistant · Two scan survivors cut, one finding queued.** Deleting the per-count paying paths
+  (a verifier built a netting construction that pays exactly the matching seats; only selection is open) and the
+  tie-drop timing fix (opens a cheaper hole, F26) go to TODO item 5 as input, with "two commitments from one seat".
+  Niko's rules unchanged. Source: [[protocol-scan-2026-10-13]].
 - **2026-10-12 · Niko · A seat settles in money alone and yields no receipt.** A quorum seat is a dealing
   (ARCHITECTURE §4), so the receipt rule would hand every steward a receipt for sitting, which would credit and
   name him. Why: it follows from "The seat pays money, never karma" (GUARDRAILS, 2026-07-26) and "A steward is

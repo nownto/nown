@@ -30,6 +30,8 @@ today's three picks. Git note: three files under `archive/2026-07-30-github-hist
 as modified only because iCloud evicted them; stage files by name, never `git add -A`.
 
 **Open, in order.**
+0. (2026-10-13) Show Niko the protocol-scan clicks, exact text in previews, then apply the approved drafts in one
+   merged pass (renders, PDFs, verify): [[protocol-scan-2026-10-13]]. Nothing written yet.
 1. Draft §0 wording for the two adopted rulings; show it in chat; land it only on his edit; then propagate.
 2. Confirm with Niko (one click): panel "high karma" = read from both parties' own dealings.
 3. Rework the local article under the new direction: the receipt becomes the core reading (designated showing and
