@@ -51,15 +51,15 @@ legacy/, `nown-site.html` (dev master; public is derived via strip-hold.py).
 ## The invitations point into the repo, not at an empty tracker
 
 Every "Work on this problem" card in the article links to its own section of **`OPEN-PROBLEMS.md`** at the
-repo root (`blob/main/OPEN-PROBLEMS.md#the-genesis` and so on, twelve of them, one per card). That file
-ships with the payload, so the links resolve on day one with nothing else done. Check before the push:
+repo root (`blob/main/OPEN-PROBLEMS.md#reading-the-tally` and so on, seventeen of them, one per card). That
+file ships with the payload, so the links resolve on day one with nothing else done. Check before the push:
 
-    grep -c 'Work on this problem' ARTICLE.md          # 12
-    grep -c '^## ' OPEN-PROBLEMS.md                    # 12
+    grep -c 'Work on this problem' ARTICLE.md          # 17
+    grep -c '^## ' OPEN-PROBLEMS.md                    # 17
     grep -c 'nownto/nown/issues' ARTICLE.md            # 0
 
 Anchors resolve on GitHub's own slugging (`## Pulse time` → `#pulse-time`), so a renamed heading breaks a
-card silently. Re-check the twelve anchors against the twelve headings whenever either moves.
+card silently. Re-check the seventeen anchors against the seventeen headings whenever either moves.
 
 If GitHub issues are opened later, cross-link them from each section of `OPEN-PROBLEMS.md`; the paper does
 not need changing again. No surface says the cards point at an issue tracker.

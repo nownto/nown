@@ -73,6 +73,10 @@ Severity: **FATAL** = breaks the protocol outright · **SERIOUS** = economically
 | E4 | **Fiat-leg evidence is unfalsifiable.** No oracle into SEPA/Zelle/ACH; 101 jurors adjudicate photoshopped screenshots he-said-she-said; "split" hands a professional forger 50% at scale. | SERIOUS | **Constrain v1 to cryptographically-attestable disputes:** crypto-for-crypto swaps, **lightning-preimage proof of payment**, digital goods with **hash-committed delivery**, tracked shipping via a **signed carrier-API oracle**. A jury cannot manufacture ground truth that isn't on the wire. Reversible fiat rails wait for open-banking / TLSNotary payment attestations. |
 | E5 | **Guardians = unlicensed money transmitters** (18 U.S.C. §1960; FinCEN 2019; cf. Tornado/Samourai). Top-karma pubkeys with public histories + posted bonds are **structurally identifiable**; one subpoenaed relay dedoxes the quorum. | FATAL | **Jury decides, never holds** (= C1). Party-held 2-of-2 keys keep signers out of "total independent control"; lands inside **MiCA Recital 22** fully-decentralized safe harbor. For court-enforceability of a big trade, copy the **Mexico hybrid** (human arbitrator adopts the jury output). |
 
+*(Note 2026-10-13: the E1 fix is not in the law. Under [[ARCHITECTURE]] §0 as amended, reach starts from
+each reader's own dealings, so nothing is seeded at launch, and the genesis open problem retired
+([[DECISIONS]] 2026-10-13). How many keys qualify for a panel once reach is fixed is open.)*
+
 ---
 
 ## Residual risks that survive every fix (state them honestly in public)

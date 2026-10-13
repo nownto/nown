@@ -2,6 +2,22 @@
 
 Research project: portable reputation for sovereign individuals (dispute resolution is one use). Started 2026-07-14.
 
+## 2026-10-13.b — ⚖️ §0 amended on Niko's clicks, carried to every surface (local, not deployed)
+
+- **Law (commit `9aaed01`):** §0 carries his two 2026-10-06 rulings, written on four clicks. The record holds marks
+  down and seals; a ruling against a key, by any oracle, lands as one mark down; a ruling for a key leaves it a
+  receipt the key carries and shows to whom it chooses. Karma is computed by each reader from his own dealings, the
+  receipts shown to him, and the record; a reader credits a receipt only if his own dealings reach its signer. Panels
+  are strangers of high karma as both parties read it. Old §0 kept whole in `legacy/`.
+- **Retired:** the pair tag (his fifth click) and the genesis (dissolved by ruling 2). Seventeen open problems.
+- **Propagation** (workflow `wf_0d3c9751-668`, 31 agents, two skeptics per file group, then a mirror check and a
+  vault-wide sweep): ARCHITECTURE §1 to §6, GUARDRAILS, VOICE_NOWN, MASTER-DESIGN, README, CONTRIBUTING, DEVPLAN,
+  WHITEPAPER and its figures, ARTICLE (reference 15 retired, 16 to 27 renumbered), OPEN-PROBLEMS, what-is-nown, the
+  lander, 42 wiki notes, and dated notes on eight history files. Calls logged in DECISIONS 2026-10-13.
+- **Tagline:** "known by your dealings, not your name" (was "record"), on his click.
+- Renders rebuilt: article 26 pp, whitepaper 9 pp, what-is 3 pp; public/ re-copied; `./verify.sh` GREEN.
+  Live is still `7b7648e`.
+
 ## 2026-10-13 — 🔎 Protocol scan: eight fixes on four clicks (local, not deployed)
 
 - Niko asked whether Juraj is credited and free to use (yes: his repo is MIT; Nown takes ideas and short credited

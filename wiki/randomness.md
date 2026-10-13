@@ -14,8 +14,8 @@ party who could steer it would pick the panel that judges him, or choose which s
 case.
 
 **Why native entropy.** An attacker who wants to move a beacon derived from the record's own action has to
-move the record, and moving the record means dealing, which costs him what dealing costs everyone. The
-randomness is paid for by the thing it protects.
+move the record. Under [[ARCHITECTURE]] §0 as amended 2026-10-13, only a [[mark]] down or a [[seal]] moves
+it, and what writing those entries costs an attacker is open (below).
 
 **Two-phase, like the clock, and separately.** A young network carries too little activity to pay that
 price, so Nown begins on an established outside source, runs the native beacon in shadow, and switches
@@ -28,4 +28,4 @@ commits to; the cost of grinding it as a function of network activity; the thres
 the switch; whether the borrowed source stays as a checkpoint the way the clock's does; and the beacon's
 behavior in the thin period right after launch.
 
-Neighbors: [[block-time]] · [[pulse-time]] · [[quorum]] · [[sortition]] · [[voting]] · [[the-record]]
+Neighbors: [[block-time]] · [[pulse-time]] · [[quorum]] · [[sortition]] · [[voting]] · [[the-record]] · [[mark]] · [[seal]] · [[MASTER-DESIGN]]

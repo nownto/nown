@@ -1,6 +1,6 @@
 # Relayed exhibit
 
-**Status: reference-client feature, application layer** (Niko, 2026-10-12). [[ARTICLE]] §13, the
+**Status: candidate, reference-client feature, application layer** (Niko, 2026-10-12). [[ARTICLE]] §13, the
 reference-client bullets "Attests" and "Disputes". The protocol reads none of it. The exhibit is one more
 optional item in the evidence package ([[case-file]]), judged like any other ([[ARCHITECTURE]] §2: no fraud
 detector; Q10: no "checkable-only" gate).

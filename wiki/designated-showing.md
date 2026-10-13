@@ -1,10 +1,13 @@
 # Designated showing
 
-**Status: candidate, not law** (Niko, 2026-10-12). Part of the [[receipt]] candidate; [[OPEN-PROBLEMS]]
-"Rings of keys"; [[ARCHITECTURE]] §6.15; [[ARTICLE]] §6 "Reading from the reader's side".
+**Status: candidate, not law** (Niko, 2026-10-12). The receipt it shows is law: since 2026-10-13
+[[ARCHITECTURE]] §0 says a ruling for a key leaves it a [[receipt]], signed by a counterparty who is not
+that key, which the key carries and shows to whom it chooses. This candidate is how the key shows it.
+[[OPEN-PROBLEMS]] "Rings of keys"; [[ARCHITECTURE]] §6.15; [[ARTICLE]] §6 "Reading from the reader's side".
 
 **The gap.** Anyone holding a signature and the public key can check it. A receipt shown to one reader can
-be handed on, so "shows to whom it chooses" ([[DECISIONS]] 2026-10-06) would hold for the first showing only.
+be handed on, so "shows to whom it chooses" ([[ARCHITECTURE]] §0, from [[DECISIONS]] 2026-10-06) would hold
+for the first showing only.
 
 **The proof.** The holder proves that he has the counterparty's signature on the receipt, or that he knows
 the private half of the reader's key. Jakobsson, Sako and Impagliazzo (EUROCRYPT 1996, LNCS p.144):
@@ -46,8 +49,8 @@ holder has the signature; a copy he passes on proves nothing, since he could hav
   designated-verifier signatures (Steinfeld, Bull, Wang, Pieprzyk, ASIACRYPT 2003). The Schnorr form
   (Steinfeld, Wang, Pieprzyk, PKC 2004) fits Schnorr keys; whether it runs unchanged on BIP-340 x-only keys
   is unchecked.
-- **Dealing id.** A fingerprint of fresh values both keys give at opening, after Bednar's session id (guide
-  §7.2: `sid = SHA256(nonce_c || nonce_n || SHA256(reservation_release_id))`).
+- **Dealing id.** A fingerprint of fresh values both keys give at opening (candidate, Niko 2026-10-12),
+  after Bednar's session id (guide §7.2: `sid = SHA256(nonce_c || nonce_n || SHA256(reservation_release_id))`).
 
 **The proof over receipts hides both sides.** It needs both sides' counterparties, so the key and the reader
 compute it together, each side entering its receipts hidden. Receipts go into every reading, so it must
@@ -75,6 +78,6 @@ kind of signed message: Anderson and Needham 1995 (Principle 3, explicit typing)
 1997 (the chosen protocol attack, the identifier rule); BIP-340 (Wuille, Nick, Ruffing) for Schnorr keys.
 A hash sent as the challenge: Menezes, van Oorschot, Vanstone, HAC Remark 10.40. An identification run as
 a signing oracle: P. Landrock (Cambridge Protocols Workshop, 1995), via Anderson and Needham. Article
-references 18 to 22, 24 and 25.
+references 17 to 21, 23 and 24.
 
 Neighbors: [[receipt]] · [[relayed-exhibit]] · [[application-layer]] · [[MASTER-DESIGN]]

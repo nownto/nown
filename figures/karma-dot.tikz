@@ -14,7 +14,7 @@
   \node[ink,font=\scriptsize\ttfamily,anchor=south west] at (0.74,1.16) {$+$ success};
   \node[ink,font=\scriptsize\ttfamily,anchor=south west] at (2.26,2.68) {$+$ success};
   \node[ink,font=\scriptsize\ttfamily,anchor=south west] at (3.14,1.00) {$-$ failure};
-  \node[muted,font=\scriptsize\itshape] at (4.45,1.05) {idle};
+  \node[muted,font=\scriptsize\itshape] at (5.35,1.05) {idle};
   % karma today
   \draw[muted,line width=0.5pt,dash pattern=on 1pt off 2pt] (0.07,3.17) -- (6.06,3.17);
   \node[muted,font=\scriptsize,anchor=south west] at (0.14,3.23) {karma today};

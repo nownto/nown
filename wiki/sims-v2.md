@@ -6,7 +6,7 @@
 > burn-conservation karma, the sealed tally, correlated-error slashing, the tenure ceiling, the
 > fabrication bounty, the long-stop ladder, panels "drawn" rather than **called**, standing put at
 > stake, and the "honest path" framing (the protocol speaks in correct and incorrect). Read it as a
-> record of what the site once ran, never as design. The current model is [[karma]],
+> record of what the site once ran, never as design. The current model is [[karma]], [[receipt]],
 > [[karma-dot]], [[dealing]], and [[quorum]].
 
 The site's six attack experiments (2026-07-17), rebuilt after Niko ruled the v1 sims decoration. Design: 12-agent workflow, unanimous judge verdict for the hypothesis-experiment-result lens.

@@ -10,7 +10,7 @@
   \fill[muted] (0.85,5.20) circle (0.07);
   \fill[muted] (1.30,5.05) circle (0.07);
   \node[ink] at (1.15,4.55) {eligible keys};
-  \node[muted,font=\scriptsize\itshape,align=center] at (1.15,4.02) {keys above the bar,\\ less the parties};
+  \node[muted,font=\scriptsize\itshape,align=center] at (1.15,3.86) {high karma as both\\ parties read it,\\ less the parties};
   % the call
   \node[muted,font=\scriptsize\itshape] at (2.60,5.95) {called at random,};
   \draw[muted,line width=0.8pt,->] (1.80,5.60) -- (3.60,5.60);
@@ -61,9 +61,9 @@
   \node[ink,anchor=west] at (9.30,5.38) {verdict: A};
   \node[muted,font=\scriptsize\itshape,anchor=west] at (9.30,5.02) {final};
   % what the ballot is
-  \node[muted,font=\scriptsize\itshape] at (6.05,3.45)
+  \node[muted,font=\scriptsize\itshape] at (6.45,3.45)
     {each privately selects one of the outcomes agreed before the dealing,};
-  \node[muted,font=\scriptsize\itshape] at (6.05,3.12) {before a block-time deadline};
+  \node[muted,font=\scriptsize\itshape] at (6.45,3.12) {before a block-time deadline};
   \draw[muted,line width=0.3pt,opacity=0.5] (0.00,2.85) -- (11.00,2.85);
   % settlement: the forfeited bonds go to the seats that matched, the fee pays the bounty
   \node[muted,font=\scriptsize\itshape,anchor=west] at (0.05,2.55) {once the verdict is final};

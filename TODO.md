@@ -1,50 +1,37 @@
 # TODO — Nown
 
-## ☀️ START HERE — 2026-10-13 (session "NOWN": Juraj pass, then a protocol scan; eight fixes on four clicks written locally; nothing ships)
+## ☀️ START HERE — 2026-10-13.b (session "NOWN": §0 amended on Niko's clicks and carried to every surface; nothing ships)
 
 <summary>
-**NEXT ACTION FIRST:** §0 was amended on 2026-10-13 on Niko's four clicks, and the pair tag retired on a fifth
-(DECISIONS 2026-10-13). Propagate it to every surface: ARCHITECTURE §1 to §6, GUARDRAILS §2, VOICE_NOWN §6,
-MASTER-DESIGN, README, WHITEPAPER, ARTICLE, OPEN-PROBLEMS (genesis and two keys looping retire: seventeen problems),
-what-is-nown, wiki, figures, then the renders and `./verify.sh`. Workflow running 2026-10-13; if it died, resume it.
-**Nothing ships until Niko says so.**
+**NEXT ACTION FIRST:** put the remaining rulings (item 4) to Niko as clicks, one each, the exact text in the preview.
+Then ask him whether the local work ships. **Nothing ships until Niko says so.**
 
 **How to talk to Niko (exact):** *"I WILL NOT READ A SINGLE MD FILE EVER. so only use /i-have-adhd and report here in
 chat and only actionables"* (2026-10-07) · *"don't ask me to hunt files. just open them in my browser"* · *"KARMA
 CANNOT BE FUCKING PUMPED: read the prortocol and stop saying retarded shit like this"* · *"read the fucking protocol
 before saying anything more"*. So: ADHD format, very short; decisions as AskUserQuestion clicks with the exact text in
-the preview (worked 2026-10-12: three clicks, all accepted); open files in his browser yourself; never put a premise
-in a question that contradicts his model; never call repeat dealing "pumping". Fuller notes of 2026-10-06:
+the preview (2026-10-12 and 2026-10-13: every click accepted that way); open files in his browser yourself; never put
+a premise in a question that contradicts his model; never call repeat dealing "pumping".
+
+**State.** §0 was amended on 2026-10-13 (commit `9aaed01`): the record holds marks down and seals, receipts are
+carried by keys, karma is read by each reader from his own dealings. The pair tag and the genesis retired; seventeen
+open problems; tagline "known by your dealings, not your name". Every surface carries it (workflow `wf_0d3c9751-668`;
+calls in DECISIONS 2026-10-13); renders rebuilt; `./verify.sh` GREEN. Earlier START HERE blocks are in
 `TODO-ARCHIVE-2026-10.md`.
 
-**This session (2026-10-12).** Niko: *"investigate this post and article by juraj and think of ways it cold
-complement nown /goal integrate and credit where relevant, suggest before deploying. i confirm all changes. keep it
-short"*. Workflow `wf_048217fe-825` (36 agents) left four survivors; he picked all three proposals: designated
-showing (receipt candidate), the relayed exhibit (reference client), a who-learns-what table for SPEC.md. Written
-locally with references 18 to 23; article rebuilt (26pp); verify GREEN. Record: [[juraj-routstr-2026-10-12]] and
-DECISIONS 2026-10-12.
-
-**2026-10-13.** Niko: *"did you add credit for juraj? and made sure we can freely use his stuff? scan through nown
-protocol and suggest more additions and fixes. each addition must have a specific issue it fixes"*. Credit and licence
-confirmed (MIT); scan `wf_71bcabfd-9cf` (49 agents); he approved all four clicks (money F5, bribery F6, stewards,
-signatures, credit and pair tag). Record: [[protocol-scan-2026-10-13]], DECISIONS 2026-10-13.
-
-**Where things stand.** Live: `7b7648e` (2026-10-05). Local commits on top of `366cc97`: `2fa8937` (the 2026-10-06
-state), `3d82317` and `13fa3e8` (2026-10-12), then the 2026-10-13 commits; `git log --oneline 366cc97..` lists them;
-the vault has no remote. Unshipped: CONTRIBUTING "Who merges", the three 2026-10-06 article candidates (closing rule
-and seat payout broken as written), "not zero", the lapsed-call fix, the 2026-10-12 three picks, the 2026-10-13
-eight fixes. Git note: three files under `archive/2026-07-30-github-history-pre-reset/nown-mirror.git/` read
-as modified only because iCloud evicted them; stage files by name, never `git add -A`.
+**Where things stand.** Live: `7b7648e` (2026-10-05). Local commits on top of `366cc97`: `git log --oneline 366cc97..`
+lists them; the vault has no remote. Unshipped: everything since 2026-10-06, the amended §0 included. Git note: three
+files under `archive/2026-07-30-github-history-pre-reset/nown-mirror.git/` read as modified only because iCloud
+evicted them; stage files by name, never `git add -A`.
 
 **Open, in order.**
-3. Rework the local article under the new direction: the receipt becomes the core reading (designated showing and
-   the fingerprint id are in since 2026-10-12; the §6 text still calls it a candidate); the closing-rule and
-   seat-payout candidates are broken as written (F2–F4, F17–F18) and must not ship.
-4. Remaining rulings (redesign §6 items 5–10), one click each: steward anonymity wording under compulsion (erasure);
-   escrow options as consented terms (ruling 6, second half); deadlines stay in block
-   time (pulse time only a reading); a seal names its issuer and carries its expiry (voiding mark retired); fix live
-   text that presents open work as built (WP §8 settlement F16, with the fee's payout to the panel). (The pair tag
-   retired on 2026-10-13.)
+3. The article's candidates: the closing rule is restated as a nullifier on each mark down (one per key per dealing)
+   and has not been re-checked since F2 to F4; the seat-payout candidate is broken as written (F17, F18). Neither
+   ships until checked.
+4. Remaining rulings (redesign §6 items 5 to 8 and 10), one click each: steward anonymity wording under compulsion
+   (erasure); escrow options as consented terms (ruling 6, second half); deadlines stay in block time (pulse time only
+   a reading); a seal names its issuer and carries its expiry (voiding mark retired); fix live text that presents open
+   work as built (WP §8 settlement F16, with the fee's payout to the panel).
 5. Seat payout under his verdict rule stays unbuildable on the rail (F16); find a construction that keeps
    "majority of opened ballots", or state it open in the papers.
    Same rework: rogue-key safety for the oracle-side aggregate key (a plain sum lets the last seat pick his key to

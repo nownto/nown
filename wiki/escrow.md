@@ -12,19 +12,21 @@ once both traders sign that path.
 Every ending is fixed at funding, because a funded output cannot gain new spending conditions later. No
 ruled path can carry both signatures from funding: a path both traders signed in advance could be
 broadcast with no verdict.
-There are the mutual close and one path per pre-agreed outcome, one of which is the timeout outcome the
-parties fixed at creation. There is no middle state and no path for a ruling nobody agreed to.
+There are the mutual close, one path per pre-agreed outcome, and the timeout path, whose split the
+parties fixed at funding. A deadline that passes with neither attestation nor verdict closes the dealing
+as up for both, and the timeout is not an outcome of its own ([[ARCHITECTURE]] §0). There is no middle
+state and no path for a ruling nobody agreed to.
 
 **A verdict names exactly one of those paths, and both traders' signatures complete it.** The
 [[quorum]] picks between the outcomes the dealing fixed; it takes no custody, holds no key, and signs
 nothing. The verdict reaches the parties through the case, and signing the ruled path is the last act of
-the dealing. A party who refuses to sign takes no further mark, since each key's one
-[[mark]] is written at the close, and the money waits for the timeout path. That path is fixed at funding
-and cannot see the verdict, so whatever split between the two traders it fixes, one of them can gain at
-least half of what the ruling moves by refusing to sign a ruled path that goes against him, at the price
-of a wait both share (F5, [[redesign-2026-10-06]], corrected 2026-10-13).
+the dealing. A party who refuses to sign takes no further [[mark]], since the writing is one touch at
+close, and the money waits for the timeout path. That path is fixed at funding and cannot see the
+verdict, so whatever split between the two traders it fixes, one of them can gain at least half of what
+the ruling moves by refusing to sign a ruled path that goes against him, at the price of a wait both
+share (F5, [[redesign-2026-10-06]], corrected 2026-10-13).
 
-**The stewards' bonds are not in this output and never touch it.Neither escrow needs a custodian
+**The stewards' bonds are not in this output and never touch it.** Neither escrow needs a custodian
 and neither needs a covenant.
 
 The adaptor construction is DROPPED (Niko, 2026-07-26). Its keystone could not be closed: each path was
@@ -37,5 +39,7 @@ Related: [[quorum]] · [[dealing]] · [[deadline]] · [[exposure-cap]] · [[karm
 **The quorum is a cooperative** (Niko, 2026-07-28). The oracle is all stewards together, and that one side
 makes a dealing with EACH steward separately, so every steward deals with a part of himself, one share in
 the total size of the quorum, as a member deals with the cooperative he belongs to. There are as many
-dealings as there are seats; each has its two outcomes fixed when its steward bonds, and each resolves on
-its own against the same verdict. There is no joint pot, no threshold, and nothing signed at settlement.
+dealings as there are seats. In each, the steward signs one paying path per possible count of matching
+seats when he accepts, and each dealing resolves on its own against the same verdict. A seat settles in
+money alone and yields no receipt ([[ARCHITECTURE]] §0). There is no joint pot, no threshold, and
+nothing signed at settlement.

@@ -150,7 +150,10 @@ what counts for nothing is seniority by itself. A key that has existed for years
 little; a dumb fifty-year-old and a smart twenty-year-old. Conduct over the span is everything. Karma is
 **computed by every reader from the record**, not a balance stored on or controlled by the key. **Karma
 is not fractionable**: a dealing writes one mark, in one direction or the other, and a key's karma is the
-sum of its marks (§0; aligned 2026-10-05, old text in `legacy/drift-fixes-2026-10-05/`). Impossible to buy
+sum of its marks (§0; aligned 2026-10-05, old text in `legacy/drift-fixes-2026-10-05/`). (Superseded
+2026-10-13, [[DECISIONS]]: karma is computed by every reader from his own dealings, the receipts shown to
+him, and the record; every receipt a reader credits counts one up, every mark down counts one down for
+every reader, and a key's karma is the sum, §0.) Impossible to buy
 outright, readable by anyone, owned by no platform, held under a key that is yours to keep or sell. You are
 judged by your **merits, not your certificates; by peers, not gatekeepers**. NOWN = "known to": what are
 you known to do, what are you known for, what work do you stand behind.
@@ -198,9 +201,9 @@ This is the mechanism, corrected. When prose drifts from this, the prose is the 
 is the **David rule**: take away everything that is not Nown until only Nown remains. Most "problems" the
 assistant keeps inventing are not Nown's to solve.
 
-**The key.** A person acts under a keypair: the public half is the visible account others know it by and
-the anchor of its record, not a name and not proof of identity (a name may be appended, never by default);
-the private half proves control and ownership. Nown is about trust, not identity. A key is
+**The key.** A person acts under a keypair. The public half is the visible account others know it by and
+the anchor of everything the key carries; it is not a name (a name may be appended, never by default), and
+it proves nothing about who holds it (§0 Keys). The private half proves control and ownership. Nown is about trust, not identity. A key is
 property (keep, sell, transfer). Anyone can create any number of keys at any time; we cannot and do not
 stop that. Extra keys have **rapidly declining marginal utility** — a person wants a few (a public key, a
 private main key, maybe a business key like a LinkedIn profile, maybe an anonymous key for sensitive
@@ -209,11 +212,12 @@ cyberspace. The main benefit is a **provable, permanent, sovereign identity**. S
 behavior is easy to filter out of a real human graph, so any app can screen it without the protocol
 banning anything.
 
-**The record.** One public, append-only, permanent record, the monolith of truth. Tamper-proof without a
-company via the **timechain tether** (borrow bitcoin's proof-of-work permanence, and its blocks as the
-shared clock). Coarse blocks are enough; per-second time is client-side presentation.
+**The record.** One public, append-only, permanent record, the monolith of truth. It holds marks down and
+seals. Nothing else, ever (§0, 2026-10-13). Tamper-proof without a company via the **timechain tether**
+(borrow bitcoin's proof-of-work permanence, and its blocks as the shared clock). Coarse blocks are enough;
+per-second time is client-side presentation.
 
-**Karma DOT, the product.** Karma is a **density of good dealing over time**: Karma DOT, delta over time.
+**Karma DOT, the product.** Karma is the score; **Karma DOT** is its density over time, delta over time.
 **Math (CORRECTED 2026-07-25, APPROVED by Niko 2026-07-25.b): DOT = a key's karma score ÷ the blocks it has been
 alive.** The earlier "mean of the key's karma curve = area under the curve ÷ time alive" is RETIRED as
 mathematically inconsistent with the idle-erodes property Niko wants: under the area/mean reading an idle
@@ -224,19 +228,22 @@ three places. Under it: a fresh burst lifts a young key fast (small denominator)
 denominator never stops growing), **idle time actively erodes DOT** (score fixed ÷ growing age falls), the
 longer a key sits the lower it goes. So **seniority by itself is worth nothing**, **sustained dealing is the strongest signal** (quick to
 climb from zero, hard to hold), and **there is no banking a key**: pre-generating one and holding it in
-reserve gives zero benefit and, once it is on the record, quietly costs DOT every idle block. An unused,
-unregistered key is invisible (like an unused address); the moment a key lives on the record, idleness bleeds
-its DOT. This is the opposite of hoarding, and it is what a portable reputation should do. Karma is **computed by each reader from the record**, not a balance the key holds. The
-base protocol fixes the **default Karma-DOT metrics**; browsers filter on top; more defaults added over
-time. See the article's DOT figure.
+reserve gives zero benefit, and once a reader can date it, every idle block quietly costs it DOT. This is
+the opposite of hoarding, and it is what a portable reputation should do. A key with no mark down and no
+seal has no entry on the record, so how a reader dates it is open (§6.21). Karma is **computed by every
+reader from his own dealings, the receipts shown to him, and the record** (§0, 2026-10-13). The base
+protocol fixes the **default Karma-DOT metrics**; browsers filter on top; more defaults added over time.
+See the article's DOT figure.
 
 **Fresh keys are ZERO, and minting happens through dealing.** A brand-new key holds **nothing**, worthless
 like an address that has never been used. No starting seed, not even near-zero (Niko corrected my earlier
 "small seed" AND my earlier "never minted"; both were wrong). Karma is **minted by dealing**: when a
-dealing closes, **one mark** lands on each key, up where it was ruled correct and down where it was not.
-So the supply grows with the dealing done in the network, never locked to first-movers, with no free
-handout at birth. Because a key with no history is indistinguishable from any other empty key, **karma
-browsers catalog only keys that have history**; an unused key is invisible, like an unused address.
+dealing closes, a ruling against a key lands as one mark down, and a ruling for a key leaves it a receipt,
+signed by a counterparty who is not that key (§0, 2026-10-13). So nothing is locked to first-movers, and
+there is no free handout at birth. Because a key with no history is
+indistinguishable from any other empty key, an unused key is invisible, like an unused address. A browser
+that reads the record alone sees a key once it carries a mark down or a seal; the rest of its history
+reaches a reader as the receipts it shows him.
 
 **A mark is a mark (2026-07-29, and this replaces every earlier amount rule).** Karma is **not
 fractionable**, so there is no amount, no rate, no percentage, no band and no ladder. Nothing sizes a
@@ -245,18 +252,22 @@ mark: not the counterparty's karma, not the sum at stake, not a judgment of what
 is precious to one and trifling to another, and even a money price is only what two agreed. A protocol
 that scaled a mark by value would be publishing a number nobody can compute, and sizing it from the
 counterparty has the same defect one step removed. What the protocol can observe is that a dealing closed
-and how it was ruled. It writes that, and stops. (The dead text is preserved in
+and how it was ruled. A ruling against a key lands as one mark down. Every receipt a reader credits counts
+one up, every mark down counts one down for every reader, and a key's karma is the sum (§0, 2026-10-13).
+(The dead text is preserved in
 `legacy/ARCHITECTURE-body-pre-2026-07-30.md`.)
 
-**The sybil bound is the zero rule.** A key at zero **confers nothing**: it can receive a mark from a
-counterparty who already carries karma, and it can give none. Two zero keys dealing only with each other
-write exactly **nothing** to either, however often they deal, and a thousand of them write a thousand
-nothings. A newcomer climbs by dealing with someone who already carries karma. That leaves the **genesis
-open (the hardest problem)**: at the network's first block every key is at zero, so nothing can move (§6).
+**The sybil bound (rewritten 2026-10-13: the zero rule moved from the record to the reader).** A reader
+credits a receipt only if his own dealings reach the key that signed it. A key his dealings do not reach
+**confers nothing**. Two empty keys dealing only with each other therefore earn no credit with any other
+reader, however often they deal. A thousand keys dealing only among themselves earn none with a reader
+whose dealings reach none of them. A newcomer climbs with a reader by dealing with keys that reader's dealings reach. Each reader's own key is
+his genesis, so nothing is injected at launch (§6.1, dissolved). A reader who has dealt with no one reads
+every key at zero apart from its marks down (§6.22). Old text: `legacy/ARCHITECTURE-body-pre-2026-10-13.md`.
 
 **Truth is the verdict — we do not police "fakes."** Whether a dealing was "real" or a party "lied" is
 **subjective**, and Nown makes no claim about the truth of the world. It **defines** the outcome through the
-oracle a context chose (the two parties, or a quorum), and **that verdict is the only truth it records**.
+oracle a context chose (the two parties, or a quorum), and **that verdict is its only truth**.
 Users may play a deal however they like, by any means; their incentives are their own business, not an
 interesting problem to solve. A "fixed" or fraudulent trade that the counterparty accepts, or that a quorum
 rules for, is **true for Nown**, because the oracle said so and no higher court exists. What the protocol
@@ -264,12 +275,17 @@ does is make **losing costly** (a permanent mark down), so
 dealing well is the paying strategy without anyone judging the players' hearts. There is NO "authenticity
 oracle problem" and NO fraud detector; that framing was wrong.
 
-**The flow (rewritten 2026-07-29).** A dealing writes **one mark to each key, at the close**: up for both,
-or up for one and down for the other, either way round. No third key is touched (2026-07-28: vouching
-retired), and there is **no limit in either direction** — a key with more marks down than up carries a
-score below zero, and a key that has dealt well for years carries a large one. Nothing is staked by
-anyone. Karma handed out for free is worthless (a ring would hand it to itself), so a bare assertion moves
-nothing, and an empty key confers nothing.
+**The flow (rewritten 2026-07-29; again 2026-10-13).** A dealing's rulings are polar and there are exactly
+**three**: up for both, or up for one and down for the other, either way round. The writing is **one
+touch** at close. A ruling against a key lands as one mark down. A ruling for a key leaves it a receipt, signed by a
+counterparty who is not that key, which the key carries and shows to whom it chooses; receipts are never on
+the record. A deadline that passes with neither attestation nor verdict closes the dealing as up for both,
+so a timeout leaves each key a receipt. No third key is touched (2026-07-28: vouching retired), and there
+is **no limit in either direction**: a key whose downward marks outnumber the receipts a reader credits
+carries a score below zero for him, and a key that has dealt well for years can carry a large one. Nothing
+is staked by anyone. Karma handed out for free is worthless (a ring would hand it to itself), so a bare
+assertion moves nothing, and a reader credits a receipt only if his own dealings reach the key that signed
+it. Old text: `legacy/ARCHITECTURE-body-pre-2026-10-13.md`.
 
 **Clustering is natural, not an attack.** People and firms deal within their own circles; a corporation
 deals within itself constantly. Banding together to attain more is the cornerstone of civilization, and
@@ -280,9 +296,10 @@ onto a key that travels with it on the record: a credential, a badge of honor, a
 or **season ticket**, or a company's ownership record. **The key's history is what it did; its seals are
 what others have certified about it.** A seal is granted through an oracle (a signer who answers for it
 with his own karma, or a quorum that ratifies), so a seal a panel denies costs the sealer like a failed
-dealing. **A seal MINTS karma from nothing** (Niko, 2026-07-29): it is a bookkeeping mark, it writes marks
-the way any dealing does, and it moves nothing from one key to another. **No cap on either side, and none
-needed** (Niko, 2026-07-24 and 2026-07-29, superseding both the receiver-cap and the issuer-weight
+dealing. **A seal MINTS karma from nothing** (Niko, 2026-07-29): it is a bookkeeping mark, and it moves
+nothing from one key to another. Its karma reaches a reader as the receipt its dealing leaves, signed by the
+issuer (§0, 2026-10-13), so a reader credits it only if his dealings reach the issuer. **No cap on either
+side, and none needed** (Niko, 2026-07-24 and 2026-07-29, superseding both the receiver-cap and the issuer-weight
 framings): nothing bounds issuance, because a school that certifies thousands is read through the
 graduates it certified, and issuing carelessly makes the seal mean what careless issue means. The supply
 of seals is bounded by the reputation of the people issuing them. What stays open is the READING: how an
@@ -302,10 +319,10 @@ two-layer design is NOT in the spec and must never be presented as settled; the 
 hold and serve the record). The storage question is an INCENTIVE problem, not a protocol or storage one:
 disks are cheap, reasons are not. The candidate under discussion (ARTICLE §12 explore, labeled candidate):
 node service as a dealing paid in karma: a node pledges the whole record, proves on challenge it still
-holds every part against the committed fingerprint, earns a mark for faithful service, takes a mark down
-for going dark; Chronicle-credited receipts make each acceptance checkable; clients may hold shards for
-breadth. The BET (unproven): karma alone can pay for a storage network. OPEN: the incentive itself, the
-proof, its frequency, the shard, the handoff (§6).
+holds every part against the committed fingerprint, earns a receipt for faithful service, takes a mark
+down for going dark; signed acknowledgments, borrowed from Chronicle, make each acceptance checkable; clients
+may hold shards for breadth. The BET (unproven): karma alone can pay for a storage network. OPEN: the
+incentive itself, the proof, its frequency, the shard, the handoff (§6).
 
 **The oracle.** Something decides whether a dealing succeeded. On the main net there are TWO oracles and
 no more: the parties attest, or a **quorum** judges. Reading karma is an application-layer gate, never an
@@ -323,8 +340,9 @@ grief), the answer is to **grow the quorum** (more entropy, harder to capture), 
 from network size** — a bigger network fields larger, smarter quorums. That limit is an OPEN parameter (§7).
 
 **Forks vs. views — two different things the assistant kept confusing.** (1) **Views/browsers** are
-entirely **client-side**, built from the same spec, reading the one record; they extract different filters
-and views, but the protocol and the record are one. This is what "read karma however you like" means.
+entirely **client-side**, built from the same spec, reading the one record and the receipts shown to their
+reader; they extract different filters and views, but the protocol and the record are one. This is what
+"read karma however you like" means.
 (2) A **fork** is a **separate** Nown network with different rules (e.g. one that permits a trusted or
 changeable oracle) for a specific use case, a different web of trust, viable only if it gathers enough
 users. "More than one Nown in its entirety" as separate protocols was wrong: one protocol, many client
@@ -373,10 +391,13 @@ guessing game** (called at random, committed then revealed ballots, majority win
 correlated-error, or vote-changing machinery) · **collusion is made infeasible by cost, never detected**:
 quorum size and entropy scale with network size, and a stalled count is answered by a larger quorum (this prices
 collusion by holding keys; a promise to the seats is stated open, §6.18, 2026-10-13) ·
-**density-of-conduct karma (Karma DOT), computed by each reader from the record, measured against
-blocktime**; the base protocol fixes the default DOT metrics and any browser filters as it likes ·
-**a mark is a mark** (karma is not fractionable, no limit in either direction) and **a key at zero
-confers nothing** (§0); **no vouch object at all** (2026-07-28: karma moves on a ruling between the two keys, and nothing else moves it) ·
+**karma computed by every reader from his own dealings, the receipts shown to him, and the record, with
+Karma DOT as its density, measured against block time**; the base protocol fixes the default DOT metrics and
+any browser filters as it likes · **a mark is a mark** (karma is not fractionable, no limit in either
+direction) and **a reader credits a receipt only if his own dealings reach the key that signed it** (§0,
+2026-10-13; it replaces the zero rule); **no vouch object at all** (2026-07-28: karma moves on a ruling
+between the two keys, and nothing else moves it; narrowed 2026-10-13 to what is written, since a reader's
+own dealings change what he credits) ·
 **authenticity of a dealing is not policed** (it is subjective); faking is made too expensive, never
 detected · **clustering / inside-dealing is natural and allowed**, not an attack · a **trusted or outside
 oracle is forbidden on the main net** and lives only in a fork · **one protocol, many client-side views**;
@@ -393,7 +414,8 @@ the papers is the reference construction, never the protocol · **a quorum seat 
 exactly as for the parties' — matching the majority returns the bond with a **bounty** from the fee
 plus **a share of the forfeited bonds**, and a miss or a silence **forfeits the bond to the seats that
 matched** (2026-07-30, superseding the 2026-07-26 "forfeits to the party who posted the fee"); the seat
-writes nothing to the steward's key (2026-07-26, §0 Quorums) · **silence = forfeit**: a steward who does not reveal inside the reveal window
+settles in money alone and yields no receipt, and nothing about it is written to the steward's key
+(2026-07-26 and 2026-10-12, §0 Quorums) · **silence = forfeit**: a steward who does not reveal inside the reveal window
 loses his bond exactly as a wrong one does, so either you join to be right or you do not join at all, and
 the bond is priced to make that real.
 
@@ -425,15 +447,16 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
   and at funding the panel does not exist, so no one can hold the secret behind it. What replaces it needs
   no new primitive. The two traders hold the money in a 2-of-2 of their own with every ending fixed at
   funding, the verdict reaches the parties, and signing the ruled path is the last act of the dealing.
-  (CORRECTED 2026-07-30: the verdict is NOT on the record. The record holds karma marks and seals, so the
-  parties learn the verdict through the case, never by reading it off the record.)
+  (CORRECTED 2026-07-30: the verdict is NOT on the record. The record holds karma marks and seals (marks
+  down and seals since 2026-10-13), so the parties learn the verdict through the case, never by reading it
+  off the record.)
   (CORRECTED 2026-10-13, finding F5 of [[redesign-2026-10-06]]: no ruled path can carry both signatures
   from funding, because a path both traders signed in advance could be broadcast with no verdict. The ruled
   path moves the money only when both sign it after the verdict, and the timeout path moves it when either
   does not. That path is fixed at funding and cannot see the verdict, so whatever split between the two
   traders it fixes, one of them can gain at least half of what the ruling moves by refusing to sign a ruled
   path that goes against him, at the price of a wait both share. A refusal writes no further mark, since
-  each key's one mark is written at the close.) Nown owns no escrow; a service that wants cryptographic
+  the writing is one touch at close.) Nown owns no escrow; a service that wants cryptographic
   enforcement may build one.
 - **The vote (REVISED 2026-07-23 to the anonymity hard rule; settlement rebuilt 2026-07-26).** A steward
   PUBLISHES NOTHING attributable, ever. He takes a seat by an anonymous registration under a LINKABLE ring
@@ -445,7 +468,8 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
   is checked with the tag of the seat that published it, so a steward who copies another seat's commitment
   has cast nothing (Niko, 2026-10-13); an opening published before the deadline voids the seat and forfeits the bond, and a seat that
   never opens has stayed silent. The outcome most of the OPENED ballots chose is the verdict; the panel is
-  odd, and an even count sets ONE BALLOT ASIDE AT RANDOM, drawn by the same function that chose the panel.
+  odd, and where silence leaves an even count one seat is dropped at random by the protocol's own
+  randomness (§0 "The vote").
   The steward's CLIENT then reads the verdict as its oracle. A steward who matches it takes his bond back,
   a bounty out of the fee, and a share of the bonds forfeited by the seats that missed; one who misses, or
   stays silent, forfeits his bond to the seats that matched (2026-07-30.b). He signs one paying path per
@@ -457,51 +481,62 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
   fixed span from the call and closes on its own tick, so no registrant can time the close against a party.
   **Seats open at a later block no one can predict**, derived from the case and a block after the call.
   Qualified keys commit bonds; at the panel minimum the dispute opens and the ballot clock starts, and every
-  seated steward has n blocks to commit and reveal or forfeit. A lapsed call resolves the dealing to the
-  **timeout outcome fixed at creation**; there is no "unresolved" state.
+  seated steward has n blocks to commit and reveal or forfeit. A lapsed call leaves the dealing to its
+  timeout, which closes it as up for both and leaves each key a receipt (§0 Dealings); the money follows
+  the timeout path fixed at funding, and there is no "unresolved" state.
 - **Panel arithmetic (RETIRED 2026-07-26, and worth keeping as a record of a dead end).** The old rule
   forced the panel odd, because a verdict was the majority of the ballots OPENED and an even count could
   split. Two versions were tried and both were wrong: dropping the first ballot registered is not
   implementable at all (anonymous registrations reach nodes in different orders, so two honest nodes
   compute opposite verdicts on a close split), and dropping the highest linking tag merely made the
-  arbitrariness deterministic and gave a steward a position to aim at or avoid. Counting from the SEATS removes the problem instead of managing it: two
-  the live rule (§0 Quorums (10)) is an ODD panel whose even count sets ONE BALLOT ASIDE AT RANDOM, drawn by
-  the same verifiable random function that chose the panel, with that steward's bond returned. A
+  arbitrariness deterministic and gave a steward a position to aim at or avoid. The live rule (§0 "The
+  vote") is an ODD panel, and where silence leaves an even count one seat is dropped at random by the
+  protocol's own randomness, with that steward's bond returned. A
   minimum panel is still guaranteed per case, from the WEIGHT of what is being arbitrated and from the
   capture bound in §6.3; under-minimum widens the call. OPEN: the weight-to-size function.
-- **Steward selection (VRF sortition; REBUILT 2026-07-30 to the karma-keep model).** Eligibility is karma
-  above a bar that is a share of the live distribution, and **every key tests it privately against its own
-  record**. No roster is published anywhere, because a published roster is a list of people worth
-  approaching. The **two parties are kept out of their own case at the call**: the record carries nothing
-  about a dealing, so the protocol cannot learn who the parties are, and the parties' own clients issue the
-  call and omit two keys, which reveals nothing about the ones they kept. (The old rule assumed the
-  parties' keys were public because they signed the dealing on the record. They are not. Dead text in
-  `legacy/ARCHITECTURE-body-pre-2026-07-30.md`.) Each eligible key then computes a verifiable random
-  function over the case id, whose output is the key's case-bound tag, and qualifies when a hash of that tag
+- **Steward selection (VRF sortition; REBUILT 2026-07-30 to the karma-keep model; eligibility narrowed
+  2026-10-13).** Eligibility is high karma as both parties read it (§0 Quorums). The bar is a share of the
+  live distribution (2026-07-30), and each party reads that distribution for himself, so a key no longer
+  tests the bar privately against its own record. How a steward proves both parties' readings without being named and
+  without either party at the call is open, and so is how many keys qualify once reach is fixed (§6.20; old
+  text in `legacy/ARCHITECTURE-body-pre-2026-10-13.md`). No roster is published anywhere, because a
+  published roster is a list of people worth approaching. The **two parties are kept out of their own case
+  at the call**: the record carries nothing about a dealing, so the protocol cannot learn who the parties
+  are, and the parties' own clients issue the call and omit two keys, which reveals nothing about the ones
+  they kept. (The old rule assumed the parties' keys were public because they signed the dealing on the
+  record. They are not. Dead text in `legacy/ARCHITECTURE-body-pre-2026-07-30.md`.) Each eligible key
+  then computes a verifiable random function over the case id, whose output is the key's case-bound tag,
+  and qualifies when a hash of that tag
   and the protocol's own randomness for the call falls below a threshold set for the wanted panel size. The tag depends on the key and
   the case id alone, so widening an unfilled call cannot give one key a second tag.
   Qualification stays private until used, so membership stays hidden, including from stewards. The VRF
   output is the nullifier: one seat per key per case, no correlation across cases, enforced by a linkable
   ring signature with the CASE bound into the tag rather than by an unenforceable convention.
-- **The case file.** Exhibits publish until the close tick; admissible means committed AND readable before
-  close (a hash whose bytes are not on the record is not evidence). At close the file's Merkle root is
-  written; stewards read by that root, so all read identical bytes.
+- **The case file (corrected 2026-10-13 to §0 "The evidence").** Exhibits enter the file until the close
+  tick; admissible means committed AND readable before close (a hash whose bytes are not in the file is not
+  evidence). At close the file's Merkle root is fixed, and stewards read by that root, so all read identical
+  bytes. The record holds none of it (§0: "not the evidence"); the file is the encrypted package of §0 "The
+  evidence", and where the file and its root rest is open (§6.9).
 - **Case preview (MOVED to the application layer 2026-07-30).** The quorum call is application layer, in
   the reference client (Niko, 2026-07-28), so what a client shows a prospecting steward is a client's
   design decision rather than a protocol rule. What stayed a protocol problem is where the encrypted
   evidence package lives between the call and the verdict: **Storing the evidence** (§6, [[OPEN-PROBLEMS]]).
 - **No verdict at the deadline (revised 2026-07-26).** Grow the panel to the limit first. If a count still
-  fails, the dealing resolves to the **timeout outcome it fixed at creation**, every bond returns, and no
-  bounty is paid. There is no third record state: a deadline that passes with no attestation and no verdict
-  closes the dealing as BOTH CORRECT, which is where a dealing that simply went well arrives (§0 Dealings,
-  2026-07-27); the timeout is not an outcome of its own.
-- **What a verdict writes (REWRITTEN 2026-07-30).** Parties: **one mark up** on the upheld key and **one
-  mark down** on the other, written once, at the close;
-  money along the ruled path once both traders sign it, else along the timeout path. Seals untouched, except an ownership case writes the new ownership
-  seal and marks the old superseded. Stewards: the seat IS a dealing (§4) and it settles in money
-  alone: for a match, the bond back, a bounty out of the fee, and a share of the bonds forfeited by the
-  seats that missed; for a miss or a silence, the bond forfeited to the seats that matched. Nothing is
-  written to the steward's key (2026-07-26).
+  fails, the money follows the **timeout path fixed at funding**, every bond returns, and no bounty is paid.
+  There is no fourth state. A deadline that passes with neither attestation nor verdict closes the dealing
+  as up for both, which is where a dealing that simply went well arrives (§0 Dealings, 2026-07-27). A
+  timeout leaves each key a receipt and writes nothing to the record (2026-10-13); the timeout is not an
+  outcome of its own.
+- **What a verdict writes (REWRITTEN 2026-07-30; again 2026-10-13 to §0 as amended).** Parties, as §0 makes
+  law: **one mark down** on a key the ruling went against, written once, at the close. A ruling for a key leaves it a
+  **receipt**, signed by a counterparty who is not that key, which the key carries and shows to whom it
+  chooses; the receipt is never on the record. Money along the ruled path once both traders sign it, else
+  along the timeout path. Seals untouched, except an ownership case writes the new ownership seal and marks
+  the old superseded. Stewards: the seat IS a dealing (§4) and it settles in money alone: for a match, the
+  bond back, a bounty out of the fee, and a share of the bonds forfeited by the seats that missed; for a
+  miss or a silence, the bond forfeited to the seats that matched. The seat yields no receipt, and nothing
+  is written to the steward's key (2026-07-26; 2026-10-12). Old text:
+  `legacy/ARCHITECTURE-body-pre-2026-10-13.md`.
 - **The seal entry (RETIRED SCHEMA, REPLACED 2026-07-28 by Niko: "at this point it's just free text").**
   The protocol constrains three things and no more: the field is **short**, both parties **consented**, and
   the entry is **permanent**. A seal is a **short free-text field** carried on a key. The eight-field schema
@@ -511,16 +546,19 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
   **the subject countersigns to accept**: no seal lands without consent
   (kills the graffiti vector; marks down come only from failed dealings, never from seals). A
   later quorum that denies a seal writes a **mark down on the issuer**, like any failed
-  dealing. Semantics (taxonomy, directories, filters, convergence) are application-side
+  dealing. The seal stays on the record; its karma reaches a reader as the receipt its dealing leaves,
+  signed by the issuer, so a reader credits it only if his dealings reach the issuer (§0 Seals,
+  2026-10-13). Semantics (taxonomy, directories, filters, convergence) are application-side
   ([[ARTICLE]] carries the label discussion, §6.8 the open edges).
-- **Node receipts (borrowed from Chronicle, UNDER DISCUSSION; description CORRECTED 2026-07-26).** A node
-  accepting an event returns a signed receipt **acknowledging it and taking responsibility for including it
-  in a later committed batch**. It cannot name the root: the batch does not exist yet. (The earlier wording,
+- **Node acknowledgments (borrowed from Chronicle, which calls them receipts; UNDER DISCUSSION; description
+  CORRECTED 2026-07-26; renamed 2026-10-13, since "receipt" now names the law's receipt, §0).** A node
+  accepting an entry returns a signed acknowledgment **taking responsibility for including it in a later
+  committed batch**. It cannot name the root: the batch does not exist yet. (The earlier wording,
   "a receipt naming the root it will be committed under," misdescribed Dover's published mechanism and is
-  corrected here and in [[ARTICLE]].) A receipt not honored in a later committed batch is proof against the
-  node, and the node takes a failed-dealing mark down. Node service becomes one more dealing; suppression
-  requires every node at once, each refusal-after-receipt provable. OPEN: receipt spam bounds,
-  multi-node submission etiquette.
+  corrected here and in [[ARTICLE]].) An acknowledgment not honored in a later committed batch is proof
+  against the node, and the node takes a failed-dealing mark down. Node service becomes one more dealing;
+  suppression requires every node at once, each refusal after acknowledgment provable. OPEN:
+  acknowledgment spam bounds, multi-node submission etiquette.
 - **Rail reorganizations.** Deadlines count in CONFIRMED ticks (depth d), so shallow reorgs change
   nothing; deeper ones re-time the affected cases, and reconstructed verdicts stand. The record is ordered
   by its own committed roots, so it never forks when a rail does. OPEN: d, and the re-timing rule.
@@ -528,17 +566,9 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
 ## 6. Open questions (genuinely unsolved — do NOT paper over with a guess)
 
 1. **The genesis (REFRAMED 2026-07-24 as a LAUNCH problem; rebuilt 2026-07-30 on the zero rule).**
-   Worth is SUBJECTIVE and unmeasurable, so nothing sizes a mark: a mark is a mark. The sybil bound is the
-   **zero rule** — a key at zero confers nothing and can only receive from a key that already carries
-   karma, so two empty keys mint exactly zero and a newcomer climbs by dealing with proven counterparties.
-   This solves the steady state; the genesis is the question of how to LAUNCH. Niko's candidate
-   (2026-07-24): a **genesis beacon**, a node declared openly in the record's first entries that grants
-   each new key one small karma injection and shuts itself down for good once block time / network action
-   reach a stated saturation. OPEN: (a) the injection's size and schedule + the saturation test + the math
-   that leaves the earliest keys NO unfair advantage; (b) reputation-lending (a proven key lifting its own
-   fresh keys produces a mono-source history the reader prices; bounds to verify in sims). NO fraud
-   detector. (The mint-rate question died with the rates: see
-   `legacy/OPEN-PROBLEMS-retired-2026-07-30.md`.)
+   Dissolved 2026-10-13, since Niko's 2026-10-06 ruling 2 (now in §0) makes each reader's own key his
+   genesis, so nothing is injected at launch ([[DECISIONS]] 2026-10-13; body in
+   `legacy/ARCHITECTURE-body-pre-2026-10-13.md`).
 1a-i. **CLOSED 2026-07-28.** Two items were flagged here after the final sanity pass. The first, a
    collision between the verdict rule and the settlement rule, was not a collision in Niko's rulings: it
    came from my own invention of a joint multisig the panel had to sign. He corrected it (see §0 Quorums
@@ -558,7 +588,9 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    pattern is application-layer work: an application can weigh timing, volume, and the graph it infers, and
    decide that a tally built in a burst reads differently from one built over years. Retirement note in
    `legacy/OPEN-PROBLEMS-retired-2026-07-30.md`. **Standing lesson: before proposing any rule, check
-   whether the protocol can see the thing the rule depends on.**
+   whether the protocol can see the thing the rule depends on.** (2026-10-13: the record now holds marks
+   down and seals, and a receipt shown to a reader names the key that signed it, so the reader sees
+   repetition himself; the pair tag that reopened this as §6.14 retired the same day.)
 
 2. **Paying the nodes — CANDIDATE (demoted 2026-07-24; incentive problem).** Swarm + proving nodes
    earning standing by proof-of-retrievability is the current best candidate, never settled and never
@@ -571,7 +603,9 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    MINTS).** No cap on either side and none needed: the supply of seals is bounded by the reputation of the
    people issuing them. OPEN: what a seal should carry, now that it is a short free-text field; how
    applications weigh many seals from few issuers; label convergence under scale; the firm-to-key binding,
-   fractional ownership, and the ownership-dispute draw.
+   fractional ownership, and the ownership-dispute draw; who signs the receipt a seal leaves where a quorum
+   ratified it; whether a denied seal leaves its subject a receipt, since a denial marks the issuer alone
+   (2026-07-26 (8)) and §0's rulings are polar (both added 2026-10-13).
 5. **Default Karma-DOT metrics — NOT an open problem (Niko, 2026-07-24: "karma dot calculation is very
    straightforward").** The base % set remains ordinary design work; its problem card is REMOVED from the
    article and it is no longer presented as unsolved.
@@ -583,10 +617,12 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    the seats that matched** (2026-07-30). The payout depends on one public number, the count of matching
    seats, so a steward signs one paying path per possible count when he accepts and no covenant is needed. **The call precedes the dispute**: the call goes out with the preview, the evidence window closes
    on its own tick, seats open at an unpredictable later block, and the dispute opens at the panel minimum;
-   a lapsed call resolves the dealing to its **timeout outcome**. Consequence, accepted openly: small-stake
+   a lapsed call leaves the dealing to its timeout, which closes it as up for both. Consequence, accepted openly: small-stake
    disputes may find no panel, so cheap cheating often goes unjudged, close to how justice has always
    priced itself. UNDER DISCUSSION (article): whether the parties of a lapsed call may mark each other's
-   karma (an unerasable grievance: gives small dealings teeth, hands every sore loser a knife). OPEN: the
+   karma (an unerasable grievance: gives small dealings teeth, hands every sore loser a knife). Under §0 as
+   amended a mark down proves that the dealing was ruled against that key, and a lapsed call closes up for
+   both, so the grievance would take a change to §0. OPEN: the
    fee level, the bond priced against the cost of careful reading, and the deposit margin above the fee.
 7. **Pulse time (Niko, 2026-07-23: approved direction — time tethered to the protocol's own pulse; NAMED
    2026-07-26: the native clock is PULSE TIME, never "block time". Block time is bitcoin's, kept by
@@ -597,23 +633,25 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    committed-root sequence, a verifiable delay function between roots puts a floor of real, unparallelizable
    elapsed time under every tick, and the tick is weighted by the karma of the keys dealing in it — so
    spam from empty keys adds nothing (no karma to weigh), a whale who accelerates
-   the clock decays his own karma with everyone else's and pays to do it, no individual can
+   the clock lowers his own Karma DOT with everyone else's and pays to do it, no individual can
    slow the clock (only the whole network going quiet can, which is the feature), and a dead network's
    frozen clock is correct, not a failure. **Two-phase bootstrap (Niko, 2026-07-23, approved):** phase one, block time is a borrowed external tick
-   (block time) and works from day one; pulse time is specified and built from genesis but
+   (block time) and works from day one; pulse time is specified and built from launch but
    runs in SHADOW, its ticks computed and recorded, never authoritative. Activation is automatic and
    deterministic, no committee: when pulse breadth (distinct keys dealing per tick, each capped)
    sustains above threshold X for Y consecutive ticks, every node reads the same switchover from the
    record itself; tick continuity is 1:1 and only the production rule changes. The switch is written
    one-way with the borrowed clock kept as a passive checkpoint — and like everything in open software,
    revisable by the dev community if it deems it necessary (Niko: nothing is impossible in open
-   software). OPEN: X and Y, the exact pulse function, saturation curve, VDF choice and its
-   hardware-advantage bound, interaction with node root-commitment.
+   software). (2026-10-13: under §0 as amended a dealing that closes up for both writes nothing to the
+   record, and karma differs by reader, so which entries a tick counts, what weighs it, and what pulse
+   breadth can count from the record are open.) OPEN: X and Y, the exact pulse function, saturation curve,
+   VDF choice and its hardware-advantage bound, interaction with node root-commitment.
 8. **Seal labels (Niko, 2026-07-23: brainstorm recorded; the word "slug" retired 2026-07-30 with the
    schema).** A seal is free text, opaque to the protocol. Taxonomy is emergent: popular labels get adopted
-   because filters select on them, and a label is never ownable. Its meaning is the karma of the issuers
-   who used it, so a nobody issuing "harvard-md" moves nothing. Applications surface label frequency
-   weighted by issuer karma; karma filters over labels give professional directories with no registry. A
+   because filters select on them, and a label is never ownable. Its meaning, for a reader, is the karma he
+   reads for the issuers who used it, so a nobody issuing "harvard-md" moves nothing. Applications surface
+   label frequency weighted by issuer karma as their reader reads it; karma filters over labels give professional directories with no registry. A
    quorum call MAY carry label
    eligibility as part of a context's pre-agreed terms — an application-layer construct, never base
    protocol (a filtered draw shrinks the anonymity set, so panel size must grow as the filter narrows;
@@ -630,10 +668,10 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    Two nodes may each commit a well-formed root for the same interval, one carrying an entry the other
    omits, and nothing said which is the record. **Rule adopted:** the canonical root for an interval is the
    FIRST committed root whose contents are published and check out against it, ties broken by the lower
-   root value, and a joining node follows that chain from genesis, passing over any root it cannot expand.
-   The paper states it. What stays OPEN: who pays to commit a root, how often, and the
-   censorship bound (a node that anchors a root omitting an entry it receipted is provably at fault, which
-   is what the receipt mechanism is for, but the bound is unproven).
+   root value, and a joining node follows that chain from the beginning, passing over any root it cannot
+   expand. The paper states it. What stays OPEN: who pays to commit a root, how often, and the
+   censorship bound (a node that anchors a root omitting an entry it acknowledged is provably at fault,
+   which is what the acknowledgment mechanism is for, but the bound is unproven).
 10. **Bond funding unlinkability.** A bond must be funded without linking the steward's funding source to
    the case — the hard residue of the anonymity rule.
 11. **Binding the bond to the ballot — CLOSED 2026-07-26 by Niko, same day it was opened.** The panel is
@@ -647,7 +685,8 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    different objects).** The protocol needs randomness no participant can predict or steer: to call a
    panel, and to drop a seat where an even count leaves no majority. It derives that value from **its own
    activity**, so an attacker who wants to move the beacon has to move the record, which costs him what
-   dealing costs everyone. A young network cannot pay that price, so the same two-phase shape the clock
+   dealing costs everyone. (2026-10-13: the record now holds marks down and seals, so what moving it costs
+   an attacker is open.) A young network cannot pay that price, so the same two-phase shape the clock
    uses applies: begin on an established outside source, run the native beacon in shadow, switch when the
    network's own activity carries enough entropy. **The clock and the beacon are separate switchovers on
    separate thresholds**, since a network can be busy enough to time itself while still being cheap to
@@ -658,65 +697,87 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    directions and the available words smuggle judgments in (good/bad, quality/its absence, even
    positive/negative in ordinary use). **The answer adopted: two objects, two words.** A RULING is
    *correct* or *incorrect*, which compares a result to terms the two parties fixed themselves and says
-   nothing about the man. A MARK is *up* or *down*, a direction on a line, which is all the protocol can
-   compute. The vocabulary falls out of the same limit as everything else: the protocol cannot measure
-   worth, so it declines to name quality and names direction instead. OPEN (application layer): whether
+   nothing about the man. *Up* and *down* are the two directions of karma on a line, which is all the
+   protocol can compute: every receipt a reader credits counts one up, every mark down counts one down for
+   every reader, and a key's karma is the sum (§0, 2026-10-13). The vocabulary falls out of the same limit as everything else: the protocol cannot
+   measure worth, so it declines to name quality and names direction instead. OPEN (application layer): whether
    applications converge on a shared vocabulary for reading a tally, and what an interface shows a person
    who has never seen one.
 
 14. **Two keys looping (REOPENED 2026-10-05 as an article candidate, on Niko's word; §6.1b closed it
-   on 2026-07-28).** Two keys that carry karma can mark each other up without limit at no cost, and the
-   record holds no pair. Candidate, not law: a **pair tag** on each mark, derived from the secret the two
-   keys share (Diffie-Hellman), a different tag per side so the two marks never match, proven by the
-   mark's own proof to come from the real counterparty. Applications then see repetition and weigh it.
-   What the tag reveals (corrected 2026-10-13, redesign F23 and F24): both keys of a pair carry the same
-   count under their own tags, apart from dealings closed while either was at zero, so where no other key
-   carries that count the record alone links them; whoever holds a key's private half (a buyer, a
-   borrower, a thief, or a seller who kept a copy) lists the key's counterparties, with counts and
-   blocks, by computing the tag with every key that has a history, a leak the tag alone creates; and
-   where both marks land at the close (§2 "The flow"), two or three shared closes pair the two at block
-   resolution (without the tag, F23's simulated pair at forty dealings a year surfaces in one to three
-   months). Adopting the tag would bend two §0 lines: "not who dealt with whom", and the pairing by
-   patterns and timing the protocol "neither offers nor prevents". This holds while marks up are on the
-   record; the 2026-10-06 ruling "the record holds only consequences" takes them off. Retirement
-   recommended (redesign ruling 9, TODO item 4). It adds one field to a mark. OPEN: the privacy cost of
-   what the tag reveals, the derivation and proof, and rings of many keys (one tag per member, so they
-   read as varied). [[OPEN-PROBLEMS]] "Two keys looping" · [[pair-tag]] · [[review-2026-10-05]] ·
-   [[redesign-2026-10-06]].
+   on 2026-07-28).** Retired 2026-10-13 on Niko's click, since a receipt shown to a reader names the key
+   that signed it ([[DECISIONS]] 2026-10-13; body in `legacy/ARCHITECTURE-body-pre-2026-10-13.md`).
 
-15. **Rings of keys (NEW 2026-10-06, article candidate on Niko's word; designated showing added 2026-10-12).**
-   Keys made for the purpose can raise any score that treats every key alike (Cheng and Friedman, 2005).
-   Candidate, not law: a **receipt** both sides sign at close and keep, never published, named by a
-   fingerprint of fresh values both keys give at opening. A key shows it through a proof made for one key
-   (a designated verifier proof: Jakobsson, Sako, Impagliazzo 1996; Steinfeld et al. 2003), so a copy the
-   reader passes on proves nothing, or shows a proof over its receipts computed with the reader, each side
-   entering its receipts hidden. A reader credits a receipt only if his own dealings reach the key
-   that signed it (Niko, 2026-10-06). A seat settles in money alone and yields no receipt (Niko, 2026-10-12;
-   a seat is a dealing, and "the seat pays money, never karma"). OPEN: receipt contents, the no-name proof's
-   construction and what a reader learns by choosing his inputs, reader keys that others co-hold, path length. Credit: Juraj Bednar
-   (receipt versus proof, the two-sided session id, no reuse of inputs). [[receipt]] · [[designated-showing]].
-16. **One close per dealing (NEW 2026-10-06, article candidate).** The record cannot know a verdict
-   exists, so a loser could publish the timeout first. Candidate: a **nullifier** per key per dealing
-   inside each mark; first valid mark stands; timeout valid only after the deadline; ballot deadline
-   inside the dealing's. A mark up needs a counterparty not at zero; a mark down needs only the dealing
-   and the ruling. OPEN: derivation, proofs, window length. [[closing-rule]].
-17. **Paying the seat on the rail (NEW 2026-10-06, article candidate).** A hash lock on a steward's own
-   commitment pays a steward who lost. Candidate: ballots as DLC oracle attestations, each paying path
-   locked to a majority of attestations including the seat; the rail can then enforce a **majority of
-   seats** (not of opened ballots) and a **fixed split per seat** (not count-paths). Would reverse
-   2026-07-27 (1)(2) and 2026-07-30.b if adopted. OPEN: verdict rule, price of silence, panels past
-   fifteen. [[seat-payout]].
+15. **Rings of keys (NEW 2026-10-06, article candidate on Niko's word; designated showing added 2026-10-12;
+   the receipt became law on 2026-10-13).** Keys made for the purpose can raise any score that treats every
+   key alike (Cheng and Friedman, 2005). Law (§0, 2026-10-13): a ruling for a key leaves it a **receipt**,
+   signed by a counterparty who is not that key, which the key carries and shows to whom it chooses, and
+   receipts are never on the record. A reader credits a receipt only if his own dealings reach the key that
+   signed it, and every receipt a reader credits counts one up. A seat settles in money alone and yields no
+   receipt (Niko, 2026-10-12; a seat is a dealing, and "the seat pays money, never karma"). Candidates, not
+   law: **designated showing**, a proof made for one key (a designated verifier proof: Jakobsson, Sako,
+   Impagliazzo 1996; Steinfeld et al. 2003), so a copy the reader passes on proves nothing; the **dealing
+   fingerprint**, which names a receipt's dealing by fresh values both keys give at opening; and a **proof
+   over receipts** computed together with the reader, each side entering its receipts hidden. OPEN: what a
+   receipt holds; how far reach travels; whether a proof that names no counterparty should show how many
+   different keys signed the receipts it counts; the no-name proof's construction and what a reader learns
+   by choosing his inputs; reader keys that others co-hold; how a key's receipts pass with its private half
+   on a sale, and what a seller who kept copies can still show. Credit: Juraj Bednar (receipt versus proof,
+   the two-sided session id, no reuse of inputs). Old text: `legacy/ARCHITECTURE-body-pre-2026-10-13.md`.
+   [[receipt]] · [[designated-showing]].
+16. **One close per dealing (NEW 2026-10-06, article candidate; restated 2026-10-13 under §0 as amended).**
+   The record cannot know a verdict exists. A ruling for a key writes nothing to the record, and neither
+   does a timeout, so the race on the record is only over marks down. Candidate: a **nullifier** per key per
+   dealing inside each mark down, derived from the dealing and the key it marks and revealing neither; the
+   record accepts one mark down per nullifier, and the first valid one stands. A mark is valid on a
+   zero-knowledge proof that a valid counterparty, who is not the marked key, co-signed the dealing. A mark
+   down also proves that the dealing was ruled against that key (§0). OPEN: a
+   key a ruling went against also showing that dealing's timeout receipt; two marks down from one dealing,
+   one against each key, since their nullifiers differ; the nullifier's derivation and the proof a mark down
+   carries (§6.19). Old text: `legacy/ARCHITECTURE-body-pre-2026-10-13.md`. [[closing-rule]].
+17. **Paying the seat on the rail (NEW 2026-10-06, article candidate; broken as written).** A hash lock on
+   a steward's own commitment pays a steward who lost. Candidate: ballots as DLC oracle attestations, each
+   paying path locked to a majority of attestations including the seat; the rail can then enforce a
+   **majority of seats** (not of opened ballots) and a **fixed split per seat** (not count-paths). Would
+   reverse 2026-07-27 (1)(2) and 2026-07-30.b if adopted. As written it does not hold (findings F17 to F19
+   of [[redesign-2026-10-06]]), and Niko withdrew the verdict question on 2026-10-06, so §0 "The vote"
+   stands ([[DECISIONS]]). OPEN: a construction that pays the seat on a rail under "most of the opened
+   ballots" (TODO item 5), and one that holds past fifteen seats, where the candidate's paths per seat run
+   to the hundreds of thousands. What silence should cost when no outcome reaches a majority of seats is no
+   longer asked, since the verdict question is withdrawn and §0 makes a silent seat forfeit its bond.
+   [[seat-payout]].
 18. **Bribing a panel (NEW 2026-10-13, open problem on Niko's click; finding F6 of [[redesign-2026-10-06]]).** A
    party who holds no seat promises every seat that opens his outcome a little more than the most a match pays,
    if that outcome loses, and nothing if it wins. Opening it then pays a seat more either way, so where most seats
    count only money and believe him, and the other side promises nothing, his outcome wins at no cost to him. The
    capture bound does not touch it (p = 0), and unfindability does not stop it (the promise is posted, or filed in
    the evidence). The rail cannot read the verdict, so today the promise rests on trust; ballots a rail can count
-   (§6.17) would let it be locked to the same attestations. Receipt-free ballots would remove it; they need a
-   sealed tally or vote-changing, which §4 bans. OPEN: bond size against what a case moves, so that a believable
+   (§6.17) would let it be locked to the same attestations. Ballots whose choice no steward can prove to a briber
+   (receipt-free ballots, in the voting literature) would remove it; they need a sealed tally or
+   vote-changing, which §4 bans. OPEN: bond size against what a case moves, so that a believable
    promise needs more backing than the case can win (Paul Sztorc's lever, as Buterin reports it); what such bonds
    do to the answer rate; a counter-promise from the other side. Credit: Andrew Miller (the attack), Vitalik
    Buterin (The P + epsilon Attack, 2015). [[OPEN-PROBLEMS]] "Bribing a panel" · [[quorum]].
+19. **How a mark down proves its panel qualified (NEW 2026-10-13, open; [[DECISIONS]] 2026-10-13).** A mark
+   is valid on a zero-knowledge proof that a valid counterparty, who is not the marked key, co-signed the
+   dealing. A mark down also proves that the dealing was ruled against that key, and it reads the same
+   whoever ruled, so the record still shows nothing of a dealing's oracle (§0: "not its oracle"; Niko's
+   click, 2026-10-13). Where a quorum ruled, the proof has to show
+   a panel §0 admits: strangers of high karma as both parties read it, called at random for one case. OPEN:
+   how the proof shows that without saying a quorum ruled, without naming a steward, and without naming
+   the counterparty.
+20. **The bar, read by both parties (NEW 2026-10-13, open; narrows 2026-07-30 (3)).** A panel is
+   "strangers of high karma as both parties read it" (§0 Quorums). The bar stays a share of the live
+   distribution, and each party reads that distribution for himself, so a key no longer tests the bar
+   privately against its own record (§5b Steward selection). OPEN: how a steward proves both parties'
+   readings without being named and without either party at the call; how many keys qualify once reach is
+   fixed. [[OPEN-PROBLEMS]] "The bar and the answer rate" · [[sortition]].
+21. **A key's age (NEW 2026-10-13, open).** Karma DOT divides a key's score by the blocks it has been alive
+   (§2). The record holds marks down and seals, so a key that carries neither has no entry there to date it
+   by. OPEN: how a reader dates a key that has no entry on the record. [[karma-dot]].
+22. **A reader who has dealt with no one (2026-10-13: a stated cost; no problem card).** A reader credits a
+   receipt only if his own dealings reach the key that signed it, so a reader who has dealt with no one
+   reads every key at zero apart from its marks down.
 
 ## 7. Decision log (newest first)
 

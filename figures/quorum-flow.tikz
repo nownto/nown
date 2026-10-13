@@ -4,7 +4,7 @@
   \node[muted,font=\scriptsize\itshape,align=center] at (1.70,3.50) {parties agree:\\ mutual close, no panel};
   \draw[muted,line width=0.5pt,dash pattern=on 1pt off 2pt,->] (1.05,2.35) -- (1.05,3.00);
   \draw[muted,line width=0.5pt,dash pattern=on 2pt off 2.5pt,rounded corners=5pt] (3.40,3.05) rectangle (6.10,3.95);
-  \node[muted,font=\scriptsize\itshape,align=center] at (4.75,3.50) {call unanswered:\\ the timeout outcome};
+  \node[muted,font=\scriptsize\itshape,align=center] at (4.75,3.50) {call unanswered:\\ closes up for both};
   \draw[muted,line width=0.5pt,dash pattern=on 1pt off 2pt,->] (4.21,2.35) -- (4.21,3.00);
   % six stages
   \foreach \i/\x/\lab in {1/0.30/{\fontsize{6.5}{7.8}\selectfont dealing opens},2/1.88/{\fontsize{6.5}{7.8}\selectfont disagreement},3/3.46/{the call},6/8.20/{settlement}}{

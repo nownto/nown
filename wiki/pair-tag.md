@@ -1,5 +1,20 @@
 # Pair tag
 
+**Status: retired 2026-10-13 on Niko's click** ([[DECISIONS]] 2026-10-13). The tag rode on marks up, and
+marks up left [[the-record]] when [[ARCHITECTURE]] §0 was amended the same day. A [[receipt]] shown to a
+reader names the key that signed it, so the reader sees repetition himself. Repetition is dealing, and
+reading it is the application's job. His answer: *"Retire it (Recommended)"*. "Two keys looping" retired
+with it: the article section "Seeing repetition" moved whole to
+`legacy/ARTICLE-passages-retired-2026-10-13.md`, its card and [[OPEN-PROBLEMS]] section to
+`legacy/OPEN-PROBLEMS-retired-2026-10-13.md`, and [[ARCHITECTURE]] §6.14 to
+`legacy/ARCHITECTURE-body-pre-2026-10-13.md`. "Rings of keys" gained under Open: whether a proof that
+names no counterparty should show how many different keys signed the receipts it counts. The candidate
+below stands as it was on 2026-10-13, kept as history.
+
+---
+
+*History: the candidate, 2026-10-05 to 2026-10-13.*
+
 **Status: candidate, not law** (Niko, 2026-10-05: explore it in the article before it goes near the
 whitepaper). The answer under work to [[OPEN-PROBLEMS]] "Two keys looping".
 
@@ -33,4 +48,4 @@ reading trust from the reader's side ([[review-2026-10-05]] §1).
 
 Where it is written: [[ARTICLE]] §6, "Seeing repetition", with its card.
 
-Neighbors: [[mark]] · [[zero-key-rule]] · [[the-record]] · [[karma]] · [[application-layer]] · [[MASTER-DESIGN]]
+Neighbors: [[receipt]] · [[mark]] · [[zero-key-rule]] · [[the-record]] · [[karma]] · [[application-layer]] · [[MASTER-DESIGN]]

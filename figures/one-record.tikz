@@ -2,9 +2,9 @@
   % the region the hiring app reads in
   \fill[bronze,opacity=0.10] (2.99,5.63) .. controls (3.50,4.35) and (4.52,3.58) .. (8.53,3.38)
     -- (8.53,5.63) -- cycle;
-  % the two figures any application reads off the record
+  % the two figures any application computes for its reader
   \draw[ink,line width=0.8pt] (1.88,5.70) -- (1.88,2.49) -- (8.62,2.49);
-  \node[muted,rotate=90,font=\scriptsize] at (1.44,4.06) {karma (score on the record)};
+  \node[muted,rotate=90,font=\scriptsize] at (1.44,4.06) {karma (for one reader)};
   \node[muted,font=\scriptsize] at (5.20,2.11) {Karma DOT (score divided by the key's lifetime)};
   % the same fifteen keys, plotted once
   \fill[bronze] (3.79,5.12) circle (0.095);
@@ -35,12 +35,12 @@
   \node[ink,anchor=west,font=\scriptsize] at (9.12,4.88) {not read};
   \node[ink,anchor=west,font=\scriptsize] at (9.12,3.96) {a lender};
   \node[ink,anchor=west,font=\scriptsize] at (9.12,3.38) {a hiring app};
-  % one record underneath both readings
+  % the record and one reader's receipts underneath both readings
   \draw[muted,line width=0.9pt,->] (4.27,1.32) -- (4.27,1.88);
   \draw[muted,line width=0.9pt,->] (6.14,1.32) -- (6.14,1.88);
   \fill[bronze,opacity=0.07] (1.88,0.65) rectangle (8.53,1.30);
   \draw[ink,line width=0.9pt,rounded corners=2pt] (1.88,0.65) rectangle (8.53,1.30);
-  \node[ink] at (5.20,0.97) {one public record};
+  \node[ink,font=\scriptsize] at (5.20,0.97) {the record and the receipts shown to one reader};
   \node[muted,font=\scriptsize\itshape] at (5.20,0.26)
-    {both compute the same karma from it; only the criteria differ};
+    {for that reader both compute the same karma; only the criteria differ};
 \end{tikzpicture}

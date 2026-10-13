@@ -9,17 +9,22 @@ The eight concepts, in the order every surface presents them:
 
 [[key]] · [[the-record]] · [[karma]] · [[dealing]] · [[oracle]] · [[quorum]] · [[seal]] · [[application-layer]]
 
-Standing on top of them: [[mark]] (the one thing a dealing writes), [[zero-key-rule]] (the sybil bound),
-[[consent-and-consequence]] (the law over everything written to a key), [[karma-dot]] (the working
-figure), [[block-time]] (the borrowed clock, heading for [[pulse-clock|pulse time]]), [[randomness]] (the
-beacon, a different object from the clock), [[node]] (where the record lives), [[voting]] (how a panel
-decides unseen), [[seal-slug]] (emergent taxonomy), [[pretty-good-trust]] (the standard the whole design
-is held to).
+Standing on top of them: [[mark]] (what a ruling against a key writes: one mark down), [[receipt]] (what a
+ruling for a key leaves it, carried by the key and kept off the record), the sybil bound (a reader credits
+a receipt only if his own dealings reach the key that signed it; [[zero-key-rule]] holds the record rule it
+replaced), [[consent-and-consequence]] (the law over everything written to a key), [[karma-dot]] (the
+working figure), [[block-time]] (the borrowed clock, heading for [[pulse-clock|pulse time]]),
+[[randomness]] (the beacon, a different object from the clock), [[node]] (where the record lives),
+[[voting]] (how a panel decides unseen), [[seal-slug]] (emergent taxonomy), [[pretty-good-trust]] (the
+standard the whole design is held to).
 
-**The one sentence to check every other sentence against** (Niko, 2026-07-28): the record holds karma
-marks and seals, and nothing else. A dealing is never visible.
+Candidates under work, outside §0: [[designated-showing]] · [[closing-rule]] · [[seat-payout]] ·
+[[relayed-exhibit]]. Retired 2026-10-13: [[pair-tag]].
+
+**The one sentence to check every other sentence against** (Niko, 2026-07-28; amended 2026-10-13 on his
+clicks): the record holds marks down and seals. Nothing else, ever. A dealing is never visible.
 
 Surfaces: `what-is-nown.html` (first touch) · [[WHITEPAPER]] (how it works, facts only) ·
-[[ARTICLE]] (build it, or work what is open) · [[OPEN-PROBLEMS]] (the nineteen unsolved parts, one section
+[[ARTICLE]] (build it, or work what is open) · [[OPEN-PROBLEMS]] (the seventeen unsolved parts, one section
 each, which the article's cards link into). Voice: [[VOICE_NOWN]]. Law: [[ARCHITECTURE]].
-Working model of record: [[RESEARCH-NOTES]].
+Decisions: [[DECISIONS]]. Operational map: [[MASTER-DESIGN]]. Working model of record: [[RESEARCH-NOTES]].

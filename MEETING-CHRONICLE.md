@@ -3,6 +3,12 @@
 *Prepared 2026-07-23 for Niko. One page; the deep version is ARTICLE §21. Chronicle source: his
 whitepaper, `raw/chronicle.pdf` (chronicle-network.org).*
 
+*(Note 2026-10-13: written before the karma-keep model. Under [[ARCHITECTURE]] §0 as amended, the record
+holds marks down and seals. Nothing else, ever. A ruling against a key lands as one mark down, and a
+ruling for a key leaves it a receipt, which the key carries off the record. Nothing sizes a mark, and
+karma is computed by every reader from his own dealings, the receipts shown to him, and the record. Read
+the frame and the cost line below as history. [[DECISIONS]] 2026-10-13.)*
+
 ## The frame (open with this)
 
 **Chronicle is the impression layer; Nown is the consequence layer.** Chronicle records what people paid
@@ -44,7 +50,8 @@ prices speech, the other prices outcomes. They compose without either bending.
 
 ## What each takes from the other
 
-- **Nown takes receipts** (credited, under work): a node's signed acknowledgement that it has taken
+- **Nown takes signed acknowledgments** (Chronicle's receipts, renamed 2026-10-13 because "receipt" is now
+  the law's word; credited, under work): a node's signed acknowledgement that it has taken
   responsibility for including an event in a later committed batch, whose breach the record itself proves;
   node service becomes one more dealing. (Corrected 2026-07-26: the receipt cannot name the batch, because
   the batch does not exist yet. Our papers said it named a root; they no longer do.)

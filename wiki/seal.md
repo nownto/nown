@@ -2,8 +2,8 @@
 
 What someone else certified about a key: a credential, membership, ownership, authorship, or another
 attestation. Issued by a key, or ratified by a [[quorum]] where no single signer can carry the fact alone.
-A key's [[mark]]s are what it did; its seals are what others have certified about it. ([[ARCHITECTURE]]
-§0.)
+A key's [[mark]]s down and [[receipt]]s are what it did; its seals are what others have certified about
+it. ([[ARCHITECTURE]] §0.)
 
 **A seal is a [[dealing]] like any other**, so its outcomes and its [[oracle]] are fixed at issuance and a
 challenge years later calls a panel to pick between things that were named when the seal was made. That is
@@ -13,8 +13,10 @@ what gives a later panel something to rule on, and it is what makes a denied sea
 claim; the subject countersigned to accept a seal rather than to underwrite it. The cost is accepted
 openly: the buyer of a false credential is not marked, only the man who sold it.
 
-**A seal mints karma from nothing** (Niko, 2026-07-29). It is a bookkeeping mark. It writes marks the way
-any dealing does and moves nothing from one key to another.
+**A seal mints karma from nothing** (Niko, 2026-07-29). It is a bookkeeping mark and moves nothing from
+one key to another. Its karma reaches a reader as the receipt its dealing leaves, signed by the issuer
+([[ARCHITECTURE]] §0 as amended 2026-10-13), so a reader credits it only if his own dealings reach the
+issuer. The seal itself stays on the record.
 
 **Nothing caps how many a key may issue or hold, and nothing needs to.** A school that certifies thousands
 is read through the graduates it certified, and every one of them is out in the market dealing under a key
@@ -29,11 +31,14 @@ open problem ([[OPEN-PROBLEMS]] "What a seal carries").
 
 Some seals are permanent, some carry a term and lapse: a seal meant to lapse carries its ending inside it,
 a timed dealing that appends a voiding mark at a stated block, and a client reads the pair as a lapsed
-term. Ownership of a firm is written as a quorum-ratified seal on the firm's key, which makes transfer a
-matter of handing over the key and re-sealing. A steward seal is how a key makes its stewarding known
-without naming a case ([[consent-and-consequence]]).
+term. *(2026-10-13: the record holds marks down and seals, and the voiding mark is read as part of its
+seal until seal expiry is ruled; [[DECISIONS]] 2026-10-13, TODO item 4.)* Ownership of a firm is written
+as a quorum-ratified seal on the firm's key, which makes transfer a matter of handing over the key and
+re-sealing. A steward seal is how a key makes its stewarding known without naming a case
+([[consent-and-consequence]]).
 
 OPEN ([[ARCHITECTURE]] §6.4): what a seal carries; how an application weighs many seals from few issuers;
-label convergence; the firm-to-key binding; fractional-ownership sealing.
+label convergence; the firm-to-key binding; fractional-ownership sealing; who signs the receipt a seal leaves
+where a quorum ratified it; whether a denied seal leaves its subject a receipt (2026-10-13).
 
-Neighbors: [[key]] · [[mark]] · [[quorum]] · [[dealing]] · [[consent-and-consequence]] · [[seal-slug]]
+Neighbors: [[key]] · [[mark]] · [[receipt]] · [[quorum]] · [[dealing]] · [[consent-and-consequence]] · [[seal-slug]] · [[MASTER-DESIGN]]

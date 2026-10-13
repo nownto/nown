@@ -2,7 +2,7 @@
 **The operational map for the protocol architecture, the whitepaper, the site, and every standing decision.**
 Subordinate to [[ARCHITECTURE]] (the bible, written 2026-07-20 via the architect protocol) — read the bible FIRST, then this file. On conflict the bible wins. Updated with every substantive change; the change log is at the bottom.
 
-**Reputation-first (bible §1, 2026-07-20):** Nown is portable reputation for sovereign individuals — the quintessential bond between strangers, reinvented. Karma is the product; dispute resolution is one example use, never the definition. Judged by merits not certificates, by peers not gatekeepers. The protocol commoditizes trust: every action carries a visible, unavoidable consequence, monetary or reputational, while full anonymity stays possible under separate karma keys. It does not promise truth, only consequence reached from evidence without prejudice or costless corruption; perfect is the enemy of functional.
+**Reputation-first (bible §1, 2026-07-20):** Nown is portable reputation for sovereign individuals — the quintessential bond between strangers, reinvented. Karma is the product; dispute resolution is one example use, never the definition. Judged by merits not certificates, by peers not gatekeepers. The protocol commoditizes trust: every action carries a visible, unavoidable consequence, monetary or reputational, while full anonymity stays possible under separate karma keys. It does not promise truth, only consequence reached from evidence without prejudice or costless corruption (scoped 2026-10-13: a promise to pay the seats that open one outcome if it loses is a possibility of corruption the capture bound does not price, stated open in [[OPEN-PROBLEMS]] "Bribing a panel"); perfect is the enemy of functional.
 
 ---
 
@@ -64,10 +64,11 @@ layer. "What Nown is for" is not a section either; `what-is-nown.html` is that p
   **"Dive deeper"** disclosure (EXPLORE marker) carrying that section's reasoning, uses, and
   open-problem cards; the cards live with their sections rather than in a section of their own.
   **A card's "Work on this problem" link goes to its own section of [[OPEN-PROBLEMS]]** at the repo root
-  (`blob/main/OPEN-PROBLEMS.md#the-genesis` and so on, nineteen cards, nineteen sections as of 2026-10-13), never to a GitHub
-  issue tracker (changed 2026-07-26: an issues link pointed at an empty tracker on day one, and the file
-  ships with the payload, so the links resolve with nothing else done). If issues are opened later they
-  are cross-linked from OPEN-PROBLEMS.md and the paper does not change again.
+  (`blob/main/OPEN-PROBLEMS.md#reading-the-tally` and so on, seventeen cards, seventeen sections as of
+  2026-10-13), never to a GitHub issue tracker (changed 2026-07-26: an issues link pointed at an empty
+  tracker on day one, and the file ships with the payload, so the links resolve with nothing else done).
+  If issues are opened later they are cross-linked from OPEN-PROBLEMS.md and the paper does not change
+  again.
   **What the build actually guarantees (since 2026-07-24, state it plainly):** `compose-article.py`
   injects the **Abstract alone** (the single WP-INTRO marker) and checks that the numbered section
   TITLES match the whitepaper one to one. Nothing else is injected and nothing else is compared, so
@@ -81,12 +82,14 @@ layer. "What Nown is for" is not a section either; `what-is-nown.html` is that p
   **Its section list is the whitepaper's, one to one**, so it is read off WHITEPAPER.md and never kept
   separately here; `compose-article.py` fails the build the moment the titles diverge. Beyond the intro,
   each section carries its own reasoning, its uses, and its open-problem cards, and the cards are the
-  open questions of [[ARCHITECTURE]] §6, one to one with the sections of [[OPEN-PROBLEMS]]: reading the
-  tally, two keys looping, rings of keys, one close per dealing, the genesis, enough voluntary voters, the
-  panel size function, the bar and the answer rate, storing the evidence, murky evidence, bribing a panel,
-  funding a bond unlinkably, paying the seat on the rail, what a seal carries, sealing a company, reading
-  the seals, **pulse time**, the native beacon, and keeping the record. The application-layer section also
-  carries the DOT arithmetic, the uses carousel, Chronicle, and the reference client.
+  open questions of [[ARCHITECTURE]] §6, one to one with the seventeen sections of [[OPEN-PROBLEMS]]:
+  reading the tally, rings of keys, one close per dealing, enough voluntary voters, the panel size
+  function, the bar and the answer rate, storing the evidence, murky evidence, bribing a panel, funding a
+  bond unlinkably, paying the seat on the rail, what a seal carries, sealing a company, reading the seals,
+  **pulse time**, the native beacon, and keeping the record. "The genesis" and "two keys looping" retired
+  on 2026-10-13, and article §6 "Seeing repetition" went to legacy with the pair tag ([[DECISIONS]]). The
+  application-layer section also carries the DOT arithmetic, the uses carousel, Chronicle, and the
+  reference client.
 
 - **what-is-nown.html** = the one-pager, the eight concepts in cards, hand-authored HTML with no
   markdown behind it. It is the SOURCE of its own text: `win-to-md.py` reads the page (title, hook,
@@ -97,13 +100,15 @@ layer. "What Nown is for" is not a section either; `what-is-nown.html` is that p
   so a ninth concept cannot appear on the page and be missing from the print. The page carries the same
   PDF control the whitepaper and the article carry (2026-07-27).
 
-**Karma vs Karma DOT (Niko, 2026-07-22; DOT corrected 2026-07-26).** Karma is the key's SCORE on the
-record, and karma is never called a density. **Karma DOT is an application-layer metric, not a protocol
-object** (2026-07-24): no DOT section anywhere, and the papers name it in the application layer as the
-example of a metric a reader computes from the record. Its reading is **score ÷ (age + a settling
+**Karma vs Karma DOT (Niko, 2026-07-22; DOT corrected 2026-07-26; karma amended 2026-10-13).** Karma is
+the key's SCORE, computed by every reader from his own dealings, the receipts shown to him, and the
+record (§0), and karma is never called a density. **Karma DOT is an application-layer metric, not a
+protocol object** (2026-07-24): no DOT section anywhere, and the papers name it in the application layer
+as the example of a metric a reader computes on top of karma. Its reading is **score ÷ (age + a settling
 constant)**: plain score ÷ age divides by zero at a key's first appearance and is maximal at birth, so a
-key one block old with one dealing would outrank every veteran. The article carries the arithmetic. The
-trailing-window formulation is DEAD (it contradicted DOT).
+key one block old with one dealing would outrank every veteran. How a reader dates a key that has no
+entry on the record is open (2026-10-13). The article carries the arithmetic. The trailing-window
+formulation is DEAD (it contradicted DOT).
 
 **Timekeeping (Niko, 2026-07-22; the two clocks named 2026-07-26, second pass).** Karma is measured
 against **block time**, defined in a footnote in both papers. **Block time is bitcoin's clock, kept by
@@ -132,48 +137,58 @@ so every cross-reference offset still holds. The trailer id is rewritten as a ha
 bytes, so a rebuild of unchanged text is byte-identical. **Title and Author are the only fields
 `pdfinfo` reports.** `verify.sh` fails if any of the three prints is older than a source it prints.
 
-Locked protocol calls (rebuilt 2026-07-30 to the karma-keep model; [[ARCHITECTURE]] §0 is the wording):
-**THE RECORD HOLDS KARMA MARKS AND SEALS, AND NOTHING ELSE** (Niko, 2026-07-28). A dealing is never
-written to it: not its terms, its outcomes, its oracle, its deadlines, its fee, its evidence, its ballots,
-or which two keys took part. Check every "on the record" sentence against this line.
-**A mark is a mark** (Niko, 2026-07-29): a dealing ruled correct writes ONE MARK UP, one ruled incorrect
-writes ONE MARK DOWN, karma is the sum, it is **not fractionable**, and there is **no limit in either
-direction**. Nothing sizes a mark, and *rate*, *band*, *percentage*, *ladder* and *proportional deduction*
-are dead words. **The sybil bound is the zero rule**: a key at zero confers nothing and can only receive,
-so two empty keys write nothing to each other however often they deal. Karma is **minted, never moved**,
-and never staked, escrowed, or transferred. Vouching is retired entirely (Niko, 2026-07-28): no voucher,
-no third key in a ruling. A fresh key is zero, and time alone never moves a score.
+Locked protocol calls (rebuilt 2026-07-30 to the karma-keep model, amended 2026-10-13; [[ARCHITECTURE]]
+§0 is the wording):
+**THE RECORD HOLDS MARKS DOWN AND SEALS. NOTHING ELSE, EVER.** (Niko, 2026-07-28; amended 2026-10-13). A
+dealing is never written to it: not its terms, its outcomes, its oracle, its deadlines, its fee, its
+evidence, its ballots, or which two keys took part. Check every "on the record" sentence against this
+line. A ruling against a key lands as one mark down. A ruling for a key leaves it a receipt, signed by a
+counterparty who is not that key, which the key carries and shows to whom it chooses.
+**A mark is a mark** (Niko, 2026-07-29; amended 2026-10-13): karma is computed by every reader from his
+own dealings, the receipts shown to him, and the record. Every receipt a reader credits counts one up,
+every mark down counts one down for every reader, and a key's karma is the sum, so it differs by reader.
+It is **not fractionable**, and there is **no limit in either direction**. Nothing sizes a mark or a
+receipt, and *rate*, *band*, *percentage*, *ladder* and *proportional deduction* are dead words. **The
+sybil bound**: a reader credits a receipt only if his own dealings reach the key that signed it. A key
+his dealings do not reach confers nothing, so two empty keys dealing only with each other earn no credit
+with any other reader, however often they deal. Karma is **minted, never transferred**, and never
+staked, escrowed, or lent. Vouching is retired entirely (Niko, 2026-07-28): no voucher, no third key in a
+ruling. A fresh key is at zero, and time alone never moves a score.
 **Two words for two objects**: a RULING is *correct* or *incorrect*, comparing a result to terms the
-parties fixed themselves; a MARK is *up* or *down*, a direction on a line. Never *good*, *bad*,
-*positive* or *negative*.
+parties fixed themselves; *up* and *down* are the two directions of karma, a credited receipt one up and
+a mark down one down. Never *good*, *bad*, *positive* or *negative*.
 **One dealing type, money voluntary**: certifications, quorum seats, and node service are the same
 object with different attachments; a dealing that carries money is that object with deposits attached.
 **The arbitration fee is posted at creation** by whoever opens the dealing: unused it returns, used it
 pays the panel, and in the reference two-of-two escrow the ruled path reimburses it from the loser's
 deposit once both traders sign that path (F5).
-**No middle state**: three polar rulings between two keys, and a timeout closes as both correct, never as the
-**timeout outcome**, so a lapsed call resolves the dealing rather than leaving it open.
-**Keys are property** (public = the visible account and record-anchor, not a name or identity;
-private = control/ownership; sellable). **Key loss is final**, with no recourse and no authority to
-restore.
+**No middle state**: three polar rulings between two keys. A deadline that passes with neither
+attestation nor verdict closes the dealing as up for both, which leaves each key a receipt; the timeout
+is not an outcome of its own.
+**Keys are property** (public = the visible account and the anchor of everything the key carries, not a
+name or identity; private = control/ownership; sellable; how a key's receipts pass with its private half
+on a sale is open, 2026-10-13). **Key loss is final**, with no recourse and no authority to restore.
 **Exactly TWO oracles**: the parties attesting, and the [[quorum]] deciding between the outcomes fixed
 before the dealing. Reading karma is an **application-layer gate**, an oracle only figuratively; a panel
 with no power over the event is a **witness**, not an oracle. An outside oracle lives only in a fork.
 **The [[quorum]] is a plain majority guessing game**: the panel is **called**, **eligibility is karma
-above a bar that every key tests privately against its own record** (no roster is published, and the two
-parties are excluded **at the call**, which the parties' own clients issue, because the record carries
-nothing about a dealing), **signing is seating** (a steward signs every outcome his seat can have when he
-accepts, the stewards sign the oracle side together, and the slot closes when the quorum is full), one
-seat per key is enforced by a **linkable ring signature with the case bound into the tag**, choices are
+above a bar as both parties read it** (§0, 2026-10-13; no roster is published, and the two parties are
+excluded **at the call**, which the parties' own clients issue, because the record carries nothing about
+a dealing), **signing is seating** (a steward signs every outcome his seat can have when he accepts, the
+stewards sign the oracle side together, and the slot closes when the quorum is full), one seat per key
+is enforced by a **linkable ring signature with the case bound into the tag**, choices are
 **committed then opened** after the deadline, and on an even count ONE SEAT IS DROPPED AT RANDOM by the
 protocol's own beacon, with that steward's bond returned. The verdict is the outcome most of the OPENED
-choices carry, it is final within a block-time deadline, and the quorum never custodies funds.
+choices carry, it is final within a block-time deadline, and the quorum never custodies funds. How a
+steward proves both readings without being named and without either party at the call is open
+(2026-10-13).
 **A seat pays money, never karma**: for a match, bond back plus a **bounty** out of the fee plus **a share
 of the bonds the missing seats forfeited**; for a miss or a silence, the bond goes **to the seats that
 matched** (Niko, 2026-07-30, restoring his original design). The payout turns on one public number, the
-count of matching seats, so a steward signs one paying path per possible count when he accepts. Nothing is written to a steward's key, because
-crediting karma would name him as a panel member; a key that wants its stewarding known affixes a
-**steward seal**, which names no case.
+count of matching seats, so a steward signs one paying path per possible count when he accepts. Nothing
+is written to a steward's key, because crediting karma would name him as a panel member. A seat settles
+in money alone and yields no receipt (Niko, 2026-10-12; §0 since 2026-10-13). A key that wants its
+stewarding known affixes a **steward seal**, which names no case.
 **The record carries no seat** (corrected 2026-07-30). The count of seats is a fact of the call round and
 the settlement rail rather than of the record, and where it is visible it says how many strangers read a
 case and nothing about any of them. **What stays hidden is WHO holds the seats.** The earlier "panel size
@@ -214,7 +229,7 @@ The pre-compression v0.4 index (SUPERSEDED, kept for reference only; 17 sections
 
 Identity: ink & minted bronze on laid paper; serif body (Iowan stack) + mono furniture; canvas sortition-draw hero; light/dark via tokens; fully self-contained (fonts/icons inline); favicon = ink rounded square, extrabold bronze "n" + fading mirror (paths, not text).
 Page order (current, simplified 2026-07-22 to a front door): **hero** (the NOWN wordmark, "known by your
-record, not your name", "Portable trust between strangers. A shared trust layer no one owns", the
+dealings, not your name" (was "record", swapped on Niko's click 2026-10-13), "Portable trust between strangers. A shared trust layer no one owns", the
 record canvas behind it) → **two buttons**, the "What is Nown?" invitation and "Read the whitepaper" →
 **footer** (PUBLIC DOMAIN · OPEN PROTOCOL · NO COMPANY). That is the whole lander. The five-section
 page is gone: why-it-matters, pillars, principles, related work, and contribute moved off the front
@@ -241,6 +256,10 @@ Hard rules: animate transform/opacity only, NEVER gate content behind opacity:0;
 
 **From 2026-10-05 new decisions are logged in [[DECISIONS]] at the repository root.** The entries below
 stay here as the record up to 2026-07-30.
+
+- **2026-10-13 (pointer; the entries are in [[DECISIONS]]):** §0 amended on Niko's four clicks to carry
+  his two 2026-10-06 rulings; the pair tag and the genesis open problem retired, leaving seventeen open
+  problems. The rule files' old wording: [[GUARDRAILS-VOICE-passages-pre-2026-10-13]].
 
 - **2026-07-30 (the corpus rebuilt to the karma-keep model):** §0 of the law was rewritten on 2026-07-29;
   everything downstream caught up today. [[ARTICLE]] rebuilt to the whitepaper's 13 sections (the old §8
@@ -281,7 +300,9 @@ stay here as the record up to 2026-07-30.
   amount fixed from the OTHER key's karma band, so a key with no karma confers none and two empty keys
   add nothing to each other: the sybil bound with no stake in it. An incorrect ruling writes a permanent
   mark and deducts a fixed share of the failing key's OWN karma. The name karma stays; "notch" is not
-  protocol vocabulary.
+  protocol vocabulary. *(Superseded: 2026-07-29 replaced the amounts with one mark per dealing, and on
+  2026-10-13 §0 moved the zero rule to the reader, who credits a receipt only if his own dealings reach
+  the key that signed it.)*
   **(2) One dealing type, money voluntary.** Certifications, quorum seats, and node service are the same
   object. The arbitration fee is posted at creation by whoever opens the dealing; unused it returns,
   used it pays the panel, and where money rides the loser reimburses it from his deposit. This is what
@@ -297,7 +318,10 @@ stay here as the record up to 2026-07-30.
   **consent and consequence** governs everything written to a key.
   **(6) The verdict is enforced by consequence, not cryptography.** The adaptor-secret escrow
   construction is dropped everywhere; signing the ruled path is the last act of the dealing, and
-  refusing is a failed dealing.
+  refusing is a failed dealing. *(Narrowed 2026-10-13, [[DECISIONS]], with (2): the ruling leaves the
+  receipts and any mark down. In the reference two-of-two escrow the deposits and the loser's
+  reimbursement of the fee follow the ruled path once both traders sign it, and the timeout path when
+  either does not. A refusal writes no further mark.)*
   **(7) Capture priced honestly.** The pool is the ROSTER, never "the network", and because seats are
   voluntary the bound is stated over the answering population: n >= ln(1/e)/(2(1/2-p)^2).
   **(8) A denied certification marks the ISSUER alone.** The subject countersigns to consent and is not
@@ -318,6 +342,8 @@ stay here as the record up to 2026-07-30.
   owns"; animated background changed from the random-quorum canvas to "the record" (block-time sweeping a
   key-lattice, minting-then-decaying karma); footers standardized to one centered row of three linked
   declaration words; GUARDRAILS §0a standing orders written. All local, verify GREEN, not deployed.
+  *(2026-10-13: §0 reads "the anchor of everything the key carries", and a key now carries receipts off
+  the record, so GUARDRAILS §2 and [[VOICE_NOWN]] §6 use §0's words.)*
 
 - **2026-07-20 (karma-flow mechanism + full rework to the new model, launch-ready v0.1):** Niko ran a
   10-statement spec round then an architect round that produced the fundamental building block,
@@ -384,4 +410,4 @@ stay here as the record up to 2026-07-30.
 
 ## 7. Standing constraints (never violate without Niko's word)
 
-No token, no company, no earning model, **true finality** (no appeal, no retrospective review, no overturn; funds AND record final), quorum never custodies funds, **the quorum is a plain majority-vote guessing game**: called at random, ballots committed then revealed, majority wins, and **no sealed-tally, peer-prediction, correlated-error, or vote-changing machinery** ([[ARCHITECTURE]] §4 bans it; [[correlated-error-slashing]] is the superseded note, kept per zero-loss). Collusion is made infeasible by cost, never detected. That prices collusion by holding keys; a promise to pay the seats that open one outcome if it loses needs no seat and is stated open ([[OPEN-PROBLEMS]] "Bribing a panel", 2026-10-13). Karma is never staked, escrowed, or transferred. A seat writes nothing to a steward's key, and **the steward is never identifiable, in any context**. Whitepaper claims stay a-priori, everything public-domain (Unlicense), stewards hold all per-case power, "no truth, only consequence." Full standing set in [[ARCHITECTURE]] §4.
+No token, no company, no earning model, **true finality** (no appeal, no retrospective review, no overturn; funds AND record final), quorum never custodies funds, **the quorum is a plain majority-vote guessing game**: called at random, ballots committed then revealed, majority wins, and **no sealed-tally, peer-prediction, correlated-error, or vote-changing machinery** ([[ARCHITECTURE]] §4 bans it; [[correlated-error-slashing]] is the superseded note, kept per zero-loss). Collusion is made infeasible by cost, never detected. That prices collusion by holding keys; a promise to pay the seats that open one outcome if it loses needs no seat and is stated open ([[OPEN-PROBLEMS]] "Bribing a panel", 2026-10-13). Karma is never staked, escrowed, or transferred. A seat writes nothing to a steward's key and yields no receipt, and **the steward is never identifiable, in any context**. Whitepaper claims stay a-priori, everything public-domain (Unlicense), stewards hold all per-case power, "no truth, only consequence." Full standing set in [[ARCHITECTURE]] §4.

@@ -12,4 +12,4 @@ not detect fraud, and passes no judgment on how a man plays a deal.
 It follows that the protocol is open to everyone, including the people you would rather it were not. A
 protocol that chose its users would need someone to do the choosing, which is the keeper Nown removes.
 
-Neighbors: [[first-principles-grounding]] · [[karma]] · [[oracle]] · [[sovereignty]]
+Neighbors: [[first-principles-grounding]] · [[karma]] · [[receipt]] · [[oracle]] · [[sovereignty]] · [[MASTER-DESIGN]]

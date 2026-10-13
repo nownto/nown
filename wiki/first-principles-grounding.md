@@ -28,15 +28,16 @@ mechanism and govern [[SPEC]] and [[MASTER-DESIGN]].
 | Everything written to a key comes from consent and consequence | self-ownership + demonstrated conduct | A man carries what he agreed to carry and what followed from it, and nothing a stranger writes on him ([[consent-and-consequence]]). |
 | A key is property, sold only by consent | self-ownership + the one right | Your standing is a fruit of your labor, so it is yours to keep, lend, or sell, and it transfers only by consent ([[sovereignty]], [[key-recovery]]). |
 | Ownerlessness: no company, no owner | the one right + exit | Any owner is a coercible authority; earned, walk-away-able authority is the only legitimate kind. |
-| Social fork | exit | If a lineage is captured, users recompute from the same record under new weights and leave; the fork that earns its population is exit made literal ([[social-fork]]). |
+| Social fork | exit | If a lineage is captured, users recompute from the same record and receipts under new weights and leave; the fork that earns its population is exit made literal ([[social-fork]]). |
 | Restraint from defection | self-interest among traders | A standing counterparty is worth more than a single mark; a man does not wreck what feeds him. |
 
-## The discipline: karma is believed, not decreed
+## The discipline: karma is believed
 
-No issuer confers karma. It is worth what others, reading the same record, judge it worth. The
-protocol makes standing hard to fake, because it moves only through real dealings an oracle ruled on,
-and because a correct ruling adds only what the counterparty's own band carries, so an empty key
-confers nothing. The movement is never itself the value. Cost and worth stay in separate
-categories: the mechanism makes standing unforgeable; only acceptance makes it dear.
+Each reader computes karma from his own dealings, the receipts shown to him, and the record, and it is
+worth what he judges it worth. The protocol makes standing hard to fake, because it moves only through
+real dealings, closed by attestation, by timeout, or by a quorum ruling, and because a reader credits a
+receipt only if his own dealings reach the key that signed it ([[ARCHITECTURE]] §0). The movement is
+never itself the value. Cost and worth stay in separate categories: the mechanism makes standing costly
+to fake; only acceptance makes it dear.
 
 Related: [[karma-flow]] · [[karma-dot]] · [[consent-and-consequence]] · [[SPEC]] · [[sovereignty]] · [[social-fork]] · [[no-endorsement]] · [[reference_wow_book]] · [[1stprinciples]] · [[MASTER-DESIGN]]

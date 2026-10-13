@@ -7,7 +7,7 @@ considered-and-rejected: 2026-07-17
 ---
 # No endorsement layer
 
-Nown has NO vouching, endorsement, or "like" mechanism. Karma flows only from a real dealing confirmed by an oracle, never from a free assertion of trust ([[karma-flow]]). Standing proves what a key did, never what others say about it.
+Nown has NO vouching, endorsement, or "like" mechanism. Karma comes only from a real dealing ([[karma-flow]]); a free assertion of trust moves nothing. Standing proves what a key did.
 
 ## The decision (Niko, 2026-07-17)
 "I still like no layer. I realize vouching for someone you didn't deal with defeats the whole purpose of the protocol that is supposed to prove that you have behaved adequately."
@@ -24,4 +24,6 @@ Two full design passes ran before the cut, both preserved for the record:
 - The [[karma-flow]] mechanism carries no vouch, stake-to-endorse, or quadratic-budget prose; standing is radiated by a real dealing, not conferred by a statement.
 - Ring defense rests on bounded radiation (a ring can radiate only its own bounded standing), reader-side graph discounting, and density decay, not on any endorsement layer ([[karma-flow]] §5).
 
-Related: [[karma-flow]] · [[SPEC]] · [[karma]] · [[nameless-settlement]] · [[MASTER-DESIGN]]
+*(Superseded 2026-10-13: ring defense under [[ARCHITECTURE]] §0 as amended is the sybil bound. A reader credits a [[receipt]] only if his own dealings reach the key that signed it. A key his dealings do not reach confers nothing.)*
+
+Related: [[karma-flow]] · [[SPEC]] · [[karma]] · [[receipt]] · [[nameless-settlement]] · [[MASTER-DESIGN]]

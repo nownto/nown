@@ -284,24 +284,43 @@ forever: date, reason, archive path, wikilinks). Governed by [[ARCHITECTURE]] §
 
 ## ACTIVE
 
-- **The two adopted rulings into §0** (2026-10-06 →) — Niko adopted "the record holds only consequences" and "trust
-  is read from each reader's own dealings". Next: draft §0 wording, show it in chat for his edit, then propagate to
-  every surface. Nothing ships until his word. [[redesign-2026-10-06]] · [[DECISIONS]]
-- **Receipts as the core reading** (2026-10-05 →) — was an article candidate for rings; under the adopted rulings it
-  becomes the reading itself. 2026-10-12: designated showing and the fingerprint id are in (Niko); the §6 text still
-  frames it as a candidate until the §0 rework. [[receipt]] · [[designated-showing]]
-- **Panel "high karma" read from both parties' own dealings** (2026-10-06 →) — the consequence of the adopted
-  reading for §0 "strangers of high karma"; awaiting Niko's confirmation. [[quorum]] · [[steward]]
-- **The closing rule and the seat payout** (2026-10-05 →) — local article candidates, broken as written (F2–F4,
-  F17–F18); must be reworked under §0 "The vote" (majority of opened ballots stands) before any ship. Same
+- **The closing rule and the seat payout** (2026-10-05 →) — local article candidates. The closing rule is restated
+  under §0 as amended (a nullifier on each mark down, one per key per dealing) and not re-checked since F2–F4; the
+  seat payout is broken as written (F17–F18); both must be reworked under §0 "The vote" (majority of opened ballots stands) before any ship. Same
   rework: rogue-key safety for the oracle-side aggregate key (MuSig) and the sealed envelope for seat points,
   from the Juraj pass. [[closing-rule]] · [[seat-payout]] · [[juraj-routstr-2026-10-12]]
-- **Pair tag** (2026-10-05 →) — LIVE article candidate; F24 shows it indexes a key's counterparty graph for any later
-  holder of its private half; recommended for retirement, awaiting Niko. 2026-10-13: its text corrected locally to
-  state what the tag reveals (F23, F24). [[pair-tag]]
 - **Handing the protocol over** (2026-10-05 →) — Niko's direction, logged in [[DECISIONS]]; merging rule decided
   2026-10-06. Still to build: repo split, public rationale log, SPEC.md (with a who-learns-what table per flow,
   after Bednar, 2026-10-12), issues, simulator, public voice file. [[review-2026-10-05]] §6
+
+## DONE (2026-10-13.b — §0 amended on Niko's four clicks, written locally, not shipped)
+
+- **The two 2026-10-06 rulings are law** (2026-10-06 → 2026-10-13) — the record holds marks down and seals; a ruling
+  for a key leaves it a receipt; karma is read by each reader from his own dealings, the receipts shown to him, and
+  the record; a key his dealings do not reach confers nothing. Commit `9aaed01`; old §0 at
+  `legacy/ARCHITECTURE-section0-pre-2026-10-13.md`. [[redesign-2026-10-06]] · [[DECISIONS]]
+- **Receipts as the core reading** (2026-10-05 → 2026-10-13) — its core is in §0; designated showing, the
+  fingerprint and the joint proof stay candidates under "Rings of keys". [[receipt]] · [[designated-showing]]
+- **Panel "high karma" as both parties read it** (2026-10-06 → 2026-10-13) — Niko confirmed it on a click; how a
+  steward proves it without being named stays open. [[quorum]] · [[steward]]
+- **Every surface carries §0 as amended** (2026-10-13) — workflow `wf_0d3c9751-668` (31 agents, two skeptics per
+  file group, a mirror check, a vault-wide sweep): law §1 to §6, GUARDRAILS, VOICE_NOWN, MASTER-DESIGN, README,
+  CONTRIBUTING, DEVPLAN, both papers and their figures, OPEN-PROBLEMS, the site, 42 wiki notes, dated notes on eight
+  history files. Renders rebuilt, `./verify.sh` GREEN. Calls logged in [[DECISIONS]] 2026-10-13.
+- **Tagline "known by your dealings, not your name"** (2026-10-13) — on Niko's click; lander, MASTER-DESIGN, NAMING.
+
+## PAST — retired 2026-10-13.b (zero-loss; reasons in [[DECISIONS]])
+
+- **Pair tag** (2026-10-05 → 2026-10-13) — retired on Niko's click: it rode on marks up, which left the record, and a
+  receipt shown to a reader names the key that signed it. ARTICLE "Seeing repetition", the card "Two keys looping",
+  its OPEN-PROBLEMS section and ARCHITECTURE §6.14 moved whole to legacy (files dated 2026-10-13). [[pair-tag]]
+- **"The genesis" open problem and the genesis beacon** (2026-07-24 → 2026-10-13) — dissolved by Niko's 2026-10-06
+  ruling 2, now in §0: each reader's own key is his genesis, so nothing is injected at launch. Card, OPEN-PROBLEMS
+  section and ARCHITECTURE §6.1 moved whole to legacy. Open problems: nineteen to seventeen. [[zero-key-rule]]
+- **Tagline "known by your record, not your name"** (2026-07-15 → 2026-10-13) — the record now holds only marks down
+  and seals; swapped for "dealings" on Niko's click. The old line stays in NAMING.md as the naming rationale.
+- **ARTICLE reference 15, Diffie and Hellman** (2026-10-05 → 2026-10-13) — cited only in "Seeing repetition"; kept
+  verbatim in `legacy/ARTICLE-passages-retired-2026-10-13.md`; references renumbered.
 
 ## DONE (2026-10-13 — the protocol scan: eight fixes on four clicks, written locally, not shipped)
 

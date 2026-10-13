@@ -10,6 +10,14 @@
 > call is application layer**, there is **no roster** (eligibility is a bar each key tests privately, and
 > the parties are excluded at the call), and **randomness is a separate object from the clock**. Treat
 > anything here that disagrees as history.
+>
+> *(Superseded 2026-10-13, [[DECISIONS]]: under §0 as amended the record holds marks down and seals.
+> Nothing else, ever. A ruling against a key lands as one mark down. A ruling for a key leaves it a
+> receipt, signed by a counterparty who is not that key, which the key carries and shows to whom it
+> chooses. Karma is computed by every reader from his own dealings, the receipts shown to him, and the
+> record. The sybil bound: a reader credits a receipt only if his own dealings reach the key that signed
+> it. Every conforming application computes the same karma for the same reader from the same record and
+> receipts.)*
 
 # What is Nown?
 

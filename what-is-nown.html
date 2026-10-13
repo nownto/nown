@@ -121,35 +121,35 @@ footer a:hover{color:var(--ink)}
   <section class="grid">
     <div class="c"><h2>Keys</h2><ul>
       <li>Every participant acts through a public/private keypair.</li>
-      <li>The public key is the account others know and the anchor for its record.</li>
-      <li>The private key proves control without being revealed.</li>
+      <li>The public half is the account others know and the anchor of everything the key carries.</li>
+      <li>The private half proves control without being revealed.</li>
       <li>Public-key cryptography lets others verify control without seeing or holding it.</li>
-      <li>Keys are property, kept, transferred, or sold.</li>
+      <li>A key is property: kept, lent, or sold.</li>
       <li>One person may hold any number of keys.</li>
     </ul></div>
     <div class="c"><h2>The record</h2><ul>
       <li>One public, append-only, permanent record.</li>
       <li>Independent nodes hold and serve it, so there is no central store and no single point of loss.</li>
       <li>Ordered by block time, a public clock no participant controls.</li>
-      <li>It holds karma marks and seals, and nothing else. A dealing is never written to it.</li>
-      <li>A reader learns what a key has done without learning anything about the doing.</li>
       <li>Anyone may verify it.</li>
+      <li>It holds marks down and seals. Nothing else, ever. No data about a dealing is public.</li>
+      <li>A ruling against a key lands as one mark down. A ruling for a key leaves it a receipt, signed by a counterparty who is not that key, which the key carries and shows to whom it chooses.</li>
     </ul></div>
     <div class="c"><h2>Karma</h2><ul>
-      <li>Karma is a key's score on the record: the sum of its marks, tied to the key, not to any platform.</li>
-      <li>Anyone can compute it from the public record, and two readers reach the same figure.</li>
-      <li>A dealing ruled correct writes a mark up, one ruled incorrect writes a mark down, and only a recorded mark moves the score.</li>
-      <li>A mark is a mark. Karma is not fractionable, and there is no limit in either direction.</li>
-      <li>Karma is minted, never moved: nothing is taken from anyone to write a mark, and karma is never staked, escrowed, or transferred.</li>
-      <li>A key at zero confers nothing. It can receive a mark from a key that carries karma, and it can give none, so empty keys write nothing to each other however often they deal.</li>
+      <li>Karma is a key's score, tied to the key and to no platform, computed by every reader from his own dealings, the receipts shown to him, and the record.</li>
+      <li>Karma is not fractionable: every receipt a reader credits counts one up, every mark down counts one down for every reader, and a key's karma is the sum.</li>
+      <li>There is no limit in either direction, and a key whose downward marks outnumber the receipts a reader credits carries a score below zero for him.</li>
+      <li>A fresh key is at zero. Only an event moves it; time alone never does.</li>
+      <li>Karma is minted, never transferred: a receipt is signed or a mark is written, nothing moves from one key to another, and karma is never staked, escrowed, or lent.</li>
+      <li>A reader credits a receipt only if his own dealings reach the key that signed it. A key his dealings do not reach confers nothing. Two empty keys dealing only with each other therefore earn no credit with any other reader, however often they deal.</li>
     </ul></div>
     <div class="c"><h2>Dealings</h2><ul>
       <li>A dealing is any exchange a key puts something behind, and it is the only kind of entry there is.</li>
       <li>Both keys agree everything before it opens: the outcomes, the oracle, and whether a quorum may be called.</li>
       <li>Money is voluntary: a dealing that carries money is the same object with deposits attached.</li>
-      <li>Between two keys a dealing has three possible rulings: a mark up for both, or up for one and down for the other, either way round.</li>
-      <li>A deadline that passes with no attestation and no verdict closes the dealing as correct for both.</li>
-      <li>The marks are written once, at the close.</li>
+      <li>A dealing stays open until it closes, by attestation, by timeout, or by a quorum ruling, and the writing is one touch at close.</li>
+      <li>Between two keys a dealing has three possible rulings: up for both, or up for one and down for the other, either way round.</li>
+      <li>A deadline that passes with neither attestation nor verdict closes the dealing as up for both.</li>
     </ul></div>
     <div class="c"><h2>Oracles</h2><ul>
       <li>An oracle supplies the fact an interaction depends on, and the parties name it before they deal.</li>
@@ -160,13 +160,13 @@ footer a:hover{color:var(--ink)}
       <li>Nown owns no escrow: it supplies the verdict, and any escrow service may implement it as a resolver.</li>
     </ul></div>
     <div class="c"><h2>Quorums</h2><ul>
-      <li>A panel of strangers of high karma, called for one case, each free to answer the call or decline it.</li>
-      <li>Eligibility is karma above a bar that moves with the network, and every key tests it privately against its own record. No list of the panel exists anywhere.</li>
+      <li>A panel of strangers of high karma as both parties read it, called at random for one case, each free to answer or decline.</li>
+      <li>Eligibility is karma above a bar. No list of the panel exists anywhere.</li>
       <li>Signing is seating: a steward signs every outcome his seat can have at the moment he accepts, and the stewards sign the oracle side together.</li>
       <li>The evidence reaches him encrypted, and it opens only for a key that was called and took a seat.</li>
       <li>Each steward privately picks one of the outcomes the dealing fixed, commits his choice, and opens it after the deadline, so no one can read a running count.</li>
       <li>The outcome most of the opened choices carry is the verdict, and it is final. A steward who matches it takes his bond back, a bounty out of the fee, and a share of the bonds forfeited by the seats that missed; one who misses it, or stays silent, forfeits his bond to the seats that matched.</li>
-      <li>The panel is one side of a dealing and each steward is the other, so every steward deals with a part of himself, one share in the total size of the quorum.</li>
+      <li>The panel is one side of a dealing and each steward is the other, so every steward deals with a part of himself, one share in the total size of the quorum. A seat settles in money alone and yields no receipt.</li>
       <li>The quorum decides the outcome, never takes custody of the funds, and writes nothing to a steward's key.</li>
     </ul></div>
     <div class="c"><h2>Seals</h2><ul>
@@ -174,15 +174,16 @@ footer a:hover{color:var(--ink)}
       <li>Issued by a key, or ratified by a quorum where no single signer can carry the fact alone.</li>
       <li>A seal is a dealing, so its outcomes are fixed at issuance and a challenge calls a panel to pick one.</li>
       <li>No seal lands without the subject's countersignature. A denied certification marks the issuer alone.</li>
-      <li>A seal mints karma from nothing, and nothing caps how many a key may issue or hold: an issuer is read through the keys he sealed.</li>
-      <li>Every seal is permanent, and a seal meant to lapse carries its ending inside it: a voiding mark appended at a stated block, which a reader sees as a term that has run.</li>
+      <li>A seal mints karma from nothing. Its karma reaches a reader as the receipt its dealing leaves, signed by the issuer.</li>
+      <li>Nothing caps how many seals a key may issue or hold: an issuer is read through the keys he sealed.</li>
+      <li>Every seal is permanent, and a seal meant to lapse carries its ending inside it: a voiding mark signed at sealing for a stated block, which a reader sees as a term that has run.</li>
     </ul></div>
     <div class="c"><h2>The application layer</h2><ul>
-      <li>Every conforming application computes the same karma from the same record.</li>
-      <li>The application decides how to filter and present the record.</li>
+      <li>Every conforming application computes the same karma for the same reader from the same record and receipts.</li>
+      <li>The application decides what to show, what to filter, what bar to set, and what to compute on top.</li>
       <li>Metrics live here: Karma DOT is a key's score divided by its age plus a settling constant, the density of dealing over time.</li>
-      <li>The constant is what keeps a key one block old from outranking every veteran, and it keeps the division from breaking at a key's first appearance.</li>
-      <li>Gates live here too: reading a record as a bar for access or eligibility, an oracle only in a figurative sense.</li>
+      <li>The constant is what keeps a key one block old from outranking every veteran, and it keeps the division from breaking at age zero.</li>
+      <li>Gates live here too: reading a key's karma and acting on it, an oracle only figuratively.</li>
       <li>Client-side rules never change the record or the karma beneath.</li>
     </ul></div>
   </section>

@@ -1,4 +1,4 @@
-<svg viewBox="0 0 420 640" role="img" aria-label="A dealing that carries money: both keys fund a two-of-two escrow with every outcome fixed at funding, attestation or a quorum rules, and one of three outcomes follows: both correct with deposits returned or settled by the timeout, or one key correct and the other incorrect with deposits moved along the ruled path or settled by the timeout. One mark up on the key ruled correct, one mark down on the other." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<svg viewBox="0 0 420 640" role="img" aria-label="A dealing that carries money: both keys fund a two-of-two escrow with every outcome fixed at funding, attestation or a quorum rules, and one of three outcomes follows: both correct with deposits returned or settled by the timeout, or one key correct and the other incorrect with deposits moved along the ruled path or settled by the timeout. A key ruled correct takes a receipt it carries; a key ruled incorrect takes one mark down on the record." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
     .k{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.8 }
     .kl{ font-family:var(--mono,monospace); font-size:17px; fill:var(--ink,#1b1a16); font-weight:600 }
@@ -15,7 +15,8 @@
     .m{ fill:var(--ink-3,#726c60) }
   </style>
 
-  <text class="ann" x="210" y="28" text-anchor="middle">every record is permanent</text>
+  <text class="ann" x="210" y="24" text-anchor="middle">up: a receipt the key carries</text>
+  <text class="ann" x="210" y="42" text-anchor="middle">down: one mark on the record</text>
 
   <!-- funding -->
   <circle class="k" cx="80" cy="86" r="20"/>

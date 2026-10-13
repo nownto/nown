@@ -454,19 +454,19 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 
     <section class="abstract" id="abstract">
       <p class="lbl">Abstract</p>
-      <p>A record of conduct that every reader computes for himself lets two strangers deal on what each has actually done. A person acts under a keypair, and every dealing that key closes writes one mark to a single public record: up where the dealing was ruled correct, down where it was not. The record holds those marks and the seals keys carry, and nothing else. What a dealing was about, what it was worth, and who the other party was are never written, so a reader learns what a key has done without learning anything about the doing. Each reader sums the marks himself under shared rules, so two readers reach the same figure and a man carries one standing into every market he enters. A key at zero confers nothing and can only receive, which is what keeps a thousand fresh keys from writing each other into standing. What decides a ruling is an oracle the parties fix before they deal: their own attestation, or a panel of bonded strangers whose majority is final. The protocol takes custody of nothing.</p>
+      <p>A history of conduct that every reader computes for himself lets two strangers deal on what each has actually done. A person acts under a keypair. When a dealing between two keys closes, a ruling against a key lands on a single public record as one mark down. A ruling for a key leaves it a receipt, signed by a counterparty who is not that key, which the key carries and shows to whom it chooses. The record holds marks down and seals. Nothing else, ever. What a dealing was about, what it was worth, and who the other party was are never written to it. Every reader computes a key&rsquo;s karma from his own dealings, the receipts shown to him, and the record: every receipt he credits counts one up, and every mark down counts one down for every reader. He credits a receipt only if his own dealings reach the key that signed it, which is what keeps a thousand fresh keys from dealing each other into standing with any other reader. What decides a ruling is an oracle the parties fix before they deal: their own attestation, or a panel of bonded strangers whose majority is final. The protocol takes custody of nothing.</p>
     </section>
 
     <section id="s1">
       <h2 class="sec"><span class="num">&sect;1</span> Trust between strangers</h2>
       <p>Dealing with a stranger requires a history neither party holds. Every arrangement that has supplied one has put a keeper in the middle: a guild, a court, a bank, a platform. The keeper owns the record he keeps, and the standing built under him does not leave his doors.</p>
-      <p>Nown gives a stranger a history that travels with him. Every dealing a key closes leaves one mark on a record every reader can read and sum, so what a man&rsquo;s word is worth is a thing anyone can work out for himself, in any market, from the same source.</p>
+      <p>Nown gives a stranger a history that travels with him. A ruling against his key lands as one mark down on a record every reader can read, and a ruling for it leaves a receipt the key carries and shows to whom it chooses. So what a man&rsquo;s word is worth is a thing each reader works out for himself, in any market.</p>
     </section>
 
     <section id="s2">
       <h2 class="sec"><span class="num">&sect;2</span> Pretty Good Trust</h2>
       <p>Evidence can be faked, a man can be mistaken or lying, and worth is subjective, so no protocol can measure what a dealing was worth to either side. Nown supplies <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">pretty good trust:<sup class="fnnum">1</sup></button><span class="fnpop" role="note">Pretty good trust, by descent from pretty good privacy: usable, decentralized, computed by each reader, sufficient for people to act on, and never perfect.</span></span> enough to act on, computed by each reader, owned by no one.</p>
-      <p>The protocol records how a dealing was ruled and makes it permanent, so a ruling against a key costs it and a ruling for it pays. It reads the ruling alone, never who stands behind a key or how he played, and it admits anyone.</p>
+      <p>The protocol works from how a dealing was ruled, so a ruling against a key costs it and a ruling for it pays. It reads the ruling alone, never who stands behind a key or how he played, and it admits anyone.</p>
     </section>
 
     <section id="s3">
@@ -480,28 +480,28 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
     <section id="s4">
       <h2 class="sec"><span class="num">&sect;4</span> The record</h2>
       <p>One public record that only grows, held by independent nodes, ordered by block time. Each entry is written once and is never unwritten, edited, or hidden, and anyone may check one copy against another.</p>
-      <p>**The record holds karma marks and seals. It holds nothing else.** A dealing is never written to it. Its terms are not written, nor the outcomes it fixed, nor its oracle, nor its deadlines, nor its fee, nor the evidence, nor the ballots, nor which two keys took part. When a dealing closes, one mark lands on each key, and that is the whole of what the network learns.</p>
-      <p>Privacy here is a property of the design rather than a promise made about it. A reader sees that a key carries forty marks up and one down. He cannot see what any of them was for, who was on the other side, or why the one went down. Whether patterns and timing can be read to guess at more is a question for whoever writes the applications; the protocol neither offers that reading nor prevents it.</p>
+      <p>**The record holds marks down and seals. Nothing else, ever.** A dealing is never written to it. Its terms are not written, nor the outcomes it fixed, nor its oracle, nor its deadlines, nor its fee, nor the evidence, nor the ballots, nor which two keys took part. A ruling against a key lands as one mark down. A ruling for a key leaves it a receipt, signed by a counterparty who is not that key, which the key carries and shows to whom it chooses.</p>
+      <p>Privacy here is a property of the design rather than a promise made about it. A reader sees that a key carries one mark down. He cannot see what it was for or who was on the other side. Whether patterns and timing can be read to guess at more is a question for whoever writes the applications; the protocol neither offers that reading nor prevents it.</p>
     </section>
 
     <section id="s5">
       <h2 class="sec"><span class="num">&sect;5</span> Karma</h2>
-      <p><span class="fnw"><button type="button" class="fnterm" aria-expanded="false">Karma<sup class="fnnum">2</sup></button><span class="fnpop" role="note">The score a key accumulates on the record: the sum of its marks, one written for each dealing it closes, up where the dealing was ruled correct and down where it was not. The word is borrowed from the idea that a person&rsquo;s actions accumulate into what he is.</span></span> is a key&rsquo;s score: the sum of its marks. A dealing ruled correct writes a mark up, one ruled incorrect writes a mark down, and karma is what they add to. Only a recorded mark moves it, and time alone never does.</p>
-      <p>Karma is not fractionable. A mark is a mark, and no counterparty, no sum at stake, and no judgment of what a dealing was worth makes one mark count for more than another. There is no limit in either direction: a key whose downward marks outnumber its upward ones carries a score below zero, and a key that has dealt well for years carries a large one.</p>
-      <p>Karma is minted, never moved. A mark is written to a key; nothing is taken from anyone to write it, and karma is never staked, escrowed, or lent.</p>
-      <p>**A key at zero confers nothing.** It can receive a mark from a counterparty who already carries karma, and it can give none. Two keys at zero dealing only with each other therefore write nothing to either, however often they deal, and a thousand of them write a thousand nothings.<a class="refcite" id="cite1" href="#ref1">[1]</a> A newcomer climbs by dealing with someone who already carries karma.<a class="refcite" id="cite2" href="#ref2">[2]</a></p>
-      <p>A mark is valid on a proof that a counterparty co-signed the dealing: a different key from the one being marked, and one whose karma is not zero. The proof shows those two facts and nothing more. Who the counterparty was, the record never learns.</p>
-      <p>No balance sits anywhere. There is only the record and the rules for reading it, so two readers running the same rules reach the same figure.</p>
+      <p><span class="fnw"><button type="button" class="fnterm" aria-expanded="false">Karma<sup class="fnnum">2</sup></button><span class="fnpop" role="note">A key&rsquo;s score as each reader computes it: one up for each receipt he credits, one down for each mark down. The word is borrowed from the idea that a person&rsquo;s actions accumulate into what he is.</span></span> is a key&rsquo;s score, tied to the key and to no platform, computed by every reader from his own dealings, the receipts shown to him, and the record. Every receipt a reader credits counts one up, every mark down counts one down for every reader, and a key&rsquo;s karma is the sum. Only an event moves it, and time alone never does.</p>
+      <p>Karma is not fractionable. No counterparty, no sum at stake, and no judgment of what a dealing was worth makes one credited receipt or one mark count for more than another. There is no limit in either direction, and a key whose downward marks outnumber the receipts a reader credits carries a score below zero for him.</p>
+      <p>Karma is minted, never transferred: a receipt is signed or a mark is written, nothing moves from one key to another, and karma is never staked, escrowed, or lent.</p>
+      <p>**A reader credits a receipt only if his own dealings reach the key that signed it.** A key his dealings do not reach confers nothing. Two empty keys dealing only with each other therefore earn no credit with any other reader, however often they deal, and a thousand of them earn a thousand nothings.<a class="refcite" id="cite1" href="#ref1">[1]</a> A newcomer gains standing with a reader by dealing with a key the reader&rsquo;s dealings reach.<a class="refcite" id="cite2" href="#ref2">[2]</a> A reader who has dealt with no one credits no receipt, so he reads every key by its marks down alone.</p>
+      <p>A mark is valid on a zero-knowledge proof that a valid counterparty, who is not the marked key, co-signed the dealing. A mark down also proves that the dealing was ruled against that key. The counterparty is never named.</p>
+      <p>No balance sits anywhere. There is only the record, the receipts, each reader&rsquo;s own dealings, and the rules for reading them, so two readers whose dealings differ can reach different figures for the same key.</p>
     </section>
 
     <section id="s6">
       <h2 class="sec"><span class="num">&sect;6</span> Dealings</h2>
       <p>A dealing is any exchange a key puts something behind: a trade, a job, a contract, a document to certify, a course taught. It is the only kind of entry there is, and everything else the protocol does is one.</p>
       <p>Both keys agree everything before it opens: the outcomes it can have, the <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">oracle<sup class="fnnum">3</sup></button><span class="fnpop" role="note">An agreed source that settles a question a system cannot settle for itself, the way an oracle in antiquity was consulted for an answer taken as final. Here: the parties&rsquo; own attestation, or a quorum.</span></span> that will choose between them, and whether a <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">quorum<sup class="fnnum">4</sup></button><span class="fnpop" role="note">Originally the least number of members a body needs present for its decision to count; by extension, the panel itself. Here, the panel of strangers called to rule one case by majority.</span></span> may be called and when. A dealing that carries money is the same object with deposits attached, and money is never required.</p>
-      <p>The rulings are polar, and between two keys there are exactly three: a mark up for both, or up for one and down for the other, either way round. There is no ruling where both fall.</p>
-      <p>A dealing stays open until it closes, by attestation, by timeout, or by a quorum ruling, and its marks are written once, at the close. A deadline that passes with neither attestation nor verdict closes the dealing as correct for both, which is where a dealing that simply went well arrives. Who decides is a separate question from how it ends.</p>
+      <p>The rulings are polar, and between two keys there are exactly three: up for both, or up for one and down for the other, either way round. There is no ruling where both fall.</p>
+      <p>A dealing stays open until it closes, by attestation, by timeout, or by a quorum ruling, and the writing is one touch at close. A deadline that passes with neither attestation nor verdict closes the dealing as up for both, which is where a dealing that simply went well arrives. A timeout therefore leaves each key a receipt. Who decides is a separate question from how it ends.</p>
       <figure class="wpfig">
-        <div class="fig-frame"><svg viewBox="0 0 440 620" role="img" aria-label="A dealing without money. At setup it fixes two outcomes, the oracle, and the quorum's moment. Parties only: both attest and both are correct, or on disagreement a quorum picks one of the two, one correct and one incorrect. A quorum from the start, for a certification: the panel picks one of the two, either affirm with the seal affixed and both correct, or deny with no seal and the issuer marked. If no one answers the call the dealing falls to the timeout outcome the parties fixed at creation." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <div class="fig-frame"><svg viewBox="0 0 440 586" role="img" aria-label="A dealing without money. At setup it fixes two outcomes, the oracle, and the quorum's moment. Up is a receipt the key carries; down is one mark on the record. Parties only: both attest and both are correct, or on disagreement a quorum picks one of the two, one correct and one incorrect. A quorum from the start, for a certification: the panel picks one of the two, either affirm with the seal affixed and both correct, or deny with no seal and the issuer marked down. If no one answers the call, the deadline passes and the dealing closes up for both." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
     .k{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.8 }
     .kl{ font-family:var(--mono,monospace); font-size:17px; fill:var(--ink,#1b1a16); font-weight:600 }
@@ -520,7 +520,8 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
     .dash{ stroke:var(--ink-3,#726c60); stroke-width:2.4 }
   </style>
 
-  <text class="ann" x="220" y="26" text-anchor="middle">every record is permanent</text>
+  <text class="ann" x="220" y="22" text-anchor="middle">up: a receipt the key carries</text>
+  <text class="ann" x="220" y="40" text-anchor="middle">down: one mark on the record</text>
 
   <!-- the dealing -->
   <circle class="k" cx="160" cy="74" r="18"/>
@@ -571,7 +572,7 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
   <path class="up" d="M376,332 L376,318"/><polygon class="b" points="376,309 369,321 383,321"/>
 
   <text class="brz" x="325" y="392" text-anchor="middle">deny: no seal,</text>
-  <text class="brz" x="325" y="414" text-anchor="middle">the issuer marked</text>
+  <text class="brz" x="325" y="414" text-anchor="middle">the issuer marked down</text>
   <circle class="k" cx="293" cy="452" r="14"/>
   <text class="kls" x="293" y="457" text-anchor="middle">A</text>
   <path class="dn" d="M314,444 L314,458"/><polygon class="m" points="314,467 307,455 321,455"/>
@@ -581,10 +582,8 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 
   <!-- lapse, full width -->
   <line class="rule" x1="30" y1="520" x2="410" y2="520"/>
-  <text class="ann" x="220" y="546" text-anchor="middle">no one answers the call: the dealing falls to the</text>
-  <text class="ann" x="220" y="564" text-anchor="middle">timeout outcome the parties fixed at creation</text>
-
-  <text class="ann" x="220" y="600" text-anchor="middle">one mark to each key: up, or down</text>
+  <text class="ann" x="220" y="546" text-anchor="middle">no one answers the call: the deadline passes</text>
+  <text class="ann" x="220" y="564" text-anchor="middle">and the dealing closes up for both</text>
 </svg></div>
         <figcaption>A dealing without money. Fixed at setup: the outcomes, the oracle, and whether a quorum is called at once to ratify or only on a dispute.</figcaption>
       </figure>
@@ -592,21 +591,21 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 
     <section id="s7">
       <h2 class="sec"><span class="num">&sect;7</span> Oracles</h2>
-      <p>The parties name the oracle before they deal, and its answer is the ruling the record carries. The protocol claims nothing beyond it.</p>
-      <p>Two oracles are available. The first is the parties themselves, who both sign that the dealing closed as agreed. The second is a quorum, called when they disagree, or called from the start where the dealing is a certification and ratification is the point.</p>
+      <p>The parties name the oracle before they deal, and its answer is the ruling the dealing closes on. The protocol claims nothing beyond it.</p>
+      <p>Two oracles are available. The first is the parties themselves, who both sign how the dealing closes. The second is a quorum, called when they disagree, or called from the start where the dealing is a certification and ratification is the point.</p>
       <p>The record admits no outside authority as an oracle. A panel asked to attest a fact that fixed nothing to rule on is a witness: it reports what it read, and no ruling turns on it.</p>
     </section>
 
     <section id="s8">
       <h2 class="sec"><span class="num">&sect;8</span> Quorum</h2>
-      <p>A quorum is a panel of strangers of high karma, called at random for one case, each free to answer the call or decline it. A <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">steward<sup class="fnnum">5</sup></button><span class="fnpop" role="note">One who keeps a duty in trust for others and answers for it without owning what he keeps. Here, a member of a quorum, called to rule a single case and paid for ruling it with care.</span></span> is never identifiable: not to the parties, not to the other stewards, not afterward, in any context.</p>
+      <p>A quorum is a panel of strangers of high karma as both parties read it, called at random for one case, each free to answer the call or decline it. A <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">steward<sup class="fnnum">5</sup></button><span class="fnpop" role="note">One who keeps a duty in trust for others and answers for it without owning what he keeps. Here, a member of a quorum, called to rule a single case and paid for ruling it with care.</span></span> is never identifiable: not to the parties, not to the other stewards, not afterward, in any context.</p>
       <p>The quorum is a cooperative. Its stewards together are the oracle, and that one side makes a dealing with each steward separately.</p>
       <blockquote class="epigraph"><p>A quorum dealing takes the whole panel as one side and one steward as the other, and the panel is the oracle. Every steward deals with a part of himself, one share in the total size of the quorum. If he is right, his bond and his bounty are wired to him as the dealing closes. If he is wrong, he forfeits the bond and his seat closes with it.</p></blockquote>
       <p>Signing is seating. A steward signs every outcome his own dealing can have at the moment he accepts, and the stewards sign the oracle side together. The slot stays open only until the quorum is full, and whoever has not signed by then is left out of it. Nothing is signed once the case is decided.</p>
       <p>Each steward receives the evidence as an encrypted package that opens only for a key that was called in the round and signed the quorum dealing. He reads it, privately picks one of the outcomes the parties fixed, writes his choice as a commitment, and opens it after the deadline. A commitment says nothing about the choice inside it, so no count exists to read while the votes are being cast.</p>
       <p>The verdict is the outcome most of the opened choices carry, and it is final. A silent seat is not a choice for anything. The panel is odd, so a majority always exists; where silence leaves an even count, one seat is dropped by the protocol&rsquo;s own randomness, and that steward&rsquo;s bond returns to him.</p>
       <figure class="wpfig">
-        <div class="fig-frame"><svg viewBox="0 0 680 300" role="img" aria-label="A quorum arbitration on the block-time axis with its exits: the dealing opens and may close mutually with no panel; on disagreement the call goes out, and a call no one answers falls to the timeout outcome the parties fixed at creation; a seated panel runs the evidence window to the close block, secret ballots land by the deadline, and settlement follows the majority." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <div class="fig-frame"><svg viewBox="0 0 680 300" role="img" aria-label="A quorum arbitration on the block-time axis with its exits: the dealing opens and may close mutually with no panel; on disagreement the call goes out, and a call no one answers leaves the dealing to its deadline, which closes it up for both; a seated panel runs the evidence window to the close block, secret ballots land by the deadline, and settlement follows the majority." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
     .box{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.2 }
     .exit{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1; stroke-dasharray:3 4 }
@@ -628,7 +627,7 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 
   <rect class="exit" x="240" y="16" width="180" height="48" rx="10"/>
   <text class="xlbl" x="330" y="36" text-anchor="middle">call unanswered:</text>
-  <text class="xlbl" x="330" y="54" text-anchor="middle">the timeout outcome</text>
+  <text class="xlbl" x="330" y="54" text-anchor="middle">closes up for both</text>
   <path class="drop" d="M282,96 L282,66"/><polygon class="arr" points="282,64 276,74 288,74"/>
 
   <!-- six stages -->
@@ -677,11 +676,11 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 </svg></div>
         <figcaption>A quorum arbitration, opening to settlement, counted in blocks.</figcaption>
       </figure>
-      <p>A steward who matches the verdict takes his bond back, a bounty out of the fee, and a share of the bonds forfeited by the seats that missed. One who misses it, or stays silent, forfeits his bond to the seats that matched. That is what pays a steward: the men who read the case are paid by the fee and by the men who did not.</p>
+      <p>A steward who matches the verdict takes his bond back, a bounty out of the fee, and a share of the bonds forfeited by the seats that missed. One who misses it, or stays silent, forfeits his bond to the seats that matched. That is what pays a steward: the men who read the case are paid by the fee and by the men who did not. A seat settles in money alone and yields no receipt, and nothing about a seat is ever written to the steward&rsquo;s key.</p>
       <p>Both the verdict and the number of seats that matched are public once the choices open, so every path a seat can take is known before any of them is taken. A steward signs one paying path per possible count of matching seats when he accepts, and the case selects the one that count names. Nobody signs anything afterward: a steward who missed releases nothing, and one who matched waits on no one.</p>
       <p>The bond and the bounty are an escrow on a settlement rail, stewards on one side and the oracle aggregate on the other. Neither the protocol nor the quorum holds the money.</p>
       <figure class="wpfig">
-        <div class="fig-frame"><svg viewBox="0 0 680 420" role="img" aria-label="Five stewards called at random from the keys eligible to sit each take a seat under bond and vote in secret. The majority is the verdict and it is final. The two forfeited bonds of the seats that missed go to the three stewards who matched, and the fee posted at the creation of the dealing pays each of them a bounty on top of his returned bond." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <div class="fig-frame"><svg viewBox="0 0 680 420" role="img" aria-label="Five stewards called at random from the keys eligible to sit, keys of high karma as both parties read it, other than the parties themselves, each take a seat under bond and vote in secret. The majority is the verdict and it is final. The two forfeited bonds of the seats that missed go to the three stewards who matched, and the fee posted at the creation of the dealing pays each of them a bounty on top of his returned bond." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
     .pool{ fill:var(--ink-3,#726c60) }
     .seat{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:1.8 }
@@ -706,8 +705,9 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
     <circle cx="40" cy="136" r="4"/><circle cx="68" cy="132" r="4"/><circle cx="92" cy="142" r="4"/>
   </g>
   <text class="lbl" x="86" y="170" text-anchor="middle">eligible keys</text>
-  <text class="ann" x="86" y="192" text-anchor="middle">keys above the bar,</text>
-  <text class="ann" x="86" y="210" text-anchor="middle">less the parties</text>
+  <text class="ann" x="86" y="192" text-anchor="middle">high karma as both</text>
+  <text class="ann" x="86" y="210" text-anchor="middle">parties read it,</text>
+  <text class="ann" x="86" y="228" text-anchor="middle">less the parties</text>
 
   <!-- the call -->
   <text class="ann" x="146" y="98" text-anchor="middle">called at random,</text>
@@ -795,9 +795,9 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 </svg></div>
         <figcaption>Stewards vote in secret under bond. Most of the opened choices carry the verdict. Each steward then closes his own dealing with the panel: the seats that matched take their bonds, the bounty, and the bonds the seats that missed forfeited.</figcaption>
       </figure>
-      <p>Where a dealing carries money, the reference construction is a two-of-two escrow<a class="refcite" id="cite3" href="#ref3">[3]</a> between the two traders that commits, at funding, to every way it can end. The verdict reaches the parties, and signing the ruled path is the last act of the dealing. The marks land on the verdict rather than on the money, so a party who stalls has already taken his, and the escrow&rsquo;s timeout path keeps the funds from hanging on his silence. Nown owns no escrow: the protocol supplies the verdict, and any escrow service may implement Nown as its resolver.</p>
+      <p>Where a dealing carries money, the reference construction is a two-of-two escrow<a class="refcite" id="cite3" href="#ref3">[3]</a> between the two traders that commits, at funding, to every way it can end. The verdict reaches the parties, and signing the ruled path is the last act of the dealing. A mark down lands on the verdict, so a loser who stalls on the money has already taken his, and the escrow&rsquo;s timeout path keeps the funds from hanging on his silence. Nown owns no escrow: the protocol supplies the verdict, and any escrow service may implement Nown as its resolver.</p>
       <figure class="wpfig">
-        <div class="fig-frame"><svg viewBox="0 0 420 640" role="img" aria-label="A dealing that carries money: both keys fund a two-of-two escrow with every outcome fixed at funding, attestation or a quorum rules, and one of three outcomes follows: both correct with deposits returned or settled by the timeout, or one key correct and the other incorrect with deposits moved along the ruled path or settled by the timeout. One mark up on the key ruled correct, one mark down on the other." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <div class="fig-frame"><svg viewBox="0 0 420 640" role="img" aria-label="A dealing that carries money: both keys fund a two-of-two escrow with every outcome fixed at funding, attestation or a quorum rules, and one of three outcomes follows: both correct with deposits returned or settled by the timeout, or one key correct and the other incorrect with deposits moved along the ruled path or settled by the timeout. A key ruled correct takes a receipt it carries; a key ruled incorrect takes one mark down on the record." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
     .k{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.8 }
     .kl{ font-family:var(--mono,monospace); font-size:17px; fill:var(--ink,#1b1a16); font-weight:600 }
@@ -814,7 +814,8 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
     .m{ fill:var(--ink-3,#726c60) }
   </style>
 
-  <text class="ann" x="210" y="28" text-anchor="middle">every record is permanent</text>
+  <text class="ann" x="210" y="24" text-anchor="middle">up: a receipt the key carries</text>
+  <text class="ann" x="210" y="42" text-anchor="middle">down: one mark on the record</text>
 
   <!-- funding -->
   <circle class="k" cx="80" cy="86" r="20"/>
@@ -905,9 +906,9 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 
     <section id="s9">
       <h2 class="sec"><span class="num">&sect;9</span> Seals</h2>
-      <p>A seal is a short free-text field carried on a key: a credential, a membership, a certification, an authorship, a season ticket, the ownership of a firm. A key&rsquo;s marks are what it did. Its seals are what others have certified about it.</p>
+      <p>A seal is a short free-text field carried on a key: a credential, a membership, a certification, an authorship, a season ticket, the ownership of a firm. A key&rsquo;s receipts and marks down are what it did. Its seals are what others have certified about it.</p>
       <p>A seal is a dealing, so both keys agree every consequence before it opens, and a seal lands only with its subject&rsquo;s countersignature. Where no single signer can carry the fact alone, a quorum ratifies it.</p>
-      <p>A seal mints karma from nothing. It writes marks the way any dealing does, and it moves nothing from one key to another. Nothing caps how many a key may issue or hold, and nothing needs to: a school that certifies thousands is read through the graduates it certified, and a seal from a key with no karma carries what that key carries.</p>
+      <p>A seal mints karma from nothing, and it moves nothing from one key to another. Its karma reaches a reader as the receipt its dealing leaves, signed by the issuer, so he credits it only if his own dealings reach the issuer. Nothing caps how many a key may issue or hold, and nothing needs to: a school that certifies thousands is read through the graduates it certified.</p>
       <figure class="wpfig">
         <div class="fig-frame"><svg viewBox="0 0 680 356" role="img" aria-label="Two paths to a seal: a key issues one as a dealing it answers for, or a quorum ratifies one by majority, and both write the same signed entry naming type, subject, term and issuer to the record." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
@@ -1011,12 +1012,12 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
     <section id="s10">
       <h2 class="sec"><span class="num">&sect;10</span> Block time</h2>
       <p>Karma is measured against <span class="fnw"><button type="button" class="fnterm" aria-expanded="false">block time.<sup class="fnnum">6</sup></button><span class="fnpop" role="note">Block time is a decentralized measure of time defined by globally verified proof of work rather than any clock, government, or trusted authority.</span></span> The clock the protocol requires has two properties: every reader reads it the same way, and no participant can stop it, hurry it, or wind it back.</p>
-      <p>Every key&rsquo;s first appearance is stamped to a block, and every deadline in the protocol is counted in blocks. Finer time is presentation: a client may show a human date beside a block height, and nothing in the protocol reads it.</p>
+      <p>Every entry on the record is stamped to a block, and every deadline in the protocol is counted in blocks. Finer time is presentation: a client may show a human date beside a block height, and nothing in the protocol reads it.</p>
     </section>
 
     <section id="s11">
       <h2 class="sec"><span class="num">&sect;11</span> Randomness</h2>
-      <p>The protocol needs randomness no participant can predict or steer: to call a panel, and to drop a seat where an even count leaves no majority. It takes that randomness from its own activity, so the entropy the network produces by dealing is the entropy it draws on.</p>
+      <p>The protocol needs randomness no participant can predict or steer: to call a panel, and to drop a seat where an even count leaves no majority. It derives that randomness from the action of the protocol, so the entropy the network&rsquo;s own activity produces is the entropy it draws on.</p>
       <p>A clock and a source of randomness are different things and the protocol keeps them apart. Block time says when. This says which.</p>
       <p>Both are borrowed at the start and native later. A network with little activity carries little entropy, so Nown begins on an established outside source and moves to its own once its activity carries enough to make forgery impractical.</p>
     </section>
@@ -1029,10 +1030,10 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 
     <section id="s13">
       <h2 class="sec"><span class="num">&sect;13</span> The application layer</h2>
-      <p>Everything a person touches is an application. The record holds marks and seals; every reading of them, and every service built on them, sits above it.</p>
-      <p>The call is the first of those services. A dealing that reaches its dispute condition needs eligible keys to hear of it, and the protocol cannot reach a key without an address, which is the one thing a steward may never publish. So the protocol fixes who may answer, each key tests that for itself in private, and the client carries the invitation. A reference client does this and everything else the protocol allows: it holds keys, opens and closes dealings, attests, disputes, sits as a steward, and issues seals.</p>
-      <p>Every conforming application computes the same karma from the same record. What an application decides is what to show: which marks it reads, what bar it sets, how it ranks what it finds. One weighs recent dealing, another long histories, a third only the marks that bear on a trade.</p>
-      <p><span class="fnw"><button type="button" class="fnterm" aria-expanded="false">Karma DOT<sup class="fnnum">7</sup></button><span class="fnpop" role="note">Delta over time. A key&rsquo;s karma divided by the time it has been alive, plus a small settling constant, giving the density of dealing it has sustained rather than the total it has amassed. An application-layer metric, computed from the record like any other reading.</span></span> is one such metric: for a key of karma k and age a blocks, DOT is k over (a + c), where c is a settling constant the reader chooses. Dividing by age reads tempo rather than total, so an idle key thins as its divisor grows.</p>
+      <p>Everything a person touches is an application. The record holds marks down and seals, and keys carry their receipts; every reading of them, and every service built on them, sits above the protocol.</p>
+      <p>The call is the first of those services. A dealing that reaches its dispute condition needs eligible keys to hear of it, and the protocol cannot reach a key without an address, which is the one thing a steward may never publish. So the protocol fixes who may answer, and the client carries the invitation. A reference client does this and everything else the protocol allows: it holds keys and their receipts, opens and closes dealings, attests, disputes, sits as a steward, and issues seals.</p>
+      <p>Every conforming application computes the same karma for the same reader from the same record and receipts. What an application decides is what to show, what to filter, what bar to set, and what to compute on top. One weighs recent dealing, another long histories, a third a key&rsquo;s marks down alone.</p>
+      <p><span class="fnw"><button type="button" class="fnterm" aria-expanded="false">Karma DOT<sup class="fnnum">7</sup></button><span class="fnpop" role="note">Delta over time. A key&rsquo;s karma divided by the time it has been alive, plus a small settling constant, giving the density of dealing it has sustained rather than the total it has amassed. An application-layer metric, computed by the reader like any other reading.</span></span> is one such metric: for a key of karma k and age a blocks, DOT is k over (a + c), where c is a settling constant the reader chooses. Dividing by age reads tempo rather than total, so an idle key thins as its divisor grows.</p>
       <figure class="wpfig">
         <div class="fig-frame"><svg viewBox="0 0 680 320" role="img" aria-label="Karma DOT as the slope of the line from the origin to a key's score today. A key's karma is a step that rises on successes and falls on a failure, reaching its score today. Karma DOT is that score divided by the blocks the key has been alive, which is the slope of the straight line from the first block to now. Idle blocks extend the span without raising the score, so the line flattens and the density falls." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
@@ -1088,9 +1089,9 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 </svg></div>
         <figcaption>Karma DOT, an application-layer metric: a key&rsquo;s score today over the blocks it has been alive, with a settling constant added to the divisor.</figcaption>
       </figure>
-      <p>An application may also read the record as a gate. A context sets a bar of karma, and any key whose record clears it is read in: a role filled, access granted, a match made. A gate reads and acts, and it resolves the moment it reads.</p>
+      <p>An application may also read karma as a gate. A context sets a bar of karma, and any key whose karma clears it for the reader is read in: a role filled, access granted, a match made. A gate reads and acts, and it resolves the moment it reads.</p>
       <figure class="wpfig">
-        <div class="fig-frame"><svg viewBox="0 0 680 360" role="img" aria-label="The same fifteen keys plotted by Karma DOT against karma, cut two different ways by two applications that read one public record." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <div class="fig-frame"><svg viewBox="0 0 680 360" role="img" aria-label="The same fifteen keys plotted by Karma DOT against karma as one reader computes it, cut two different ways by two applications. For that reader both compute the same karma from the same record and receipts; only the criteria differ." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
     .ax{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.4 }
     .crit{ fill:none; stroke:var(--bronze,#9c7635); stroke-width:2.2 }
@@ -1109,9 +1110,9 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
   <!-- the region the hiring app reads in -->
   <path class="zone" d="M175,30 C205,105 265,150 500,162 L500,30 Z"/>
 
-  <!-- the two figures any application reads off the record -->
+  <!-- the two figures any application computes for its reader -->
   <path class="ax" d="M110,30 L110,214 L505,214"/>
-  <text class="axl" x="94" y="122" text-anchor="middle" transform="rotate(-90 94 122)">karma (score on the record)</text>
+  <text class="axl" x="94" y="122" text-anchor="middle" transform="rotate(-90 94 122)">karma (for one reader)</text>
   <text class="axl" x="307" y="236" text-anchor="middle">Karma DOT (score divided by the key's lifetime)</text>
 
   <!-- the same fifteen keys, plotted once -->
@@ -1144,19 +1145,19 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
   <text class="lbl" x="540" y="133">a lender</text>
   <text class="lbl" x="540" y="167">a hiring app</text>
 
-  <!-- one record underneath both readings -->
+  <!-- the record and one reader's receipts underneath both readings -->
   <path class="flow" d="M250,284 L250,258"/><polygon class="arr" points="250,250 245,260 255,260"/>
   <path class="flow" d="M360,284 L360,258"/><polygon class="arr" points="360,250 355,260 365,260"/>
   <rect class="rec" x="110" y="284" width="395" height="38" rx="6"/>
-  <text class="lbl" x="307" y="308" text-anchor="middle">one public record</text>
-  <text class="note" x="307" y="344" text-anchor="middle">both compute the same karma from it; only the criteria differ</text>
+  <text class="lbl" x="307" y="308" text-anchor="middle" font-size="16">the record and the receipts shown to one reader</text>
+  <text class="note" x="307" y="344" text-anchor="middle">for that reader both compute the same karma; only the criteria differ</text>
 </svg></div>
-        <figcaption>Two applications cut the same keys by different criteria. The record beneath them, and the karma, are one.</figcaption>
+        <figcaption>Two applications cut the same keys by different criteria. For one reader, both compute the same karma from the same record and receipts.</figcaption>
       </figure>
     </section>
 
     <section id="closing" class="closing">
-      <p>One construction carries the protocol. Two keys fix the outcomes and the oracle, the oracle rules, and the record keeps one mark for each of them. A quorum seat is that construction with a bond attached, a seal is it applied to a claim, and karma is what a key&rsquo;s marks add to.</p>
+      <p>One construction carries the protocol. Two keys fix the outcomes and the oracle, the oracle rules, and each key takes a receipt or a mark down. A quorum seat is that construction with a bond attached, settled in money alone. A seal is the same construction applied to a claim, and karma is the sum each reader makes of the receipts he credits and the marks down.</p>
       <p class="exit-links"><a href="nown-article.html">Read the collaborative research paper.</a> · <a href="https://github.com/nownto/nown" target="_blank" rel="noopener noreferrer">Contribute on GitHub.</a></p>
     </section>
 
@@ -1165,12 +1166,12 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
         <summary>Notes <span class="cnt">7</span></summary>
         <ol class="enlist">
           <li id="en1">Pretty good trust, by descent from pretty good privacy: usable, decentralized, computed by each reader, sufficient for people to act on, and never perfect.</li>
-          <li id="en2">The score a key accumulates on the record: the sum of its marks, one written for each dealing it closes, up where the dealing was ruled correct and down where it was not. The word is borrowed from the idea that a person&rsquo;s actions accumulate into what he is.</li>
+          <li id="en2">A key&rsquo;s score as each reader computes it: one up for each receipt he credits, one down for each mark down. The word is borrowed from the idea that a person&rsquo;s actions accumulate into what he is.</li>
           <li id="en3">An agreed source that settles a question a system cannot settle for itself, the way an oracle in antiquity was consulted for an answer taken as final. Here: the parties&rsquo; own attestation, or a quorum.</li>
           <li id="en4">Originally the least number of members a body needs present for its decision to count; by extension, the panel itself. Here, the panel of strangers called to rule one case by majority.</li>
           <li id="en5">One who keeps a duty in trust for others and answers for it without owning what he keeps. Here, a member of a quorum, called to rule a single case and paid for ruling it with care.</li>
           <li id="en6">Block time is a decentralized measure of time defined by globally verified proof of work rather than any clock, government, or trusted authority.</li>
-          <li id="en7">Delta over time. A key&rsquo;s karma divided by the time it has been alive, plus a small settling constant, giving the density of dealing it has sustained rather than the total it has amassed. An application-layer metric, computed from the record like any other reading.</li>
+          <li id="en7">Delta over time. A key&rsquo;s karma divided by the time it has been alive, plus a small settling constant, giving the density of dealing it has sustained rather than the total it has amassed. An application-layer metric, computed by the reader like any other reading.</li>
         </ol>
       </details>
     </section>

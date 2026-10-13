@@ -2,10 +2,15 @@
 
 How a [[quorum]] is seated. ([[ARCHITECTURE]] §0 and §5; rebuilt 2026-07-30 to the karma-keep model.)
 
-**Eligibility is karma above a bar**, and the bar is a share of the live distribution rather than a fixed
-number, so it moves with the network and nobody sets it. **Every key tests it privately against its own
-record.** No roster is published anywhere, because a published roster is a list of people worth
-approaching.
+**Eligibility is high karma as both parties read it** ([[ARCHITECTURE]] §0; Niko's click 2026-10-13).
+The bar is a share of the live distribution (2026-07-30), so it moves with the network and nobody sets it.
+Karma is computed by every reader from his own dealings, the receipts shown to him, and the record, so
+each party reads that distribution for himself. No roster is published anywhere, because a published
+roster is a list of people worth approaching. Open ([[DECISIONS]] 2026-10-13; [[ARCHITECTURE]] §6.19 and
+§6.20; [[OPEN-PROBLEMS]] "The bar and the answer rate"): how a steward proves both parties' readings
+without being named and without either party at the call; how many keys qualify once reach is fixed; how
+a mark down proves that its panel qualified. *(Until 2026-10-13 every key tested the bar privately against
+its own record.)*
 
 **The two parties are kept out of their own case at the call.** [[the-record]] carries nothing about a
 [[dealing]], so the protocol cannot learn who the parties are. The parties know, their clients issue the
@@ -35,4 +40,4 @@ many strangers read a case and nothing about any of them.
 nothing because he never signed. The panel is odd, and where silence leaves an even count **one seat is
 dropped by the protocol's own [[randomness]]**, with that steward's bond returned.
 
-Related: [[quorum]] · [[case-file]] · [[steward]] · [[voting]] · [[deadline]] · [[randomness]] · [[karma-flow]] · [[GUARDRAILS]] · [[SPEC]] · [[MASTER-DESIGN]]
+Related: [[quorum]] · [[case-file]] · [[steward]] · [[voting]] · [[deadline]] · [[randomness]] · [[receipt]] · [[mark]] · [[karma-flow]] · [[GUARDRAILS]] · [[SPEC]] · [[MASTER-DESIGN]]

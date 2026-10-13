@@ -7,10 +7,24 @@
 > three verdict outcomes (a dealing has exactly two, [[dealing]]), Fig 3 on a steward being "drawn" (the
 > panel is **called**, [[sortition]]), and Fig 4 on the sealed tally (ballots are committed then revealed,
 > [[quorum]]). The live figure set is generated from `figures/manifest.json`.
+>
+> *(Superseded 2026-10-13: no band sizes anything (2026-07-29); a dealing has exactly three polar rulings,
+> up for both or up for one and down for the other ([[ARCHITECTURE]] §0); and there is no manifest. Each
+> live figure is declared once by a `FIGURE <id> :: <caption>` marker in the prose, with `figures/<id>.svg`
+> for the page and `figures/<id>.tikz` for the print. The live set below is current; the table after it
+> is history.)*
+
+**The live set** is declared by the `FIGURE` markers in [[WHITEPAPER]], in print order:
+`karma-flow-plain` · `quorum-flow` · `quorum-draw` · `karma-flow-money` · `quorum-scaling` · `seals` ·
+`karma-dot` · `one-record`. Their captions live in those markers alone.
+
+The [[ARTICLE]] uses the same figures apart from `quorum-flow`, and adds `quorum-call`.
+
+---
 
 Six figures for the compressed (bitcoin-length) whitepaper, in the bitcoin whitepaper's visual language: boxes and arrows, three inks only (primary #1b1a16, muted #726c60, bronze accent #825f27 used once per figure), mono labels, austere. Rebuilt 2026-07-18 to a strict **legibility spec** after Niko's complaint that figures were messy and text too small to read in print: body text >= 13px, annotations >= 12px, generous spacing, <= ~9 labels each.
 
-**Single source:** `figures/manifest.json` lists `{id, number, anchor, caption}`. Each figure ships as BOTH `figures/<id>.svg` (→ HTML via [[inject-figures]]) and `figures/<id>.tikz` (→ PDF, native TikZ at legible size, colors ink/muted/bronze defined in nown.latex). `inject-figures.py` places both at the same verbatim anchor sentence, so paper and figures never drift.
+**Single source:** `figures/manifest.json` lists `{id, number, anchor, caption}`. Each figure ships as BOTH `figures/<id>.svg` (→ HTML via `inject-figures.py`) and `figures/<id>.tikz` (→ PDF, native TikZ at legible size, colors ink/muted/bronze defined in nown.latex). `inject-figures.py` places both at the same verbatim anchor sentence, so paper and figures never drift.
 
 | # | id | §  | shows |
 |---|---|----|-------|
@@ -25,4 +39,4 @@ Verified: all 6 XML-valid, no sub-12px SVG text, register-clean; TikZ compiles; 
 
 The long-form companion article gets the full figure set plus interactive simulations.
 
-Links: [[MASTER-DESIGN]] · [[karma-flow]] · [[SPEC]] · [[karma]] · [[sealed-tally]] · [[exposure-cap]] · [[inject-figures]]
+Links: [[MASTER-DESIGN]] · [[WHITEPAPER]] · [[ARTICLE]] · [[karma-flow]] · [[SPEC]] · [[karma]] · [[sealed-tally]] · [[exposure-cap]] · `inject-figures.py`

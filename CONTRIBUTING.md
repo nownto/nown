@@ -1,10 +1,11 @@
 # Contributing to Nown
 
-Nown is a peer-to-peer protocol for portable trust between strangers. A person acts under a key, and
-every dealing that key closes writes one mark to a public, permanent record. Read the
-[whitepaper](WHITEPAPER.md) before contributing; it is short, and it is the design. The
-[collaborative research paper](ARTICLE.md) carries the reasoning, and
-[OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) carries what is genuinely unsolved. If you want work, start there.
+Nown is a peer-to-peer protocol for portable trust between strangers. A person acts under a key. A
+ruling against that key lands as one mark down on a public, permanent record. A ruling for it leaves it
+a receipt, signed by a counterparty who is not that key, which the key carries and shows to whom it
+chooses. Read the [whitepaper](WHITEPAPER.md) before contributing; it is short, and it is the design.
+The [collaborative research paper](ARTICLE.md) carries the reasoning, and
+[OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) carries what is unsolved. If you want work, start there.
 
 The project is maintained anonymously and stays that way. You are welcome under a pseudonym.
 
@@ -25,8 +26,8 @@ Every PR is triaged against a fixed rubric, and a human approves every merge:
 - **Voice** — documents stay in a plain, neutral register; no marketing, no hype.
 - **Security and privacy** — nothing that adds tracking, external calls, or a deanonymizing asset.
 
-One rule catches most of what gets declined: **the record holds karma marks and seals, and nothing
-else.** Before proposing a rule, check whether the protocol can see the thing the rule depends on.
+One rule catches most of what gets declined: **the record holds marks down and seals. Nothing else,
+ever.** Before proposing a rule, check whether the protocol can see the thing the rule depends on.
 
 ## Who merges
 

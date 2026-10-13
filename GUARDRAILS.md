@@ -95,42 +95,52 @@ expert. Hard rules, non-negotiable:
 is drift. When unsure whether a mechanism belongs, it does not; ask.
 
 - **Keys, not identity**: a person acts under a keypair. The public half is the visible account others
-  know it by and the anchor of its record, not a name and not proof of identity (a name may be appended,
-  never by default). The private half proves control. A key is **property** (hold, sell). Unlimited keys
-  per person, each its own profile; selective disclosure by signing with the private key. Nown wants
-  trust, not identity: usually we do not care who a stranger is, only whether he will deliver.
-- **Karma is the SCORE** a key carries on the record (corrected 2026-07-26; the older "karma = density over
-  time" bullet was superseded when karma and Karma DOT were split apart on 2026-07-22). Time alone never
-  moves it. **Karma DOT** is an application-layer metric, the score divided by the key's age plus a small
-  settling constant, and it is the density. Measured against **block time**, never wall-clock time. Nothing
-  is staked. **A mark is a mark** (Niko, 2026-07-29): a dealing ruled correct writes ONE MARK UP, one ruled
-  incorrect writes ONE MARK DOWN, karma is the sum, it is **not fractionable**, and there is **no limit in
-  either direction**. *Rate*, *band*, *percentage*, *ladder*, *proportional deduction* and *a share of its
-  own karma* are dead words on every surface.
+  know it by and the anchor of everything the key carries, not a name and not proof of identity (a name
+  may be appended, never by default). The private half proves control. A key is **property** (hold,
+  sell). Unlimited keys per person, each its own profile; selective disclosure by signing with the private
+  key. Nown wants trust, not identity: usually we do not care who a stranger is, only whether he will
+  deliver.
+- **Karma is the SCORE** of a key, computed by every reader from his own dealings, the receipts shown to
+  him, and the record, so it differs by reader (corrected 2026-07-26; amended 2026-10-13, §0; the older
+  "karma = density over time" bullet was superseded when karma and Karma DOT were split apart on
+  2026-07-22). Time alone never moves it. **Karma DOT** is an application-layer metric, the score divided
+  by the key's age plus a small settling constant, and it is the density; how a reader dates a key that
+  has no entry on the record is open (2026-10-13). Measured against **block time**, never wall-clock time.
+  Nothing is staked. **A mark is a mark** (Niko, 2026-07-29; amended 2026-10-13, §0): every receipt a
+  reader credits counts one up, every mark down counts one down for every reader, and a key's karma is the
+  sum. Nothing sizes a receipt or a mark. Karma is **not fractionable**, and there is **no limit in either
+  direction**. *Rate*, *band*, *percentage*, *ladder*, *proportional deduction* and *a share of its own
+  karma* are dead words on every surface.
 
-- **THE RECORD HOLDS KARMA MARKS AND SEALS, AND NOTHING ELSE** (Niko, 2026-07-28). A dealing is **never**
-  written to it: not its terms, its outcomes, its oracle, its deadlines, its fee, its evidence, its
-  ballots, or which two keys took part. Before writing any sentence that puts something "on the record",
-  check it against this. Before proposing any rule, check whether the protocol can **see** the thing the
-  rule depends on.
+- **THE RECORD HOLDS MARKS DOWN AND SEALS. NOTHING ELSE, EVER.** (Niko, 2026-07-28; amended 2026-10-13, §0).
+  A dealing is **never** written to it: not its terms, its outcomes, its oracle, its deadlines, its fee,
+  its evidence, its ballots, or which two keys took part. A ruling against a key lands as one mark down. A
+  ruling for a key leaves it a receipt, signed by a counterparty who is not that key, which the key
+  carries and shows to whom it chooses. A receipt stays off the record. Before writing any sentence that
+  puts something "on the record", check it against this. Before proposing any rule, check whether the
+  protocol can **see** the thing the rule depends on.
 
 - **Karma comes from a dealing**, ruled by an **oracle**; a bare assertion moves nothing. **The sybil
-  bound is the zero rule** (Niko, 2026-07-29): **a key at zero confers nothing**, so it can receive a mark
-  from a counterparty who already carries karma and can give none, and two empty keys write nothing to
-  each other however often they deal. A **seal mints** karma from nothing, and nothing bounds its
-  issuance. **Vouching is not a thing**
-  (Niko, 2026-07-28): there is no voucher, no third key in a ruling, and no endorsement layer. Karma moves
-  on a ruling between the two keys of a dealing, and nothing else moves it. A tutor who wants to answer
-  for a student issues him a **seal**, which is a dealing with its own outcomes.
+  bound** (Niko, 2026-07-29; amended 2026-10-13, §0, carrying his 2026-10-06 ruling: reach replaces the
+  zero test): a reader credits a receipt only if his own dealings reach the key that signed it. A key
+  his dealings do not reach **confers nothing**. Two empty keys dealing only with each other therefore
+  earn no credit with any other reader, however often they deal. A **seal mints** karma from nothing, and
+  nothing bounds its issuance; its karma reaches a reader as the receipt its dealing leaves, signed by the
+  issuer. **Vouching is not a thing** (Niko, 2026-07-28): there is no voucher, no third key in a ruling,
+  and no endorsement layer. A mark down or a receipt comes from a ruling between the two keys of a
+  dealing and from nothing else (narrowed 2026-10-13 to what is written, since a reader's own dealings
+  change what he credits). A tutor who wants to answer for a student issues him a **seal**, which is a
+  dealing with its own outcomes.
 - **The oracle** decides success: the parties attest, or a quorum rules, called on dispute or at creation
   to ratify (the moment is a setup term). Those two are the ONLY oracles (Niko, 2026-07-24). Reading karma
   or any record metric is an application-layer GATE, an oracle only figuratively; never put a gate in the
   oracle category. An outside oracle lives only in a fork.
 - **The seat pays money, never karma** (2026-07-26): a karma event crediting a steward would name a panel
-  member, and anonymity is the hard rule. The fee is posted at creation, the bounty is a fixed amount, and
+  member, and anonymity is the hard rule. A seat settles in money alone and yields no receipt (Niko,
+  2026-10-12; §0 since 2026-10-13). The fee is posted at creation, the bounty is a fixed amount, and
   forfeited bonds go to the SEATS THAT MATCHED (Niko, 2026-07-30, restoring his original design; the
-  2026-07-26 "forfeits to the parties" is dead). **"Unresolved" is banished**: a dealing resolves to its timeout
-  outcome.
+  2026-07-26 "forfeits to the parties" is dead). **"Unresolved" is banished**: a deadline that passes with
+  neither attestation nor verdict closes the dealing as up for both.
 - **The quorum is a majority-vote guessing game. Nothing more.** Each steward privately answers "what do I
   think most others, reading the same evidence, will call the honest answer." The protocol takes the
   answers and the correct answer is the **majority**. That is all. BANNED here: sealed/homomorphic
@@ -159,18 +169,21 @@ is drift. When unsure whether a mechanism belongs, it does not; ask.
 - **The timechain tether (explore, may be the answer).** Bitcoin's timechain is the only decentralized
   timekeeping oracle. Coarse but permanent. Pin a key's genesis to a block and read the latest block; the
   span is the denominator for Karma DOT. Granular per-second timestamps are a **client-side UX** concern
-  (timechain browsers already localize time from a third-party oracle), not a protocol concern.
+  (timechain browsers already localize time from a third-party oracle), not a protocol concern. (Note
+  2026-10-13: a key that carries only receipts has no entry on the record to pin, so how a reader dates
+  it is open.)
 - **What is "a dealing," and how is a bogus dealing caught?** If an app with Nown lets me fabricate
   dealings, the system must know a dealing is real. **This is another oracle problem.** Write it into the
   unanswered questions. Only propose a solution if it is real, not to fill a deliverable.
-- **Reader-side graph reading** (telling an honest tight community from a farming ring) and **the flow
-  constants** remain open (parameter defaults live in the article as v1 proposals).
+- **How far reach travels** (a reader credits a receipt only if his own dealings reach the key that
+  signed it) and **the parameter defaults** remain open; the defaults live in the article as v1 proposals.
 
 **Where the open problems live (corrected 2026-07-26, second pass).** They live in the article, never in
 the whitepaper, and each card's "Work on this problem" link points to its own section of
-**`OPEN-PROBLEMS.md`** at the repo root, nineteen cards to nineteen sections. It does **not** point at a
-GitHub issue tracker; an issues link would have landed a reader on an empty page on day one. If issues
-are opened later they are cross-linked from OPEN-PROBLEMS.md and the paper does not change again.
+**`OPEN-PROBLEMS.md`** at the repo root, seventeen cards to seventeen sections ("The genesis" and "Two
+keys looping" retired on 2026-10-13, [[DECISIONS]]). It does **not** point at a GitHub issue tracker; an
+issues link would have landed a reader on an empty page on day one. If issues are opened later they are
+cross-linked from OPEN-PROBLEMS.md and the paper does not change again.
 
 **Closed on 2026-07-28, never to be reopened as a candidate: the quorum is a COOPERATIVE.** The oracle is
 all stewards together, and that one side makes a dealing with EACH steward separately, so every steward
@@ -183,16 +196,17 @@ not reach for how another protocol does it. The multisig reading was an inventio
 and it is dead. See [[ARCHITECTURE]] §0 Quorums (9) and (12).
 
 **Vouching is not a thing** (Niko, 2026-07-28): *"we just deduct or add karma."* No vouch object, no
-voucher, no third key in a ruling. A dealing is between its two keys and the ruling moves their karma
-alone. Never reintroduce it, in any surface, under any name.
+voucher, no third key in a ruling. A dealing is between its two keys, and its ruling lands on those two
+keys alone. Never reintroduce it, in any surface, under any name.
 
 **The count and the tie:** the verdict is the majority of the BALLOTS OPENED, never of the seats, because
 empty seats are not votes. The panel is ODD, and an even count sets ONE BALLOT ASIDE AT RANDOM, drawn by
 the same function that chose the panel. Every named-position rule (first registered, highest tag) is dead:
 a named position is something a steward can aim at or avoid.
 
-**The timeout is not an outcome of its own:** a deadline that passes with no attestation and no verdict
-closes the dealing as BOTH CORRECT. Who decides, attestation or quorum, is a separate question.
+**The timeout is not an outcome of its own:** a deadline that passes with neither attestation nor
+verdict closes the dealing as UP FOR BOTH, which leaves each key a receipt. Who decides, attestation or
+quorum, is a separate question.
 
 **Panel size is PUBLIC, deliberately, for now** (Niko, same pass): *"for now we keep quorum size visible
 public information and later consider if it is a problem to be solved."* Who holds the seats is what stays

@@ -1,6 +1,6 @@
 # Name Decision — Universal Arbitration Protocol
 
-> **SUPERSEDED 2026-07-16: the project is named Nown, live at https://nown.to, repo github.com/nownto/nown (see CHANGELOG [2026-07-16.a]).** Final name **Nown**: a pun on "known", you are nown by your record, not your name. Wordmark NOWN (JetBrains Mono ExtraBold), prose Nown. Chosen by Niko 2026-07-15 after rejecting the Greek shortlist and Resolv. Everything below is historical record; do NOT register openresolv.com.
+> **SUPERSEDED 2026-07-16: the project is named Nown, live at https://nown.to, repo github.com/nownto/nown (see CHANGELOG [2026-07-16.a]).** Final name **Nown**: a pun on "known", you are nown by your record, not your name. (The tagline reads "known by your dealings, not your name" since 2026-10-13, on Niko's click: the record now holds only marks down and seals.) Wordmark NOWN (JetBrains Mono ExtraBold), prose Nown. Chosen by Niko 2026-07-15 after rejecting the Greek shortlist and Resolv. Everything below is historical record; do NOT register openresolv.com.
 
 **Working name: `Resolv`.** Home: **`openresolv.com`** (whois-verified free 2026-07-15).
 Decided by Niko 2026-07-15, superseding the 2026-07-14 Greek shortlist below.

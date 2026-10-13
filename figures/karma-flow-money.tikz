@@ -1,7 +1,7 @@
 \begin{tikzpicture}[>=Latex,font=\footnotesize,
   key/.style={draw=ink,text=ink,circle,line width=1pt,minimum size=0.5cm,inner sep=0pt,font=\footnotesize\ttfamily},
   keysm/.style={draw=ink,text=ink,circle,line width=0.9pt,minimum size=0.42cm,inner sep=0pt,font=\scriptsize\ttfamily}]
-  \node[muted,font=\scriptsize\itshape] at (3.1,9.3) {every record is permanent};
+  \node[muted,font=\scriptsize\itshape,align=center] at (3.1,9.42) {up: a receipt the key carries\\ down: one mark on the record};
   % funding
   \node[key] (A) at (1.15,8.55) {A};
   \node[key] (B) at (5.05,8.55) {B};

@@ -2,6 +2,11 @@
 
 Generated 2026-07-20; the single source for the site's FAQ section. Edit here, then render into the site.
 
+> **History (note 2026-10-13).** Written 2026-07-20 for a burn model that [[SPEC]] retired the same day.
+> The site no longer carries an FAQ section, and nothing renders from this file. [[ARCHITECTURE]] §0 is
+> the law: karma is computed by every reader from his own dealings, the receipts shown to him, and the
+> record, so it differs by reader.
+
 ## What is karma, and where does it come from?
 
 Karma is portable reputation: one number that proves your own conduct and nothing else. It is minted only by an irreversible burn tied to a settled dealing, value destroyed beyond recovery and bound to a real transaction you completed. Deposits, fees, stakes merely held at risk, and endorsements mint nothing, because none of them leaves the world and none proves your conduct. It belongs to you, not to a platform, and travels when you leave. No one issues it and no one can revoke it: it is read from a public log, and every client computes the same number.

@@ -8,6 +8,34 @@ ops). They are not copied here. From 2026-10-05 this file is the one log.
 
 ---
 
+- **2026-10-13 · Niko · The tagline reads "known by your dealings, not your name".** It read "known by your record, not
+  your name" since the name was chosen (2026-07-15, NAMING.md). Under §0 as amended the record holds only marks down
+  and seals, so the old line read as "known by your marks down"; "dealings" keeps the nown/known pun. Changed in the
+  hero line, og:title and twitter:title of nown-site.html (and so public/index.html), the MASTER-DESIGN §4 quote, and
+  a dated note in NAMING.md. The OG card image carries no tagline. Source: his answer *"Swap to dealings
+  (Recommended)"*, with the old and new lines shown. Not deployed.
+- **2026-10-13 · assistant (alignment, carrying §0 as amended to every surface; workflow `wf_0d3c9751-668`, 31
+  agents, two skeptics per file group) · Calls made in propagation.** None changes §0.
+  (1) "Mark up" is dead vocabulary on every live surface; "up for both" and "receipt" carry it; dated history keeps it,
+  labelled. (2) ARTICLE reference 15 (Diffie and Hellman, cited only in "Seeing repetition") moves to
+  `legacy/ARTICLE-passages-retired-2026-10-13.md`; references 16 to 27 become 15 to 26 by an asserted script.
+  (3) "The proven side gets nothing" is renamed "What the proven side gets": under reach the proven key gets a receipt,
+  credited by readers whose dealings reach the beginner. (4) "Two marks down from one dealing" is the cross-key case;
+  the surviving nullifier candidate is one per key per dealing. (5) The first receipt-contents candidate (both keys
+  sign the terms, the ruling and the two keys) leaves the live text for legacy, since what a receipt holds is open.
+  (6) A node's "receipts" are renamed "signed acknowledgments" (ARTICLE §12, MEETING-CHRONICLE), so "receipt" means
+  only the law term. (7) The panel bar stays a share of the live distribution (2026-07-30 (3)), read by each party
+  for himself; which share, and how it behaves where a party's reading is thin, are open; the intro page drops the
+  bar's detail. (8) New open items: how a reader dates a key with no entry on the record (ARCHITECTURE §6.21, article
+  Karma DOT); who signs the receipt a seal leaves where a quorum ratified it, and whether a denied seal leaves its
+  subject a receipt (2026-07-26 (8) against §0's polar rulings), both under "Reading the seals"; what moving the
+  record costs an attacker of the native beacon. (9) The article's Randomness line "moving the record means dealing"
+  is cut: a dealing closed up for both writes nothing. (10) ARCHITECTURE §6.17 stops asking what silence should cost
+  when no outcome reaches a majority of seats (the verdict question was withdrawn 2026-10-06; §0 makes a silent seat
+  forfeit). (11) Four article cards now match their OPEN-PROBLEMS sections word for word; "Rings of keys" names the
+  joint proof as its second candidate. (12) The DEPLOY-v0.1 checklist counts seventeen cards and anchors
+  `#reading-the-tally`. Text replaced whole sits in `legacy/` (ARCHITECTURE body, ARTICLE passages, OPEN-PROBLEMS
+  sections, GUARDRAILS and VOICE_NOWN passages, each dated 2026-10-13).
 - **2026-10-13 · Niko · The pair tag retires.** It rode on marks up, which left the record under §0 as amended the
   same day, and a receipt shown to a reader names the key that signed it, so the reader sees repetition himself.
   ARTICLE "Seeing repetition" and the card "Two keys looping" (with its OPEN-PROBLEMS section and ARCHITECTURE §6.14)

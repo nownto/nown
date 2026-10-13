@@ -1,4 +1,4 @@
-<svg viewBox="0 0 680 344" role="img" aria-label="The call, on the block-time axis. At the opening block the keys eligible to sit are those whose karma stands above the bar, and each one tests that privately against its own record. The call is carried by the parties’ clients and names no party. The evidence window runs a fixed span from the call and closes on its own tick. Seats open at a later block no one can predict, marked on the axis by a question mark. Each eligible key runs the case through a verifiable random function and qualifies below the threshold privately, then takes a seat by signing under bond. At the panel minimum the ballot clock starts." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<svg viewBox="0 0 680 344" role="img" aria-label="The call, on the block-time axis. At the opening block the keys eligible to sit are those of high karma as both parties read it, less the parties’ own keys. The call is carried by the parties’ clients and names no party. The evidence window runs a fixed span from the call and closes on its own tick. Seats open at a later block no one can predict, marked on the axis by a question mark. Each eligible key runs the case through a verifiable random function and qualifies below the threshold privately, then takes a seat by signing under bond. At the panel minimum the ballot clock starts." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
     .box{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.2 }
     .exit{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1; stroke-dasharray:3 4 }
@@ -14,13 +14,13 @@
 
   <!-- who may sit, and who carries the call -->
   <rect class="exit" x="60" y="16" width="202" height="52" rx="10"/>
-  <text class="xlbl" x="161" y="38" text-anchor="middle">keys above the bar,</text>
-  <text class="xlbl" x="161" y="56" text-anchor="middle">less the parties</text>
+  <text class="xlbl" x="161" y="38" text-anchor="middle">high karma as both parties</text>
+  <text class="xlbl" x="161" y="56" text-anchor="middle">read it, less the parties</text>
   <path class="drop" d="M161,104 L161,74"/><polygon class="arr" points="161,72 155,82 167,82"/>
 
   <rect class="exit" x="282" y="16" width="262" height="52" rx="10"/>
   <text class="xlbl" x="413" y="38" text-anchor="middle">the call is carried by the clients,</text>
-  <text class="xlbl" x="413" y="56" text-anchor="middle">evidence size, terms, never a party</text>
+  <text class="xlbl" x="413" y="56" text-anchor="middle">and it names no party</text>
   <path class="drop" d="M310,104 L310,74"/><polygon class="arr" points="310,72 304,82 316,82"/>
 
   <!-- five stages -->
@@ -77,5 +77,5 @@
 
   <text class="xlbl" x="340" y="298" text-anchor="middle">seats open at a block no one can predict</text>
   <text class="xlbl" x="340" y="318" text-anchor="middle">each eligible key runs the case through a verifiable random function,</text>
-  <text class="xlbl" x="340" y="336" text-anchor="middle">qualifies below the threshold privately, and takes a seat by posting a bond</text>
+  <text class="xlbl" x="340" y="336" text-anchor="middle">qualifies below the threshold privately, and takes a seat by signing under bond</text>
 </svg>

@@ -2,6 +2,8 @@
 
 > **SUPERSEDED 2026-07-16: the project is named Nown, live at https://nown.to, repo github.com/nownto/nown (see CHANGELOG [2026-07-16.a]).** This is the Resolv v0.2 plan: terminology (jury/juror), stack, and phases superseded by WHITEPAPER.md v0.3 (stewards, quorum, protocol-native randomness). Kept as historical record.
 
+> **Note 2026-10-13:** [[ARCHITECTURE]] section 0 was amended on Niko's four clicks ([[DECISIONS]]). The record holds marks down and seals. Nothing else, ever. A ruling for a key leaves it a receipt, signed by a counterparty who is not that key, which the key carries and shows to whom it chooses. Karma is computed by every reader from his own dealings, the receipts shown to him, and the record, so it differs by reader. A panel is called from strangers of high karma as both parties read it. The deterministic karma indexer, the canonical karma snapshot, the genesis arbiters and the imported starter karma below contradict section 0. The genesis open problem retired the same day.
+
 **Draft v0.2 — 2026-07-14.** Budget and architecture calibrated against RESEARCH.md (§8 crypto, §9 funding) and ATTACKS.md.
 
 ## Principles

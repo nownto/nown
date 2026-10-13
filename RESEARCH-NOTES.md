@@ -7,6 +7,13 @@ something the bible does not yet carry, it is queued for the next law update, da
 Purpose: the papers were being written from a model larger than the protocol. This file holds the
 protocol as it is, so the final pass is written from the thing rather than from my reconstruction of it.
 
+**Note 2026-10-13.** [[ARCHITECTURE]] §0 was amended on Niko's clicks ([[DECISIONS]] 2026-10-13). The
+record holds marks down and seals. Nothing else, ever. A ruling against a key lands as one mark down. A
+ruling for a key leaves it a receipt, signed by a counterparty who is not that key, which the key carries
+and shows to whom it chooses. Karma is computed by every reader from his own dealings, the receipts shown
+to him, and the record. Where a dated note below says the record holds karma, karma movements, or karma
+additions and deductions, or that an empty key cannot confer karma, it is history.
+
 ---
 
 ## 1. What the record holds (Niko, 2026-07-28, verbatim in substance)
@@ -160,7 +167,8 @@ how we can make the base protocol so useful the applications write themselves."*
 
 ## 8. Standing corrections to my own habits
 
-- The record holds karma and seals. Nothing else. Check every "on the record" claim against this.
+- The record holds marks down and seals. Nothing else, ever (§0, amended 2026-10-13). Check every "on the
+  record" claim against this.
 - Do not invent structure. If Niko has not named an object, it does not exist.
 - Report solutions, not problems (his standing rule, 2026-07-28).
 - Positive framing: what the protocol does and what becomes possible, never what it removes.
@@ -187,4 +195,6 @@ low-karma graduates will ruin its reputation. Usefulness is the application laye
 customer needs a card because a shop takes them.
 
 **The genesis beacon already answers the newcomer question** and is already open in ARCHITECTURE 6.1. I
-asked something my own notes had answered; check the notes before asking.
+asked something my own notes had answered; check the notes before asking. (Retired 2026-10-13: Niko's
+2026-10-06 ruling 2, "no genesis beacon", dissolved the genesis open problem, and §6.1 now holds only its
+retirement note. [[DECISIONS]] 2026-10-13.)

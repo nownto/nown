@@ -1,5 +1,12 @@
 # NOWN — confirmed spec (Niko, 2026-07-20)
 
+> **History, kept as confirmed (note 2026-10-13).** Niko's 2026-07-20 round, written before the
+> karma-keep model. [[ARCHITECTURE]] §0 is the law and wins on every conflict, and the whitepaper is
+> written from it. Under §0 as amended on 2026-10-13 the record holds marks down and seals. Nothing else,
+> ever. A ruling for a key leaves it a receipt, signed by a counterparty who is not that key, which the
+> key carries and shows to whom it chooses. Karma is computed by every reader from his own dealings, the
+> receipts shown to him, and the record ([[DECISIONS]] 2026-10-13).
+
 The protocol as Niko confirmed it in the 10-statement round. This is the source of truth for the
 whitepaper rewrite. Supersedes the earlier burn/mint/conservation/tenure model, which was not his.
 Deep theory and mechanism goes to the article; the whitepaper states this spec barebones, in his

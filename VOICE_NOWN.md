@@ -109,10 +109,15 @@ pronoun tracks its real antecedent, and no agent changes pronoun mid-passage.
 dealing, oracle, quorum, steward, seal, block time, the application layer. No elegant variation: karma is
 karma on every page.
 
-- **karma** is a key's score on the record. **Karma DOT** is that score divided by the time the key has
-  been alive. Never call karma itself a density.
-- The public key is **the account others know and the anchor for its record**. It is never "your name,"
-  never proof of identity. Nown wants trust, not identity.
+- **karma** is a key's score, computed by every reader from his own dealings, the receipts shown to him,
+  and the record, so it differs by reader. **Karma DOT** is a key's score over its age plus a settling
+  constant; how a reader dates a key that has no entry on the record is open. Never call karma itself a
+  density.
+- The public key is **the account others know and the anchor of everything the key carries**. It is
+  never "your name," never proof of identity. Nown wants trust, not identity.
+- **receipt** is a law term (§0, 2026-10-13): a ruling for a key leaves it a receipt, signed by a
+  counterparty who is not that key, which the key carries and shows to whom it chooses. A receipt stays
+  off the record. The word names that object alone; any other acknowledgment takes another word.
 - **stewards**, never jurors. The quorum **decides and never holds**.
 - **block time** is the clock. Nown is never described as *anchored* to any network, and no single network
   is named as the source of its time. *timechain*, never *blockchain*, wherever the word is used at all.
@@ -127,18 +132,25 @@ karma on every page.
   (Niko, 2026-07-26). The phrases *staked standing*, *standing at risk* and *stake* are dead in karma
   prose. Money (deposits, bonds, the fee) is the only thing that gets escrowed. Never mix the two
   vocabularies.
-- **A mark is a mark** (Niko, 2026-07-29). A dealing ruled correct writes a MARK UP, one ruled incorrect
-  writes a MARK DOWN, and karma is the sum of a key's marks. Karma is **not fractionable** and has **no
-  limit in either direction**, so a key with more marks down than up carries a score below zero. Nothing
-  sizes a mark: not the counterparty's karma, not the sum at stake, not a rate or a percentage or a band
-  or a ladder. *Rate*, *band*, *percentage*, *proportional deduction* and *a share of its own karma* are
-  dead in Nown prose. The sybil bound is the zero rule: **a key at zero confers nothing**, and can only
-  receive from a counterparty who already carries karma.
-- **Two words for two objects** (Niko, 2026-07-29). A RULING is *correct* or *incorrect*, comparing a
-  result to terms the parties fixed themselves. A MARK is *up* or *down*, a direction on a line. Never
-  call a mark good, bad, positive or negative, and never let a ruling word describe a man.
+- **A mark is a mark** (Niko, 2026-07-29; amended 2026-10-13, §0). A ruling against a key lands as one
+  MARK DOWN. Every receipt a reader credits counts one up, every mark down counts one down for every
+  reader, and a key's karma is the sum. Karma is **not fractionable** and has **no limit in either
+  direction**, so a key whose marks down outnumber the receipts a reader credits carries a score below
+  zero for him. Nothing sizes a mark or a receipt: not the counterparty's karma, not the sum at stake, not
+  a rate or a percentage or a band or a ladder. *Rate*, *band*, *percentage*, *proportional deduction* and
+  *a share of its own karma* are dead in Nown prose, and *mark up* is dead outside quotes and history.
+  The sybil bound: a reader credits a receipt only if his own dealings reach the key that signed it, and
+  **a key his dealings do not reach confers nothing**.
+- **Two words for two objects** (Niko, 2026-07-29; amended 2026-10-13). A RULING is *correct* or
+  *incorrect*, comparing a result to terms the parties fixed themselves. *Up* and *down* are the two
+  directions of karma: a credited receipt counts one up, a mark down counts one down. Never call a
+  direction, a mark or a receipt good, bad, positive or negative, and never let a ruling word describe a
+  man.
+- **Repetition is dealing** (Niko, 2026-07-28), and reading it is the application's job. *Pump*,
+  *pumped* and *pumping* are dead for repeat dealing (Niko, 2026-10-06, [[DECISIONS]]).
 - **"Unresolved" is banished** (Niko, 2026-07-26). A dealing between two keys has three polar rulings,
-  and a deadline that passes resolves it to the timeout outcome. There is no third state to name.
+  and a deadline that passes with neither attestation nor verdict closes it as up for both. There is no
+  fourth state to name.
 - **No empty absolutes** ("there is no banking a key"): if a sentence asserts a universal about behavior
   rather than a mechanical property, cut it.
 - The article is the **"Collaborative research paper"** (Niko, 2026-07-24: keep it simple), never
@@ -169,9 +181,9 @@ karma on every page.
 
 ## 7. Uncertainty and open work
 
-State it directly, once, in the article, and move on. "How the first standing enters a network where
-everyone begins at zero is unsolved" is correct. "We hope to address this" is not. Nothing anywhere
-apologizes for an open problem, dresses one as finished, or laments that it exists.
+State it directly, once, in the article, and move on. "How a reader dates a key that has no entry on the
+record is unsolved" is correct. "We hope to address this" is not. Nothing anywhere apologizes for an open
+problem, dresses one as finished, or laments that it exists.
 
 ## 8. Wince triggers (what bad Nown prose looks like)
 
@@ -209,6 +221,15 @@ wrong on every surface. A seal **mints** karma from nothing and is a short free-
 schema is retired. The quorum call is **application layer**, in the reference client. See
 [[ARCHITECTURE]] section 0 and [[RESEARCH-NOTES]].
 
+**2026-10-13, §0 amended on Niko's four clicks** ([[DECISIONS]]). The record holds **marks down and
+seals. Nothing else, ever.** A ruling against a key lands as one mark down. A ruling for a key leaves it
+a receipt, signed by a counterparty who is not that key, which the key carries and shows to whom it
+chooses. Karma is computed by every reader from
+his own dealings, the receipts shown to him, and the record, so it differs by reader. A sentence that
+puts a key's karma in the record, or makes it one score for all readers, is wrong on every surface. The
+pair tag and the genesis open problem retired, leaving seventeen open problems. The wording this
+replaced: `legacy/GUARDRAILS-VOICE-passages-pre-2026-10-13.md`.
+
 ## Rulings log
 
 - **2026-07-22** — File created after repeated drift. Register fixed as neutral, mature, scientific, not
@@ -221,6 +242,8 @@ schema is retired. The quorum call is **application layer**, in the reference cl
   at risk* and *stake* leave karma prose entirely. ~~A correct ruling adds an amount fixed from the other
   key's karma; an incorrect one writes a mark and deducts a share of the failing key's own karma.~~
   **SUPERSEDED 2026-07-29: a mark is a mark. See §6.**
-  **"Unresolved" is banished**: a dealing resolves to the timeout outcome it fixed. The panel is called,
+  **"Unresolved" is banished**: a dealing resolves to the timeout outcome it fixed. *(Superseded
+  2026-07-27, and in §0 as amended 2026-10-13: a deadline that passes with neither attestation nor
+  verdict closes the dealing as up for both. See §6.)* The panel is called,
   never drawn. There are two oracles; a record reading is a gate, and a panel with no power over an event
   is a witness. Everything written to a key comes from **consent and consequence**.

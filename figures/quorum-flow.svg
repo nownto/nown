@@ -1,4 +1,4 @@
-<svg viewBox="0 0 680 300" role="img" aria-label="A quorum arbitration on the block-time axis with its exits: the dealing opens and may close mutually with no panel; on disagreement the call goes out, and a call no one answers falls to the timeout outcome the parties fixed at creation; a seated panel runs the evidence window to the close block, secret ballots land by the deadline, and settlement follows the majority." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<svg viewBox="0 0 680 300" role="img" aria-label="A quorum arbitration on the block-time axis with its exits: the dealing opens and may close mutually with no panel; on disagreement the call goes out, and a call no one answers leaves the dealing to its deadline, which closes it up for both; a seated panel runs the evidence window to the close block, secret ballots land by the deadline, and settlement follows the majority." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
     .box{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1.2 }
     .exit{ fill:none; stroke:var(--ink-3,#726c60); stroke-width:1; stroke-dasharray:3 4 }
@@ -20,7 +20,7 @@
 
   <rect class="exit" x="240" y="16" width="180" height="48" rx="10"/>
   <text class="xlbl" x="330" y="36" text-anchor="middle">call unanswered:</text>
-  <text class="xlbl" x="330" y="54" text-anchor="middle">the timeout outcome</text>
+  <text class="xlbl" x="330" y="54" text-anchor="middle">closes up for both</text>
   <path class="drop" d="M282,96 L282,66"/><polygon class="arr" points="282,64 276,74 288,74"/>
 
   <!-- six stages -->

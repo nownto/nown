@@ -12,18 +12,18 @@ Direction approved (Niko, 2026-07-23): Nown keeps time from its own pulse, so no
 trusted and a global quiet slows every clock equally. The tick is the record's next committed
 fingerprint; a verifiable delay function between fingerprints makes each tick cost real,
 unparallelizable time; the tick is weighted by the karma of the keys dealing in it.
+*(2026-10-13: under [[ARCHITECTURE]] §0 as amended, karma differs by reader and the record holds only
+marks down and seals. A dealing ruled up for both adds no entry a tick can count. What a tick is weighted
+by is open.)*
 
-Gaming analysis: spam from empty keys moves nothing, because an empty key confers nothing on a
-counterparty and adds nothing to a tick; a whale hurrying the clock erodes his own [[karma-dot]] along
-with everyone else's, and every dealing he opens exposes him to a mark and a deduction if it is ruled
-against him; no individual can slow the clock, only the whole network going quiet can, and a frozen clock
-on a dead network is the correct reading. The weighting is not sufficient on its own: one man holding two
-high-karma keys can deal them against each other and attest each correct, forever, at no cost. Pricing
-that is part of what is open.
+Gaming analysis, as approved 2026-07-23: a whale hurrying the clock erodes his own [[karma-dot]] along
+with everyone else's, and only the whole network going quiet can slow the clock. *(2026-10-13: a dealing
+that closes up for both writes nothing, so a quiet record no longer means a quiet network; which entries a
+tick counts, and what hurrying or slowing the clock costs, are open.)*
 
 Two-phase bootstrap approved (2026-07-23): the borrowed tick from day one, pulse time in shadow from
-genesis, deterministic saturation switchover read from the record itself, one-way with block time kept as
+launch, deterministic saturation switchover read from the record itself, one-way with block time kept as
 a passive checkpoint, community-revisable. OPEN ([[ARCHITECTURE]] §6.7, [[OPEN-PROBLEMS]] "Pulse time"):
 thresholds, the exact pulse function, VDF calibration, node interaction. Dissected in [[ARTICLE]] §11.
 
-Neighbors: [[block-time]] · [[the-record]] · [[node]] · [[karma-dot]]
+Neighbors: [[block-time]] · [[the-record]] · [[node]] · [[karma-dot]] · [[randomness]] · [[MASTER-DESIGN]]

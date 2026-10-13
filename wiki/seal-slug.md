@@ -8,9 +8,10 @@ Taxonomy is emergent, because an imposed one would need a maintainer and a maint
 2026-07-23, brainstorm recorded). An expert sealing welders writes "welder"; other issuers adopt the label
 because filters select on it, and it becomes a standard by being used.
 
-A label is never ownable. Its meaning at any moment is the [[karma]] of the issuers who have used it, so a
-nobody issuing "surgeon" moves nothing. A karma filter over a label is a professional directory that no
-one runs.
+A label is never ownable. Its meaning at any moment is the [[karma]] of the issuers who have used it, as
+each reader computes it. A seal's karma reaches a reader as the [[receipt]] its dealing leaves, signed by
+the issuer, so a nobody issuing "surgeon" moves nothing for a reader whose dealings do not reach him. A
+karma filter over a label is a professional directory that no one runs.
 
 A context MAY write label eligibility into its pre-agreed terms (a specialist panel). That is
 [[application-layer]] construction, never the base call: a filtered call shrinks the anonymity set, so
@@ -19,4 +20,4 @@ panel size grows as the filter narrows and the base call stays unfiltered beneat
 OPEN ([[ARCHITECTURE]] §6.8, [[OPEN-PROBLEMS]] "What a seal carries" and "Reading the seals"): convergence
 conventions, how an application weighs many seals from few issuers, and the filtered-call tradeoff.
 
-Neighbors: [[seal]] · [[quorum]] · [[sortition]] · [[application-layer]] · [[karma]]
+Neighbors: [[seal]] · [[receipt]] · [[quorum]] · [[sortition]] · [[application-layer]] · [[karma]] · [[MASTER-DESIGN]]
