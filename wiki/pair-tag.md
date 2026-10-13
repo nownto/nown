@@ -13,11 +13,17 @@ public half, and nobody else can (Diffie and Hellman, 1976). Each [[mark]] carri
 secret, so every mark a key takes from one counterparty carries one tag.
 
 - **One tag per side.** The two sides of a [[dealing]] get different tags from the same secret, so the mark
-  on one key never matches the mark on the other and the pair stays unlinked.
+  on one key never matches the mark on the other.
 - **Proven, not chosen.** The proof that makes a mark valid also shows the tag came from the real
   counterparty, so a key cannot write a fresh tag each time.
-- **What it costs.** One field on a mark. A reader learns how often a key returned to one counterparty,
-  never to whom.
+- **What it costs.** One field on a mark. A reader learns how often a key returned to one counterparty.
+  Both keys of a pair carry the same count under their own tags, apart from dealings closed while either
+  was at zero, so where no other key carries that count, the record alone links them. Whoever holds a
+  key's private half (a buyer, a borrower, a thief, or a seller who kept a copy) can list the key's
+  counterparties, with counts and blocks, by computing the tag with every key that has a history, a leak
+  the tag alone creates. Where both marks land at the close, two or three shared closes pair the two at
+  block resolution. Found by the 2026-10-06 redesign (F23, F24), which recommends retiring the tag
+  ([[redesign-2026-10-06]] ruling 9).
 - **What it buys.** An application can count each tag once, or discount a history drawn mostly from one
   source. A key lifted by its owner's other key reads as mono-source.
 

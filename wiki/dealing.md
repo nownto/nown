@@ -8,8 +8,8 @@ different things attached. ([[ARCHITECTURE]] §0.)
 **Everything is agreed before it opens**: the outcomes it can have, the [[oracle]] that will pick between
 them, and whether a quorum may be called and when. Money is voluntary; a dealing that carries money is the
 same object with deposits attached. The **arbitration fee is posted at creation** by the party who opens
-the dealing: unused it returns, used it pays the panel, and where the dealing carries money the loser
-reimburses it from his deposit. That is what pays a panel called to ratify a fact no money rides on.
+the dealing: unused it returns, used it pays the panel, and in the reference two-of-two [[escrow]] the
+ruled path reimburses it from the loser's deposit once both traders sign that path. That is what pays a panel called to ratify a fact no money rides on.
 
 **Three polar rulings and no fourth**: a [[mark]] up for both, or up for one and down for the other,
 either way round. A ruling that marked both keys down would be a judgment about worth wearing a ruling's

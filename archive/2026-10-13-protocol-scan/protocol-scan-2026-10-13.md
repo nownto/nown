@@ -6,6 +6,16 @@ Workflow `wf_71bcabfd-9cf` (49 agents): seven areas scanned, 27 candidates, tria
 (law, technical, necessity), 10 survived and were drafted. Full result: `workflow-result.json` (every drafted
 edit's old_text matched its file exactly once on 2026-10-13). NOTHING WRITTEN TO THE PAPERS YET; awaiting his clicks.
 
+**Outcome (2026-10-13, after his clicks).** Niko approved all four clicks ("Recommended" each); the eight fixes are
+written locally and not shipped (DECISIONS 2026-10-13, CHANGELOG 2026-10-13). Item 4's commitment landed as a hash of
+the seat's own tag, the choice and a fresh random value (reference 26), not a binding to the one-time payout key.
+Final check `wf_0ecf45c9-b4a` (voice, law, consistency, sources): sources all verified; fixed the article's second
+statement of the draw test, a colon negation in OPEN-PROBLEMS, the DECISIONS source lines, four stale counts and
+lists, the seals figure and wiki/voting ("forfeits pay the parties", dead since 2026-07-30), the build script that
+left cites raw inside list items (since 2026-10-12), and restored "genuinely" in the Invitation (Niko never saw it
+dropped). Left as approved: the 45-word bribery sentence (his previewed text) and "Nothing here says a minority
+cannot win a case" (live since 7b7648e, outside this change).
+
 **Credit and licence (answered in chat 2026-10-12).** Bednar's repo is MIT ("Copyright (c) 2026 Juraj Bednar and
 routstr-confidential contributors"), covering his paper and docs; Nown copies no code and no long text. His blogs and
 guide PDF carry no licence: cite and quote briefly only. `archive/2026-10-12-juraj-routstr/workflow-result.json`

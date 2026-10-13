@@ -15,7 +15,7 @@ the ruling. A record confirms what was signed; it confirms what was not only thr
   deadline falls inside the dealing's, so the winner always has a window to write first.
 - A mark up needs a counterparty whose karma is not zero ([[zero-key-rule]]). A mark down needs the
   co-signed dealing and the ruling.
-- The two marks go in as separate entries at blocks their writers choose, so the pair never shows.
+- The two marks go in as separate entries at blocks their writers choose.
 
 **Open.** The derivation, the proof each kind of mark carries, the window length.
 

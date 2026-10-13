@@ -2,6 +2,28 @@
 
 Research project: portable reputation for sovereign individuals (dispute resolution is one use). Started 2026-07-14.
 
+## 2026-10-13 — 🔎 Protocol scan: eight fixes on four clicks (local, not deployed)
+
+- Niko asked whether Juraj is credited and free to use (yes: his repo is MIT; Nown takes ideas and short credited
+  quotes, no code) and for more additions and fixes, each tied to a specific issue. Workflow `wf_71bcabfd-9cf`
+  (49 agents): seven areas, 27 candidates, ten kept by triage and read by three skeptics each (law, technical,
+  necessity); none failed on law or technique, and the necessity skeptic refuted three as already queued (per-count
+  paths, pair-tag text, Bednar credit); the assistant cut two (DECISIONS 2026-10-13); Niko approved the other eight on four clicks.
+- **Money (F5):** the papers stop saying the ruling moves the deposits. They follow the ruled path once both traders
+  sign it, and the timeout path otherwise; the what-is-nown Oracles card now carries §0's "Nown owns no escrow" line.
+  Both karma-flow-money twins and captions follow.
+- **Bribery (F6):** the capture arithmetic is scoped to an attacker who holds keys; a party with no seat who promises
+  the seats money if his outcome loses is stated open: article §8 paragraph and card "Bribing a panel",
+  OPEN-PROBLEMS, ARCHITECTURE §6.18, reference 27 (Buterin 2015, crediting Andrew Miller). Nineteen open problems.
+- **Stewards:** the seat's case-bound tag decides the draw, so seating proves qualification and names no one; the
+  reference client reads evidence offline.
+- **Signatures:** every signed message carries a prefix naming its kind (references 24, 25); a ballot commitment
+  carries its seat's tag (reference 26).
+- **Credit and pair tag:** Smidt credited for the counterparty as the relay, Luo et al. for the server-key-only
+  disclosure; reference 19 pinned to aeef996; 2.6 bits; the guide placed. The pair-tag text states what the tag
+  reveals.
+- Record: `archive/2026-10-13-protocol-scan/` ([[protocol-scan-2026-10-13]]). Live is still `7b7648e`.
+
 ## 2026-10-12 — 🔐 Juraj Bednar's routstr-confidential: three picks, credited (local, not deployed)
 
 - Niko linked Juraj Bednar's post and article ("Seven magic tricks inside one AI request", 12 Oct 2026) and asked

@@ -96,9 +96,9 @@ FIGURE quorum-draw :: Stewards vote in secret under bond. Most of the opened cho
 
 Where a dealing carries money, the reference construction is a two-of-two escrow[cite:3] between the two traders that commits, at funding, to every way it can end. The verdict reaches the parties, and signing the ruled path is the last act of the dealing. The marks land on the verdict rather than on the money, so a party who stalls has already taken his, and the escrow's timeout path keeps the funds from hanging on his silence. Nown owns no escrow: the protocol supplies the verdict, and any escrow service may implement Nown as its resolver.
 
-FIGURE karma-flow-money :: A dealing that carries money: deposits locked in a two-of-two escrow with every outcome pre-signed, ruled by attestation or a quorum, settled along the ruled path.
+FIGURE karma-flow-money :: A dealing that carries money: deposits locked in a two-of-two escrow, ruled by attestation or a quorum, settled along the ruled path once both parties sign it, or by the timeout.
 
-Capture is priced rather than prevented. The panel cannot be found, so all an attacker can do is hold keys among those that answer a call. A panel is a sample of them: an attacker holding a share p carries a majority of n seats with probability no greater than exp(-2n(1/2 - p)^2). Fix the capture probability a case will tolerate, call it q, and the panel it needs follows: n at least ln(1/q) divided by 2(1/2 - p)^2. Panel size is the dial.
+Capture is priced rather than prevented. The panel cannot be found, so to take seats an attacker has to hold keys among those that answer a call. A panel is a sample of them: an attacker holding a share p carries a majority of n seats with probability no greater than exp(-2n(1/2 - p)^2). Fix the capture probability a case will tolerate, call it q, and the panel it needs follows: n at least ln(1/q) divided by 2(1/2 - p)^2. Panel size is the dial.
 
 FIGURE quorum-scaling :: The panel grows with the network, and the cost of holding a majority of the keys that answer grows faster.
 

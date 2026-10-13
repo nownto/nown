@@ -163,7 +163,9 @@ profile does so knowing the risks and the possible consequences if it goes wrong
 
 **The philosophy of judgment (Niko, Q10 — law for every review and rewrite):** the
 protocol does not promise truth. It promises the correct verdict **according to
-evidence, without prejudice or a possibility of corruption**. Evidence can be faked — it
+evidence, without prejudice or a possibility of corruption**. (Scoped 2026-10-13 on Niko's click: a
+promise to pay the seats that open one outcome if it loses is a possibility of corruption the capture bound
+does not price; it is stated open, §6.18.) Evidence can be faked — it
 is every day, in highly held courts; the issue is not solvable and is **tolerated**.
 A steward may be having a bad day, be under the influence, coerced, or plain stupid —
 Nown accommodates human authenticity and promotes it to a key element of all human
@@ -250,7 +252,7 @@ oracle a context chose (the two parties, or a quorum), and **that verdict is the
 Users may play a deal however they like, by any means; their incentives are their own business, not an
 interesting problem to solve. A "fixed" or fraudulent trade that the counterparty accepts, or that a quorum
 rules for, is **true for Nown**, because the oracle said so and no higher court exists. What the protocol
-does is make **losing costly** (a permanent mark down, escrowed money moves along the ruled path), so
+does is make **losing costly** (a permanent mark down), so
 dealing well is the paying strategy without anyone judging the players' hearts. There is NO "authenticity
 oracle problem" and NO fraud detector; that framing was wrong.
 
@@ -306,7 +308,9 @@ A use case that needs a changeable or trusted oracle is a **fork** (below), neve
 **The quorum — a majority-vote guessing game, nothing more.** A panel called at random, anonymous, voting
 in secret; the **majority answer wins**; nothing else. We do **not** detect collusion. We make collusion
 **infeasible by cost**: the quorum's **size and entropy scale with the network**, so swinging enough
-stewards becomes practically impossible as the network grows. **If a count is not reached** (a stall or
+stewards becomes practically impossible as the network grows. (Scoped 2026-10-13 on Niko's click: this prices
+collusion by holding keys; a promise to pay the seats that open one outcome if it loses needs no seat and is
+stated open, §6.18.) **If a count is not reached** (a stall or
 grief), the answer is to **grow the quorum** (more entropy, harder to capture), up to a **limit derived
 from network size** — a bigger network fields larger, smarter quorums. That limit is an OPEN parameter (§7).
 
@@ -359,7 +363,8 @@ No token · no company · no protocol earning model · **true finality** (no app
 quorum never custodies funds · stewards hold all per-case power · **the quorum is a plain majority-vote
 guessing game** (called at random, committed then revealed ballots, majority wins; no sealed-tally, peer-prediction,
 correlated-error, or vote-changing machinery) · **collusion is made infeasible by cost, never detected**:
-quorum size and entropy scale with network size, and a stalled count is answered by a larger quorum ·
+quorum size and entropy scale with network size, and a stalled count is answered by a larger quorum (this prices
+collusion by holding keys; a promise to the seats is stated open, §6.18, 2026-10-13) ·
 **density-of-conduct karma (Karma DOT), computed by each reader from the record, measured against
 blocktime**; the base protocol fixes the default DOT metrics and any browser filters as it likes ·
 **a mark is a mark** (karma is not fractionable, no limit in either direction) and **a key at zero
@@ -407,21 +412,30 @@ Working designs from the 2026-07-22/23 construction discussion ([[EDITORIAL-WP]]
 the current best candidate, revised to Niko's rulings; none is settled protocol. The papers may present
 only what §0 and §4 make law; these live in the ARTICLE as the collaborative research frontier.
 
-- **Escrow paths (SIMPLIFIED 2026-07-26, Niko: enforcement by consequence).** The adaptor construction is
+- **Escrow paths (SIMPLIFIED 2026-07-26, Niko: enforcement by consequence; NARROWED 2026-10-13, F5: a refusal writes no further mark).** The adaptor construction is
   DROPPED. Its keystone could not be closed: each path was locked to an adaptor point committed at funding,
   and at funding the panel does not exist, so no one can hold the secret behind it. What replaces it needs
-  no new primitive. The two traders hold the money in a 2-of-2 of their own with every ending pre-signed at
+  no new primitive. The two traders hold the money in a 2-of-2 of their own with every ending fixed at
   funding, the verdict reaches the parties, and signing the ruled path is the last act of the dealing.
   (CORRECTED 2026-07-30: the verdict is NOT on the record. The record holds karma marks and seals, so the
   parties learn the verdict through the case, never by reading it off the record.)
-  A party who refuses has failed a dealing: a permanent mark down, readable by everyone he will ever
-  deal with again. Nown owns no escrow; a service that wants cryptographic enforcement may build one.
+  (CORRECTED 2026-10-13, finding F5 of [[redesign-2026-10-06]]: no ruled path can carry both signatures
+  from funding, because a path both traders signed in advance could be broadcast with no verdict. The ruled
+  path moves the money only when both sign it after the verdict, and the timeout path moves it when either
+  does not. That path is fixed at funding and cannot see the verdict, so whatever split between the two
+  traders it fixes, one of them can gain at least half of what the ruling moves by refusing to sign a ruled
+  path that goes against him, at the price of a wait both share. A refusal writes no further mark, since
+  each key's one mark is written at the close.) Nown owns no escrow; a service that wants cryptographic
+  enforcement may build one.
 - **The vote (REVISED 2026-07-23 to the anonymity hard rule; settlement rebuilt 2026-07-26).** A steward
   PUBLISHES NOTHING attributable, ever. He takes a seat by an anonymous registration under a LINKABLE ring
   signature carrying a fresh one-time payout key, with the CASE bound into the linking tag so a second seat
-  from one key is refused while nothing links across cases, plus a proof that his verifiable-random-function
-  value for this case fell below the threshold. He casts his ballot as a COMMITMENT and opens it after the
-  deadline; an opening published before the deadline voids the seat and forfeits the bond, and a seat that
+  from one key is refused while nothing links across cases. A hash of that tag and the protocol's own randomness for the call must fall
+  below the threshold, so the registration that seats him proves he qualified and names no key. He casts his
+  ballot as a COMMITMENT and opens it after the
+  deadline; the commitment is a hash of his seat's linking tag, his choice and a fresh random value, and it
+  is checked with the tag of the seat that published it, so a steward who copies another seat's commitment
+  has cast nothing (Niko, 2026-10-13); an opening published before the deadline voids the seat and forfeits the bond, and a seat that
   never opens has stayed silent. The outcome most of the OPENED ballots chose is the verdict; the panel is
   odd, and an even count sets ONE BALLOT ASIDE AT RANDOM, drawn by the same function that chose the panel.
   The steward's CLIENT then reads the verdict as its oracle. A steward who matches it takes his bond back,
@@ -455,7 +469,9 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
   call and omit two keys, which reveals nothing about the ones they kept. (The old rule assumed the
   parties' keys were public because they signed the dealing on the record. They are not. Dead text in
   `legacy/ARCHITECTURE-body-pre-2026-07-30.md`.) Each eligible key then computes a verifiable random
-  function over (case id, opening tick) and qualifies below a threshold set for the wanted panel size.
+  function over the case id, whose output is the key's case-bound tag, and qualifies when a hash of that tag
+  and the protocol's own randomness for the call falls below a threshold set for the wanted panel size. The tag depends on the key and
+  the case id alone, so widening an unfilled call cannot give one key a second tag.
   Qualification stays private until used, so membership stays hidden, including from stewards. The VRF
   output is the nullifier: one seat per key per case, no correlation across cases, enforced by a linkable
   ring signature with the CASE bound into the tag rather than by an unenforceable convention.
@@ -473,7 +489,7 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
   2026-07-27); the timeout is not an outcome of its own.
 - **What a verdict writes (REWRITTEN 2026-07-30).** Parties: **one mark up** on the upheld key and **one
   mark down** on the other, written once, at the close;
-  money along the precommitted path. Seals untouched, except an ownership case writes the new ownership
+  money along the ruled path once both traders sign it, else along the timeout path. Seals untouched, except an ownership case writes the new ownership
   seal and marks the old superseded. Stewards: the seat IS a dealing (§4) and it settles in money
   alone: for a match, the bond back, a bounty out of the fee, and a share of the bonds forfeited by the
   seats that missed; for a miss or a silence, the bond forfeited to the seats that matched. Nothing is
@@ -553,8 +569,8 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    article and it is no longer presented as unsolved.
 6. **Quorum economics (REWORKED 2026-07-23, REBUILT 2026-07-26 on Niko's rulings).** **The fee is posted
    at creation** by the party who opens the dealing, not carved from a loser who may not exist. Unused it
-   returns; used it pays the panel; where the dealing carries money the loser reimburses it from his
-   deposit, so loser-pays survives economically. This is what pays a panel called to ratify a fact no money
+   returns; used it pays the panel; in the reference two-of-two escrow the ruled path reimburses it from
+   the loser's deposit once both traders sign that path (F5, 2026-10-13). This is what pays a panel called to ratify a fact no money
    rides on, which the loser's-deposit rule could not. **The bounty comes from the fee and the forfeited bonds go to
    the seats that matched** (2026-07-30). The payout depends on one public number, the count of matching
    seats, so a steward signs one paying path per possible count when he accepts and no covenant is needed. **The call precedes the dispute**: the call goes out with the preview, the evidence window closes
@@ -644,10 +660,21 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    on 2026-07-28).** Two keys that carry karma can mark each other up without limit at no cost, and the
    record holds no pair. Candidate, not law: a **pair tag** on each mark, derived from the secret the two
    keys share (Diffie-Hellman), a different tag per side so the two marks never match, proven by the
-   mark's own proof to come from the real counterparty. Applications then see repetition and weigh it;
-   nobody learns the counterparty. It adds one field to a mark. OPEN: the privacy cost of the repeat
-   count, the derivation and proof, and rings of many keys (one tag per member, so they read as varied).
-   [[OPEN-PROBLEMS]] "Two keys looping" · [[pair-tag]] · [[review-2026-10-05]].
+   mark's own proof to come from the real counterparty. Applications then see repetition and weigh it.
+   What the tag reveals (corrected 2026-10-13, redesign F23 and F24): both keys of a pair carry the same
+   count under their own tags, apart from dealings closed while either was at zero, so where no other key
+   carries that count the record alone links them; whoever holds a key's private half (a buyer, a
+   borrower, a thief, or a seller who kept a copy) lists the key's counterparties, with counts and
+   blocks, by computing the tag with every key that has a history, a leak the tag alone creates; and
+   where both marks land at the close (§2 "The flow"), two or three shared closes pair the two at block
+   resolution (without the tag, F23's simulated pair at forty dealings a year surfaces in one to three
+   months). Adopting the tag would bend two §0 lines: "not who dealt with whom", and the pairing by
+   patterns and timing the protocol "neither offers nor prevents". This holds while marks up are on the
+   record; the 2026-10-06 ruling "the record holds only consequences" takes them off. Retirement
+   recommended (redesign ruling 9, TODO item 4). It adds one field to a mark. OPEN: the privacy cost of
+   what the tag reveals, the derivation and proof, and rings of many keys (one tag per member, so they
+   read as varied). [[OPEN-PROBLEMS]] "Two keys looping" · [[pair-tag]] · [[review-2026-10-05]] ·
+   [[redesign-2026-10-06]].
 
 15. **Rings of keys (NEW 2026-10-06, article candidate on Niko's word; designated showing added 2026-10-12).**
    Keys made for the purpose can raise any score that treats every key alike (Cheng and Friedman, 2005).
@@ -671,6 +698,17 @@ only what §0 and §4 make law; these live in the ARTICLE as the collaborative r
    seats** (not of opened ballots) and a **fixed split per seat** (not count-paths). Would reverse
    2026-07-27 (1)(2) and 2026-07-30.b if adopted. OPEN: verdict rule, price of silence, panels past
    fifteen. [[seat-payout]].
+18. **Bribing a panel (NEW 2026-10-13, open problem on Niko's click; finding F6 of [[redesign-2026-10-06]]).** A
+   party who holds no seat promises every seat that opens his outcome a little more than the most a match pays,
+   if that outcome loses, and nothing if it wins. Opening it then pays a seat more either way, so where most seats
+   count only money and believe him, and the other side promises nothing, his outcome wins at no cost to him. The
+   capture bound does not touch it (p = 0), and unfindability does not stop it (the promise is posted, or filed in
+   the evidence). The rail cannot read the verdict, so today the promise rests on trust; ballots a rail can count
+   (§6.17) would let it be locked to the same attestations. Receipt-free ballots would remove it; they need a
+   sealed tally or vote-changing, which §4 bans. OPEN: bond size against what a case moves, so that a believable
+   promise needs more backing than the case can win (Paul Sztorc's lever, as Buterin reports it); what such bonds
+   do to the answer rate; a counter-promise from the other side. Credit: Andrew Miller (the attack), Vitalik
+   Buterin (The P + epsilon Attack, 2015). [[OPEN-PROBLEMS]] "Bribing a panel" · [[quorum]].
 
 ## 7. Decision log (newest first)
 

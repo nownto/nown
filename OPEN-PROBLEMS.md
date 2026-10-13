@@ -35,12 +35,15 @@ The candidate is a pair tag. Two keys can each compute the same secret from thei
 other's public half, and nobody else can. Each mark carries a tag derived from that secret, a different
 one for each side of the dealing so the two marks never match, and the proof that makes the mark valid
 shows the tag came from the real counterparty. Every mark from one counterparty then carries one tag, and
-an application can count each tag once or discount a history drawn mostly from one source, without
-learning who the counterparty was.
+an application can count each tag once or discount a history drawn mostly from one source. Both keys of a
+pair carry the same count under their own tags, apart from dealings closed while either was at zero, so
+where no other key carries that count, the record alone links them. Whoever holds a key's private half (a
+buyer, a borrower, a thief, or a seller who kept a copy) can list the key's counterparties by computing
+the tag with every key that has a history.
 
-**Open:** whether the repeat count the tag reveals costs more privacy than it buys; the exact derivation
-and the proof it adds to a mark; and rings of many keys, which spread their marks across as many tags and
-read as varied as a real history.
+**Open:** whether what the tag reveals costs more privacy than it buys; the exact derivation and the proof
+it adds to a mark; and rings of many keys, which spread their marks across as many tags and read as varied
+as a real history.
 
 ## Rings of keys
 
@@ -57,7 +60,10 @@ so a reader handed a receipt can hand it on. A key
 therefore shows a receipt through a proof made for one key (a designated verifier proof; Jakobsson, Sako
 and Impagliazzo, 1996): after the reader signs a fresh challenge with his key, the holder proves he has
 the counterparty's signature, or knows the private half of the reader's key. The reader knows the holder
-has the signature, and a copy he passes on proves nothing, since he could have made it himself. Any
+has the signature, and a copy he passes on proves nothing, since he could have made it himself. Every
+message a key signs begins with a prefix naming its kind, so the reader's signature on the challenge
+cannot count as one on a receipt, a dealing or a seal (Anderson and Needham, 1995; Kelsey, Schneier
+and Wagner, 1997). Any
 holder of a signature can make such a proof without the signer (Steinfeld, Bull, Wang and Pieprzyk,
 2003). In Juraj Bednar's confidential mode for Routstr, a receipt is the node's signed statement, and the
 proofs convince only the other party to the session (Bednar, 2026).
@@ -153,6 +159,26 @@ coordinate on. That holds where a file is clear and weakens as it gets murkier.
 
 **Open:** how to price panel size against the readability of a case without asking anyone to judge
 readability, and what the design should concede about cases that are genuinely close.
+
+## Bribing a panel
+
+A party can promise every seat that opens his outcome a little more than the most a match pays, if that
+outcome loses, and nothing if it wins. Opening his outcome then pays a seat more whichever way the case
+goes, so a seat that counts only money and believes him opens it. Where most seats do and the other side
+promises nothing, his outcome wins and the promise costs him nothing. He holds no seat, so the capture
+bound does not price it. He can post the promise where any seat will see it, or file it in the
+evidence. Andrew Miller conceived the attack, and Vitalik Buterin published it in 2015 as the
+P + epsilon attack.
+
+What the party needs is to be believed. A rail cannot read a verdict, so today the promise rests on his
+reputation or a trusted escrow. Ballots a rail can count, the candidate for paying the seat, would let him
+lock the promise to the same attestations that pay the seats, and then it would need no trust. The known
+way to remove the attack is a ballot no seat can prove to anyone, which needs a sealed tally or a vote
+that can be changed, and the quorum has neither.
+
+**Open:** how large the bonds must be, against what a case moves, for a believable promise to need more
+backing than the case can win, which is the lever Buterin credits to Paul Sztorc; what bonds that large do
+to the answer rate; and what a promise from the other side changes.
 
 ## Funding a bond unlinkably
 

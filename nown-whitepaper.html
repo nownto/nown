@@ -797,7 +797,7 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
       </figure>
       <p>Where a dealing carries money, the reference construction is a two-of-two escrow<a class="refcite" id="cite3" href="#ref3">[3]</a> between the two traders that commits, at funding, to every way it can end. The verdict reaches the parties, and signing the ruled path is the last act of the dealing. The marks land on the verdict rather than on the money, so a party who stalls has already taken his, and the escrow&rsquo;s timeout path keeps the funds from hanging on his silence. Nown owns no escrow: the protocol supplies the verdict, and any escrow service may implement Nown as its resolver.</p>
       <figure class="wpfig">
-        <div class="fig-frame"><svg viewBox="0 0 420 640" role="img" aria-label="A dealing that carries money: both keys fund a two-of-two escrow with every outcome pre-signed, attestation or a quorum rules, and one of three outcomes follows: both correct with deposits returned, or one key correct and the other incorrect with deposits moved along the ruled path. One mark up on the key ruled correct, one mark down on the other." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <div class="fig-frame"><svg viewBox="0 0 420 640" role="img" aria-label="A dealing that carries money: both keys fund a two-of-two escrow with every outcome fixed at funding, attestation or a quorum rules, and one of three outcomes follows: both correct with deposits returned or settled by the timeout, or one key correct and the other incorrect with deposits moved along the ruled path or settled by the timeout. One mark up on the key ruled correct, one mark down on the other." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
     .k{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.8 }
     .kl{ font-family:var(--mono,monospace); font-size:17px; fill:var(--ink,#1b1a16); font-weight:600 }
@@ -829,7 +829,7 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
   <text class="dl" x="172" y="168">deposit A</text>
   <rect class="b" x="150" y="178" width="13" height="13"/>
   <text class="dl" x="172" y="190">deposit B</text>
-  <text class="ann" x="210" y="228" text-anchor="middle">outcomes fixed and pre-signed at funding</text>
+  <text class="ann" x="210" y="228" text-anchor="middle">outcomes fixed at funding</text>
 
   <!-- the oracle -->
   <path class="flow" d="M210,242 L210,268"/><polygon class="arr" points="210,278 204,266 216,266"/>
@@ -841,7 +841,7 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 
   <line class="rule" x1="30" y1="414" x2="390" y2="414"/>
   <text class="lbl" x="30" y="444">A and B correct</text>
-  <text class="ann" x="30" y="466">deposits return to both</text>
+  <text class="ann" x="30" y="466">deposits: return or timeout</text>
   <circle class="k" cx="300" cy="446" r="15"/>
   <text class="kl" x="300" y="452" text-anchor="middle">A</text>
   <path class="up" d="M322,454 L322,440"/><polygon class="b" points="322,431 315,443 329,443"/>
@@ -851,7 +851,7 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 
   <line class="rule" x1="30" y1="488" x2="390" y2="488"/>
   <text class="lbl" x="30" y="518">A correct, B incorrect</text>
-  <text class="ann" x="30" y="540">deposits move by the ruled path</text>
+  <text class="ann" x="30" y="540">deposits: ruled path or timeout</text>
   <circle class="k" cx="300" cy="520" r="15"/>
   <text class="kl" x="300" y="526" text-anchor="middle">A</text>
   <path class="up" d="M322,528 L322,514"/><polygon class="b" points="322,505 315,517 329,517"/>
@@ -861,7 +861,7 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 
   <line class="rule" x1="30" y1="562" x2="390" y2="562"/>
   <text class="lbl" x="30" y="592">A incorrect, B correct</text>
-  <text class="ann" x="30" y="614">deposits move by the ruled path</text>
+  <text class="ann" x="30" y="614">deposits: ruled path or timeout</text>
   <circle class="k" cx="300" cy="594" r="15"/>
   <text class="kl" x="300" y="600" text-anchor="middle">A</text>
   <path class="dn" d="M322,586 L322,600"/><polygon class="m" points="322,609 315,597 329,597"/>
@@ -869,11 +869,11 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
   <text class="kl" x="356" y="600" text-anchor="middle">B</text>
   <path class="up" d="M378,602 L378,588"/><polygon class="b" points="378,579 371,591 385,591"/>
 </svg></div>
-        <figcaption>A dealing that carries money: deposits locked in a two-of-two escrow with every outcome pre-signed, ruled by attestation or a quorum, settled along the ruled path.</figcaption>
+        <figcaption>A dealing that carries money: deposits locked in a two-of-two escrow, ruled by attestation or a quorum, settled along the ruled path once both parties sign it, or by the timeout.</figcaption>
       </figure>
-      <p>Capture is priced rather than prevented. The panel cannot be found, so all an attacker can do is hold keys among those that answer a call. A panel is a sample of them: an attacker holding a share p carries a majority of n seats with probability no greater than exp(-2n(1/2 - p)^2). Fix the capture probability a case will tolerate, call it q, and the panel it needs follows: n at least ln(1/q) divided by 2(1/2 - p)^2. Panel size is the dial.</p>
+      <p>Capture is priced rather than prevented. The panel cannot be found, so to take seats an attacker has to hold keys among those that answer a call. A panel is a sample of them: an attacker holding a share p carries a majority of n seats with probability no greater than exp(-2n(1/2 - p)^2). Fix the capture probability a case will tolerate, call it q, and the panel it needs follows: n at least ln(1/q) divided by 2(1/2 - p)^2. Panel size is the dial.</p>
       <figure class="wpfig">
-        <div class="fig-frame"><svg viewBox="0 0 680 360" role="img" aria-label="As the pool of eligible keys grows, the quorum grows with it and the cost to swing a verdict climbs faster." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <div class="fig-frame"><svg viewBox="0 0 680 360" role="img" aria-label="As the pool of eligible keys grows, the quorum grows with it and the cost of holding a majority of the keys that answer climbs faster." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
     .axis{ stroke:var(--ink-3,#726c60); stroke-width:1.3 }
     .cost{ fill:none; stroke:var(--ink,#1b1a16); stroke-width:2.6 }
@@ -891,9 +891,9 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
   <text x="350" y="336" class="ax" text-anchor="middle">eligible keys &#8594;</text>
   <text x="40" y="180" class="ax" transform="rotate(-90 40 180)" text-anchor="middle">&#8594; larger</text>
 
-  <!-- cost to swing a verdict: super-linear -->
+  <!-- cost to hold most keys that answer: super-linear -->
   <path class="cost" d="M70,288 C300,282 470,214 620,72"/>
-  <text x="612" y="66" class="lbl" fill="var(--ink,#1b1a16)" text-anchor="end">cost to swing a verdict</text>
+  <text x="612" y="66" class="lbl" fill="var(--ink,#1b1a16)" text-anchor="end">cost to hold most keys that answer</text>
 
   <!-- quorum size: gentle rise -->
   <path class="quor" d="M70,272 C210,238 400,214 620,198"/>
@@ -992,7 +992,7 @@ footer .sig{ font-family:var(--mono); font-size:.68rem; letter-spacing:.22em; te
 
   <text class="sm" x="356" y="266">three anonymous stewards,</text>
   <text class="sm" x="356" y="283">each bonded separately;</text>
-  <text class="sm" x="356" y="300">a forfeit pays the parties</text>
+  <text class="sm" x="356" y="300">forfeits pay the matchers</text>
 
   <path class="flow" d="M568,250 L568,300"/><polygon class="grey" points="568,306 563,296 573,296"/>
   <text class="sm" x="580" y="274">written to</text>

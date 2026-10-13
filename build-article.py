@@ -193,7 +193,8 @@ def render_paras(text):
             out.append('      <ul>')
             for l in p.split('\n'):
                 if l.strip():
-                    out.append(f'        <li>{enc(re.sub(r"^[-*] ", "", l.strip()))}</li>')
+                    li = re.sub(r'\[cite:(\d+)\]', _cite_sub, enc(re.sub(r"^[-*] ", "", l.strip())))
+                    out.append(f'        <li>{li}</li>')
             out.append('      </ul>')
         else:
             out.append(render_paragraph(p))

@@ -20,6 +20,6 @@ is held to).
 marks and seals, and nothing else. A dealing is never visible.
 
 Surfaces: `what-is-nown.html` (first touch) · [[WHITEPAPER]] (how it works, facts only) ·
-[[ARTICLE]] (build it, or work what is open) · [[OPEN-PROBLEMS]] (the fourteen unsolved parts, one section
+[[ARTICLE]] (build it, or work what is open) · [[OPEN-PROBLEMS]] (the nineteen unsolved parts, one section
 each, which the article's cards link into). Voice: [[VOICE_NOWN]]. Law: [[ARCHITECTURE]].
 Working model of record: [[RESEARCH-NOTES]].

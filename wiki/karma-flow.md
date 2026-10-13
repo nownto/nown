@@ -25,7 +25,8 @@ context of its own (a trade, a hire, an access grant), which is [[application-la
 changes nothing the record holds.
 
 The **arbitration fee is posted at creation** by whoever opens the dealing. Unused it returns, used it
-pays the panel, and where the dealing carries money the loser reimburses it from his deposit.
+pays the panel, and in the reference two-of-two [[escrow]] the ruled path reimburses it from the loser's
+deposit once both traders sign that path.
 
 **There is no middle state.** Every dealing ends in one of the two outcomes it fixed, and one of the two
 is the **timeout outcome**, so a deadline that passes with no attestation and no verdict resolves the

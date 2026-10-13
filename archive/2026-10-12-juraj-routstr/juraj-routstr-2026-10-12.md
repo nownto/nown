@@ -6,6 +6,10 @@ integrate and credit where relevant, suggest before deploying. i confirm all cha
 juraj.bednar.io, 12 Oct 2026; paper and programmer's guide at github.com/jooray/routstr-confidential,
 commit aeef996).
 
+Correction (2026-10-13): the programmer's guide is a PDF on Bednar's website,
+https://juraj.bednar.io/wp-content/uploads/2026/10/routstr-confidential-for-programmers.pdf, linked from his
+repository's README since commit d4c09d9 (12 Oct 2026). The paper is paper/paper.pdf at commit aeef996.
+
 Workflow `wf_048217fe-825` (36 agents): read the article, the paper and the guide; five lenses proposed
 13 candidates; merged to five; each candidate refuted by law, crypto, credit and red-team verifiers;
 sources hunted to primary text; drafts voice-checked; a critic ranked the survivors. Final check

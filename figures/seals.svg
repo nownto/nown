@@ -81,7 +81,7 @@
 
   <text class="sm" x="356" y="266">three anonymous stewards,</text>
   <text class="sm" x="356" y="283">each bonded separately;</text>
-  <text class="sm" x="356" y="300">a forfeit pays the parties</text>
+  <text class="sm" x="356" y="300">forfeits pay the matchers</text>
 
   <path class="flow" d="M568,250 L568,300"/><polygon class="grey" points="568,306 563,296 573,296"/>
   <text class="sm" x="580" y="274">written to</text>

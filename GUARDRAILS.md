@@ -168,7 +168,7 @@ is drift. When unsure whether a mechanism belongs, it does not; ask.
 
 **Where the open problems live (corrected 2026-07-26, second pass).** They live in the article, never in
 the whitepaper, and each card's "Work on this problem" link points to its own section of
-**`OPEN-PROBLEMS.md`** at the repo root, twelve cards to twelve sections. It does **not** point at a
+**`OPEN-PROBLEMS.md`** at the repo root, nineteen cards to nineteen sections. It does **not** point at a
 GitHub issue tracker; an issues link would have landed a reader on an empty page on day one. If issues
 are opened later they are cross-linked from OPEN-PROBLEMS.md and the paper does not change again.
 

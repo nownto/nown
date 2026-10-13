@@ -8,7 +8,8 @@ public bond and a public tagged signature, every node compares tags to refuse a 
 and the panel minimum has to be checkable or the ballot clock cannot start, so the number was never
 hideable for free. It is also load-bearing: the settlement below rests on a majority of a defined set of
 keys, and there is no defined set without a number. Anonymity lives entirely in WHO sits, which is the
-half that stops coordination and bribery.
+half that keeps a briber, or another steward, from finding a seated key. A promise posted where every
+seat sees it needs no finding ([[quorum]], "Bribing a panel").
 
 The CALL precedes the dispute (2026-07-23): stewards commit bonds against the preview, the dispute opens
 only at the panel minimum, and a lapsed call resolves the dealing to the **timeout outcome it fixed at
@@ -16,12 +17,13 @@ creation**. There is no "unresolved" record state; the parties chose at creation
 deadline falls, and it falls that way.
 
 The **arbitration fee is posted at creation** by whoever opened the dealing; unused it returns, used it
-pays the panel, and where money rides the loser reimburses it from his deposit. Small-stake disputes may
+pays the panel, and in the reference two-of-two [[escrow]] the ruled path reimburses it from the loser's
+deposit once both traders sign that path. Small-stake disputes may
 find no panel, which is accepted openly.If the count is even, ONE BALLOT IS SET ASIDE AT RANDOM, drawn by the same function that chose the panel, and that steward’s bond returns. The minimum panel derives from the
 case's weight and from the capture bound ([[quorum]]).
 
 **A seat is a dealing that settles in money alone**: bond back plus a **fixed bounty** for matching the
-majority, bond **forfeited to the parties** for a wrong ballot or a silence, and a seated steward has n
+majority, bond **forfeited to the seats that matched** for a wrong ballot or a silence, and a seated steward has n
 blocks to answer or forfeit. Nothing is written to the steward's key
 ([[consent-and-consequence]]).
 

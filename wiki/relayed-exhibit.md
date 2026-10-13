@@ -26,8 +26,9 @@ agree close by attestation and bring no case.
 **Limits.** The fetcher must have no way to inject packets on the counterparty's line (TLSNotary's proxy
 mode "trades the MPC step for a network-path security assumption"). The WebPKI can misissue. A session
 token in the response is exposed unless the fetcher logs out first. The server sees the relay's address and
-can block it (Smidt, same thread: "the bank can ban escrow's IP"). A steward's client never opens a link a
-party put in the package.
+can block it (Smidt, same thread: "the bank can ban escrow's IP"). A relayed page can load images from the
+server that sent it, and that server may be a party's. A steward's client shows the package in a viewer
+with no network access. It follows no link and loads no resource the package names ([[case-file]]).
 
 **The HTTP check.** Luo, Jia, Shen and Kate (AFT 2025) prove proxying secure for a fixed, polynomial-size set
 of response prefixes. Accept Date as the first or second header, with any header before it taken from a
@@ -36,11 +37,16 @@ et al. note "both Apache and Nginx ... have Server and Date as the first two res
 demands Date first rejects every page nginx serves with its own Server line.
 
 **Credit.** Dan Smidt, TLSNotary (bitcointalk, April 2013): a proxy collects the encrypted dumps of the
-payer's bank session, and in a dispute the payer hands the escrow agent the key. Juraj Bednar, paper
-(commit aeef996) §2, §4.1, §4.7, §5 risk 9: a TLS 1.3 relay that verifies the handshake and signs
-fingerprints of every relayed byte, the sibling-key disclosure, and who can forge what. Also DECO (Zhang,
-Maram, Malvai, Goldfeder, Juels, ACM CCS 2020; proxy mode, arXiv 1909.00938 App. C.4), ORIGO (Ernstberger,
-Lauinger, Wu, Gervais, Steinhorst, PoPETs 2025), Luo et al. (AFT 2025). Nown's own step: the counterparty
-is the relay. Article references 19 and 23.
+payer's bank session, and in a dispute the payer hands the escrow agent the key. The counterparty as the
+relay is Smidt's too (same thread, 27 May 2013: "the gateway user should be the beneficiary of the payment.
+(The beneficiary has no interest to defraud himself)"; waxwing, 29 May 2013: "full credit to dansmith for
+it"). Juraj Bednar's paper (commit aeef996, §2, §4.1, §4.7, §5 risk 9) is the source this note was built
+from: a TLS 1.3 relay that verifies the handshake and signs fingerprints of every relayed byte, and who can
+forge what. Opening only the server's write key is earlier, in Luo, Jia, Shen and Kate (AFT 2025, §4: "client
+P opens the response m and the server write key/IV pair (SWKi, SWIVi) to verifier V"). Also DECO (Zhang,
+Maram, Malvai, Goldfeder, Juels, ACM CCS 2020; proxy mode, arXiv 1909.00938 App. C.4) and ORIGO (Ernstberger,
+Lauinger, Wu, Gervais, Steinhorst, PoPETs 2025). Article references 19 and 23. Credit corrected 2026-10-13
+(Niko's click): the counterparty as the relay had been called Nown's own step, and the server-key-only
+disclosure had been credited to Bednar.
 
 Neighbors: [[case-file]] · [[application-layer]] · [[designated-showing]] · [[MASTER-DESIGN]]

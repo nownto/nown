@@ -1,4 +1,4 @@
-> **Reconciled 2026-07-26 to the current protocol (second pass).** Current shape: the two traders hold the money in a 2-of-2 of their own with every ending pre-signed at funding, one path per pre-agreed outcome plus the mutual close. **The verdict is enforced by consequence, not by cryptography**: the ruling is public on the record, signing the ruled path is the last act of the dealing, and a party who refuses has failed a dealing. The quorum signs nothing here and holds nothing. The bonds are a separate output and settle on the panel's own signatures, not on any party's. Nown owns no escrow. Retired 2026-07-26: the adaptor construction, the three verdict outcomes, and the long-stop ladder.
+> **Reconciled 2026-07-26 to the current protocol (second pass).** Current shape: the two traders hold the money in a 2-of-2 of their own with every ending fixed at funding, one path per pre-agreed outcome plus the mutual close. **Money follows the verdict only when both traders sign the ruled path** (corrected 2026-10-13, F5): the verdict reaches the parties through the case, signing the ruled path is the last act of the dealing, the timeout path moves the money when either refuses, and a refusal writes no further mark. The quorum signs nothing here and holds nothing. The bonds are a separate output and settle on the panel's own signatures, not on any party's. Nown owns no escrow. Retired 2026-07-26: the adaptor construction, the three verdict outcomes, and the long-stop ladder.
 
 ---
 
@@ -6,18 +6,23 @@
 
 The reference construction for a [[dealing]] that carries money. A 2-of-2 output held by the traders
 alone: price, both deposits, and the arbitration fee, which the party who opens the dealing **posts at
-creation**. Unused the fee returns; used it pays the panel; where money rides, the loser reimburses it
-from his deposit.
+creation**. Unused the fee returns; used it pays the panel; the ruled path reimburses it from the loser's deposit
+once both traders sign that path.
 
-Every ending is pre-signed at funding, because a funded output cannot gain new spending conditions later.
+Every ending is fixed at funding, because a funded output cannot gain new spending conditions later. No
+ruled path can carry both signatures from funding: a path both traders signed in advance could be
+broadcast with no verdict.
 There are the mutual close and one path per pre-agreed outcome, one of which is the timeout outcome the
 parties fixed at creation. There is no middle state and no path for a ruling nobody agreed to.
 
-**A verdict authorizes exactly one of those paths, and consequence is what makes it stick.** The
-[[quorum]] picks between the two outcomes and does nothing else: it takes no custody, holds no key, and
-signs nothing. The verdict is public on the record, signing the ruled path is the last act of the
-dealing, and a party who refuses to sign has failed a dealing, so he takes the permanent mark and the
-deduction against his own karma, readable by everyone he will ever deal with again.
+**A verdict names exactly one of those paths, and both traders' signatures complete it.** The
+[[quorum]] picks between the outcomes the dealing fixed; it takes no custody, holds no key, and signs
+nothing. The verdict reaches the parties through the case, and signing the ruled path is the last act of
+the dealing. A party who refuses to sign takes no further mark, since each key's one
+[[mark]] is written at the close, and the money waits for the timeout path. That path is fixed at funding
+and cannot see the verdict, so whatever split between the two traders it fixes, one of them can gain at
+least half of what the ruling moves by refusing to sign a ruled path that goes against him, at the price
+of a wait both share (F5, [[redesign-2026-10-06]], corrected 2026-10-13).
 
 **The stewards' bonds are not in this output and never touch it.Neither escrow needs a custodian
 and neither needs a covenant.

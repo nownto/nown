@@ -1,4 +1,4 @@
-<svg viewBox="0 0 420 640" role="img" aria-label="A dealing that carries money: both keys fund a two-of-two escrow with every outcome pre-signed, attestation or a quorum rules, and one of three outcomes follows: both correct with deposits returned, or one key correct and the other incorrect with deposits moved along the ruled path. One mark up on the key ruled correct, one mark down on the other." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<svg viewBox="0 0 420 640" role="img" aria-label="A dealing that carries money: both keys fund a two-of-two escrow with every outcome fixed at funding, attestation or a quorum rules, and one of three outcomes follows: both correct with deposits returned or settled by the timeout, or one key correct and the other incorrect with deposits moved along the ruled path or settled by the timeout. One mark up on the key ruled correct, one mark down on the other." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <style>
     .k{ fill:none; stroke:var(--ink-2,#46423a); stroke-width:1.8 }
     .kl{ font-family:var(--mono,monospace); font-size:17px; fill:var(--ink,#1b1a16); font-weight:600 }
@@ -30,7 +30,7 @@
   <text class="dl" x="172" y="168">deposit A</text>
   <rect class="b" x="150" y="178" width="13" height="13"/>
   <text class="dl" x="172" y="190">deposit B</text>
-  <text class="ann" x="210" y="228" text-anchor="middle">outcomes fixed and pre-signed at funding</text>
+  <text class="ann" x="210" y="228" text-anchor="middle">outcomes fixed at funding</text>
 
   <!-- the oracle -->
   <path class="flow" d="M210,242 L210,268"/><polygon class="arr" points="210,278 204,266 216,266"/>
@@ -42,7 +42,7 @@
 
   <line class="rule" x1="30" y1="414" x2="390" y2="414"/>
   <text class="lbl" x="30" y="444">A and B correct</text>
-  <text class="ann" x="30" y="466">deposits return to both</text>
+  <text class="ann" x="30" y="466">deposits: return or timeout</text>
   <circle class="k" cx="300" cy="446" r="15"/>
   <text class="kl" x="300" y="452" text-anchor="middle">A</text>
   <path class="up" d="M322,454 L322,440"/><polygon class="b" points="322,431 315,443 329,443"/>
@@ -52,7 +52,7 @@
 
   <line class="rule" x1="30" y1="488" x2="390" y2="488"/>
   <text class="lbl" x="30" y="518">A correct, B incorrect</text>
-  <text class="ann" x="30" y="540">deposits move by the ruled path</text>
+  <text class="ann" x="30" y="540">deposits: ruled path or timeout</text>
   <circle class="k" cx="300" cy="520" r="15"/>
   <text class="kl" x="300" y="526" text-anchor="middle">A</text>
   <path class="up" d="M322,528 L322,514"/><polygon class="b" points="322,505 315,517 329,517"/>
@@ -62,7 +62,7 @@
 
   <line class="rule" x1="30" y1="562" x2="390" y2="562"/>
   <text class="lbl" x="30" y="592">A incorrect, B correct</text>
-  <text class="ann" x="30" y="614">deposits move by the ruled path</text>
+  <text class="ann" x="30" y="614">deposits: ruled path or timeout</text>
   <circle class="k" cx="300" cy="594" r="15"/>
   <text class="kl" x="300" y="600" text-anchor="middle">A</text>
   <path class="dn" d="M322,586 L322,600"/><polygon class="m" points="322,609 315,597 329,597"/>

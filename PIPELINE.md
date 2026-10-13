@@ -297,11 +297,34 @@ forever: date, reason, archive path, wikilinks). Governed by [[ARCHITECTURE]] §
   rework: rogue-key safety for the oracle-side aggregate key (MuSig) and the sealed envelope for seat points,
   from the Juraj pass. [[closing-rule]] · [[seat-payout]] · [[juraj-routstr-2026-10-12]]
 - **Pair tag** (2026-10-05 →) — LIVE article candidate; F24 shows it indexes a key's counterparty graph for any later
-  holder of its private half; recommended for retirement, awaiting Niko. [[pair-tag]]
-- **"Bribing a panel" card** (2026-10-05 →) — P+ε is missing from [[OPEN-PROBLEMS]]. [[review-2026-10-05]] §4
+  holder of its private half; recommended for retirement, awaiting Niko. 2026-10-13: its text corrected locally to
+  state what the tag reveals (F23, F24). [[pair-tag]]
 - **Handing the protocol over** (2026-10-05 →) — Niko's direction, logged in [[DECISIONS]]; merging rule decided
   2026-10-06. Still to build: repo split, public rationale log, SPEC.md (with a who-learns-what table per flow,
   after Bednar, 2026-10-12), issues, simulator, public voice file. [[review-2026-10-05]] §6
+
+## DONE (2026-10-13 — the protocol scan: eight fixes on four clicks, written locally, not shipped)
+
+- **Money follows the ruling only when both sign** (F5) — papers, captions, figure twins, law §2, §5b, §6.6, notes.
+  [[escrow]] · [[consent-and-consequence]]
+- **"Bribing a panel"** (F6) — article §8 paragraph and card, OPEN-PROBLEMS, ARCHITECTURE §6.18, ref 27; capture
+  scoped to holding keys. Closes the 2026-10-05 row. [[quorum]] · [[review-2026-10-05]]
+- **The seat's tag decides the draw; evidence read offline** — ARTICLE §8, §13, §5b. [[sortition]] · [[case-file]]
+- **A kind prefix on every signed message; a commitment carries its seat's tag** — ARTICLE §6, §8, §13, refs 24 to
+  26. [[designated-showing]] · [[quorum]]
+- **Credit corrected (Smidt, Luo et al.); pair-tag text states what it reveals** — [[relayed-exhibit]] ·
+  [[pair-tag]] · [[protocol-scan-2026-10-13]]
+
+## PAST — retired 2026-10-13 (zero-loss; reasons in [[DECISIONS]])
+
+- **"The verdict is enforced by consequence"** (2026-07-26 → 2026-10-13) — retired by finding F5: a refusal to sign
+  the ruled path writes no further mark, since the writing is one touch at close, and whatever split the timeout
+  fixes, one trader can gain at least half of what the ruling moves by refusing. Old text: commit 0a454c4.
+  [[escrow]] · [[redesign-2026-10-06]]
+- **"ARTICLE 2.md"** (2026-10-05 → 2026-10-13) — untracked iCloud copy of the article as shipped in 366cc97
+  (byte-identical); moved to `legacy/ARTICLE-366cc97-icloud-copy.md`, every claim in it superseded. [[ARTICLE]]
+- **Deleting the per-count paying paths; the tie-drop timing fix** (2026-10-13) — cut by the assistant after the
+  technical verifier; both feed the seat-payout rework (TODO item 5). [[protocol-scan-2026-10-13]]
 
 ## DONE (2026-10-12 — the Juraj pass: three picks written locally, not shipped)
 

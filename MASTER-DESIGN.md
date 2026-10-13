@@ -64,7 +64,7 @@ layer. "What Nown is for" is not a section either; `what-is-nown.html` is that p
   **"Dive deeper"** disclosure (EXPLORE marker) carrying that section's reasoning, uses, and
   open-problem cards; the cards live with their sections rather than in a section of their own.
   **A card's "Work on this problem" link goes to its own section of [[OPEN-PROBLEMS]]** at the repo root
-  (`blob/main/OPEN-PROBLEMS.md#the-genesis` and so on, eighteen cards, eighteen sections as of 2026-10-06), never to a GitHub
+  (`blob/main/OPEN-PROBLEMS.md#the-genesis` and so on, nineteen cards, nineteen sections as of 2026-10-13), never to a GitHub
   issue tracker (changed 2026-07-26: an issues link pointed at an empty tracker on day one, and the file
   ships with the payload, so the links resolve with nothing else done). If issues are opened later they
   are cross-linked from OPEN-PROBLEMS.md and the paper does not change again.
@@ -81,10 +81,11 @@ layer. "What Nown is for" is not a section either; `what-is-nown.html` is that p
   **Its section list is the whitepaper's, one to one**, so it is read off WHITEPAPER.md and never kept
   separately here; `compose-article.py` fails the build the moment the titles diverge. Beyond the intro,
   each section carries its own reasoning, its uses, and its open-problem cards, and the cards are the
-  open questions of [[ARCHITECTURE]] §6, one to one with the sections of [[OPEN-PROBLEMS]]: the genesis,
-  the rates, the panel size function, the bar and the answer rate, the case preview, funding a bond
-  unlinkably, the bond and the fee, murky evidence, sealing a company, reading the seals, **pulse time**,
-  and keeping the record. The application-layer section also
+  open questions of [[ARCHITECTURE]] §6, one to one with the sections of [[OPEN-PROBLEMS]]: reading the
+  tally, two keys looping, rings of keys, one close per dealing, the genesis, enough voluntary voters, the
+  panel size function, the bar and the answer rate, storing the evidence, murky evidence, bribing a panel,
+  funding a bond unlinkably, paying the seat on the rail, what a seal carries, sealing a company, reading
+  the seals, **pulse time**, the native beacon, and keeping the record. The application-layer section also
   carries the DOT arithmetic, the uses carousel, Chronicle, and the reference client.
 
 - **what-is-nown.html** = the one-pager, the eight concepts in cards, hand-authored HTML with no
@@ -148,7 +149,8 @@ parties fixed themselves; a MARK is *up* or *down*, a direction on a line. Never
 **One dealing type, money voluntary**: certifications, quorum seats, and node service are the same
 object with different attachments; a dealing that carries money is that object with deposits attached.
 **The arbitration fee is posted at creation** by whoever opens the dealing: unused it returns, used it
-pays the panel, and where money rides the loser reimburses it from his deposit.
+pays the panel, and in the reference two-of-two escrow the ruled path reimburses it from the loser's
+deposit once both traders sign that path (F5).
 **No middle state**: three polar rulings between two keys, and a timeout closes as both correct, never as the
 **timeout outcome**, so a lapsed call resolves the dealing rather than leaving it open.
 **Keys are property** (public = the visible account and record-anchor, not a name or identity;
@@ -382,4 +384,4 @@ stay here as the record up to 2026-07-30.
 
 ## 7. Standing constraints (never violate without Niko's word)
 
-No token, no company, no earning model, **true finality** (no appeal, no retrospective review, no overturn; funds AND record final), quorum never custodies funds, **the quorum is a plain majority-vote guessing game**: called at random, ballots committed then revealed, majority wins, and **no sealed-tally, peer-prediction, correlated-error, or vote-changing machinery** ([[ARCHITECTURE]] §4 bans it; [[correlated-error-slashing]] is the superseded note, kept per zero-loss). Collusion is made infeasible by cost, never detected. Karma is never staked, escrowed, or transferred. A seat writes nothing to a steward's key, and **the steward is never identifiable, in any context**. Whitepaper claims stay a-priori, everything public-domain (Unlicense), stewards hold all per-case power, "no truth, only consequence." Full standing set in [[ARCHITECTURE]] §4.
+No token, no company, no earning model, **true finality** (no appeal, no retrospective review, no overturn; funds AND record final), quorum never custodies funds, **the quorum is a plain majority-vote guessing game**: called at random, ballots committed then revealed, majority wins, and **no sealed-tally, peer-prediction, correlated-error, or vote-changing machinery** ([[ARCHITECTURE]] §4 bans it; [[correlated-error-slashing]] is the superseded note, kept per zero-loss). Collusion is made infeasible by cost, never detected. That prices collusion by holding keys; a promise to pay the seats that open one outcome if it loses needs no seat and is stated open ([[OPEN-PROBLEMS]] "Bribing a panel", 2026-10-13). Karma is never staked, escrowed, or transferred. A seat writes nothing to a steward's key, and **the steward is never identifiable, in any context**. Whitepaper claims stay a-priori, everything public-domain (Unlicense), stewards hold all per-case power, "no truth, only consequence." Full standing set in [[ARCHITECTURE]] §4.

@@ -23,9 +23,10 @@ Three consequences of the law, each already law elsewhere:
 - **A denied certification marks the issuer alone.** The two outcomes attach to the issuer's claim; the
   subject countersigned to consent to the seal and is not a party to the ruling. The cost is accepted
   openly: the buyer of a false credential is not marked, only the man who sold it.
-- **A refused verdict is a failed dealing.** The verdict reaches the parties and signing the ruled path is
-  the last act of the dealing, so a party who refuses takes a mark down. The verdict is enforced by
-  consequence, not by cryptography ([[escrow]]). *(Corrected 2026-07-30: the verdict is not on the record.
-  The record holds marks and seals.)*
+- **Money follows a verdict only by consent.** The verdict reaches the parties and signing the ruled path
+  is the last act of the dealing. The marks are written once, at the close, so a party who refuses to sign
+  takes no further mark, and the escrow's timeout path moves the money ([[escrow]]). *(Corrected
+  2026-10-13, finding F5 of [[redesign-2026-10-06]]: this bullet said a refusal is a failed dealing and the
+  verdict is enforced by consequence. The writing is one touch at close, so a refusal writes nothing.)*
 
 Neighbors: [[key]] · [[dealing]] · [[mark]] · [[karma]] · [[seal]] · [[quorum]] · [[steward]] · [[escrow]] · [[nown]]

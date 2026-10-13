@@ -8,6 +8,88 @@ ops). They are not copied here. From 2026-10-05 this file is the one log.
 
 ---
 
+- **2026-10-13 · Niko · The papers stop saying the ruling moves the money.** The ruling writes the marks. In the
+  reference two-of-two escrow the deposits, and the loser's reimbursement of the fee, follow the ruled path once
+  both traders sign it, and the timeout path when either does not; a refusal writes no further mark, because the
+  writing is one touch at close. Why: finding F5 of [[redesign-2026-10-06]], proved: whatever split between the two
+  traders the timeout fixes, one of them can gain at least half of what the ruling moves by refusing to sign. This is
+  the first half of redesign ruling 6 and the F5 part of ruling 10; escrow options as consented terms stay open
+  (TODO item 4). Narrows [[ARCHITECTURE]] §7 2026-07-26 (6) ("The verdict is enforced by consequence ... refusing
+  is a failed dealing") and 2026-07-26 (2) with §6.6's "loser-pays survives economically"; both stay in §7 as
+  history. The fee's own payout to the panel ("Used, it pays the panel") is left to the F16 fix. Source: his click "Correct both (Recommended)" ("The papers say what actually holds. Your rules stay as they are."), on a
+  question that told him "refusing to sign afterwards costs him nothing more" under his one-touch close. The
+  preview quoted the caption, article §7 and §8 and the one-pager line; the fee lines and the narrowing of
+  2026-07-26 (6) and (2) follow from it and were not shown, so the chat report names the narrowing. Written:
+  what-is-nown Oracles card (now §0's "Nown owns no escrow" line), ARTICLE §6, §7 and
+  §8 "Settling the money in the case", the karma-flow-money caption in both papers and both figure twins,
+  ARCHITECTURE §2, §5b and §6.6, MASTER-DESIGN §3, [[escrow]], [[consent-and-consequence]], [[quorum]],
+  [[karma-flow]], [[voting]], [[dealing]]. Credit: the 2026-10-06 redesign (stage-1 finding F5). Old text: commit
+  13fa3e8.
+- **2026-10-13 · Niko · A panel can be bribed without a seat, and the papers say so.** WP §8 and article §8 scope
+  the capture arithmetic to an attacker who holds keys (to take seats he has to hold keys among those that
+  answer), the quorum-scaling figure labels the cost of holding most keys that answer, and article §8 drops
+  "without limit": for a fixed answering pool a key holder's cost tops out near holding half of it. Article §8
+  states the promise to the seats, with the card "Bribing a panel", an OPEN-PROBLEMS section and reference 27;
+  nineteen open problems. Why: a party who holds no seat can promise every seat that opens his outcome a little
+  more than the most a match pays, if it loses, and nothing if it wins; opening his outcome then pays more either
+  way, and the capture bound (p = 0) never prices it (finding F6 of [[redesign-2026-10-06]]). This is TODO item 6
+  and the F6 part of redesign ruling 10. Scoped by dated notes that keep the old words: [[ARCHITECTURE]] §1 Q10
+  ("without prejudice or a possibility of corruption"), §2 ("swinging enough stewards becomes practically
+  impossible"), §4 ("collusion is made infeasible by cost") and [[MASTER-DESIGN]] §7. Source: his click on this
+  exact text. Written: WHITEPAPER §8; ARTICLE Invitation, §8, ref 27; OPEN-PROBLEMS; both quorum-scaling twins;
+  ARCHITECTURE §1, §2, §4, §6.18; MASTER-DESIGN §3, §7; README; [[quorum]], [[voting]]. Credit: Andrew Miller
+  (the attack) and Vitalik Buterin (The P + epsilon Attack, 2015); the deposit lever is Paul Sztorc's as Buterin
+  reports it; first applied to this design in [[ATTACKS]] B2 (2026-07-14). Old text: commit 13fa3e8.
+- **2026-10-13 · Niko · The seat's tag decides the draw, and the reference client reads evidence offline.** (1) The case-bound tag of the linkable ring
+  signature that seats a steward also decides the draw: a hash of the tag and the protocol's own randomness for the
+  call must fall below the threshold, so the signature that seats him proves he qualified and names no one. (2) The
+  reference client reads the evidence in a viewer with no network access. Why: §5b seated a steward with "a proof
+  that his verifiable-random-function value for this case fell below the threshold", and a VRF proof checks only
+  against its signer's public key (RFC 9381 §2), so a party watching the seat registrations could name every seat;
+  and an exhibit that loads a resource from a party's own server, opened in an ordinary viewer, hands that party a
+  seated steward's network address. Both break §0 "A steward is never identifiable, in any context". The draw fix is
+  the 2026-10-06 review's own (F11 step 3); §5b's "opening tick" became the protocol's own randomness, since §0 keeps
+  block time and randomness apart. Source: his click on this exact text. Written: ARTICLE §8 "One key takes one
+  seat" and the §13 steward bullet; ARCHITECTURE §5b "The vote" and "Steward selection"; [[sortition]],
+  [[relayed-exhibit]], [[case-file]].
+- **2026-10-13 · Niko · Every signed message names its kind, and a ballot commitment carries its seat's tag.**
+  (1) Every message a key signs begins with a prefix naming its kind, so the reader's signature on a challenge, or a
+  candidate's on a hiring message, cannot count as one on a receipt, a dealing or a seal. Why: the challenge in
+  designated showing and the "fresh message" in hiring are written by the other side, so either could be the hash
+  of a dealing's terms or a seal, and the signer would consent without knowing it, against §0 "Consent and
+  consequence". Credit: Anderson and Needham 1995 (explicit typing), Kelsey, Schneier and Wagner 1997 (the chosen
+  protocol attack); references 24 and 25. Source: his click "Close both (Recommended)" on the signatures question, which covered
+  (1) and (2). Written: ARTICLE §6 and §13 (hiring, live text), OPEN-PROBLEMS "Rings of
+  keys", [[designated-showing]].
+  (2) **A ballot commitment carries its seat's tag.** The commitment is a hash of the seat's
+  linking tag, the choice and a fresh random value, and it is checked with the tag of the seat that published it.
+  Why: no surface said what a commitment holds, and a hash of the choice and a random value opens for whoever
+  presents the opening, so a seat that never read the file could publish another seat's commitment as its own,
+  open it with that seat's opening and be paid as a matcher; identical commitments also showed clusters a late
+  seat could copy. Refusing duplicates fails: arrival order differs between nodes (§5b "Panel arithmetic"), and
+  voiding every copy would let one seat cost a careful reader his bond. Source: his answer to the 2026-10-13
+  protocol scan. Written: ARCHITECTURE §5b "The vote", ARTICLE §8 "Reading and ruling" + reference 26,
+  [[quorum]], TODO item 7. §0 and the whitepaper keep their wording unless he moves this into §0. Precedent: the
+  F17 vote pair in [[redesign-2026-10-06]] ("hash-to-curve of case and seat tag"). Credit: Liskov, Lysyanskaya,
+  Micali, Reyzin and Smith, "Mutually Independent Commitments", ASIACRYPT 2001, §1, who call copying a commitment
+  "an obvious and easily preventable attack"; non-malleability with respect to identities, Lin, Pass and
+  Venkitasubramaniam 2007, §2.2 and note 3, after Dolev, Dwork and Naor 2000. Not credited to Bednar: his guide
+  §8.1 commitment has an undefined tag in a two-party key exchange, where no third party commits.
+- **2026-10-13 · Niko · Credit corrected, and the pair tag's text states what the tag reveals.** Credit:
+  [[relayed-exhibit]] credits the counterparty as the relay to Dan Smidt (bitcointalk, 27 May 2013; waxwing, 29 May
+  2013: "full credit to dansmith for it"), where it said "Nown's own step", and the server-key-only disclosure to Luo,
+  Jia, Shen and Kate (AFT 2025, §4), where it credited Bednar; Bednar stays credited as the paper the note was built
+  from. Reference 19 links his paper at commit aeef996, the commit its text names (the old link opened his default
+  branch). [[designated-showing]] gives his count since his commit 4650083, log2 6 ≈ 2.6 bits, beside the 2.3 of
+  aeef996, and cites his programmer's guide; [[juraj-routstr-2026-10-12]] gains a line placing the guide on his
+  website. Pair tag: ARTICLE §6 "Seeing repetition" and its card, OPEN-PROBLEMS "Two keys looping", ARCHITECTURE
+  §6.14 and [[pair-tag]] said the counterparty stays hidden ("Who the source was stays as hidden as before", "the
+  pair stays unlinked", "though never to whom"); they now say that both keys of a pair carry the same count under
+  their own tags, so where no other key carries that count the record alone links them, and that whoever holds a
+  key's private half (a buyer, a borrower, a thief, or a seller who kept a copy) can list its counterparties
+  (redesign F23, F24). The local closing-rule candidate loses "so the pair never shows". Retiring the tag stays his
+  separate click (TODO item 4). Source: his click "Fix all (Recommended)" ("The pair-tag text says what the tag reveals"); the preview quoted the
+  four cuts and the private-half sentence, not the equal-count sentence or the guide line. Old text: commit 0a454c4.
 - **2026-10-13 · assistant · Two scan survivors cut, one finding queued.** Deleting the per-count paying paths
   (a verifier built a netting construction that pays exactly the matching seats; only selection is open) and the
   tie-drop timing fix (opens a cheaper hole, F26) go to TODO item 5 as input, with "two commitments from one seat".

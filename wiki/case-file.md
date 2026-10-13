@@ -17,4 +17,14 @@ identical bytes. Seats open only after the file has closed, at a block no one ca
 so no panel exists to tailor a packet to and nothing can be added after seeing which way the case is
 going. Silence past the window carries the outcome the dealing fixed for it.
 
+**Reading the package** (reference client, application layer). A steward's client shows the package in a
+viewer with no network access. It follows no link and loads no resource the package names. The Tor
+Project warns that a document can contain internet resources that the application opening it downloads
+outside Tor, and that this "will reveal your non-Tor IP address." The Tor Project's first remedy is
+"using a disconnected computer" ("Tor Browser best practices", support.torproject.org, fetched
+2026-10-13; the warning stood word for word on its download page in the Wayback snapshot of 2018-01-02).
+The package opens only for seated keys, so when a party's exhibit names a resource on his own server, a
+fetch he did not make himself points to a steward. The rule binds the client alone: a file a steward
+saves out of it and opens online can still trigger the fetch.
+
 Simplified 2026-07-21 (the old blinded-fingerprint commit-reveal choreography was overcomplication, [[GUARDRAILS]]). Related: [[relayed-exhibit]] · [[quorum]] · [[sortition]] · [[steward]] · [[voting]] · [[karma-flow]] · [[GUARDRAILS]] · [[SPEC]] · [[MASTER-DESIGN]]
