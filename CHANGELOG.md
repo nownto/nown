@@ -2,7 +2,7 @@
 
 Research project: portable reputation for sovereign individuals (dispute resolution is one use). Started 2026-07-14.
 
-## 2026-10-13.b — ⚖️ §0 amended on Niko's clicks, carried to every surface (local, not deployed)
+## [2026-10-13.b] — ⚖️ §0 amended on Niko's clicks, carried to every surface (⏳ LOCAL, NOT DEPLOYED)
 
 - **Law (commit `9aaed01`):** §0 carries his two 2026-10-06 rulings, written on four clicks. The record holds marks
   down and seals; a ruling against a key, by any oracle, lands as one mark down; a ruling for a key leaves it a
@@ -17,6 +17,9 @@ Research project: portable reputation for sovereign individuals (dispute resolut
 - **Tagline:** "known by your dealings, not your name" (was "record"), on his click.
 - Renders rebuilt: article 26 pp, whitepaper 9 pp, what-is 3 pp; public/ re-copied; `./verify.sh` GREEN.
   Live is still `7b7648e`.
+- Commits `9aaed01` (law) and `85235b4` (propagation), plus the wrapup docs commit. Verified: `./verify.sh` GREEN
+  (register, figure twins, captions, site invariants, PDF freshness); 17 cards match 17 OPEN-PROBLEMS sections by
+  script. Next: the 5 remaining rulings as clicks, then Niko's ship decision.
 
 ## 2026-10-13 — 🔎 Protocol scan: eight fixes on four clicks (local, not deployed)
 
