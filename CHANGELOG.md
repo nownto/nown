@@ -28,6 +28,13 @@ Research project: portable reputation for sovereign individuals (dispute resolut
   audit. As-is: a spec date, not an MVP date (no protocol code in 108 days, 0 outside contributors).
 - Housekeeping: `origin` reconnected to `nownto/nown` earlier today (handoff note ingested and archived to
   `HANDOFF/ARCHIVE/2026-10-30/`); PR #5's site changes still to be carried into the local master (TODO item 8).
+- **The rulings went to paper (Niko: "write out all the clicks and your report in morning paper two sided format to my
+  printer. i will mark t by hand").** The report and the nine rulings typeset in the newspaper layout (`newspaper.py`,
+  A4, two columns, Pagella): 6 pages, printed two-sided on the Brother (job 488, 23:57). Each ruling carries its
+  exact text, boxes A (Recommended), B and C, and three ruled lines for his wording; rulings 7, 8 and 9 (steward
+  anonymity wording, escrow options as terms, deadlines in block time) got exact text for the first time. Filed:
+  `archive/2026-10-30-mvp-audit/decision-sheet/` (sheet.md, spec-div.lua, build.py, the PDF). Next session collects
+  his marks (photo or one chat line) and logs each as a decision.
   START HERE replaced (old block verbatim in `TODO-ARCHIVE-2026-10.md`). `./verify.sh` GREEN. Live is still
   `7b7648e`.
 

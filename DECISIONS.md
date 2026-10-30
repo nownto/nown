@@ -8,6 +8,13 @@ ops). They are not copied here. From 2026-10-05 this file is the one log.
 
 ---
 
+- **2026-10-30 · Niko · The nine rulings are made on paper, by hand.** His words: *"write out all the clicks and your
+  report in morning paper two sided format to my printer. i will mark t by hand"*. The session printed the audit report
+  and the nine rulings as a decision sheet in the newspaper layout (6 pages, two-sided, Brother job 488); each ruling
+  carries its exact text and boxes A (Recommended), B, C plus ruled lines for his wording. His marks, when they come
+  back, are logged here one entry each, in his words. Rulings 7 to 9 (steward anonymity wording, escrow options as
+  terms, deadlines in block time) received exact text for the first time on the sheet; the text is the assistant's
+  proposal, not law. Source: his chat line; `archive/2026-10-30-mvp-audit/decision-sheet/`.
 - **2026-10-30 · assistant (audit, no new rule; workflow `wf_f5d2a370-5b8`, 41 agents, two refuters per issue) · What
   gates an MVP spec, and the calls made in scoping it.** (1) The MVP audited is the reference client plus nodes on
   signet with all three closes, bonds settled on the rail, seals; borrowed time and randomness as §0 allows. (2) A

@@ -1,14 +1,20 @@
 # TODO — Nown
 
-## ☀️ START HERE — 2026-10-30 (session "NOWN": the MVP audit; nine clicks queued, nothing ships)
+## ☀️ START HERE — 2026-10-30 (session "NOWN": the MVP audit; the nine rulings are on paper in Niko's hands, nothing ships)
 
 <summary>
 **State 2026-10-30. Nothing deployed. Live is still `7b7648e`. Local main carries `9aaed01` (§0 amended), `85235b4`
 (propagation), `ead5169` (wrapup) and this session's audit commit. `./verify.sh` GREEN. §0 unchanged this session.**
 
-**NEXT ACTION FIRST:** put the nine clicks below to Niko as AskUserQuestion clicks, one each, exact text in the
-preview, Recommended first. He was told in chat: reply **"rulings"** to start (about 20 to 30 minutes over two
-sessions). Six of the nine gate the spec. Then ask whether the local work ships. **Nothing ships until Niko says so.**
+**NEXT ACTION FIRST: collect Niko's marks from the printed decision sheet.** On his word ("write out all the clicks
+and your report in morning paper two sided format to my printer. i will mark t by hand") the session printed the
+report and the nine rulings as a 6-page A4 duplex decision sheet in the newspaper layout (Brother job 488,
+2026-10-30 23:57; source, builder and PDF in `archive/2026-10-30-mvp-audit/decision-sheet/`). Each ruling has
+boxes A (Recommended), B, C and three ruled lines for his wording; rulings 7, 8 and 9 got exact text for the
+first time there. His marks come back as a photo of the sheet or as one chat line ("1A 2A ... 9A"): log each as a
+DECISIONS entry with his words, then write the §0 and §5b text his marks name, on every surface. If he replies
+"rulings" instead, fire the nine as AskUserQuestion clicks with the sheet's exact text. Six of the nine gate the
+spec. Then ask whether the local work ships. **Nothing ships until Niko says so.**
 
 **1. What Niko asked (his words) and what was delivered.**
 *"Please read the whole nown protocol through carefully. then figure out what the main issues to solve are before
@@ -18,7 +24,8 @@ protocol. do not guess. know."* Delivered in chat and filed: `archive/2026-10-30
 Workflow `wf_f5d2a370-5b8` (41 agents, 0 errors): 63 raw issues, 14 merged, 9 survived two refuters each, three
 estimators, a judge, a critic. Two panel-fill simulations in the archive directory. No file of the law changed.
 
-**2. The nine clicks, in order (exact text lives in the archive record §2; copy it, never adlib).**
+**2. The nine clicks, in order (exact text: the decision sheet `sheet.md`, which carries the record §2 text for 1 to 6 and
+the first exact text for 7 to 9; copy it, never adlib).**
 - Layer 0, reference constructions, no §0 line changes (§5b is Niko's construction, so his click):
   - 1. Terms, receipt, nullifier, reach: the receipt is the co-signed terms plus both opening signatures plus the
     close evidence; nf_K = H('nown/nf' || H(T) || K) inside every mark down and checked on every receipt a reader
