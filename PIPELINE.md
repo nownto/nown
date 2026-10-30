@@ -284,14 +284,22 @@ forever: date, reason, archive path, wikilinks). Governed by [[ARCHITECTURE]] §
 
 ## ACTIVE
 
-- **The closing rule and the seat payout** (2026-10-05 →) — local article candidates. The closing rule is restated
-  under §0 as amended (a nullifier on each mark down, one per key per dealing) and not re-checked since F2–F4; the
-  seat payout is broken as written (F17–F18); both must be reworked under §0 "The vote" (majority of opened ballots stands) before any ship. Same
-  rework: rogue-key safety for the oracle-side aggregate key (MuSig) and the sealed envelope for seat points,
-  from the Juraj pass. [[closing-rule]] · [[seat-payout]] · [[juraj-routstr-2026-10-12]]
+- **The MVP audit: nine clicks, six gating** (2026-10-30 →) — what stands between §0 as amended and a spec a builder
+  can implement, with the time (design closure 16 to 26 session days; build 24 to 62 FTE-months). Layer 0: terms,
+  receipt, nullifier, reach; case tag, beacon, draw, drop; venue and call on the rail; testnet parameters and scope.
+  Layer 1: the bar as a term of the dealing (pending ruling 4 extended); pending ruling 10 with the resolver line.
+  Then SPEC.md in order, the simulator, one outside review, one adversarial pass. [[mvp-blockers]] ·
+  [[mvp-audit-2026-10-30]] · [[DECISIONS]]
+- **The closing rule and the seat payout** (2026-10-05 →) — local article candidates, now routed through the audit:
+  the closing rule becomes the nullifier inside every mark down, checked on every receipt (click 1); the seat payout
+  on the testnet becomes the labelled resolver on pending ruling 10 (click 6), with the trustless construction under
+  §0 "The vote" (majority of opened ballots stands) kept open as §6.17. Same rework: rogue-key safety for the
+  oracle-side aggregate key (MuSig) and the sealed envelope for seat points, from the Juraj pass. [[closing-rule]] ·
+  [[seat-payout]] · [[juraj-routstr-2026-10-12]]
 - **Handing the protocol over** (2026-10-05 →) — Niko's direction, logged in [[DECISIONS]]; merging rule decided
-  2026-10-06. Still to build: repo split, public rationale log, SPEC.md (with a who-learns-what table per flow,
-  after Bednar, 2026-10-12), issues, simulator, public voice file. [[review-2026-10-05]] §6
+  2026-10-06. Still to build: repo split, public rationale log, SPEC.md (sections in the order the audit fixes, with a
+  who-learns-what table per flow, after Bednar, 2026-10-12), issues, simulator, public voice file.
+  [[review-2026-10-05]] §6 · [[mvp-blockers]]
 
 ## DONE (2026-10-13.b — §0 amended on Niko's four clicks, written locally, not shipped)
 

@@ -8,6 +8,25 @@ ops). They are not copied here. From 2026-10-05 this file is the one log.
 
 ---
 
+- **2026-10-30 · assistant (audit, no new rule; workflow `wf_f5d2a370-5b8`, 41 agents, two refuters per issue) · What
+  gates an MVP spec, and the calls made in scoping it.** (1) The MVP audited is the reference client plus nodes on
+  signet with all three closes, bonds settled on the rail, seals; borrowed time and randomness as §0 allows. (2) A
+  testnet mark down with a visible verdict certificate is refused as a shortcut: §0 "not its oracle" and his
+  2026-10-13 click ("a mark down reads the same whoever ruled") forbid it, so the circuit hides the branch at 4 to 9
+  FTE-months. (3) The candidate public case tag is derived from a secret in the terms (stage-2 `c_r = H('nown/case',
+  s_T, r)`) and the nullifier from H(T), because a case id equal to H(T) would let one hash match every rail case to
+  its mark down. (4) The rail is the candidate venue for the call, the registrations, the commitments and the
+  openings, which makes "most of the opened ballots" a set every node computes alike; §0 "The vote" is not re-opened.
+  (5) The seat bonds settle on the testnet through a labelled custodial resolver only on his click (pending ruling
+  10); the trustless construction stays §6.17. (6) One curve for every karma-layer signature is queued as a decision
+  inside click 4. (7) The as-is calendar is reported as a spec date, never as an MVP date, since no protocol code
+  exists and no contributor has appeared. Nothing in §0 changed. Source: [[mvp-audit-2026-10-30]] · [[mvp-blockers]].
+- **2026-10-30 · assistant (housekeeping) · Remote reconnected, PR #5 carry-in queued.** `origin` is
+  `https://github.com/nownto/nown.git` again after the iCloud move; `origin/main` (`5ca1317`, PR #5 site changes
+  merged on GitHub 2026-10-25) and local `main` have no merge base by design (DEPLOY-v0.1). Carrying PR #5 into the
+  local master is TODO item 8 and precedes the next publish. Nothing pushed. Source: the 2026-10-30 handoff note,
+  archived at `HANDOFF/ARCHIVE/2026-10-30/`.
+
 - **2026-10-13 · Niko · The tagline reads "known by your dealings, not your name".** It read "known by your record, not
   your name" since the name was chosen (2026-07-15, NAMING.md). Under §0 as amended the record holds only marks down
   and seals, so the old line read as "known by your marks down"; "dealings" keeps the nown/known pun. Changed in the

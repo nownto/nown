@@ -257,6 +257,10 @@ Hard rules: animate transform/opacity only, NEVER gate content behind opacity:0;
 **From 2026-10-05 new decisions are logged in [[DECISIONS]] at the repository root.** The entries below
 stay here as the record up to 2026-07-30.
 
+- **2026-10-30 (pointer; the entries are in [[DECISIONS]]):** the MVP audit: nine clicks gate a buildable
+  spec, six of them the quorum close; the time estimated with bases; §0 unchanged. [[mvp-blockers]] ·
+  [[mvp-audit-2026-10-30]].
+
 - **2026-10-13 (pointer; the entries are in [[DECISIONS]]):** §0 amended on Niko's four clicks to carry
   his two 2026-10-06 rulings; the pair tag and the genesis open problem retired, leaving seventeen open
   problems. The rule files' old wording: [[GUARDRAILS-VOICE-passages-pre-2026-10-13]].

@@ -2,6 +2,35 @@
 
 Research project: portable reputation for sovereign individuals (dispute resolution is one use). Started 2026-07-14.
 
+## [2026-10-30] — 🔎 The MVP audit: nine things gate a buildable spec, nine clicks queued, the time estimated (⏳ LOCAL, NOT DEPLOYED, §0 unchanged)
+
+- **Niko's ask:** read the whole protocol, name the main issues to solve before an MVP protocol, estimate the time,
+  "do not guess. know." Every file read in full; then workflow `wf_f5d2a370-5b8` (41 agents, 0 errors, 103 minutes):
+  seven finder lenses, 63 raw issues merged to 14, each met two refuters (law, necessity), nine survived; three
+  estimators (bottom-up against named artifacts, top-down from DEVPLAN, measured session cadence), a judge and a
+  completeness critic. Two panel-fill simulations by the session. Record: `archive/2026-10-30-mvp-audit/`
+  (summary, raw JSON, script, simulations). Note: [[mvp-blockers]]. Reported in chat.
+- **Result:** the attested and timeout closes are buildable from the law today; the quorum close waits on six
+  clicks. Layer 0 (reference constructions, no §0 line): terms, receipt, nullifier on every receipt, one-hop
+  reach; a case tag from a secret in the terms with the signet block hash as beacon; the rail as the venue for
+  the call, the seats and the openings, which makes "most of the opened ballots" decidable with §0 "The vote"
+  unchanged; testnet parameters and scope. Layer 1 (§0 or §5b text): the bar as a term of the dealing read from
+  seals on the record (pending ruling 4 extended); pending ruling 10 with a labelled custodial resolver for the
+  seat bonds on the testnet. Three pending rulings (5, 6b, 7) stay queued and do not gate.
+- **Struck from the judge's draft:** a testnet mark down with a visible verdict certificate (§0 "not its oracle";
+  Niko's 2026-10-13 click "a mark down reads the same whoever ruled"), so the mark-down circuit carries both
+  branches: 4 to 9 FTE-months. Also fixed: the public case id must not be H(T) (one hash would match every rail
+  case to its mark down); one curve for every karma-layer signature; the call as a rail transaction; the
+  panel-fill rule under n; the resolver's refund paths.
+- **Time:** Niko 9 clicks, about 20 to 30 minutes. Design closure 16 to 26 session days (3 to 20 months at the
+  measured cadences, about one at July's; 9 to 19 FTE-months). Build 24 to 62 FTE-months; three funded engineers
+  11 to 28 months from the month they exist plus 3 to 6 months of grant lead time; $330k to $1.2M before an
+  audit. As-is: a spec date, not an MVP date (no protocol code in 108 days, 0 outside contributors).
+- Housekeeping: `origin` reconnected to `nownto/nown` earlier today (handoff note ingested and archived to
+  `HANDOFF/ARCHIVE/2026-10-30/`); PR #5's site changes still to be carried into the local master (TODO item 8).
+  START HERE replaced (old block verbatim in `TODO-ARCHIVE-2026-10.md`). `./verify.sh` GREEN. Live is still
+  `7b7648e`.
+
 ## [2026-10-13.b] — ⚖️ §0 amended on Niko's clicks, carried to every surface (⏳ LOCAL, NOT DEPLOYED)
 
 - **Law (commit `9aaed01`):** §0 carries his two 2026-10-06 rulings, written on four clicks. The record holds marks
