@@ -10,10 +10,55 @@ nown-whitepaper.html.
 
 Usage: build-article.py
 """
-import re, os, subprocess, sys
+import re, os, subprocess, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SP = os.path.join(ROOT, 'build')  # sim sources live in the repo (reproducible, single-source; sims frozen)
+
+
+def _anchor(url, text):
+    parsed = urllib.parse.urlparse(url)
+    host = (parsed.hostname or '').lower()
+    internal = (not url.startswith(('http://', 'https://'))) or host in ('nown.to', 'www.nown.to')
+    ext = '' if internal else ' target="_blank" rel="noopener noreferrer"'
+    safe_url = url.replace('&', '&amp;').replace('"', '&quot;')
+    return f'<a href="{safe_url}"{ext}>{text}</a>'
+
+
+def linkify_ref(r):
+    links = []
+
+    def _stash(m):
+        links.append(m.group(0))
+        return f'\x00LINK{len(links) - 1}\x00'
+
+    s = re.sub(r'https?://[^\s<>()]+(?<![.,;:])', _stash, r)
+    s = enc(s)
+    for i, u in enumerate(links):
+        s = s.replace(f'\x00LINK{i}\x00', _anchor(u, enc(u)))
+    return s
+
+
+def load_scoped_svg(fig_id):
+    svg = open(os.path.join(ROOT, 'figures', fig_id + '.svg')).read().strip()
+    cls = 'fig-' + re.sub(r'[^a-zA-Z0-9_-]', '-', fig_id)
+    if re.search(r'^<svg\b[^>]*\bclass="', svg):
+        svg = re.sub(r'^(<svg\b[^>]*\bclass=")', rf'\g<1>{cls} ', svg, count=1)
+    else:
+        svg = re.sub(r'^<svg\b', f'<svg class="{cls}"', svg, count=1)
+
+    def _scope_style(m):
+        css = re.sub(
+            r'([^{}\n]+)\{',
+            lambda rm: ', '.join(
+                f'.{cls} {s.strip()}' if s.strip() and not s.strip().startswith('@') else s.strip()
+                for s in rm.group(1).split(',')
+            ) + '{',
+            m.group(2),
+        )
+        return m.group(1) + css + m.group(3)
+
+    return re.sub(r'(<style[^>]*>)(.*?)(</style>)', _scope_style, svg, count=1, flags=re.S)
 
 
 def enc(t):
@@ -99,8 +144,7 @@ def render_paragraph(p):
     # bold and italic passthrough
     body = enc(p)
     for i, (text, url) in enumerate(links):
-        tgt = '' if not url.startswith('http') else ' target="_blank" rel="noopener noreferrer"'
-        body = body.replace(f'\x00LINK{i}\x00', f'<a href="{url}"{tgt}>{enc(text)}</a>')
+        body = body.replace(f'\x00LINK{i}\x00', _anchor(url, enc(text)))
     body = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', body)
     body = re.sub(r'\*(.+?)\*', r'<i>\1</i>', body)
     body = re.sub(ANCHOR_RE, _anchor_sub, body)
@@ -176,7 +220,7 @@ def render_paras(text):
         # inline figure: "FIGURE <id> :: <caption>" -> read figures/<id>.svg
         fm = re.match(r'^FIGURE\s+([\w-]+)\s*::\s*(.+)$', p, re.S)
         if fm:
-            svg = open(os.path.join(ROOT, 'figures', fm.group(1) + '.svg')).read().strip()
+            svg = load_scoped_svg(fm.group(1))
             cap = re.sub(r'\s+', ' ', fm.group(2).strip())
             out.append('      <figure class="wpfig">')
             out.append(f'        <div class="fig-frame">{svg}</div>')
@@ -357,7 +401,7 @@ def build():
     parts.append('      <h2 class="sec"><span class="num">&sect;</span> References</h2>')
     parts.append('      <div class="reflist">')
     for i, r in enumerate(refs, 1):
-        parts.append(f'        <div class="refrow" id="ref{i}"><a class="theme refback" href="#cite{i}" aria-label="back to the text">[{i}]</a><span class="src">{enc(r)}</span></div>')
+        parts.append(f'        <div class="refrow" id="ref{i}"><a class="theme refback" href="#cite{i}" aria-label="back to the text">[{i}]</a><span class="src">{linkify_ref(r)}</span></div>')
     parts.append('      </div>')
     parts.append('    </section>')
 

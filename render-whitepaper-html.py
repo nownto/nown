@@ -9,7 +9,9 @@ inject-figures.py from figures/manifest.json, so this never touches figure SVGs.
 
 Usage: render-whitepaper-html.py WHITEPAPER.md nown-whitepaper.html
 """
-import sys, re
+import os, sys, re, urllib.parse
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
 
 
 def enc(t):
@@ -21,9 +23,34 @@ def enc(t):
 
 
 def _anchor(url, text):
-    internal = 'nown.to' in url or not url.startswith('http')
+    parsed = urllib.parse.urlparse(url)
+    host = (parsed.hostname or '').lower()
+    internal = (not url.startswith(('http://', 'https://'))) or host in ('nown.to', 'www.nown.to')
     ext = '' if internal else ' target="_blank" rel="noopener noreferrer"'
-    return f'<a href="{url}"{ext}>{text}</a>'
+    safe_url = url.replace('&', '&amp;').replace('"', '&quot;')
+    return f'<a href="{safe_url}"{ext}>{text}</a>'
+
+
+def load_scoped_svg(fig_id):
+    svg = open(os.path.join(ROOT, 'figures', fig_id + '.svg')).read().strip()
+    cls = 'fig-' + re.sub(r'[^a-zA-Z0-9_-]', '-', fig_id)
+    if re.search(r'^<svg\b[^>]*\bclass="', svg):
+        svg = re.sub(r'^(<svg\b[^>]*\bclass=")', rf'\g<1>{cls} ', svg, count=1)
+    else:
+        svg = re.sub(r'^<svg\b', f'<svg class="{cls}"', svg, count=1)
+
+    def _scope_style(m):
+        css = re.sub(
+            r'([^{}\n]+)\{',
+            lambda rm: ', '.join(
+                f'.{cls} {s.strip()}' if s.strip() and not s.strip().startswith('@') else s.strip()
+                for s in rm.group(1).split(',')
+            ) + '{',
+            m.group(2),
+        )
+        return m.group(1) + css + m.group(3)
+
+    return re.sub(r'(<style[^>]*>)(.*?)(</style>)', _scope_style, svg, count=1, flags=re.S)
 
 
 def _linkify_bare(escaped):
@@ -165,7 +192,7 @@ def build(md_path, html_path):
         for p in paras:
             fm = re.match(r'^FIGURE\s+([\w-]+)\s*::\s*(.+)$', p, re.S)
             if fm:
-                svg = open('figures/' + fm.group(1) + '.svg').read().strip()
+                svg = load_scoped_svg(fm.group(1))
                 cap = re.sub(r'\s+', ' ', fm.group(2).strip())
                 parts.append('      <figure class="wpfig">')
                 parts.append(f'        <div class="fig-frame">{svg}</div>')
